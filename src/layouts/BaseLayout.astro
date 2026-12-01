@@ -1,0 +1,131 @@
+---
+import '../styles/global.css';
+import Header from '../components/shell/Header.astro';
+import Footer from '../components/shell/Footer.astro';
+import { SITE, STORAGE_KEYS } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path (or absolute URL) override for the canonical link. */
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  schema?: Record<string, unknown>[];
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  ogType = 'website',
+  schema = [],
+  bodyClass = '',
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const canonicalPathValue = canonicalPath ?? pathname;
+const canonical =
+  canonicalPathValue === '/'
+    ? new URL('/', SITE.url).href
+    : new URL(canonicalPathValue.replace(/\/+$/, ''), SITE.url).href;
+const ogImage = new URL('/og-default.png', SITE.url).href;
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  description: SITE.description,
+  inLanguage: 'en',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name} — simple, useful online tools that run locally`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script is:inline define:vars={{ themeKey: STORAGE_KEYS.theme }}>
+      (function () {
+        try {
+          const stored = localStorage.getItem(themeKey);
+          const theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    {schema.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <div class="update-banner" data-update-banner hidden role="status" aria-live="polite">
+      <span>A new version of this site is ready.</span>
+      <button class="btn btn-sm btn-secondary" type="button" data-update-reload>Reload</button>
+      <button class="icon-btn" type="button" data-update-dismiss aria-label="Dismiss update notice">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg
+        >
+      </button>
+    </div>
+    <div class="toast-region" role="status" aria-live="polite"></div>
+
+    <script>
+      import { registerServiceWorker } from '../lib/sw-register';
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

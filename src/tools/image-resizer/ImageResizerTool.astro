@@ -1,0 +1,136 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="image-resizer">
+  <ToolShell label="Image resizer" icon="frame">
+    <label class="dropzone" id="ir-zone" for="ir-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title" data-dropzone-title>Drop an image here</span>
+      <span class="dropzone-hint" data-dropzone-hint>JPG, PNG or WebP · up to 20 MiB</span>
+      <span class="btn btn-secondary btn-sm mt-2">Choose image</span>
+      <input id="ir-file" type="file" accept="image/jpeg,image/png,image/webp" />
+    </label>
+
+    <div class="status" id="ir-status" role="status" aria-live="polite"></div>
+
+    <div class="preview-grid mt-4">
+      <figure class="preview">
+        <div class="preview-header"><span>Original</span><span id="ir-original-meta" class="mono"></span></div>
+        <div class="preview-canvas">
+          <div id="ir-original-empty" class="text-sm text-muted">No file selected</div>
+          <img id="ir-original-preview" alt="Original image preview" hidden />
+        </div>
+      </figure>
+      <figure class="preview" id="ir-output-panel" hidden>
+        <div class="preview-header"><span>Resized</span><span id="ir-output-meta" class="mono"></span></div>
+        <div class="preview-canvas">
+          <img id="ir-output-preview" alt="Resized image preview" />
+        </div>
+      </figure>
+    </div>
+
+    <div class="input-row mt-4">
+      <div class="field" style="max-width:140px">
+        <label class="label" for="ir-width">Width (px)</label>
+        <input
+          class="input"
+          id="ir-width"
+          type="number"
+          min="1"
+          max="8192"
+          step="1"
+          inputmode="numeric"
+          aria-describedby="ir-error"
+        />
+      </div>
+      <div class="field" style="max-width:140px">
+        <label class="label" for="ir-height">Height (px)</label>
+        <input
+          class="input"
+          id="ir-height"
+          type="number"
+          min="1"
+          max="8192"
+          step="1"
+          inputmode="numeric"
+          aria-describedby="ir-error"
+        />
+      </div>
+      <div class="field" style="max-width:260px">
+        <label class="label" for="ir-preset">Preset</label>
+        <select class="select" id="ir-preset">
+          <option value="custom" selected>Custom dimensions</option>
+          <option value="1080x1080">Square 1080 × 1080</option>
+          <option value="1080x1350">Portrait 1080 × 1350</option>
+          <option value="1080x1920">Story 1080 × 1920</option>
+          <option value="1920x1080">Landscape 1920 × 1080</option>
+          <option value="1600x900">Web banner 1600 × 900</option>
+        </select>
+      </div>
+      <div class="field" style="max-width:150px">
+        <label class="label" for="ir-fit">Fit</label>
+        <select class="select" id="ir-fit">
+          <option value="contain" selected>Contain</option>
+          <option value="cover">Cover (crop)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:calc(var(--space-2) * -1)">
+      <label class="checkbox-row" for="ir-lock">
+        <input type="checkbox" id="ir-lock" checked />
+        <span>Lock aspect ratio (uses the source image ratio)</span>
+      </label>
+      <p class="hint">
+        Max edge 8192 px; max area 40 megapixels. Contain fits the whole image; cover crops the overflow.
+      </p>
+      <p class="field-error" id="ir-error" role="alert"></p>
+    </div>
+
+    <div class="tool-grid-2">
+      <div>
+        <div class="field">
+          <label class="label" for="ir-format">Export format</label>
+          <select class="select" id="ir-format">
+            <option value="png" selected>PNG (transparency kept)</option>
+            <option value="jpeg">JPEG (no transparency)</option>
+            <option value="webp">WebP</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="ir-quality">Quality <span class="optional" id="ir-quality-value">90%</span></label>
+          <input type="range" id="ir-quality" min="10" max="100" step="1" value="90" />
+          <p class="hint" id="ir-quality-hint">Used for JPEG and WebP.</p>
+        </div>
+        <div class="field" id="ir-bg-field" hidden>
+          <label class="label" for="ir-bg">Background for JPEG</label>
+          <input type="color" id="ir-bg" value="#FFFFFF" aria-label="JPEG background color" />
+          <p class="hint">JPEG cannot store alpha; transparent areas are flattened onto this color.</p>
+        </div>
+      </div>
+      <div>
+        <p class="text-sm"><strong>Output dimensions</strong></p>
+        <p class="text-sm text-muted" id="ir-output-summary">Load an image to see the output size.</p>
+        <p class="status status--boxed status--warning" id="ir-warning" hidden></p>
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="ir-run" disabled>
+            <Icon name="frame" size={16} /> Resize image
+          </button>
+          <button class="btn btn-ghost" type="button" id="ir-clear">
+            <Icon name="trash" size={16} /> Reset
+          </button>
+        </div>
+        <button class="btn btn-secondary btn-block mt-3" type="button" id="ir-download" disabled>
+          <Icon name="download" size={16} /> Download resized image
+        </button>
+      </div>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountImageResizer } from './main';
+  mountImageResizer();
+</script>

@@ -1,0 +1,94 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="uuid-generator">
+  <ToolShell label="UUID generator" icon="fingerprint">
+    <div class="input-row">
+      <div class="field" style="max-width:220px">
+        <label class="label" for="uuid-count">How many UUIDs?</label>
+        <input
+          class="input"
+          id="uuid-count"
+          type="number"
+          min="1"
+          max="100"
+          step="1"
+          value="5"
+          inputmode="numeric"
+          aria-describedby="uuid-error"
+        />
+        <p class="hint">1–100 per batch.</p>
+        <p class="field-error" id="uuid-error" role="alert"></p>
+      </div>
+      <div class="toolbar" style="margin-top:0">
+        <button class="btn btn-primary" type="button" id="uuid-generate">
+          <Icon name="fingerprint" size={16} /> Generate UUIDs
+        </button>
+        <button class="btn btn-ghost" type="button" id="uuid-clear">
+          <Icon name="trash" size={16} /> Clear
+        </button>
+      </div>
+    </div>
+
+    <div class="panel panel--muted">
+      <div class="panel-title">
+        <span class="label">Version 4 UUIDs</span>
+        <span class="inline">
+          <button class="btn btn-secondary btn-sm" type="button" id="uuid-copy-all" disabled>
+            <Icon name="copy" size={14} /> Copy all
+          </button>
+          <button class="btn btn-secondary btn-sm" type="button" id="uuid-download" disabled>
+            <Icon name="download" size={14} /> .txt
+          </button>
+        </span>
+      </div>
+      <ol class="uuid-list" id="uuid-list"></ol>
+      <div class="output-empty" id="uuid-empty">
+        Generated UUIDs appear here, one per row. They are not saved to history.
+      </div>
+    </div>
+
+    <div class="status" id="uuid-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountUuidGenerator } from './main';
+  mountUuidGenerator();
+</script>
+
+<style>
+  .uuid-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+  :global(.uuid-row) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 2px var(--space-2);
+    border-radius: 6px;
+  }
+  :global(.uuid-row:hover) {
+    background: var(--color-surface);
+  }
+  :global(.uuid-index) {
+    width: 2.2em;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  :global(.uuid-value) {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+</style>

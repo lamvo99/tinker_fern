@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import ToolCard from '../components/ui/ToolCard.astro';
+import { getPopularTools, PUBLISHED_TOOLS } from '../tools/registry';
+import { CATEGORIES } from '../data/categories';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config/site';
+
+const popular = getPopularTools(8);
+const heroTools = getPopularTools(5);
+const guides = (await getCollection('guides')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)).slice(0, 3);
+const toolCount = PUBLISHED_TOOLS.length;
+
+const catalog = PUBLISHED_TOOLS.map((tool) => ({
+  id: tool.id,
+  name: tool.name,
+  description: tool.shortDescription,
+  slug: tool.slug,
+}));
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  description: SITE.description,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE.url}/search?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<BaseLayout title={`${SITE.name} — ${SITE.tagline}`} description={SITE.description} schema={[websiteSchema]}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="tag tag--primary"><Icon name="lock" size={12} /> {toolCount} tools · everything runs locally</span>
+      <h1 class="hero-title mt-4">Simple, useful <span class="accent">online tools.</span></h1>
+      <p class="hero-sub">
+        Privacy-friendly tools for text, data, images, colors and everyday math. No account, no upload — your files and
+        input stay on your device.
+      </p>
+
+      <form class="hero-search" action="/search" method="get" role="search">
+        <Icon name="search" size={20} />
+        <label class="visually-hidden" for="hero-search-input">Search tools</label>
+        <input
+          id="hero-search-input"
+          type="search"
+          name="q"
+          placeholder="Search for a tool, e.g. compress image or format JSON"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+
+      <div class="hero-popular">
+        <span>Popular:</span>
+        {
+          heroTools.map((tool) => (
+            <a class="chip-link" href={`/tools/${tool.slug}`}>
+              {tool.name}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container section--tight" aria-labelledby="popular-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="popular-heading">Popular tools</h2>
+        <p>Start a task in one click. Every tool works without an account.</p>
+      </div>
+      <a class="section-link" href="/tools">All {toolCount} tools →</a>
+    </div>
+    <div class="tool-grid tool-grid--3">
+      {popular.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </section>
+
+  <section class="container section--tight" aria-labelledby="continue-heading" data-continue-section hidden>
+    <div class="section-head">
+      <div>
+        <h2 id="continue-heading">Pick up where you left off</h2>
+        <p>Saved and recently used tools are stored only in this browser.</p>
+      </div>
+    </div>
+
+    <div data-favorites-block hidden>
+      <h3 class="text-sm text-muted">Favorites</h3>
+      <div class="tool-grid tool-grid--3" data-favorites-list></div>
+    </div>
+
+    <div data-recent-block class="mt-6" hidden>
+      <h3 class="text-sm text-muted">Recently used</h3>
+      <div class="tool-grid tool-grid--3" data-recent-list></div>
+    </div>
+  </section>
+
+  <section class="container section--tight" id="categories" aria-labelledby="categories-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="categories-heading">Browse categories</h2>
+        <p>Find the right tool by the task you are doing.</p>
+      </div>
+    </div>
+    <div class="category-grid">
+      {
+        CATEGORIES.map((category) => (
+          <a class="category-card" href={`/category/${category.slug}`}>
+            <span class="tool-card-icon" aria-hidden="true">
+              <Icon name={category.icon} size={18} />
+            </span>
+            <span>
+              <strong>{category.name}</strong>
+              <span>{category.description}</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section--tight" aria-labelledby="guides-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="guides-heading">Guides and resources</h2>
+        <p>Short, practical explanations that pair with the tools.</p>
+      </div>
+      <a class="section-link" href="/guides">All guides →</a>
+    </div>
+    <div class="tool-grid tool-grid--3">
+      {
+        guides.map((guide) => (
+          <a class="tool-card" href={`/guides/${guide.id}`}>
+            <span class="tool-card-icon" aria-hidden="true">
+              <Icon name="book" size={22} />
+            </span>
+            <h3 class="tool-card-title">{guide.data.title}</h3>
+            <p class="tool-card-desc">{guide.data.description}</p>
+            <div class="tool-card-meta">
+              <span class="tag">{guide.data.category}</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section--tight">
+    <div class="panel panel--muted" style="display:grid;gap:var(--space-4);padding:var(--space-6)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4)">
+        <div>
+          <div class="inline"><Icon name="lock" size={16} /><strong>Private by design</strong></div>
+          <p class="text-sm text-muted mt-2 mb-0">
+            Files and text are processed in your browser. Nothing is uploaded to a server.
+          </p>
+        </div>
+        <div>
+          <div class="inline"><Icon name="check" size={16} /><strong>No account needed</strong></div>
+          <p class="text-sm text-muted mt-2 mb-0">
+            Open a tool and use it. Preferences are optional and stored locally.
+          </p>
+        </div>
+        <div>
+          <div class="inline"><Icon name="clock" size={16} /><strong>Fast and static</strong></div>
+          <p class="text-sm text-muted mt-2 mb-0">
+            Pages are pre-built, scripts are small, and tools avoid unnecessary dependencies.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="tool-catalog" set:html={JSON.stringify(catalog)} />
+
+  {
+    PUBLISHED_TOOLS.map((tool) => (
+      <template data-tool-template={tool.id}>
+        <ToolCard tool={tool} compact />
+      </template>
+    ))
+  }
+
+  <script>
+    import { getFavoriteIds, getRecentIds, storageAvailable } from '../lib/storage';
+
+    function renderList(list: HTMLElement | null, ids: string[]): number {
+      if (!list) return 0;
+      list.textContent = '';
+      let rendered = 0;
+      for (const id of ids) {
+        const template = document.querySelector<HTMLTemplateElement>(`template[data-tool-template="${id}"]`);
+        if (!template) continue;
+        list.append(template.content.cloneNode(true));
+        rendered += 1;
+      }
+      return rendered;
+    }
+
+    const section = document.querySelector<HTMLElement>('[data-continue-section]');
+    const favoritesBlock = document.querySelector<HTMLElement>('[data-favorites-block]');
+    const recentBlock = document.querySelector<HTMLElement>('[data-recent-block]');
+
+    if (section && storageAvailable()) {
+      const favorites = getFavoriteIds().slice(0, 3);
+      const recent = getRecentIds()
+        .filter((id) => !favorites.includes(id))
+        .slice(0, 3);
+      const favoritesCount = renderList(document.querySelector('[data-favorites-list]'), favorites);
+      const recentCount = renderList(document.querySelector('[data-recent-list]'), recent);
+
+      if (favoritesCount > 0 && favoritesBlock) favoritesBlock.hidden = false;
+      if (recentCount > 0 && recentBlock) recentBlock.hidden = false;
+      if (favoritesCount + recentCount > 0) {
+        section.hidden = false;
+      }
+    }
+  </script>
+</BaseLayout>

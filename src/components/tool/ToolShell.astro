@@ -1,0 +1,21 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  label: string;
+  icon?: string;
+  id?: string;
+}
+
+const { label, icon = 'layers', id = 'workbench-title' } = Astro.props;
+---
+
+<section class="workbench" aria-labelledby={id}>
+  <div class="workbench-head">
+    <span class="workbench-title" id={id}><Icon name={icon} size={15} /> {label}</span>
+    <span class="tag tag--local"><Icon name="lock" size={11} /> Runs in your browser</span>
+  </div>
+  <div class="workbench-body">
+    <slot />
+  </div>
+</section>

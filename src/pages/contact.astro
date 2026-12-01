@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import Icon from '../components/ui/Icon.astro';
+import { SITE } from '../config/site';
+
+const title = 'Contact — Feedback and Corrections';
+const description =
+  'How to send feedback, report an incorrect result or suggest a tool. No fake contact form: the route is either a verified address or a clear owner-configured channel.';
+const contactEmail = SITE.contactEmail.trim();
+const hasEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contactEmail);
+const template = `Tool: 
+What I did: 
+What I expected: 
+What happened: 
+Browser and device (optional): 
+`;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Contact' }]} />
+    <header class="page-head">
+      <div class="eyebrow">Contact</div>
+      <h1>Feedback and corrections</h1>
+      <p class="lede">
+        Reports about wrong results, broken files or inaccessible controls are the most useful feedback. This page has
+        no form that pretends to send data to a server; it uses a real, owner-configured route.
+      </p>
+    </header>
+
+    <div class="article-layout">
+      <div class="prose">
+        {
+          hasEmail ? (
+            <>
+              <h2 id="email">Email</h2>
+              <p>
+                Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. Include the tool name and your browser
+                version if the issue is reproducible.
+              </p>
+              <p class="text-sm text-muted">
+                Do not attach sensitive files. A description and, if safe, a small non-confidential sample are enough.
+              </p>
+            </>
+          ) : (
+            <>
+              <div class="notice">
+                <strong>The public feedback address is not configured in this build.</strong> Publishing a fake form or
+                an unmonitored address would be worse than saying so. The site owner must set
+                <code>PUBLIC_CONTACT_EMAIL</code> before release.
+              </div>
+              <h2 id="email">Current status</h2>
+              <p>
+                This build has no verified contact channel. You can still prepare a precise report using the template
+                below and send it through the channel the site owner publishes at launch.
+              </p>
+            </>
+          )
+        }
+
+        <h2 id="template">Report template</h2>
+        <p>Copy this and fill it in. Specific steps make a bug reproducible.</p>
+        <div class="field">
+          <label class="label" for="feedback-template">Feedback template</label>
+          <textarea class="textarea textarea--short" id="feedback-template" readonly rows="6">{template}</textarea>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-secondary" type="button" data-copy-template>
+            <Icon name="copy" size={16} /> Copy template
+          </button>
+          <span class="status" role="status" aria-live="polite" data-copy-status></span>
+        </div>
+
+        <h2 id="scope">What to report</h2>
+        <ul>
+          <li>A result that is numerically or textually wrong, with the input that produced it.</li>
+          <li>A valid image that is rejected, or an output that will not open.</li>
+          <li>A control that cannot be reached or operated with a keyboard.</li>
+          <li>An incorrect statement in a guide or on a tool page.</li>
+        </ul>
+        <p>
+          Feature requests are welcome but are evaluated against the documented scope. This site does not add tools that
+          require a backend, cloud processing or an API key.
+        </p>
+
+        <h2 id="privacy">Privacy of reports</h2>
+        <p>
+          Do not include passwords, private keys, personal data or confidential documents in a report. If a bug depends
+          on a specific file, reproduce it with a synthetic sample first.
+        </p>
+      </div>
+
+      <aside class="article-aside" aria-label="Contact details">
+        <h2>Details</h2>
+        <ul class="toc">
+          <li>
+            <span class="text-xs text-muted">Channel</span><br /><span class="text-sm"
+              >{hasEmail ? contactEmail : 'Not configured'}</span
+            >
+          </li>
+          <li><span class="text-xs text-muted">Attachments</span><br /><span class="text-sm">Not supported</span></li>
+          <li><span class="text-xs text-muted">Operator</span><br /><span class="text-sm">{SITE.studioName}</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { copyTextToClipboard } from '../lib/download';
+  import { setStatus } from '../lib/tool-ui';
+
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-template]');
+  const textarea = document.querySelector<HTMLTextAreaElement>('#feedback-template');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+
+  button?.addEventListener('click', async () => {
+    const text = textarea?.value ?? '';
+    const ok = await copyTextToClipboard(text);
+    setStatus(
+      status,
+      ok ? 'Template copied to clipboard.' : 'Copy failed. Select the text and copy manually.',
+      ok ? 'success' : 'error',
+    );
+  });
+</script>

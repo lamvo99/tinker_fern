@@ -1,0 +1,163 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="qr-generator">
+  <ToolShell label="QR generator" icon="qr">
+    <div class="tool-grid-2 tool-grid-2--wide-left">
+      <div>
+        <div class="tabs" role="tablist" aria-label="QR content type">
+          <button class="tab" type="button" role="tab" data-qr-mode="url" aria-selected="true">URL</button>
+          <button class="tab" type="button" role="tab" data-qr-mode="text" aria-selected="false">Text</button>
+          <button class="tab" type="button" role="tab" data-qr-mode="wifi" aria-selected="false">Wi-Fi</button>
+        </div>
+
+        <div id="qr-panel-url" role="tabpanel">
+          <div class="field">
+            <label class="label" for="qr-url">Destination URL</label>
+            <input
+              class="input"
+              id="qr-url"
+              type="url"
+              inputmode="url"
+              placeholder="https://example.com/page"
+              autocomplete="off"
+              aria-describedby="qr-error"
+            />
+            <p class="hint">
+              Include https:// or http://. The code points directly at this address; no shortener is used.
+            </p>
+          </div>
+        </div>
+
+        <div id="qr-panel-text" role="tabpanel" hidden>
+          <div class="field">
+            <label class="label" for="qr-text">Text to encode</label>
+            <textarea
+              class="textarea textarea--short"
+              id="qr-text"
+              rows="5"
+              placeholder="Short message, identifier or note"
+              aria-describedby="qr-error"></textarea>
+            <p class="hint">Up to 2,000 characters. Denser codes are harder to scan at small sizes.</p>
+          </div>
+        </div>
+
+        <div id="qr-panel-wifi" role="tabpanel" hidden>
+          <div class="field">
+            <label class="label" for="qr-ssid">Network name (SSID)</label>
+            <input
+              class="input"
+              id="qr-ssid"
+              type="text"
+              placeholder="Studio Wi-Fi"
+              autocomplete="off"
+              aria-describedby="qr-error"
+            />
+          </div>
+          <div class="field">
+            <label class="label" for="qr-security">Security</label>
+            <select class="select" id="qr-security">
+              <option value="WPA">WPA / WPA2 / WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">Open network (no password)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="qr-wifi-password">Wi-Fi password</label>
+            <input
+              class="input"
+              id="qr-wifi-password"
+              type="text"
+              placeholder="Network password"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="qr-error"
+            />
+            <p class="hint">The password is embedded in the QR code. Anyone who photographs it can read it.</p>
+          </div>
+          <div class="field">
+            <label class="checkbox-row" for="qr-hidden">
+              <input type="checkbox" id="qr-hidden" />
+              <span>Network is hidden</span>
+            </label>
+          </div>
+        </div>
+
+        <p class="field-error" id="qr-error" role="alert"></p>
+
+        <div class="input-row">
+          <div class="field">
+            <label class="label" for="qr-size">Export size</label>
+            <select class="select" id="qr-size">
+              <option value="256">256 × 256 px</option>
+              <option value="512" selected>512 × 512 px</option>
+              <option value="1024">1024 × 1024 px</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="qr-ec">Error correction</label>
+            <select class="select" id="qr-ec">
+              <option value="L">Low (L)</option>
+              <option value="M" selected>Medium (M)</option>
+              <option value="Q">Quartile (Q)</option>
+              <option value="H">High (H)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="qr-fg">Modules</label>
+            <input type="color" id="qr-fg" value="#111827" data-qr-color aria-label="QR module color" />
+          </div>
+          <div class="field">
+            <label class="label" for="qr-bg">Background</label>
+            <input type="color" id="qr-bg" value="#FFFFFF" data-qr-color aria-label="QR background color" />
+          </div>
+        </div>
+        <p class="hint" id="qr-contrast">Contrast 21.00:1 (passes 4.5:1)</p>
+
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="qr-generate">
+            <Icon name="qr" size={16} /> Generate QR code
+          </button>
+          <button class="btn btn-ghost" type="button" id="qr-clear">
+            <Icon name="trash" size={16} /> Clear
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-title"><span class="label">Preview</span><span class="hint" id="qr-meta"></span></div>
+        <div class="preview" style="margin:0">
+          <div class="preview-canvas" id="qr-preview-wrap">
+            <div id="qr-placeholder" class="text-sm text-muted" style="padding:var(--space-4);text-align:center">
+              Your QR code appears here after generation.
+            </div>
+            <img
+              id="qr-preview"
+              alt="Generated QR code preview"
+              hidden
+              style="max-height:300px;image-rendering:pixelated"
+            />
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-secondary btn-block" type="button" id="qr-download-png" disabled>
+            <Icon name="download" size={16} /> Download PNG
+          </button>
+          <button class="btn btn-secondary btn-block" type="button" id="qr-download-svg" disabled>
+            <Icon name="download" size={16} /> Download SVG
+          </button>
+        </div>
+        <p class="hint mt-3">SVG is generated as a static image with no scripts. Test-scan the code before printing.</p>
+      </div>
+    </div>
+
+    <div class="status" id="qr-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountQrGenerator } from './main';
+  mountQrGenerator();
+</script>

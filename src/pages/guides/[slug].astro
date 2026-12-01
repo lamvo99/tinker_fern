@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import ToolCard from '../../components/ui/ToolCard.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { getCollection, render } from 'astro:content';
+import { PUBLISHED_TOOLS } from '../../tools/registry';
+import { SITE } from '../../config/site';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content, headings } = await render(guide);
+
+const related = guide.data.relatedTools
+  .map((id) => PUBLISHED_TOOLS.find((tool) => tool.id === id))
+  .filter((tool) => tool !== undefined);
+
+const toc = headings.filter((heading) => heading.depth === 2);
+const reviewedLabel = guide.data.reviewed
+  ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
+      new Date(`${guide.data.reviewed}T00:00:00Z`),
+    )
+  : null;
+
+const title = `${guide.data.title} — ${SITE.name} Guides`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.data.title,
+    description: guide.data.description,
+    url: `${SITE.url}/guides/${guide.id}`,
+    mainEntityOfPage: `${SITE.url}/guides/${guide.id}`,
+    dateModified: guide.data.reviewed ? `${guide.data.reviewed}T00:00:00Z` : undefined,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE.url}/guides` },
+      { '@type': 'ListItem', position: 3, name: guide.data.title, item: `${SITE.url}/guides/${guide.id}` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={guide.data.description}
+  canonicalPath={`/guides/${guide.id}`}
+  ogType="article"
+  schema={schema}
+>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Guides', href: '/guides' }, { label: guide.data.title }]} />
+
+    <header class="page-head">
+      <div class="eyebrow"><Icon name="book" size={14} /> {guide.data.category} guide</div>
+      <h1>{guide.data.title}</h1>
+      <p class="lede">{guide.data.description}</p>
+      <p class="text-xs text-muted mt-4 mb-0">
+        {reviewedLabel ? `Reviewed ${reviewedLabel}` : 'Not yet reviewed'} · {SITE.name} editorial
+      </p>
+    </header>
+
+    <div class="article-layout">
+      <article class="prose">
+        <Content />
+      </article>
+
+      {
+        toc.length > 2 && (
+          <aside class="article-aside" aria-label="Table of contents">
+            <h2>On this page</h2>
+            <ul class="toc">
+              {toc.map((heading) => (
+                <li>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="section" aria-labelledby="guide-tools">
+          <div class="section-head">
+            <div>
+              <h2 id="guide-tools">Tools mentioned in this guide</h2>
+              <p>Apply the advice with a tool that runs locally.</p>
+            </div>
+          </div>
+          <div class="tool-grid tool-grid--3">
+            {related.map((tool) => (
+              <ToolCard tool={tool} compact />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <p class="mt-8"><a href="/guides">← All guides</a></p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import ToolCard from '../components/ui/ToolCard.astro';
+import { getPopularTools } from '../tools/registry';
+
+const title = 'Page not found';
+const description = 'The page you requested does not exist. Search the tool directory or start from a popular tool.';
+const popular = getPopularTools(6);
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <div class="container">
+    <header class="page-head">
+      <div class="eyebrow">404</div>
+      <h1>We could not find that page</h1>
+      <p class="lede">
+        The link may be outdated or mistyped. Nothing was lost — your local preferences are still in this browser.
+      </p>
+      <form class="hero-search mt-4" action="/search" method="get" role="search" style="margin-left:0">
+        <Icon name="search" size={20} />
+        <label class="visually-hidden" for="notfound-search">Search tools</label>
+        <input id="notfound-search" type="search" name="q" placeholder="Search for a tool" autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <p class="mt-4"><a href="/">← Back to home</a></p>
+    </header>
+
+    <section class="section--tight" aria-labelledby="popular-404">
+      <div class="section-head">
+        <div>
+          <h2 id="popular-404">Popular tools</h2>
+          <p>Pick up a task instead.</p>
+        </div>
+        <a class="section-link" href="/tools">All tools →</a>
+      </div>
+      <div class="tool-grid tool-grid--3">
+        {popular.map((tool) => <ToolCard tool={tool} compact />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

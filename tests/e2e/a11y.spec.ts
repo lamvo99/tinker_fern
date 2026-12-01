@@ -1,0 +1,71 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { PUBLISHED_TOOLS } from '../../src/tools/registry';
+import { gotoRoute } from './helpers';
+
+const routes = [
+  '/',
+  '/tools',
+  '/category/image',
+  '/guides',
+  '/guides/image-formats-explained',
+  '/apps',
+  '/about',
+  '/privacy',
+  '/terms',
+  '/contact',
+  '/search',
+  '/offline',
+];
+
+test.describe('Accessibility (axe, WCAG 2.2 AA target)', () => {
+  for (const route of routes) {
+    test(`no serious violations on ${route}`, async ({ page }) => {
+      await gotoRoute(page, route);
+      const results = await new AxeBuilder({
+        page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page'],
+      })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+      );
+      expect(
+        serious.map((violation) => `${violation.id}: ${violation.help} (${violation.nodes.length} nodes)`),
+        JSON.stringify(serious, null, 2),
+      ).toEqual([]);
+    });
+  }
+
+  for (const tool of PUBLISHED_TOOLS) {
+    test(`no serious violations on tool page ${tool.slug}`, async ({ page }) => {
+      await gotoRoute(page, `/tools/${tool.slug}`);
+      const results = await new AxeBuilder({
+        page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page'],
+      })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+      );
+      expect(
+        serious.map((violation) => `${violation.id}: ${violation.help} (${violation.nodes.length} nodes)`),
+        JSON.stringify(serious, null, 2),
+      ).toEqual([]);
+    });
+  }
+
+  test('keyboard focus is visible on primary controls', async ({ page }) => {
+    await gotoRoute(page, '/tools/json-formatter');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    const outline = await page.evaluate(() => {
+      const element = document.activeElement as HTMLElement | null;
+      if (!element) return null;
+      const style = getComputedStyle(element);
+      return { width: style.outlineWidth, style: style.outlineStyle };
+    });
+    expect(outline).not.toBeNull();
+    expect(outline?.style).not.toBe('none');
+  });
+});

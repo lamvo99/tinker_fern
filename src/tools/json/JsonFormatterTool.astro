@@ -1,0 +1,77 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="json-formatter">
+  <ToolShell label="JSON workbench" icon="braces">
+    <div class="tool-grid-2 tool-grid-2--wide-left">
+      <div class="field mb-0">
+        <div class="panel-title">
+          <label class="label" for="json-input">JSON input</label>
+          <span class="hint" id="json-count">0 characters</span>
+        </div>
+        <textarea
+          class="textarea"
+          id="json-input"
+          name="json-input"
+          rows="16"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          placeholder={'{"name": "TinkerFern", "tools": 15, "local": true}'}
+          aria-describedby="json-hint json-error"></textarea>
+        <p class="hint" id="json-hint">Strict JSON only. No comments or trailing commas. Limit 1 MiB.</p>
+        <p class="field-error" id="json-error" role="alert"></p>
+
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="json-format">
+            <Icon name="braces" size={16} /> Format
+          </button>
+          <button class="btn btn-secondary" type="button" id="json-minify">Minify</button>
+          <button class="btn btn-secondary" type="button" id="json-validate">Validate</button>
+          <label class="label" for="json-indent" style="margin-left:auto"
+            >Indent
+            <select class="select" id="json-indent" style="width:auto;min-height:34px">
+              <option value="2">2 spaces</option>
+              <option value="4">4 spaces</option>
+              <option value="tab">Tab</option>
+            </select>
+          </label>
+        </div>
+        <div class="toolbar">
+          <label class="btn btn-ghost btn-sm">
+            <Icon name="upload" size={15} /> Load .json
+            <input class="visually-hidden" id="json-file" type="file" accept=".json,application/json,text/plain" />
+          </label>
+          <button class="btn btn-ghost btn-sm" type="button" id="json-clear">
+            <Icon name="trash" size={15} /> Clear
+          </button>
+        </div>
+      </div>
+
+      <div class="field mb-0">
+        <div class="panel-title">
+          <span class="label">Formatted output</span>
+          <span class="inline">
+            <button class="btn btn-secondary btn-sm" type="button" id="json-copy" disabled>
+              <Icon name="copy" size={14} /> Copy
+            </button>
+            <button class="btn btn-secondary btn-sm" type="button" id="json-download" disabled>
+              <Icon name="download" size={14} /> .json
+            </button>
+          </span>
+        </div>
+        <pre class="code-output" id="json-output" tabindex="0" role="region" aria-label="Formatted JSON output" hidden>
+        </pre>
+        <div class="output-empty" id="json-empty">Choose Format, Minify or Validate to see the result here.</div>
+        <div class="status" id="json-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountJsonFormatter } from './main';
+  mountJsonFormatter();
+</script>

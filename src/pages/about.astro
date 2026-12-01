@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import { PUBLISHED_TOOLS } from '../tools/registry';
+import { SITE } from '../config/site';
+
+const title = 'About — Practical, Private Browser Tools';
+const description =
+  'Why TinkerFern exists, how tools are built and reviewed, and the principles behind local processing, honest limitations and accessible interfaces.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'About' }]} />
+    <header class="page-head">
+      <div class="eyebrow">About</div>
+      <h1>Simple, useful tools</h1>
+      <p class="lede">
+        {SITE.name} is a collection of focused, privacy-friendly online tools for creators, makers and everyday digital work.
+        The goal is simple: finish the task in front of you, quickly, without an account or an upload.
+      </p>
+    </header>
+
+    <div class="article-layout">
+      <div class="prose">
+        <h2 id="why">Why a tool-first site</h2>
+        <p>
+          Many online utilities ask you to upload a file, create an account or accept a wall of interstitials before
+          they do anything. For a quick resize, a JSON check or a percentage calculation, that friction is
+          disproportionate — and sending private files to an unknown server is often unnecessary.
+        </p>
+        <p>
+          Modern browsers can decode images, generate cryptographic randomness, encode text and perform date and unit
+          math locally. {PUBLISHED_TOOLS.length} tools on this site use those capabilities directly. There is no backend,
+          no database and no file-processing API.
+        </p>
+
+        <h2 id="principles">Product principles</h2>
+        <ul>
+          <li>
+            <strong>Useful first.</strong> Each tool completes its advertised task; it is not a teaser for an app.
+          </li>
+          <li>
+            <strong>Privacy by architecture.</strong> Input stays in browser memory. Exported files are created locally.
+          </li>
+          <li>
+            <strong>Honest limitations.</strong> Unsupported formats, size limits and larger-output warnings are stated plainly.
+          </li>
+          <li>
+            <strong>Accessible by default.</strong> Keyboard operation, visible focus, labelled controls and text-plus-color
+            status.
+          </li>
+          <li><strong>Static and fast.</strong> Pages are pre-rendered; scripts are small and loaded per tool.</li>
+          <li>
+            <strong>No invented claims.</strong> App listings, ratings and download links are published only after verification.
+          </li>
+        </ul>
+
+        <h2 id="quality">How tools are reviewed</h2>
+        <p>
+          Each tool has a written specification, pure processing functions with unit tests, an end-to-end browser test
+          and an accessibility check. File-handling tools validate type and size before decoding, revoke object URLs
+          after use, and never send file bytes or names over the network.
+        </p>
+        <p>
+          Where a browser cannot do something reliably — for example, encoding AVIF — the option is hidden or reported
+          instead of producing a mislabelled file. Where an operation can make a file larger, the tool says so.
+        </p>
+
+        <h2 id="contact">Corrections and feedback</h2>
+        <p>
+          Found a bug or an inaccurate explanation? Use the <a href="/contact">contact page</a> for the current feedback route.
+          Reports about incorrect results are treated as quality defects, not as feature requests.
+        </p>
+
+        <div class="notice">
+          <strong>Operator information.</strong> TinkerFern is the public brand name. The legal operator identity and a monitored
+          contact address must be supplied by the site owner before public release; they are not invented on this page. See
+          the <a href="/contact">contact page</a> for the current status.
+        </div>
+      </div>
+      <aside class="article-aside" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul class="toc">
+          <li><a href="#why">Why a tool-first site</a></li>
+          <li><a href="#principles">Product principles</a></li>
+          <li><a href="#quality">How tools are reviewed</a></li>
+          <li><a href="#contact">Corrections and feedback</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

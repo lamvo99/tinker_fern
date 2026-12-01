@@ -1,0 +1,235 @@
+---
+import ToolCard from '../ui/ToolCard.astro';
+import Icon from '../ui/Icon.astro';
+import { CATEGORIES } from '../../data/categories';
+import type { ToolDefinition } from '../../tools/registry';
+
+interface Props {
+  tools: ToolDefinition[];
+  /** Show category chips (tools index) or hide them on a single-category page. */
+  showCategories?: boolean;
+  initialCategory?: string;
+  heading?: string;
+}
+
+const { tools, showCategories = true, initialCategory = 'all', heading = 'All tools' } = Astro.props;
+const sorted = [...tools].sort((a, b) => a.popularity - b.popularity);
+---
+
+<div class="tool-explorer" data-tool-explorer data-initial-category={initialCategory}>
+  <div class="filter-bar">
+    <div class="search-field">
+      <label class="visually-hidden" for="tool-filter">Search tools</label>
+      <span class="search-field-icon" aria-hidden="true"><Icon name="search" size={16} /></span>
+      <input
+        class="input"
+        id="tool-filter"
+        type="search"
+        placeholder="Search by task, name or keyword"
+        autocomplete="off"
+        data-tool-query
+      />
+    </div>
+    {
+      showCategories && (
+        <div class="chip-group" role="group" aria-label="Filter by category">
+          <button class="chip" type="button" data-category="all" aria-pressed="true">
+            All
+          </button>
+          {CATEGORIES.map((category) => (
+            <button
+              class="chip"
+              type="button"
+              data-category={category.id}
+              aria-pressed={initialCategory === category.id ? 'true' : 'false'}
+            >
+              {category.shortName}
+            </button>
+          ))}
+        </div>
+      )
+    }
+    <label class="sort-field">
+      <span class="text-xs text-muted">Sort</span>
+      <select class="select" data-tool-sort aria-label="Sort tools">
+        <option value="popular">Popular</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="result-count" aria-live="polite" data-result-count>
+    {sorted.length} tools
+  </p>
+
+  <div class="tool-grid tool-grid--3" data-tool-results>
+    {
+      sorted.map((tool) => (
+        <div
+          data-tool-item
+          data-name={tool.name}
+          data-slug={tool.slug}
+          data-category={tool.category}
+          data-popularity={tool.popularity}
+          data-search={`${tool.name} ${tool.shortDescription} ${tool.keywords.join(' ')} ${tool.category}`}
+        >
+          <ToolCard tool={tool} />
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="empty-state" data-empty hidden>
+    <h2>No tools match that search</h2>
+    <p>Try a shorter task phrase, or clear the filters to see all {heading.toLowerCase()}.</p>
+    <button class="btn btn-secondary" type="button" data-clear-filters>Clear filters</button>
+  </div>
+</div>
+
+<style>
+  .search-field {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 380px;
+  }
+  .search-field .input {
+    padding-left: 38px;
+  }
+  .search-field-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    display: inline-flex;
+    pointer-events: none;
+  }
+  .sort-field {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-left: auto;
+  }
+  .sort-field .select {
+    width: auto;
+    min-width: 120px;
+  }
+  [data-tool-item][hidden] {
+    display: none !important;
+  }
+</style>
+
+<script>
+  import { filterTools } from '../../lib/search';
+  import { CATEGORIES } from '../../data/categories';
+
+  interface CatalogTool {
+    id: string;
+    slug: string;
+    name: string;
+    category: string;
+    popularity: number;
+    keywords: string[];
+    shortDescription: string;
+    seo: { description: string };
+  }
+
+  const catalog: CatalogTool[] = [];
+
+  function initExplorer(root: HTMLElement): void {
+    const queryInput = root.querySelector<HTMLInputElement>('[data-tool-query]');
+    const sortSelect = root.querySelector<HTMLSelectElement>('[data-tool-sort]');
+    const count = root.querySelector<HTMLElement>('[data-result-count]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    const clearButton = root.querySelector<HTMLButtonElement>('[data-clear-filters]');
+    const results = root.querySelector<HTMLElement>('[data-tool-results]');
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-tool-item]'));
+    const chipButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-category]'));
+
+    let category = root.dataset.initialCategory ?? 'all';
+    let query = '';
+
+    const url = new URL(window.location.href);
+    const urlQuery = url.searchParams.get('q');
+    if (urlQuery && queryInput) {
+      query = urlQuery.slice(0, 120);
+      queryInput.value = query;
+    }
+
+    const apply = (updateUrl: boolean): void => {
+      const normalized = query.trim().toLowerCase();
+      const terms = normalized.split(/\s+/).filter(Boolean);
+      let visible = 0;
+
+      for (const card of cards) {
+        const matchesCategory = category === 'all' || card.dataset.category === category;
+        const haystack = (card.dataset.search ?? '').toLowerCase();
+        const matchesQuery = terms.every((term) => haystack.includes(term));
+        const show = matchesCategory && matchesQuery;
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+
+      if (count) count.textContent = `${visible} tool${visible === 1 ? '' : 's'}`;
+      if (empty) empty.hidden = visible !== 0;
+
+      if (results && sortSelect) {
+        const sorted = [...cards].sort((a, b) => {
+          if (sortSelect.value === 'name') {
+            return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '');
+          }
+          return Number(a.dataset.popularity ?? 0) - Number(b.dataset.popularity ?? 0);
+        });
+        for (const card of sorted) results.append(card);
+      }
+
+      if (updateUrl) {
+        const next = new URL(window.location.href);
+        if (normalized) next.searchParams.set('q', normalized);
+        else next.searchParams.delete('q');
+        if (category !== 'all' && root.dataset.initialCategory === 'all') next.searchParams.set('category', category);
+        else if (root.dataset.initialCategory === 'all') next.searchParams.delete('category');
+        window.history.replaceState({}, '', `${next.pathname}${next.search}${next.hash}`);
+      }
+    };
+
+    queryInput?.addEventListener('input', () => {
+      query = queryInput.value;
+      apply(true);
+    });
+
+    sortSelect?.addEventListener('change', () => apply(false));
+
+    for (const button of chipButtons) {
+      button.addEventListener('click', () => {
+        category = button.dataset.category ?? 'all';
+        for (const chip of chipButtons) chip.setAttribute('aria-pressed', String(chip === button));
+        apply(true);
+      });
+    }
+
+    clearButton?.addEventListener('click', () => {
+      query = '';
+      category = 'all';
+      if (queryInput) queryInput.value = '';
+      for (const chip of chipButtons) chip.setAttribute('aria-pressed', String(chip.dataset.category === 'all'));
+      apply(true);
+      queryInput?.focus();
+    });
+
+    // Restore category from a sanitized URL parameter.
+    const urlCategory = url.searchParams.get('category');
+    if (urlCategory && CATEGORIES.some((entry) => entry.id === urlCategory)) {
+      category = urlCategory;
+      for (const chip of chipButtons) chip.setAttribute('aria-pressed', String(chip.dataset.category === category));
+    }
+
+    apply(false);
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tool-explorer]')) initExplorer(root);
+
+  // Keep TypeScript aware that the catalog shape is shared with the build-time registry.
+  void (catalog as unknown);
+  void (filterTools as unknown);
+</script>

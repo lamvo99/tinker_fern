@@ -1,0 +1,97 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="color-converter">
+  <ToolShell label="Color converter" icon="droplet">
+    <div class="tabs" role="tablist" aria-label="Input color format">
+      <button class="tab" type="button" role="tab" data-color-mode="hex" aria-selected="true">HEX</button>
+      <button class="tab" type="button" role="tab" data-color-mode="rgb" aria-selected="false">RGB</button>
+      <button class="tab" type="button" role="tab" data-color-mode="hsl" aria-selected="false">HSL</button>
+    </div>
+
+    <div class="field">
+      <label class="label" id="cc-input-label" for="cc-input">HEX value</label>
+      <input
+        class="input mono"
+        id="cc-input"
+        type="text"
+        placeholder="#3157D5"
+        autocomplete="off"
+        spellcheck="false"
+        aria-describedby="cc-hint cc-error"
+        style="max-width:340px"
+      />
+      <p class="hint" id="cc-hint">
+        HEX accepts #RGB and #RRGGBB. RGB takes 0–255 per channel; HSL takes H 0–360 and S/L 0–100. Alpha is not
+        supported.
+      </p>
+      <p class="field-error" id="cc-error" role="alert"></p>
+    </div>
+
+    <div class="tool-grid-2">
+      <div class="panel panel--muted">
+        <div class="panel-title"><span class="label">Preview</span></div>
+        <div
+          id="cc-preview"
+          style="height:150px;border-radius:10px;border:1px solid var(--color-border);background:transparent"
+          role="img"
+          aria-label="Color preview"
+        >
+        </div>
+        <p class="mono text-sm mt-3 mb-0" id="cc-preview-hex">No valid color</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="label">Equivalent values</span></div>
+        <div class="stack">
+          <div
+            class="inline"
+            style="justify-content:space-between;gap:var(--space-3);border-bottom:1px solid var(--color-border);padding-bottom:var(--space-2)"
+          >
+            <span class="text-xs text-muted">HEX</span>
+            <span class="inline">
+              <code class="mono" id="cc-out-hex">—</code>
+              <button class="btn btn-ghost btn-sm" type="button" data-copy-color="hex" aria-label="Copy HEX value"
+                >Copy</button
+              >
+            </span>
+          </div>
+          <div
+            class="inline"
+            style="justify-content:space-between;gap:var(--space-3);border-bottom:1px solid var(--color-border);padding-bottom:var(--space-2)"
+          >
+            <span class="text-xs text-muted">RGB</span>
+            <span class="inline">
+              <code class="mono" id="cc-out-rgb">—</code>
+              <button class="btn btn-ghost btn-sm" type="button" data-copy-color="rgb" aria-label="Copy RGB value"
+                >Copy</button
+              >
+            </span>
+          </div>
+          <div class="inline" style="justify-content:space-between;gap:var(--space-3)">
+            <span class="text-xs text-muted">HSL</span>
+            <span class="inline">
+              <code class="mono" id="cc-out-hsl">—</code>
+              <button class="btn btn-ghost btn-sm" type="button" data-copy-color="hsl" aria-label="Copy HSL value"
+                >Copy</button
+              >
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-ghost" type="button" id="cc-reset"><Icon name="trash" size={16} /> Reset</button>
+    </div>
+
+    <div class="status" id="cc-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountColorConverter } from './main';
+  mountColorConverter();
+</script>

@@ -1,0 +1,109 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="text-toolkit">
+  <ToolShell label="Text workbench" icon="type">
+    <div class="tool-grid-2">
+      <div class="field mb-0">
+        <div class="panel-title">
+          <label class="label" for="text-input">Input text</label>
+          <span class="hint">UTF-8 · limit 1 MiB</span>
+        </div>
+        <textarea
+          class="textarea"
+          id="text-input"
+          rows="14"
+          spellcheck="false"
+          placeholder="Paste or type text here. Counts update as you type."
+          aria-describedby="text-hint"></textarea>
+        <p class="hint" id="text-hint">
+          Word count splits on Unicode whitespace, so scripts without spaces count as one word per run.
+        </p>
+
+        <div class="stat-grid mt-4" aria-label="Text counts">
+          <div class="stat">
+            <span class="stat-label">Characters</span><span class="stat-value" id="count-characters">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Words</span><span class="stat-value" id="count-words">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Lines</span><span class="stat-value" id="count-lines">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Bytes</span><span class="stat-value" id="count-bytes">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Sentences</span><span class="stat-value" id="count-sentences">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field mb-0">
+        <div class="panel-title">
+          <span class="label">Preview result</span>
+          <span class="inline">
+            <button class="btn btn-primary btn-sm" type="button" id="text-copy" disabled>
+              <Icon name="copy" size={14} /> Copy
+            </button>
+            <button class="btn btn-secondary btn-sm" type="button" id="text-download" disabled>
+              <Icon name="download" size={14} /> .txt
+            </button>
+          </span>
+        </div>
+        <textarea class="textarea" id="text-output" rows="8" readonly aria-label="Previewed text result" hidden
+        ></textarea>
+        <div class="output-empty mt-2" id="text-empty">
+          Apply an operation and the result appears here. Your input is not changed until you choose “Use as input”.
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-secondary btn-sm" type="button" id="text-use-result" disabled>
+            <Icon name="arrow-left" size={14} /> Use as input
+          </button>
+          <button class="btn btn-ghost btn-sm" type="button" id="text-clear">
+            <Icon name="trash" size={14} /> Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <h3 class="text-sm text-muted">Case</h3>
+      <div class="toolbar" style="margin-top:var(--space-2)">
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="upper">UPPERCASE</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="lower">lowercase</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="title">Title Case</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="sentence">Sentence case</button>
+      </div>
+
+      <h3 class="text-sm text-muted mt-6">Cleanup</h3>
+      <div class="toolbar" style="margin-top:var(--space-2)">
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="trim">Trim line edges</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="collapse">Collapse spaces</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="remove-blank">Remove blank lines</button>
+      </div>
+
+      <h3 class="text-sm text-muted mt-6">Lines</h3>
+      <div class="toolbar" style="margin-top:var(--space-2)">
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="sort">Sort lines</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="sort-locale">Sort (English)</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="dedupe">Remove duplicates</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="dedupe-trim">Dedupe (trimmed)</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-text-op="reverse">Reverse lines</button>
+      </div>
+      <p class="hint mt-2">
+        Default sorting uses Unicode code points; “Sort (English)” uses locale comparison. Dedupe keeps the first
+        occurrence.
+      </p>
+    </div>
+
+    <div class="status" id="text-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountTextToolkit } from './main';
+  mountTextToolkit();
+</script>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import ToolCard from '../components/ui/ToolCard.astro';
+import { getPopularTools } from '../tools/registry';
+
+const title = 'You are offline';
+const description =
+  'This page is available offline. Cached tools and pages can still be used; uncached pages need a connection.';
+const popular = getPopularTools(6);
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <div class="container">
+    <header class="page-head">
+      <div class="eyebrow"><Icon name="wifi" size={14} /> Offline</div>
+      <h1>You are offline</h1>
+      <p class="lede">
+        This page came from the offline cache. Pages and tools you visited earlier may still work. Anything you have not
+        opened before will need a connection.
+      </p>
+      <div class="toolbar mt-4">
+        <button class="btn btn-primary" type="button" data-retry>Try again</button>
+        <a class="btn btn-secondary" href="/">Go to home</a>
+      </div>
+    </header>
+
+    <section class="section--tight" aria-labelledby="offline-tools">
+      <div class="section-head">
+        <div>
+          <h2 id="offline-tools">Tools that may be available offline</h2>
+          <p>Availability depends on whether you opened the tool while online at least once.</p>
+        </div>
+      </div>
+      <div class="tool-grid tool-grid--3">
+        {popular.map((tool) => <ToolCard tool={tool} compact />)}
+      </div>
+    </section>
+
+    <div class="notice mt-6">
+      <strong>No false offline promises.</strong> This site caches its own pages, styles and scripts. It does not cache your
+      files, tool input or downloads. If a tool shows an error while offline, reconnect and reload the page.
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  document.querySelector('[data-retry]')?.addEventListener('click', () => window.location.reload());
+</script>

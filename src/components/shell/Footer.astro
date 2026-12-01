@@ -1,0 +1,92 @@
+---
+import { CATEGORIES } from '../../data/categories';
+import { SITE } from '../../config/site';
+import { getPopularTools } from '../../tools/registry';
+
+const year = new Date().getFullYear();
+const popular = getPopularTools(5);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/logo.svg" alt="" width="28" height="28" />
+          </span>
+          <span>{SITE.name}</span>
+        </a>
+        <p class="mt-4">
+          Simple, useful online tools for text, data, images and everyday calculations. Files and inputs stay on your
+          device.
+        </p>
+        <span class="tag tag--local">Local processing</span>
+      </div>
+
+      <nav class="footer-col" aria-label="Popular tools">
+        <h2>Popular tools</h2>
+        <ul>
+          {
+            popular.map((tool) => (
+              <li>
+                <a href={`/tools/${tool.slug}`}>{tool.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Categories">
+        <h2>Categories</h2>
+        <ul>
+          {
+            CATEGORIES.map((category) => (
+              <li>
+                <a href={`/category/${category.slug}`}>{category.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Site information">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/tools">All tools</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/apps">Apps</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="mb-0">© {year} {SITE.name}. Tools run locally in your browser. No account required.</p>
+      <button type="button" data-clear-preferences>Clear local preferences</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import { clearLocalPreferences, storageAvailable } from '../../lib/storage';
+
+  const clear = document.querySelector<HTMLButtonElement>('[data-clear-preferences]');
+  clear?.addEventListener('click', () => {
+    clearLocalPreferences();
+    clear.textContent = 'Local preferences cleared';
+    window.setTimeout(() => {
+      clear.textContent = 'Clear local preferences';
+    }, 2400);
+  });
+
+  if (!storageAvailable()) {
+    const note = document.createElement('p');
+    note.className = 'text-xs text-muted';
+    note.textContent = 'Local preferences are unavailable in this browser. Tools still work.';
+    clear?.replaceWith(note);
+  }
+</script>

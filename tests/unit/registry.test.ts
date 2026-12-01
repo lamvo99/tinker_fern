@@ -1,0 +1,160 @@
+import { describe, expect, it } from 'vitest';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { CATEGORIES } from '../../src/data/categories';
+import { APPS, VERIFIED_APPS } from '../../src/data/apps';
+import { PUBLISHED_TOOLS, TOOLS, getToolsByCategory } from '../../src/tools/registry';
+
+const ROOT = join(process.cwd());
+
+const EXPECTED_IDS = [
+  'json-formatter',
+  'text-toolkit',
+  'text-diff',
+  'base64',
+  'qr-generator',
+  'password-generator',
+  'uuid-generator',
+  'color-palette',
+  'color-converter',
+  'percentage-calculator',
+  'date-calculator',
+  'unit-converter',
+  'image-compressor',
+  'image-resizer',
+  'image-converter',
+];
+
+describe('tool registry and documentation compliance', () => {
+  it('contains exactly the 15 documented MVP tools in catalog order', () => {
+    expect(TOOLS.map((tool) => tool.id)).toEqual(EXPECTED_IDS);
+    expect(PUBLISHED_TOOLS).toHaveLength(15);
+  });
+
+  it('has complete, unique metadata for every tool', () => {
+    for (const tool of TOOLS) {
+      expect(tool.seo.title.length).toBeGreaterThan(10);
+      expect(tool.seo.description.length).toBeGreaterThan(40);
+      expect(tool.seo.intro.length).toBeGreaterThan(40);
+      expect(tool.seo.faq.length).toBeGreaterThanOrEqual(2);
+      expect(tool.seo.howItWorks.length).toBeGreaterThanOrEqual(2);
+      expect(tool.seo.limitations.length).toBeGreaterThanOrEqual(1);
+      expect(tool.keywords.length).toBeGreaterThanOrEqual(3);
+      expect(tool.relatedToolIds.length).toBeGreaterThanOrEqual(1);
+      expect(tool.localProcessing).toBe(true);
+      expect(tool.slug).toBe(tool.id);
+    }
+    expect(new Set(TOOLS.map((tool) => tool.seo.title)).size).toBe(TOOLS.length);
+    expect(new Set(TOOLS.map((tool) => tool.seo.description)).size).toBe(TOOLS.length);
+  });
+
+  it('only references existing related tools', () => {
+    const ids = new Set<string>(TOOLS.map((tool) => tool.id));
+    for (const tool of TOOLS) {
+      for (const related of tool.relatedToolIds) {
+        expect(ids.has(related)).toBe(true);
+        expect(related).not.toBe(tool.id);
+      }
+    }
+  });
+
+  it('assigns every tool to a valid category and every category has tools', () => {
+    for (const tool of TOOLS) {
+      expect(CATEGORIES.some((category) => category.id === tool.category)).toBe(true);
+    }
+    for (const category of CATEGORIES) {
+      expect(getToolsByCategory(category.id).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('has a unit test and an E2E test for every tool', () => {
+    const unitTestNames = readdirSync(join(ROOT, 'tests', 'unit'));
+    const e2eTestNames = readdirSync(join(ROOT, 'tests', 'e2e'));
+    const unitKeys: Record<string, string> = {
+      'json-formatter': 'json.test.ts',
+      'text-toolkit': 'text.test.ts',
+      'text-diff': 'diff.test.ts',
+      base64: 'base64.test.ts',
+      'qr-generator': 'qr.test.ts',
+      'password-generator': 'password.test.ts',
+      'uuid-generator': 'uuid.test.ts',
+      'color-palette': 'color.test.ts',
+      'color-converter': 'color-converter.test.ts',
+      'percentage-calculator': 'percentage.test.ts',
+      'date-calculator': 'date.test.ts',
+      'unit-converter': 'units.test.ts',
+      'image-compressor': 'image.test.ts',
+      'image-resizer': 'image.test.ts',
+      'image-converter': 'image.test.ts',
+    };
+    for (const tool of TOOLS) {
+      const unitName = unitKeys[tool.id];
+      expect(unitName).toBeDefined();
+      expect(unitTestNames).toContain(unitName);
+      expect(existsSync(join(ROOT, 'tests', 'e2e', `${tool.id}.spec.ts`))).toBe(true);
+      expect(e2eTestNames.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('has complete guide content with valid related tools', () => {
+    const guideDir = join(ROOT, 'src', 'content', 'guides');
+    const files = readdirSync(guideDir).filter((file) => file.endsWith('.md'));
+    expect(files.length).toBeGreaterThanOrEqual(6);
+    const ids = new Set<string>(TOOLS.map((tool) => tool.id));
+    for (const file of files) {
+      const content = readFileSync(join(guideDir, file), 'utf8');
+      expect(content).toMatch(/^---/);
+      expect(content).toMatch(/title: '.+'/);
+      expect(content).toMatch(/description: '.+'/);
+      expect(content).toMatch(/reviewed: '\d{4}-\d{2}-\d{2}'/);
+      const relatedLine = /relatedTools: \[(.+)\]/.exec(content);
+      expect(relatedLine).not.toBeNull();
+      const related = (relatedLine?.[1] ?? '')
+        .split(',')
+        .map((value) => value.trim().replace(/^'|'$/g, ''))
+        .filter(Boolean);
+      expect(related.length).toBeGreaterThan(0);
+      for (const id of related) expect(ids.has(id)).toBe(true);
+      expect(content.split(/\s+/).length).toBeGreaterThan(300);
+    }
+  });
+
+  it('does not publish unverified app claims', () => {
+    expect(VERIFIED_APPS).toHaveLength(0);
+    for (const app of APPS) {
+      if (app.status === 'verified') {
+        expect(app.downloadUrl).toMatch(/^https:\/\//);
+        expect(app.platforms.length).toBeGreaterThan(0);
+        expect(app.useCases.length).toBeGreaterThan(0);
+      } else {
+        expect(app.tagline).toBe('Pending verification');
+      }
+    }
+  });
+
+  it('keeps password generation free of Math.random and network calls', () => {
+    const source = readFileSync(join(ROOT, 'src', 'tools', 'password', 'logic.ts'), 'utf8');
+    expect(source).not.toMatch(/Math\.random\s*\(/);
+    expect(source).toContain('crypto.getRandomValues');
+  });
+
+  it('keeps tool modules free of network APIs', () => {
+    const toolsDir = join(ROOT, 'src', 'tools');
+    const files: string[] = [];
+    const walk = (directory: string): void => {
+      for (const entry of readdirSync(directory, { withFileTypes: true })) {
+        const path = join(directory, entry.name);
+        if (entry.isDirectory()) walk(path);
+        else if (/\.(ts|astro)$/.test(entry.name)) files.push(path);
+      }
+    };
+    walk(toolsDir);
+    for (const file of files) {
+      const source = readFileSync(file, 'utf8');
+      expect(source).not.toMatch(/\bfetch\s*\(/);
+      expect(source).not.toMatch(/XMLHttpRequest/);
+      expect(source).not.toMatch(/sendBeacon/);
+      expect(source).not.toMatch(/new WebSocket/);
+    }
+  });
+});

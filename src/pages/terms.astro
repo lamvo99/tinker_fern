@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+
+const title = 'Terms of Use — Free Browser Tools';
+const description =
+  'Plain-language terms for using these free browser utilities: acceptable use, no warranty, your responsibility for files and results, and intellectual property.';
+const updated = 'December 1, 2026';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Terms' }]} />
+    <header class="page-head">
+      <div class="eyebrow">Terms</div>
+      <h1>Terms of use</h1>
+      <p class="lede">
+        These terms cover the free browser tools on this site. They are written in plain language so the limits are
+        clear before you rely on a result.
+      </p>
+      <p class="text-xs text-muted mt-4 mb-0">Last updated: {updated}</p>
+    </header>
+
+    <div class="article-layout">
+      <div class="prose">
+        <h2 id="agreement">Using the site</h2>
+        <p>
+          By using this site you agree to these terms. If you do not agree, do not use the site. The tools are provided
+          free of charge and without an account.
+        </p>
+
+        <h2 id="acceptable-use">Acceptable use</h2>
+        <p>You may use the tools for personal and commercial work. You must not:</p>
+        <ul>
+          <li>Attempt to disrupt the site or other users’ access to it.</li>
+          <li>Use the site to process content you do not have the right to process.</li>
+          <li>Present the site or its content as your own product.</li>
+          <li>Circumvent technical protections or automate requests in a way that degrades service.</li>
+        </ul>
+
+        <h2 id="results">Results and your responsibility</h2>
+        <p>
+          Tools are provided as-is. Calculations, conversions and generated values are believed to be correct and are
+          covered by automated tests, but no tool is guaranteed to be error-free. Verify important results before
+          relying on them — especially financial, legal, engineering or safety-related decisions.
+        </p>
+        <p>
+          Generated passwords are created with the browser’s cryptographic random source, but the site cannot protect a
+          password after you copy it or paste it elsewhere. Keep backups of files you process; re-encoding may remove
+          metadata or reduce quality.
+        </p>
+
+        <h2 id="availability">Availability and changes</h2>
+        <p>
+          The site may change, add or remove tools at any time. Offline support is a progressive enhancement and may
+          vary by browser. No service-level guarantee is offered.
+        </p>
+
+        <h2 id="ip">Intellectual property</h2>
+        <p>
+          The site’s text, design and code are the property of the site operator unless stated otherwise. You keep all
+          rights to the content you process. Processing your content does not transfer ownership to the site.
+        </p>
+        <p>
+          Open-source dependencies retain their own licenses. The interface uses an outline icon family derived from
+          Lucide, which is distributed under the ISC license.
+        </p>
+
+        <h2 id="liability">Limitation of liability</h2>
+        <p>
+          To the maximum extent permitted by law, the site operator is not liable for indirect, incidental or
+          consequential damages arising from use of the site, including lost data, lost profits or business
+          interruption. Nothing in these terms excludes liability that cannot legally be excluded.
+        </p>
+
+        <h2 id="privacy">Privacy</h2>
+        <p>
+          Data handling is described in the <a href="/privacy">privacy policy</a>. In short: tool input is processed in
+          your browser and is not uploaded.
+        </p>
+
+        <h2 id="changes">Changes to these terms</h2>
+        <p>
+          These terms may be updated as the site changes. The “last updated” date reflects the current version.
+          Continued use after a change means you accept the revised terms.
+        </p>
+
+        <h2 id="contact">Contact</h2>
+        <p>
+          Questions about these terms go through the <a href="/contact">contact page</a>. The operator’s legal identity
+          and governing-law details must be completed by the site owner before public release.
+        </p>
+
+        <p class="text-sm text-muted">
+          This is a plain-language summary, not legal advice. The owner should have it reviewed by a qualified
+          professional in the relevant jurisdiction before launch.
+        </p>
+      </div>
+      <aside class="article-aside" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul class="toc">
+          <li><a href="#agreement">Using the site</a></li>
+          <li><a href="#acceptable-use">Acceptable use</a></li>
+          <li><a href="#results">Results and your responsibility</a></li>
+          <li><a href="#availability">Availability and changes</a></li>
+          <li><a href="#ip">Intellectual property</a></li>
+          <li><a href="#liability">Limitation of liability</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#changes">Changes to these terms</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

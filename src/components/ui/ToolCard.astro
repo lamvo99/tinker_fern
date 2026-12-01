@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { getCategory } from '../../data/categories';
+import type { ToolDefinition } from '../../tools/registry';
+
+interface Props {
+  tool: ToolDefinition;
+  compact?: boolean;
+}
+
+const { tool, compact = false } = Astro.props;
+const category = getCategory(tool.category);
+---
+
+<a class="tool-card" href={`/tools/${tool.slug}`} data-tool-id={tool.id}>
+  <span class="tool-card-icon" aria-hidden="true"><Icon name={tool.icon} size={22} /></span>
+  <span class="tool-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" size={16} /></span>
+  <h3 class="tool-card-title">{tool.name}</h3>
+  <p class="tool-card-desc">{tool.shortDescription}</p>
+  <div class="tool-card-meta">
+    <span class="tag">{category.shortName}</span>
+    {
+      !compact && tool.offlineSupport === 'verified' && (
+        <span class="tag tag--local">
+          <Icon name="check" size={11} /> Offline verified
+        </span>
+      )
+    }
+  </div>
+</a>

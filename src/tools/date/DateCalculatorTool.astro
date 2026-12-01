@@ -1,0 +1,103 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="date-calculator">
+  <ToolShell label="Date calculator" icon="calendar">
+    <div class="tabs" role="tablist" aria-label="Date calculation">
+      <button class="tab" type="button" role="tab" data-date-tab="diff" aria-selected="true"
+        >Difference between dates</button
+      >
+      <button class="tab" type="button" role="tab" data-date-tab="add" aria-selected="false">Add / subtract time</button
+      >
+    </div>
+
+    <div id="date-panel-diff" role="tabpanel">
+      <div class="input-row">
+        <div class="field">
+          <label class="label" for="date-start">Start date</label>
+          <input class="input" id="date-start" type="date" />
+        </div>
+        <div class="field">
+          <label class="label" for="date-end">End date</label>
+          <input class="input" id="date-end" type="date" />
+        </div>
+      </div>
+      <p class="field-error" id="date-diff-error" role="alert"></p>
+
+      <div class="panel panel--muted">
+        <div class="panel-title">
+          <span class="label">Difference</span>
+          <button class="btn btn-secondary btn-sm" type="button" id="date-diff-copy" disabled>
+            <Icon name="copy" size={14} /> Copy
+          </button>
+        </div>
+        <output class="result-display" id="date-diff-result" for="date-start date-end">—</output>
+        <p class="text-sm text-muted mt-3 mb-0" id="date-diff-detail">Choose both dates.</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn btn-ghost btn-sm" type="button" data-date-reset>
+          <Icon name="trash" size={14} /> Reset
+        </button>
+      </div>
+      <div class="status" id="date-diff-status" role="status" aria-live="polite"></div>
+    </div>
+
+    <div id="date-panel-add" role="tabpanel" hidden>
+      <div class="input-row">
+        <div class="field">
+          <label class="label" for="date-base">Starting date</label>
+          <input class="input" id="date-base" type="date" />
+        </div>
+        <div class="field" style="max-width:140px">
+          <label class="label" for="date-amount">Amount</label>
+          <input class="input" id="date-amount" type="number" min="0" step="1" placeholder="30" inputmode="numeric" />
+        </div>
+        <div class="field" style="max-width:150px">
+          <label class="label" for="date-unit">Unit</label>
+          <select class="select" id="date-unit">
+            <option value="days" selected>Days</option>
+            <option value="weeks">Weeks</option>
+            <option value="months">Months</option>
+          </select>
+        </div>
+        <div class="field" style="max-width:160px">
+          <label class="label" for="date-direction">Operation</label>
+          <select class="select" id="date-direction">
+            <option value="add" selected>Add</option>
+            <option value="subtract">Subtract</option>
+          </select>
+        </div>
+      </div>
+      <p class="field-error" id="date-add-error" role="alert"></p>
+
+      <div class="panel panel--muted">
+        <div class="panel-title">
+          <span class="label">Resulting date</span>
+          <button class="btn btn-secondary btn-sm" type="button" id="date-add-copy" disabled>
+            <Icon name="copy" size={14} /> Copy
+          </button>
+        </div>
+        <output class="result-display" id="date-add-result" for="date-base date-amount date-unit date-direction"
+          >—</output
+        >
+        <p class="text-sm text-muted mt-3 mb-0" id="date-add-detail">Choose a date and enter an amount.</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn btn-ghost btn-sm" type="button" data-date-reset>
+          <Icon name="trash" size={14} /> Reset
+        </button>
+      </div>
+      <div class="status" id="date-add-status" role="status" aria-live="polite"></div>
+      <p class="hint">Month addition clamps to the last valid day (31 January + 1 month → last day of February).</p>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountDateCalculator } from './main';
+  mountDateCalculator();
+</script>

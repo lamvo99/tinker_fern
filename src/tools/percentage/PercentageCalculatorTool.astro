@@ -1,0 +1,52 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="percentage-calculator">
+  <ToolShell label="Percentage calculator" icon="percent">
+    <div class="tabs" role="tablist" aria-label="Percentage question">
+      <button class="tab" type="button" role="tab" data-pct-mode="of" aria-selected="true">X% of Y</button>
+      <button class="tab" type="button" role="tab" data-pct-mode="share" aria-selected="false">X is what % of Y</button>
+      <button class="tab" type="button" role="tab" data-pct-mode="change" aria-selected="false">Percent change</button>
+    </div>
+
+    <p class="text-sm text-muted" id="pct-question">What is X% of Y?</p>
+
+    <div class="input-row">
+      <div class="field">
+        <label class="label" id="pct-first-label" for="pct-first">Percentage (%)</label>
+        <input class="input" id="pct-first" type="text" inputmode="decimal" placeholder="15" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="label" id="pct-second-label" for="pct-second">Value</label>
+        <input class="input" id="pct-second" type="text" inputmode="decimal" placeholder="200" autocomplete="off" />
+      </div>
+    </div>
+    <p class="field-error" id="pct-error" role="alert"></p>
+
+    <div class="panel panel--muted mt-4">
+      <div class="panel-title">
+        <span class="label">Result</span>
+        <button class="btn btn-secondary btn-sm" type="button" id="pct-copy" disabled>
+          <Icon name="copy" size={14} /> Copy
+        </button>
+      </div>
+      <output class="result-display" id="pct-result" for="pct-first pct-second">—</output>
+      <p class="mono text-sm mt-3 mb-0" id="pct-formula">Enter both values to see the calculation.</p>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-ghost" type="button" id="pct-reset">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+
+    <div class="status" id="pct-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountPercentageCalculator } from './main';
+  mountPercentageCalculator();
+</script>

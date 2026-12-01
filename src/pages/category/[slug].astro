@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import ToolExplorer from '../../components/tool/ToolExplorer.astro';
+import { CATEGORIES, getCategory } from '../../data/categories';
+import { getToolsByCategory } from '../../tools/registry';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({ params: { slug: category.slug } }));
+}
+
+const { slug } = Astro.params;
+const category = getCategory(CATEGORIES.find((entry) => entry.slug === slug)?.id ?? 'text-data');
+const tools = getToolsByCategory(category.id);
+
+const title = `${category.name} Tools — ${tools.length} Free Browser Utilities`;
+const description = `${category.description} ${tools.map((tool) => tool.name).join(', ')}. Free, client-side tools with no upload.`;
+---
+
+<BaseLayout title={title} description={description} canonicalPath={`/category/${category.slug}`}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Tools', href: '/tools' }, { label: category.name }]} />
+    <header class="page-head">
+      <div class="eyebrow">{tools.length} tools in {category.name}</div>
+      <h1>{category.name} tools</h1>
+      <p class="lede">{category.intro}</p>
+    </header>
+
+    <ToolExplorer tools={tools} showCategories={false} initialCategory="all" heading={category.name} />
+
+    <section class="section" aria-labelledby="category-note">
+      <div class="article-layout">
+        <div class="prose">
+          <h2 id="category-note">About this category</h2>
+          <p>{category.intro}</p>
+          <p>
+            Every tool on this page is static HTML with a small client-side script. There is no upload endpoint, no
+            account system and no tracking of your input. If a tool cannot complete a task — an unsupported image
+            encoding, an oversized file or invalid input — it tells you why instead of failing silently.
+          </p>
+          <p>
+            Looking for something else? <a href="/tools">Browse all tools</a> or <a href="/search">search by task</a>.
+          </p>
+        </div>
+        <aside class="article-aside" aria-label="Other categories">
+          <h2>Other categories</h2>
+          <ul class="toc">
+            {
+              CATEGORIES.filter((entry) => entry.id !== category.id).map((entry) => (
+                <li>
+                  <a href={`/category/${entry.slug}`}>{entry.name}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

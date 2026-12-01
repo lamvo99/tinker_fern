@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import Icon from '../components/ui/Icon.astro';
+import { getCollection } from 'astro:content';
+import { PUBLISHED_TOOLS, getPopularTools } from '../tools/registry';
+import { CATEGORIES } from '../data/categories';
+import type { SearchEntry } from '../lib/search';
+
+const guides = await getCollection('guides');
+const popular = getPopularTools(6);
+
+const entries: SearchEntry[] = [
+  ...PUBLISHED_TOOLS.map((tool) => ({
+    id: tool.id,
+    type: 'tool' as const,
+    title: tool.name,
+    description: tool.shortDescription,
+    url: `/tools/${tool.slug}`,
+    keywords: [...tool.keywords, tool.category],
+    category: CATEGORIES.find((category) => category.id === tool.category)?.name ?? '',
+  })),
+  ...guides.map((guide) => ({
+    id: guide.id,
+    type: 'guide' as const,
+    title: guide.data.title,
+    description: guide.data.description,
+    url: `/guides/${guide.id}`,
+    keywords: [guide.data.category, 'guide', 'article'],
+    category: 'Guide',
+  })),
+  ...CATEGORIES.map((category) => ({
+    id: category.id,
+    type: 'category' as const,
+    title: `${category.name} tools`,
+    description: category.description,
+    url: `/category/${category.slug}`,
+    keywords: [category.name, 'category'],
+    category: 'Category',
+  })),
+  {
+    id: 'all-tools',
+    type: 'page' as const,
+    title: 'All tools',
+    description: 'Browse the complete tool directory with category filters.',
+    url: '/tools',
+    keywords: ['directory', 'index', 'list'],
+    category: 'Page',
+  },
+  {
+    id: 'guides-index',
+    type: 'page' as const,
+    title: 'Guides',
+    description: 'Practical explanations about image formats, data and design.',
+    url: '/guides',
+    keywords: ['articles', 'resources', 'learn'],
+    category: 'Page',
+  },
+];
+
+const initialQuery = (Astro.url.searchParams.get('q') ?? '').slice(0, 120);
+
+const title = 'Search Tools and Guides';
+const description = 'Search the local tool directory by task, name or keyword. Results are computed in your browser.';
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Search' }]} />
+    <header class="page-head">
+      <div class="eyebrow">Search</div>
+      <h1>Find a tool</h1>
+      <p class="lede">
+        Search by task, tool name or keyword. Results are computed in this browser and are not indexed.
+      </p>
+    </header>
+
+    <form
+      class="hero-search"
+      action="/search"
+      method="get"
+      role="search"
+      style="margin:0 0 var(--space-6);max-width:640px"
+    >
+      <Icon name="search" size={20} />
+      <label class="visually-hidden" for="search-page-input">Search tools and guides</label>
+      <input
+        id="search-page-input"
+        type="search"
+        name="q"
+        value={initialQuery}
+        placeholder="e.g. compress image, json, percentage"
+        autocomplete="off"
+        data-search-input
+      />
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <p class="result-count" aria-live="polite" data-search-count></p>
+
+    <div class="tool-grid tool-grid--3" data-search-results></div>
+
+    <div class="empty-state" data-search-empty hidden>
+      <h2>No matches</h2>
+      <p data-search-empty-text>Try a different task phrase.</p>
+      <div class="toolbar" style="justify-content:center">
+        <button class="btn btn-secondary" type="button" data-search-clear>Clear search</button>
+        <a class="btn btn-ghost" href="/tools">Browse all tools</a>
+      </div>
+    </div>
+
+    <section class="section" data-search-suggestions aria-labelledby="suggestions-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="suggestions-heading">Popular starting points</h2>
+          <p>No query needed — open a tool directly.</p>
+        </div>
+      </div>
+      <div class="tool-grid tool-grid--3">
+        {
+          popular.map((tool) => (
+            <a class="tool-card" href={`/tools/${tool.slug}`}>
+              <span class="tool-card-icon" aria-hidden="true">
+                <Icon name={tool.icon} size={22} />
+              </span>
+              <h3 class="tool-card-title">{tool.name}</h3>
+              <p class="tool-card-desc">{tool.shortDescription}</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="search-index" set:html={JSON.stringify(entries)} />
+
+  <script>
+    import { searchEntries, type SearchEntry } from '../lib/search';
+
+    const indexElement = document.getElementById('search-index');
+    let entries: SearchEntry[] = [];
+    try {
+      entries = JSON.parse(indexElement?.textContent ?? '[]') as SearchEntry[];
+    } catch {
+      entries = [];
+    }
+
+    const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+    const results = document.querySelector<HTMLElement>('[data-search-results]');
+    const count = document.querySelector<HTMLElement>('[data-search-count]');
+    const empty = document.querySelector<HTMLElement>('[data-search-empty]');
+    const emptyText = document.querySelector<HTMLElement>('[data-search-empty-text]');
+    const suggestions = document.querySelector<HTMLElement>('[data-search-suggestions]');
+    const clearButton = document.querySelector<HTMLButtonElement>('[data-search-clear]');
+
+    function render(entry: SearchEntry): HTMLElement {
+      const link = document.createElement('a');
+      link.className = 'tool-card';
+      link.href = entry.url;
+
+      const tag = document.createElement('span');
+      tag.className = 'tag tag--primary';
+      tag.textContent = entry.type;
+      link.append(tag);
+
+      const title = document.createElement('h2');
+      title.className = 'tool-card-title';
+      title.textContent = entry.title;
+      link.append(title);
+
+      const description = document.createElement('p');
+      description.className = 'tool-card-desc';
+      description.textContent = entry.description;
+      link.append(description);
+
+      if (entry.category) {
+        const meta = document.createElement('div');
+        meta.className = 'tool-card-meta';
+        const category = document.createElement('span');
+        category.className = 'tag';
+        category.textContent = entry.category;
+        meta.append(category);
+        link.append(meta);
+      }
+      return link;
+    }
+
+    function run(query: string, updateUrl: boolean): void {
+      const trimmed = query.trim();
+      if (input && input.value !== query) input.value = query;
+      if (!trimmed) {
+        if (results) results.textContent = '';
+        if (count) count.textContent = '';
+        if (empty) empty.hidden = true;
+        if (suggestions) suggestions.hidden = false;
+        if (updateUrl) window.history.replaceState({}, '', '/search');
+        return;
+      }
+
+      const matches = searchEntries(entries, trimmed);
+      if (results) {
+        results.textContent = '';
+        for (const match of matches) results.append(render(match));
+      }
+      if (count) count.textContent = `${matches.length} result${matches.length === 1 ? '' : 's'} for “${trimmed}”`;
+      if (empty) empty.hidden = matches.length !== 0;
+      if (emptyText) emptyText.textContent = `Nothing matched “${trimmed}”. Try a shorter or more general task phrase.`;
+      if (suggestions) suggestions.hidden = matches.length > 0;
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('q', trimmed);
+        window.history.replaceState({}, '', `${url.pathname}?${url.searchParams.toString()}`);
+      }
+    }
+
+    input?.addEventListener('input', () => run(input.value, true));
+
+    clearButton?.addEventListener('click', () => {
+      run('', true);
+      input?.focus();
+    });
+
+    const urlQuery = new URLSearchParams(window.location.search).get('q') ?? '';
+    if (urlQuery && input) input.value = urlQuery.slice(0, 120);
+    run(input?.value ?? '', false);
+  </script>
+</BaseLayout>

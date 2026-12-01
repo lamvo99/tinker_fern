@@ -1,0 +1,229 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import Icon from '../components/ui/Icon.astro';
+import ToolCard from '../components/ui/ToolCard.astro';
+import { getCategory } from '../data/categories';
+import { getRelatedTools, type ToolDefinition } from '../tools/registry';
+import { SITE } from '../config/site';
+
+interface Props {
+  tool: ToolDefinition;
+  title?: string;
+  description?: string;
+}
+
+const { tool, title = tool.seo.title, description = tool.seo.description } = Astro.props;
+const category = getCategory(tool.category);
+const related = getRelatedTools(tool, 3);
+const url = `${SITE.url}/tools/${tool.slug}`;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE.url}/tools` },
+    { '@type': 'ListItem', position: 3, name: category.name, item: `${SITE.url}/category/${category.slug}` },
+    { '@type': 'ListItem', position: 4, name: tool.name, item: url },
+  ],
+};
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: tool.name,
+  url,
+  description: tool.seo.description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires a modern browser with JavaScript enabled',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: tool.seo.howItWorks,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: tool.seo.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={`/tools/${tool.slug}`}
+  schema={[breadcrumbSchema, appSchema, faqSchema]}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: 'Tools', href: '/tools' },
+        { label: category.name, href: `/category/${category.slug}` },
+        { label: tool.name },
+      ]}
+    />
+
+    <header class="tool-head">
+      <div>
+        <div class="eyebrow"><Icon name={tool.icon} size={14} /> {category.name}</div>
+        <h1>{tool.name}</h1>
+        <p class="lede">{tool.seo.intro}</p>
+      </div>
+      <div class="tool-head-actions">
+        <span class="tag tag--local"><Icon name="lock" size={12} /> Local processing</span>
+        <button
+          class="icon-btn favorite-btn"
+          type="button"
+          data-favorite={tool.id}
+          data-tool-name={tool.name}
+          aria-pressed="false"
+          aria-label={`Save ${tool.name} to favorites`}
+          title={`Save ${tool.name} to favorites`}
+        >
+          <Icon name="heart" size={18} />
+        </button>
+      </div>
+    </header>
+
+    <slot />
+
+    <div class="article-layout mt-8">
+      <div class="prose">
+        <h2 id="how-it-works">How it works</h2>
+        <ol>
+          {tool.seo.howItWorks.map((step) => <li>{step}</li>)}
+        </ol>
+
+        <h2 id="supported">Supported input and limits</h2>
+        <div class="table-wrap mb-0">
+          <table>
+            <tbody>
+              <tr><th scope="row">Input</th><td>{tool.inputTypes.join(', ')}</td></tr>
+              <tr><th scope="row">Output</th><td>{tool.outputTypes.join(', ')}</td></tr>
+              <tr>
+                <th scope="row">Size limit</th>
+                <td>
+                  {
+                    tool.maxInputBytes
+                      ? `${(tool.maxInputBytes / 1024 / 1024).toLocaleString('en-US', { maximumFractionDigits: 2 })} MiB`
+                      : 'Not applicable'
+                  }
+                </td>
+              </tr>
+              <tr
+                ><th scope="row">Offline</th><td
+                  >{
+                    tool.offlineSupport === 'verified'
+                      ? 'Verified after the page and its script are cached'
+                      : 'Partial — depends on browser image encoder support'
+                  }</td
+                ></tr
+              >
+            </tbody>
+          </table>
+        </div>
+        <ul class="mt-4">
+          {tool.seo.limitations.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <h2 id="privacy">Privacy</h2>
+        <p>
+          This tool runs entirely in your browser. Your input{
+            tool.category === 'image' ? ', including the image file and its filename,' : ''
+          }
+          is processed in memory and is not uploaded, logged or stored by {SITE.name}. There is no account, no
+          server-side processing and no analytics payload containing your content.
+        </p>
+        <p class="text-sm text-muted">
+          Client-side processing reduces data transfer, but it does not protect against bugs in your browser or in a
+          file you choose to open. Keep backups of important files.
+        </p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          {
+            tool.seo.faq.map((item) => (
+              <details class="faq">
+                <summary>{item.question}</summary>
+                <p class="faq-answer">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="article-aside" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul class="toc">
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#supported">Supported input and limits</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <hr />
+        <h2>Details</h2>
+        <ul class="toc">
+          <li>
+            <span class="text-xs text-muted">Category</span><br /><a href={`/category/${category.slug}`}
+              >{category.name}</a
+            >
+          </li>
+          <li>
+            <span class="text-xs text-muted">Content reviewed</span><br /><span class="text-sm">December 2026</span>
+          </li>
+          <li><span class="text-xs text-muted">Processing</span><br /><span class="text-sm">Client-side only</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="section" aria-labelledby="related-tools">
+      <div class="section-head">
+        <div>
+          <h2 id="related-tools">Related tools</h2>
+          <p>Continue with a task that often follows this one.</p>
+        </div>
+        <a class="section-link" href="/tools">All tools →</a>
+      </div>
+      <div class="tool-grid tool-grid--3">
+        {related.map((item) => <ToolCard tool={item} compact />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { isFavorite, recordRecent, toggleFavorite, storageAvailable } from '../lib/storage';
+  import { showToast } from '../lib/tool-ui';
+
+  const favoriteButton = document.querySelector<HTMLButtonElement>('[data-favorite]');
+  const toolId = favoriteButton?.dataset.favorite;
+
+  if (toolId) {
+    if (storageAvailable()) {
+      recordRecent(toolId);
+      const sync = (): void => {
+        const active = isFavorite(toolId);
+        favoriteButton?.setAttribute('aria-pressed', String(active));
+        favoriteButton?.setAttribute(
+          'aria-label',
+          `${active ? 'Remove' : 'Save'} ${favoriteButton?.dataset.toolName ?? 'this tool'} ${active ? 'from' : 'to'} favorites`,
+        );
+      };
+      sync();
+      favoriteButton?.addEventListener('click', () => {
+        toggleFavorite(toolId);
+        sync();
+        const active = favoriteButton.getAttribute('aria-pressed') === 'true';
+        showToast(active ? 'Saved to favorites' : 'Removed from favorites');
+      });
+    } else {
+      if (favoriteButton) favoriteButton.hidden = true;
+    }
+  }
+</script>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TinkerFern">
+  <title>TinkerFern</title>
+  <rect x="8" y="8" width="22" height="22" rx="7" fill="#62E6C5" />
+  <rect x="34" y="8" width="22" height="22" rx="7" fill="#8B9CFF" />
+  <rect x="8" y="34" width="22" height="22" rx="7" fill="#8B9CFF" />
+  <path d="M34 45h22" stroke="#62E6C5" stroke-width="7" stroke-linecap="round" />
+  <path d="M45 34v22" stroke="#62E6C5" stroke-width="7" stroke-linecap="round" />
+</svg>

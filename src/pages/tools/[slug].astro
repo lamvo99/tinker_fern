@@ -1,0 +1,50 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { PUBLISHED_TOOLS, type ToolId } from '../../tools/registry';
+
+import JsonFormatterTool from '../../tools/json/JsonFormatterTool.astro';
+import TextToolkitTool from '../../tools/text/TextToolkitTool.astro';
+import TextDiffTool from '../../tools/diff/TextDiffTool.astro';
+import Base64Tool from '../../tools/base64/Base64Tool.astro';
+import QrGeneratorTool from '../../tools/qr/QrGeneratorTool.astro';
+import PasswordGeneratorTool from '../../tools/password/PasswordGeneratorTool.astro';
+import UuidGeneratorTool from '../../tools/uuid/UuidGeneratorTool.astro';
+import ColorPaletteTool from '../../tools/color-palette/ColorPaletteTool.astro';
+import ColorConverterTool from '../../tools/color-converter/ColorConverterTool.astro';
+import PercentageCalculatorTool from '../../tools/percentage/PercentageCalculatorTool.astro';
+import DateCalculatorTool from '../../tools/date/DateCalculatorTool.astro';
+import UnitConverterTool from '../../tools/units/UnitConverterTool.astro';
+import ImageCompressorTool from '../../tools/image-compressor/ImageCompressorTool.astro';
+import ImageResizerTool from '../../tools/image-resizer/ImageResizerTool.astro';
+import ImageConverterTool from '../../tools/image-converter/ImageConverterTool.astro';
+
+export function getStaticPaths() {
+  return PUBLISHED_TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+
+const { tool } = Astro.props;
+
+const WORKBENCHES: Record<ToolId, typeof JsonFormatterTool> = {
+  'json-formatter': JsonFormatterTool,
+  'text-toolkit': TextToolkitTool,
+  'text-diff': TextDiffTool,
+  base64: Base64Tool,
+  'qr-generator': QrGeneratorTool,
+  'password-generator': PasswordGeneratorTool,
+  'uuid-generator': UuidGeneratorTool,
+  'color-palette': ColorPaletteTool,
+  'color-converter': ColorConverterTool,
+  'percentage-calculator': PercentageCalculatorTool,
+  'date-calculator': DateCalculatorTool,
+  'unit-converter': UnitConverterTool,
+  'image-compressor': ImageCompressorTool,
+  'image-resizer': ImageResizerTool,
+  'image-converter': ImageConverterTool,
+};
+
+const Workbench = WORKBENCHES[tool.id];
+---
+
+<ToolLayout tool={tool}>
+  <Workbench />
+</ToolLayout>

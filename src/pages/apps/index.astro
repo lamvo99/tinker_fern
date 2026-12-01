@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { APPS, VERIFIED_APPS } from '../../data/apps';
+import { SITE } from '../../config/site';
+
+const title = `Apps — Desktop and Mobile Tools from ${SITE.name}`;
+const description = `The ${SITE.name} app directory lists verified desktop and mobile products. Listings publish only after features, platform requirements and official download links are confirmed.`;
+const pending = APPS.filter((app) => app.status === 'pending-verification');
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Apps' }]} />
+    <header class="page-head">
+      <div class="eyebrow">Apps</div>
+      <h1>Apps for deeper workflows</h1>
+      <p class="lede">
+        Browser tools are the right fit for quick, one-off tasks. For recurring batch work, a desktop or mobile app can
+        be better. Listings are published only after every claim and download link is verified.
+      </p>
+    </header>
+
+    {
+      VERIFIED_APPS.length > 0 ? (
+        <div class="tool-grid tool-grid--3">
+          {VERIFIED_APPS.map((app) => (
+            <a class="tool-card" href={`/apps/${app.slug}`}>
+              <span class="tool-card-icon" aria-hidden="true">
+                <Icon name="smartphone" size={22} />
+              </span>
+              <h2 class="tool-card-title">{app.name}</h2>
+              <p class="tool-card-desc">{app.tagline}</p>
+              <div class="tool-card-meta">
+                <span class="tag">{app.platforms.join(' · ')}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="panel" style="max-width:760px">
+          <div class="inline">
+            <>
+              <Icon name="info" size={18} />
+              <strong>App listings are in verification</strong>
+            </>
+          </div>
+          <p class="mt-3 mb-0 text-sm text-muted">
+            {pending.length > 0
+              ? `The directory is preparing ${pending.length} ${pending.length === 1 ? 'listing' : 'listings'}. `
+              : 'The directory has no confirmed listings yet. '}
+            No app detail page is published until its features, supported platforms, privacy model and official download
+            destination are confirmed by the owner. This site will not invent product claims, prices, ratings or
+            download links.
+          </p>
+          <p class="mt-3 mb-0 text-sm">
+            In the meantime, the <a href="/tools">browser tools</a> cover single-file image work, text cleanup and
+            everyday calculations without installing anything.
+          </p>
+        </div>
+      )
+    }
+
+    <section class="section" aria-labelledby="apps-principles">
+      <div class="prose">
+        <h2 id="apps-principles">How listings are reviewed</h2>
+        <p>Before an app appears on this site, the following are checked:</p>
+        <ul>
+          <li>Official product name, description and current platform support.</li>
+          <li>Requirements and limitations, including free and paid tiers if any.</li>
+          <li>The privacy model, including whether files are processed locally or uploaded.</li>
+          <li>Official screenshots with descriptive alternative text.</li>
+          <li>An official store or product-site download destination.</li>
+        </ul>
+        <p>
+          Web tools stay free and usable without an app. A listing is a recommendation for a different workflow, not a
+          requirement.
+        </p>
+        <p class="text-sm text-muted">
+          Last directory review: December 2026. Verified listings: {VERIFIED_APPS.length}.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

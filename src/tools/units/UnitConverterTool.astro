@@ -1,0 +1,72 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="unit-converter">
+  <ToolShell label="Unit converter" icon="ruler">
+    <div class="input-row">
+      <div class="field" style="max-width:200px">
+        <label class="label" for="uc-category">Category</label>
+        <select class="select" id="uc-category">
+          <option value="length" selected>Length</option>
+          <option value="mass">Mass</option>
+          <option value="temperature">Temperature</option>
+          <option value="area">Area</option>
+          <option value="volume">Volume</option>
+          <option value="data">Data storage</option>
+          <option value="speed">Speed</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="uc-value">Value</label>
+        <input class="input" id="uc-value" type="text" inputmode="decimal" placeholder="1" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="tool-grid-2" style="align-items:end">
+      <div class="field">
+        <label class="label" for="uc-from">From</label>
+        <select class="select" id="uc-from"></select>
+      </div>
+      <div class="field">
+        <label class="label" for="uc-to">To</label>
+        <select class="select" id="uc-to"></select>
+      </div>
+    </div>
+    <p class="field-error" id="uc-error" role="alert"></p>
+
+    <div class="toolbar" style="margin-top:0">
+      <button class="btn btn-secondary" type="button" id="uc-swap">
+        <Icon name="swap" size={16} /> Swap units
+      </button>
+      <button class="btn btn-ghost" type="button" id="uc-reset">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+
+    <div class="panel panel--muted mt-4">
+      <div class="panel-title">
+        <span class="label">Converted value</span>
+        <button class="btn btn-secondary btn-sm" type="button" id="uc-copy" disabled>
+          <Icon name="copy" size={14} /> Copy
+        </button>
+      </div>
+      <output class="result-display" id="uc-result" for="uc-value uc-from uc-to">—</output>
+      <span class="text-lg text-muted" id="uc-result-unit"></span>
+      <p class="mono text-sm mt-3 mb-0" id="uc-formula">Enter a value to convert.</p>
+    </div>
+
+    <p class="hint mt-3">
+      Conversion uses an explicit factor table with SI base units. Temperature is affine. Decimal data units (kB = 1000
+      B) and binary units (KiB = 1024 B) are listed separately.
+    </p>
+
+    <div class="status" id="uc-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountUnitConverter } from './main';
+  mountUnitConverter();
+</script>

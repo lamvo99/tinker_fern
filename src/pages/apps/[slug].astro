@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { VERIFIED_APPS } from '../../data/apps';
+import { SITE } from '../../config/site';
+
+export function getStaticPaths() {
+  return VERIFIED_APPS.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+
+const { app } = Astro.props;
+const title = `${app.name} — ${app.tagline}`;
+---
+
+<BaseLayout title={title} description={app.tagline} canonicalPath={`/apps/${app.slug}`}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: app.name }]} />
+    <header class="page-head">
+      <div class="eyebrow"><Icon name="smartphone" size={14} /> App</div>
+      <h1>{app.name}</h1>
+      <p class="lede">{app.tagline}</p>
+      <a class="btn btn-primary mt-4" href={app.downloadUrl} rel="noopener noreferrer nofollow" target="_blank">
+        {app.downloadLabel}
+        <Icon name="external-link" size={16} />
+      </a>
+    </header>
+
+    <div class="article-layout">
+      <div class="prose">
+        <h2>What it does</h2>
+        <ul>{app.useCases.map((useCase) => <li>{useCase}</li>)}</ul>
+        <h2>Platform and requirements</h2>
+        <p>{app.platforms.join(', ')}. {app.requirements}</p>
+        <h2>Privacy model</h2>
+        <p>{app.privacySummary}</p>
+        <p class="text-sm text-muted">
+          Download links point to the official store or product site. {SITE.name} does not host installers.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,136 @@
+---
+import Icon from '../ui/Icon.astro';
+import { SITE } from '../../config/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string, match?: string): boolean => {
+  const target = match ?? href;
+  if (target === '/') return path === '/';
+  return path === target || path.startsWith(`${target}/`);
+};
+
+const links = [
+  { href: '/tools', label: 'Tools' },
+  { href: '/tools#categories', label: 'Categories', match: '/category' },
+  { href: '/guides', label: 'Guides' },
+  { href: '/apps', label: 'Apps' },
+  { href: '/about', label: 'About' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+      <span class="brand-mark"><img src="/logo.svg" alt="" width="28" height="28" /></span>
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      {
+        links.map((link) => (
+          <a class="nav-link" href={link.href} aria-current={isActive(link.href, link.match) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-search" href="/search" aria-label="Search tools, guides and apps">
+        <Icon name="search" size={16} />
+        <span>Search</span>
+        <kbd aria-hidden="true">/</kbd>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme">
+        <span data-icon="sun"><Icon name="sun" size={18} /></span>
+        <span data-icon="moon" class="hidden"><Icon name="moon" size={18} /></span>
+      </button>
+      <button
+        class="icon-btn menu-toggle"
+        type="button"
+        data-menu-open
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+      >
+        <Icon name="menu" size={18} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="mobile-nav" data-mobile-nav aria-label="Site menu">
+  <div class="mobile-nav-panel">
+    <div class="mobile-nav-head">
+      <a class="brand" href="/">
+        <span class="brand-mark"><img src="/logo.svg" alt="" width="28" height="28" /></span>
+        <span>{SITE.name}</span>
+      </a>
+      <button class="icon-btn" type="button" data-menu-close aria-label="Close menu">
+        <Icon name="x" size={18} />
+      </button>
+    </div>
+    <nav aria-label="Mobile primary">
+      {
+        links.map((link) => (
+          <a class="nav-link" href={link.href} aria-current={isActive(link.href, link.match) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+      <a class="nav-link" href="/search">Search</a>
+    </nav>
+    <p class="text-xs text-muted mt-6">Local-first tools. Your files and text stay in your browser.</p>
+  </div>
+</dialog>
+
+<script>
+  import { initThemeToggle } from '../../lib/theme';
+
+  initThemeToggle();
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-mobile-nav]');
+  const openButton = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closeButton = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+
+  const openMenu = (): void => {
+    if (!dialog) return;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    openButton?.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('nav-open');
+  };
+
+  const closeMenu = (): void => {
+    if (!dialog) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  };
+
+  openButton?.addEventListener('click', openMenu);
+  closeButton?.addEventListener('click', closeMenu);
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) closeMenu();
+  });
+
+  dialog?.addEventListener('close', () => {
+    openButton?.setAttribute('aria-expanded', 'false');
+    openButton?.focus();
+    document.body.classList.remove('nav-open');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const target = event.target as HTMLElement | null;
+    const typing =
+      target instanceof HTMLInputElement ||
+      target instanceof HTMLTextAreaElement ||
+      target instanceof HTMLSelectElement ||
+      target?.isContentEditable === true;
+    if (typing) return;
+    if (event.key === '/' || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
+      event.preventDefault();
+      window.location.href = '/search';
+    }
+  });
+</script>

@@ -1,0 +1,76 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="text-diff">
+  <ToolShell label="Diff workbench" icon="diff">
+    <div class="tool-grid-2">
+      <div class="field mb-0">
+        <label class="label" for="diff-old">Original text</label>
+        <textarea
+          class="textarea"
+          id="diff-old"
+          rows="12"
+          spellcheck="false"
+          placeholder={'Line one\nLine two\nLine three'}
+          aria-describedby="diff-hint"></textarea>
+        <p class="hint">Left side / before.</p>
+      </div>
+      <div class="field mb-0">
+        <label class="label" for="diff-new">Revised text</label>
+        <textarea
+          class="textarea"
+          id="diff-new"
+          rows="12"
+          spellcheck="false"
+          placeholder={'Line one\nLine two changed\nLine three\nLine four'}
+          aria-describedby="diff-hint"></textarea>
+        <p class="hint">Right side / after.</p>
+      </div>
+    </div>
+
+    <p class="hint mt-4" id="diff-hint">
+      Each side is limited to 500 KiB. Comparison is line-based; CRLF and LF are normalized. Large inputs run in a
+      background worker.
+    </p>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" type="button" id="diff-compare">
+        <Icon name="diff" size={16} /> Compare
+      </button>
+      <button class="btn btn-secondary" type="button" id="diff-swap">
+        <Icon name="swap" size={16} /> Swap
+      </button>
+      <button class="btn btn-ghost" type="button" id="diff-clear">
+        <Icon name="trash" size={16} /> Clear
+      </button>
+      <button class="btn btn-danger btn-sm" type="button" id="diff-cancel" hidden>Cancel comparison</button>
+      <div class="toolbar-end">
+        <button class="btn btn-secondary btn-sm" type="button" id="diff-copy" disabled>
+          <Icon name="copy" size={14} /> Copy diff
+        </button>
+        <button class="btn btn-secondary btn-sm" type="button" id="diff-download" disabled>
+          <Icon name="download" size={14} /> .diff
+        </button>
+      </div>
+    </div>
+
+    <div class="status" id="diff-status" role="status" aria-live="polite"></div>
+
+    <div class="output-empty mt-4" id="diff-empty">
+      The comparison appears here, with added and removed lines labelled in text as well as color.
+    </div>
+    <div class="diff-view mt-4" id="diff-view" hidden tabindex="0" aria-label="Line diff result"></div>
+    <div class="diff-legend" id="diff-legend" hidden>
+      <span><b aria-hidden="true">+</b> Added line</span>
+      <span><b aria-hidden="true">−</b> Removed line</span>
+      <span><b aria-hidden="true"> </b> Unchanged line</span>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountTextDiff } from './main';
+  mountTextDiff();
+</script>

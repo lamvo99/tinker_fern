@@ -1,0 +1,82 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="color-palette">
+  <ToolShell label="Palette generator" icon="palette">
+    <div class="input-row" style="align-items:flex-end">
+      <div class="field" style="max-width:230px">
+        <label class="label" for="cp-seed">Seed color (HEX)</label>
+        <input
+          class="input mono"
+          id="cp-seed"
+          type="text"
+          value="#3157D5"
+          autocomplete="off"
+          spellcheck="false"
+          aria-describedby="cp-error"
+        />
+      </div>
+      <div class="field" style="flex:0 0 auto">
+        <label class="label" for="cp-seed-picker">Picker</label>
+        <input type="color" id="cp-seed-picker" value="#3157D5" aria-label="Choose seed color" />
+      </div>
+      <div class="field" style="max-width:210px">
+        <label class="label" for="cp-mode">Harmony</label>
+        <select class="select" id="cp-mode">
+          <option value="analogous" selected>Analogous</option>
+          <option value="complementary">Complementary</option>
+          <option value="triadic">Triadic</option>
+          <option value="monochromatic">Monochromatic</option>
+        </select>
+      </div>
+      <div class="field" style="max-width:130px">
+        <label class="label" for="cp-count">Colors</label>
+        <select class="select" id="cp-count">
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5" selected>5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+        </select>
+      </div>
+      <div class="toolbar" style="margin-top:0">
+        <button class="btn btn-primary" type="button" id="cp-generate">
+          <Icon name="palette" size={16} /> Generate
+        </button>
+      </div>
+    </div>
+    <p class="field-error" id="cp-error" role="alert"></p>
+
+    <div class="swatch-grid mt-4" id="cp-swatches"></div>
+    <div class="output-empty" id="cp-empty">
+      Generate a palette to see labeled swatches with HEX values and WCAG contrast results.
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-secondary btn-sm" type="button" id="cp-export-css" disabled>
+        <Icon name="download" size={14} /> Export CSS variables
+      </button>
+      <button class="btn btn-secondary btn-sm" type="button" id="cp-export-json" disabled>
+        <Icon name="download" size={14} /> Export JSON
+      </button>
+      <button class="btn btn-ghost btn-sm" type="button" id="cp-reset">
+        <Icon name="trash" size={14} /> Reset
+      </button>
+    </div>
+
+    <p class="hint mt-2">
+      Palettes use HSL hue and lightness rotation, not a perceptually uniform space. Contrast values use the WCAG
+      relative-luminance formula and are reported for dark (#111827) and white text.
+    </p>
+
+    <div class="status" id="cp-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountColorPalette } from './main';
+  mountColorPalette();
+</script>

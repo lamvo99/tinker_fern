@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import { STORAGE_KEYS } from '../config/site';
+
+const title = 'Privacy Policy — Local Processing, No Uploads';
+const description =
+  'How this site handles data: tools process input locally in your browser, localStorage stores only preferences, and no analytics vendor receives your content.';
+const updated = 'December 1, 2026';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Privacy' }]} />
+    <header class="page-head">
+      <div class="eyebrow">Privacy</div>
+      <h1>Privacy policy</h1>
+      <p class="lede">
+        This policy describes what the site actually does. If the implementation changes, this page must be updated
+        before release.
+      </p>
+      <p class="text-xs text-muted mt-4 mb-0">Last updated: {updated}</p>
+    </header>
+
+    <div class="article-layout">
+      <div class="prose">
+        <h2 id="summary">Summary</h2>
+        <ul>
+          <li>Tool input is processed in your browser and is not uploaded to a server.</li>
+          <li>There is no account system, no database, and no server-side file processing.</li>
+          <li>Preferences are stored locally and can be cleared at any time.</li>
+          <li>No analytics vendor is configured in this build.</li>
+          <li>No advertising, tracking pixels or third-party scripts are loaded.</li>
+        </ul>
+
+        <h2 id="processing">How tool processing works</h2>
+        <p>
+          Text, JSON, dates, numbers, colors, generated passwords and UUIDs are handled in the page’s JavaScript. Image
+          files are read with the browser File API, decoded to an image bitmap and re-encoded with canvas. The resulting
+          file is created as an in-memory Blob and offered as a download through a temporary object URL.
+        </p>
+        <p>
+          None of these operations send your content, filenames or generated output over the network. The site has no
+          upload endpoint to send them to.
+        </p>
+
+        <h2 id="storage">Local storage</h2>
+        <p>
+          The site stores a small number of preferences in your browser’s localStorage. They never contain tool input:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Key</th><th scope="col">Purpose</th><th scope="col">Content</th></tr></thead>
+            <tbody>
+              <tr
+                ><td><code>{STORAGE_KEYS.theme}</code></td><td>Color theme</td><td
+                  ><code>light</code> or <code>dark</code></td
+                ></tr
+              >
+              <tr
+                ><td><code>{STORAGE_KEYS.favorites}</code></td><td>Favorite tool IDs</td><td>Tool identifiers only</td
+                ></tr
+              >
+              <tr
+                ><td><code>{STORAGE_KEYS.recent}</code></td><td>Recently used tools</td><td
+                  >Up to six tool identifiers</td
+                ></tr
+              >
+            </tbody>
+          </table>
+        </div>
+        <p>
+          These values are not sent anywhere. The footer has a “Clear local preferences” button that removes all three
+          keys. If storage is unavailable or blocked, tools continue to work and preferences are simply not saved.
+        </p>
+
+        <h2 id="cookies">Cookies and analytics</h2>
+        <p>
+          This build sets no tracking cookies and loads no analytics service. Search Console or other aggregate
+          measurement, if enabled by the owner later, must be documented here and must never receive tool inputs,
+          filenames, generated passwords or output.
+        </p>
+
+        <h2 id="files">Files and metadata</h2>
+        <p>
+          Image tools re-encode files through canvas, which removes EXIF and other embedded metadata, including location
+          data. This is a side effect of processing, not a guarantee about files you keep outside the browser. Object
+          URLs created for previews and downloads are revoked when they are no longer needed.
+        </p>
+        <p>
+          Accepted formats are validated by content signature, not just the filename extension. SVG and animated formats
+          are rejected by the image tools in this version.
+        </p>
+
+        <h2 id="service-worker">Offline cache</h2>
+        <p>
+          After the first visit, a service worker may cache the site’s own pages, styles, scripts and icons so the site
+          can open offline. It does not cache user files, tool input, generated outputs or downloads. Clearing site data
+          in your browser removes the cache.
+        </p>
+
+        <h2 id="third-parties">Third-party links</h2>
+        <p>
+          Some pages may link to external stores or product sites. Those destinations have their own privacy policies.
+          This site does not embed third-party frames, track outbound clicks, or hide redirects.
+        </p>
+
+        <h2 id="rights">Your choices</h2>
+        <p>
+          You can use every tool without providing personal information. You can clear local preferences from the
+          footer, and you can block or clear site storage through your browser. Because no account or server-side
+          profile exists, there is no stored profile to request or delete.
+        </p>
+
+        <h2 id="contact">Contact</h2>
+        <p>
+          Privacy questions and corrections go through the <a href="/contact">contact page</a>. The operator’s legal
+          identity and contact address must be configured before public release.
+        </p>
+
+        <p class="text-sm text-muted">
+          This policy is a plain-language description of the current implementation. It is not legal advice; the site
+          owner must confirm it meets the requirements of the jurisdictions they operate in.
+        </p>
+      </div>
+      <aside class="article-aside" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul class="toc">
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#processing">How tool processing works</a></li>
+          <li><a href="#storage">Local storage</a></li>
+          <li><a href="#cookies">Cookies and analytics</a></li>
+          <li><a href="#files">Files and metadata</a></li>
+          <li><a href="#service-worker">Offline cache</a></li>
+          <li><a href="#third-parties">Third-party links</a></li>
+          <li><a href="#rights">Your choices</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

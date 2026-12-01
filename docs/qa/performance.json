@@ -1,0 +1,80 @@
+{
+  "measuredAt": "2026-12-01T08:03:46.694Z",
+  "environment": {
+    "build": "astro static preview (production output)",
+    "compression": "gzip (zlib level 6) for budget measurement",
+    "note": "No Lighthouse/field data was available in this environment."
+  },
+  "home": {
+    "jsGzipKiB": 1.5,
+    "cssGzipKiB": 6.3,
+    "scripts": [
+      "/_astro/Header.astro_astro_type_script_index_0_lang.bNceVKdF.js",
+      "/_astro/index.astro_astro_type_script_index_0_lang.B-9EaJLL.js",
+      "/_astro/Footer.astro_astro_type_script_index_0_lang.Bu1kSE1y.js"
+    ]
+  },
+  "toolPage": {
+    "jsGzipKiB": 3.2,
+    "cssGzipKiB": 6.8,
+    "scripts": [
+      "/_astro/Header.astro_astro_type_script_index_0_lang.bNceVKdF.js",
+      "/_astro/JsonFormatterTool.astro_astro_type_script_index_0_lang.BOmGPsob.js",
+      "/_astro/Footer.astro_astro_type_script_index_0_lang.Bu1kSE1y.js",
+      "/_astro/ToolLayout.astro_astro_type_script_index_0_lang.BV1YR2ul.js"
+    ]
+  },
+  "largestChunks": [
+    {
+      "file": "dist/_astro/QrGeneratorTool.astro_astro_type_script_index_0_lang.Os2saFRt.js",
+      "raw": 31346,
+      "gzip": 12399
+    },
+    {
+      "file": "dist/_astro/TextDiffTool.astro_astro_type_script_index_0_lang.DrQ1W1-n.js",
+      "raw": 8624,
+      "gzip": 3435
+    },
+    {
+      "file": "dist/_astro/UnitConverterTool.astro_astro_type_script_index_0_lang.-UXGNNht.js",
+      "raw": 6584,
+      "gzip": 2438
+    },
+    {
+      "file": "dist/_astro/DateCalculatorTool.astro_astro_type_script_index_0_lang.DcPCkMRE.js",
+      "raw": 5617,
+      "gzip": 2213
+    },
+    {
+      "file": "dist/_astro/ImageResizerTool.astro_astro_type_script_index_0_lang.C6JwjMcl.js",
+      "raw": 4965,
+      "gzip": 2040
+    },
+    {
+      "file": "dist/_astro/PasswordGeneratorTool.astro_astro_type_script_index_0_lang.FBjM5mBf.js",
+      "raw": 4416,
+      "gzip": 1964
+    },
+    {
+      "file": "dist/_astro/tool-ui.DJezjeJD.js",
+      "raw": 4374,
+      "gzip": 1944
+    },
+    {
+      "file": "dist/_astro/ImageCompressorTool.astro_astro_type_script_index_0_lang.pw6Rdqmv.js",
+      "raw": 4190,
+      "gzip": 1935
+    }
+  ],
+  "budgets": {
+    "contentInitialJsKiB": 80,
+    "toolInitialJsKiB": 120,
+    "cssInitialKiB": 50
+  },
+  "results": {
+    "contentJs": true,
+    "contentCss": true,
+    "toolJsBeforeToolChunk": true,
+    "toolCss": true
+  }
+}

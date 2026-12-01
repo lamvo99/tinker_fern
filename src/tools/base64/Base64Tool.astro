@@ -1,0 +1,66 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="base64">
+  <ToolShell label="Base64 workbench" icon="binary">
+    <div class="tabs" role="tablist" aria-label="Conversion direction">
+      <button class="tab" type="button" role="tab" data-b64-mode="encode" aria-selected="true"
+        >Encode text → Base64</button
+      >
+      <button class="tab" type="button" role="tab" data-b64-mode="decode" aria-selected="false"
+        >Decode Base64 → text</button
+      >
+    </div>
+
+    <div class="tool-grid-2">
+      <div class="field mb-0">
+        <label class="label" id="b64-input-label" for="b64-input">Text input (UTF-8)</label>
+        <textarea
+          class="textarea"
+          id="b64-input"
+          rows="12"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          placeholder="The quick brown fox jumps over the lazy dog."
+          aria-describedby="b64-hint b64-error"></textarea>
+        <p class="hint" id="b64-hint">Standard Base64 only. Limit 1 MiB. Non-ASCII text is encoded as UTF-8 first.</p>
+        <p class="field-error" id="b64-error" role="alert"></p>
+      </div>
+      <div class="field mb-0">
+        <div class="panel-title">
+          <span class="label" id="b64-output-label">Base64 output</span>
+          <span class="inline">
+            <button class="btn btn-secondary btn-sm" type="button" id="b64-copy" disabled>
+              <Icon name="copy" size={14} /> Copy
+            </button>
+            <button class="btn btn-secondary btn-sm" type="button" id="b64-download" disabled>
+              <Icon name="download" size={14} /> .txt
+            </button>
+          </span>
+        </div>
+        <textarea class="textarea" id="b64-output" rows="8" readonly aria-label="Converted output"></textarea>
+        <div class="output-empty mt-2" id="b64-empty">The converted value appears here.</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" type="button" id="b64-run">Encode to Base64</button>
+      <button class="btn btn-secondary" type="button" id="b64-swap">
+        <Icon name="swap" size={16} /> Swap
+      </button>
+      <button class="btn btn-ghost" type="button" id="b64-clear">
+        <Icon name="trash" size={16} /> Clear
+      </button>
+    </div>
+
+    <div class="status" id="b64-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountBase64 } from './main';
+  mountBase64();
+</script>

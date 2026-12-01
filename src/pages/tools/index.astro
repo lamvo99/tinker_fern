@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import ToolExplorer from '../../components/tool/ToolExplorer.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { PUBLISHED_TOOLS } from '../../tools/registry';
+import { CATEGORIES } from '../../data/categories';
+
+const title = 'All Browser Tools — Text, Image, Color, Developer & Calculators';
+const description =
+  'Browse every free tool on TinkerFern: format JSON, clean text, compare documents, encode Base64, generate QR codes, passwords and UUIDs, build palettes, calculate dates and units, and compress or convert images locally.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Tools' }]} />
+    <header class="page-head">
+      <div class="eyebrow">{PUBLISHED_TOOLS.length} tools · no account required</div>
+      <h1>All tools</h1>
+      <p class="lede">
+        Find a tool by task or category. Every tool on this page processes your input in the browser — nothing is
+        uploaded to a server.
+      </p>
+    </header>
+
+    <ToolExplorer tools={PUBLISHED_TOOLS} showCategories />
+
+    <section class="section" id="categories" aria-labelledby="category-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="category-heading">Categories</h2>
+          <p>Each category is a curated page with a short guide.</p>
+        </div>
+      </div>
+      <div class="category-grid">
+        {
+          CATEGORIES.map((category) => (
+            <a class="category-card" href={`/category/${category.slug}`}>
+              <span class="tool-card-icon" aria-hidden="true">
+                <Icon name={category.icon} size={18} />
+              </span>
+              <span>
+                <strong>{category.name}</strong>
+                <span>{category.description}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>

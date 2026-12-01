@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const categories = ['all', 'images', 'data', 'design', 'workflow'] as const;
+
+const title = 'Guides — Practical Explanations for Everyday Digital Tasks';
+const description =
+  'Original guides on image formats, compression, JSON validation, QR code use, naming workflows and color contrast. Each guide links to the tool that does the task.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Guides' }]} />
+    <header class="page-head">
+      <div class="eyebrow">Guides</div>
+      <h1>Practical guides</h1>
+      <p class="lede">
+        Short explanations that help you make better decisions about files, data and design — each paired with a tool
+        that does the work locally.
+      </p>
+    </header>
+
+    <div class="filter-bar">
+      <div class="chip-group" role="group" aria-label="Filter guides by topic">
+        {
+          categories.map((category) => (
+            <button
+              class="chip"
+              type="button"
+              data-guide-category={category}
+              aria-pressed={category === 'all' ? 'true' : 'false'}
+            >
+              {category === 'all' ? 'All' : category.charAt(0).toUpperCase() + category.slice(1)}
+            </button>
+          ))
+        }
+      </div>
+      <p class="result-count mb-0" aria-live="polite" data-guide-count>{guides.length} guides</p>
+    </div>
+
+    <div class="tool-grid tool-grid--3" data-guide-list>
+      {
+        guides.map((guide) => (
+          <div data-guide-item data-category={guide.data.category}>
+            <a class="tool-card" href={`/guides/${guide.id}`} style="height:100%">
+              <span class="tool-card-icon" aria-hidden="true">
+                <Icon name="book" size={22} />
+              </span>
+              <h2 class="tool-card-title">{guide.data.title}</h2>
+              <p class="tool-card-desc">{guide.data.description}</p>
+              <div class="tool-card-meta">
+                <span class="tag">{guide.data.category}</span>
+                {guide.data.reviewed && <span class="tag">Reviewed {guide.data.reviewed}</span>}
+              </div>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="empty-state mt-6" data-guide-empty hidden>
+      <h2>No guides in this topic yet</h2>
+      <p>Choose another topic to see the available guides.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-guide-category]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-guide-item]'));
+  const count = document.querySelector<HTMLElement>('[data-guide-count]');
+  const empty = document.querySelector<HTMLElement>('[data-guide-empty]');
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const category = button.dataset.guideCategory ?? 'all';
+      let visible = 0;
+      for (const item of items) {
+        const show = category === 'all' || item.dataset.category === category;
+        item.hidden = !show;
+        if (show) visible += 1;
+      }
+      for (const chip of buttons) chip.setAttribute('aria-pressed', String(chip === button));
+      if (count) count.textContent = `${visible} guide${visible === 1 ? '' : 's'}`;
+      if (empty) empty.hidden = visible !== 0;
+    });
+  }
+</script>
