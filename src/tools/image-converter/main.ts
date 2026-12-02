@@ -164,6 +164,7 @@ export function mountImageConverter(): void {
   });
   qualityInput.addEventListener('input', () => {
     qualityValue.textContent = `${qualityInput.value}%`;
+    qualityInput.setAttribute('aria-valuetext', `${qualityInput.value} percent`);
   });
   qualityInput.addEventListener('change', () => {
     if (info) void convert();
@@ -203,5 +204,6 @@ export function mountImageConverter(): void {
 
   updateFormatUi();
   qualityValue.textContent = `${qualityInput.value}%`;
+  qualityInput.setAttribute('aria-valuetext', `${qualityInput.value} percent`);
   setStatus(status, 'Your image is processed in this tab. SVG and animated images are rejected.');
 }

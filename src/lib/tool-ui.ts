@@ -1,5 +1,6 @@
 /** Shared tool UI helpers: status regions, toasts, validation, files, canvas. */
 import { downloadBlob, sanitizeFilename } from './download';
+import { trackToolStatus } from './analytics';
 
 export type StatusKind = 'idle' | 'info' | 'success' | 'error' | 'warning';
 
@@ -41,7 +42,19 @@ const STATUS_ICONS: Record<StatusKind, string> = {
 };
 
 export function setStatus(target: HTMLElement | null, message: string, kind: StatusKind = 'info'): void {
+  trackToolStatus(kind);
   if (!target) return;
+  if (!message) {
+    target.textContent = '';
+    target.className = 'status';
+    return;
+  }
+  const workbench = target.closest<HTMLElement>('.workbench');
+  if (workbench) {
+    const processing = /(processing|comparing|compressing|converting|resizing|reading file|…)/i.test(message);
+    workbench.dataset.state =
+      kind === 'success' ? 'success' : kind === 'error' ? 'error' : processing ? 'processing' : 'idle';
+  }
   target.textContent = '';
   if (!message) {
     target.className = 'status';

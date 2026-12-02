@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { PUBLISHED_TOOLS } from '../../src/tools/registry';
-import { gotoRoute } from './helpers';
+import { gotoRoute, primePage } from './helpers';
 
 const routes = [
   '/',
@@ -22,6 +22,7 @@ test.describe('Accessibility (axe, WCAG 2.2 AA target)', () => {
   for (const route of routes) {
     test(`no serious violations on ${route}`, async ({ page }) => {
       await gotoRoute(page, route);
+      await primePage(page);
       const results = await new AxeBuilder({
         page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page'],
       })
@@ -40,6 +41,7 @@ test.describe('Accessibility (axe, WCAG 2.2 AA target)', () => {
   for (const tool of PUBLISHED_TOOLS) {
     test(`no serious violations on tool page ${tool.slug}`, async ({ page }) => {
       await gotoRoute(page, `/tools/${tool.slug}`);
+      await primePage(page);
       const results = await new AxeBuilder({
         page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page'],
       })

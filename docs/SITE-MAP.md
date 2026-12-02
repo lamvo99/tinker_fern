@@ -30,32 +30,33 @@ Verified: 2026-12-02
 | Tool page layout | `src/layouts/ToolLayout.astro` |
 | Header/footer | `src/components/shell/` |
 | Search index | `src/pages/search.astro` + `src/lib/search.ts` |
-| Sitemap/robots | `@astrojs/sitemap`, `src/pages/robots.txt.ts` |
+| Sitemap/robots | `src/pages/sitemap.xml.ts` (registry-generated), `src/pages/robots.txt.ts` |
 | Service worker | `public/sw.js` + `src/lib/sw-register.ts` |
 | Manifest/icons | `public/manifest.webmanifest`, `public/icons/` |
 | Security headers | `public/_headers` |
 
-## Routes in the build (39 HTML files)
+## Routes in the build (40 HTML files)
 
 | Type | Routes |
 | --- | --- |
 | Home | `/` |
 | Tools | `/tools` |
-| Tools (15) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/image-resizer`, `/tools/image-converter` |
+| Tools (16) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/word-counter`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/image-resizer`, `/tools/image-converter` |
 | Categories (7) | `/category/image`, `/category/text-data`, `/category/generators`, `/category/calculators`, `/category/design`, `/category/developer`, `/category/security` |
 | Guides | `/guides` + 6 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics` |
 | Apps | `/apps` (no published detail pages while unverified) |
 | Site | `/about`, `/contact`, `/privacy`, `/terms` |
 | Utility | `/search` (noindex), `/offline` (noindex), `/404.html` (noindex, real 404 status) |
-| Machine | `/robots.txt`, `/sitemap-index.xml` (generated integration) |
+| Machine | `/robots.txt`, `/sitemap.xml` (registry-generated), `/og/*.png` (build-generated) |
+| Private | `/search`, `/offline`, `/apps` (while no verified app), `/404.html` |
 
-`find dist -name '*.html' | wc -l` = 39, matching the table above.
+`find dist -name '*.html' | wc -l` = 40, matching the table above. The sitemap contains 36 indexable URLs (40 minus 4 noindex pages).
 
 ## Live baseline observed 2026-12-02
 
 - `https://tinkerfern.work/` → **308 to `https://www.tinkerfern.work/`**; www serves 200.
 - Canonicals/OG URLs point to apex `https://tinkerfern.work`, while the serving host is www — **conflict (F-01)**.
-- `/robots.txt` → 200, references `/sitemap-index.xml`.
-- `/sitemap-index.xml` → 200; `/sitemap.xml` → 404.
+- `/robots.txt` → 200, references `/sitemap.xml` after the sprint-1 change.
+- `/sitemap-index.xml` → 200 before the change; the new build emits `/sitemap.xml` instead.
 - `/search` has `noindex, follow`; unknown URLs return 404.
-- All pages share one `og-default.png`.
+- All pages currently share one `og-default.png` in production; the new build emits unique tool/category/guide OG images under `/og/`.

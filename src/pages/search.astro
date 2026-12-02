@@ -7,7 +7,7 @@ import { PUBLISHED_TOOLS, getPopularTools } from '../tools/registry';
 import { CATEGORIES } from '../data/categories';
 import type { SearchEntry } from '../lib/search';
 
-const guides = await getCollection('guides');
+const guides = (await getCollection('guides')).filter((guide) => !guide.data.draft);
 const popular = getPopularTools(6);
 
 const entries: SearchEntry[] = [
@@ -61,7 +61,8 @@ const entries: SearchEntry[] = [
 const initialQuery = (Astro.url.searchParams.get('q') ?? '').slice(0, 120);
 
 const title = 'Search Tools and Guides';
-const description = 'Search the local tool directory by task, name or keyword. Results are computed in your browser.';
+const description =
+  'Search the local tool directory by task, name or keyword. Results are computed in your browser and are never sent to a server.';
 ---
 
 <BaseLayout title={title} description={description} noindex>
@@ -106,6 +107,7 @@ const description = 'Search the local tool directory by task, name or keyword. R
       <div class="toolbar" style="justify-content:center">
         <button class="btn btn-secondary" type="button" data-search-clear>Clear search</button>
         <a class="btn btn-ghost" href="/tools">Browse all tools</a>
+        <a class="btn btn-ghost" href="/contact">Request a tool</a>
       </div>
     </div>
 
@@ -136,6 +138,19 @@ const description = 'Search the local tool directory by task, name or keyword. R
 
   <script>
     import { searchEntries, type SearchEntry } from '../lib/search';
+    import { track } from '../lib/analytics';
+
+    let searchTrackTimer: number | undefined;
+    let lastTrackedQuery = '';
+    function scheduleSearchEvent(query: string, resultCount: number): void {
+      if (!query) return;
+      if (searchTrackTimer !== undefined) window.clearTimeout(searchTrackTimer);
+      searchTrackTimer = window.setTimeout(() => {
+        if (query === lastTrackedQuery) return;
+        lastTrackedQuery = query;
+        track('search_used', { result_count: resultCount });
+      }, 700);
+    }
 
     const indexElement = document.getElementById('search-index');
     let entries: SearchEntry[] = [];
@@ -153,10 +168,35 @@ const description = 'Search the local tool directory by task, name or keyword. R
     const suggestions = document.querySelector<HTMLElement>('[data-search-suggestions]');
     const clearButton = document.querySelector<HTMLButtonElement>('[data-search-clear]');
 
-    function render(entry: SearchEntry): HTMLElement {
+    function highlight(text: string, query: string): DocumentFragment {
+      const fragment = document.createDocumentFragment();
+      const terms = query
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      if (terms.length === 0) {
+        fragment.append(document.createTextNode(text));
+        return fragment;
+      }
+      const parts = text.split(new RegExp(`(${terms.join('|')})`, 'gi'));
+      parts.forEach((part, index) => {
+        if (index % 2 === 1) {
+          const mark = document.createElement('mark');
+          mark.textContent = part;
+          fragment.append(mark);
+        } else if (part) {
+          fragment.append(document.createTextNode(part));
+        }
+      });
+      return fragment;
+    }
+
+    function render(entry: SearchEntry, query: string): HTMLElement {
       const link = document.createElement('a');
       link.className = 'tool-card';
       link.href = entry.url;
+      link.dataset.searchResult = 'true';
 
       const tag = document.createElement('span');
       tag.className = 'tag tag--primary';
@@ -165,12 +205,12 @@ const description = 'Search the local tool directory by task, name or keyword. R
 
       const title = document.createElement('h2');
       title.className = 'tool-card-title';
-      title.textContent = entry.title;
+      title.append(highlight(entry.title, query));
       link.append(title);
 
       const description = document.createElement('p');
       description.className = 'tool-card-desc';
-      description.textContent = entry.description;
+      description.append(highlight(entry.description, query));
       link.append(description);
 
       if (entry.category) {
@@ -200,12 +240,13 @@ const description = 'Search the local tool directory by task, name or keyword. R
       const matches = searchEntries(entries, trimmed);
       if (results) {
         results.textContent = '';
-        for (const match of matches) results.append(render(match));
+        for (const match of matches) results.append(render(match, trimmed));
       }
       if (count) count.textContent = `${matches.length} result${matches.length === 1 ? '' : 's'} for “${trimmed}”`;
       if (empty) empty.hidden = matches.length !== 0;
       if (emptyText) emptyText.textContent = `Nothing matched “${trimmed}”. Try a shorter or more general task phrase.`;
       if (suggestions) suggestions.hidden = matches.length > 0;
+      scheduleSearchEvent(trimmed, matches.length);
 
       if (updateUrl) {
         const url = new URL(window.location.href);
@@ -214,7 +255,42 @@ const description = 'Search the local tool directory by task, name or keyword. R
       }
     }
 
-    input?.addEventListener('input', () => run(input.value, true));
+    let inputTimer: number | undefined;
+
+    function resultLinks(): HTMLAnchorElement[] {
+      return Array.from(results?.querySelectorAll<HTMLAnchorElement>('[data-search-result]') ?? []);
+    }
+
+    input?.addEventListener('input', () => {
+      if (inputTimer !== undefined) window.clearTimeout(inputTimer);
+      inputTimer = window.setTimeout(() => run(input.value, true), 150);
+    });
+
+    input?.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const links = resultLinks();
+      if (links.length === 0) return;
+      event.preventDefault();
+      const target = event.key === 'ArrowDown' ? links[0] : links[links.length - 1];
+      target?.focus();
+    });
+
+    results?.addEventListener('keydown', (event) => {
+      const links = resultLinks();
+      const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+      if (index === -1) return;
+      if (event.key === 'ArrowDown' && index < links.length - 1) {
+        event.preventDefault();
+        links[index + 1]?.focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (index === 0) input?.focus();
+        else links[index - 1]?.focus();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        input?.focus();
+      }
+    });
 
     clearButton?.addEventListener('click', () => {
       run('', true);

@@ -18,6 +18,8 @@ export const SITE = {
     'Simple, useful, privacy-friendly online tools for text, data, images, colors and everyday calculations. Everything runs locally in your browser.',
   url: rawUrl.replace(/\/$/, ''),
   locale: 'en',
+  /** Date the static pages were last editorially reviewed (ISO 8601). */
+  contentReviewedAt: '2026-12-02',
   /** Brand operator shown on the site; legal entity details remain owner-supplied. */
   studioName: env.PUBLIC_STUDIO_NAME || 'TinkerFern',
   contactEmail: env.PUBLIC_CONTACT_EMAIL || 'TODO: contact email',

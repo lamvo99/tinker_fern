@@ -10,7 +10,7 @@ interface Props {
 const { label, icon = 'layers', id = 'workbench-title' } = Astro.props;
 ---
 
-<section class="workbench" aria-labelledby={id}>
+<section class="workbench" aria-labelledby={id} data-state="empty">
   <div class="workbench-head">
     <span class="workbench-title" id={id}><Icon name={icon} size={15} /> {label}</span>
     <span class="tag tag--local"><Icon name="lock" size={11} /> Runs in your browser</span>
@@ -19,3 +19,17 @@ const { label, icon = 'layers', id = 'workbench-title' } = Astro.props;
     <slot />
   </div>
 </section>
+
+<script>
+  document.addEventListener('keydown', (event) => {
+    if (!(event.ctrlKey || event.metaKey) || event.key !== 'Enter') return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const root = target.closest<HTMLElement>('[data-tool]');
+    if (!root) return;
+    const action = root.querySelector<HTMLButtonElement>('.btn-primary:not([disabled])');
+    if (!action) return;
+    event.preventDefault();
+    action.click();
+  });
+</script>

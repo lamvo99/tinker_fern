@@ -16,6 +16,16 @@ function attr(html: string, pattern: RegExp): string | null {
   return match?.[1] ?? null;
 }
 
+function decodeHtml(value: string): string {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&#38;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
 const coreRoutes = ['/', '/tools', '/category/image', '/guides', '/apps', '/about', '/privacy', '/terms', '/contact'];
 
 test.describe('Static SEO', () => {
@@ -23,7 +33,7 @@ test.describe('Static SEO', () => {
     const home = htmlFor('/');
     expect(SITE.name).toBe('TinkerFern');
     expect(new URL(SITE.url).hostname).toBe('tinkerfern.work');
-    expect(home).toContain('<title>TinkerFern');
+    expect(home).toContain('<title>Free Online Tools');
     expect(home).toContain('property="og:site_name" content="TinkerFern"');
     expect(home).toContain('src="/logo.svg"');
     expect(home).not.toContain('utility.example');
@@ -67,7 +77,7 @@ test.describe('Static SEO', () => {
   test('every tool page ships its intro, limits, FAQ and canonical URL in static HTML', async () => {
     for (const tool of PUBLISHED_TOOLS) {
       const html = htmlFor(`/tools/${tool.slug}`);
-      expect(html, tool.slug).toContain(tool.seo.title.split(' — ')[0] ?? tool.name);
+      expect(decodeHtml(html), `${tool.slug} title text`).toContain(tool.seo.title.split(' — ')[0] ?? tool.name);
       expect(html, `${tool.slug} intro`).toContain(tool.seo.intro.slice(0, 60).replace(/&/g, '&amp;'));
       expect(html, `${tool.slug} FAQ`).toContain(tool.seo.faq[0]?.question.split('&')[0] ?? '');
       expect(html, `${tool.slug} canonical`).toContain(`href="${SITE.url}/tools/${tool.slug}"`);
@@ -89,26 +99,26 @@ test.describe('Static SEO', () => {
   });
 
   test('sitemap includes published routes and excludes search, offline and drafts', async () => {
-    const index = readFileSync(join(DIST, 'sitemap-index.xml'), 'utf8');
-    expect(index).toContain('.xml');
-    const sitemapFile = [...index.matchAll(/<loc>[^<]*\/(sitemap-\d+\.xml)<\/loc>/g)][0]?.[1] ?? 'sitemap-0.xml';
-    const sitemap = readFileSync(join(DIST, sitemapFile), 'utf8');
+    const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+    expect(sitemap.startsWith('<?xml')).toBe(true);
+    expect(sitemap).toContain('<urlset');
     for (const tool of PUBLISHED_TOOLS) expect(sitemap).toContain(`/tools/${tool.slug}`);
-    expect(sitemap).toContain('/tools');
-    expect(sitemap).toContain('/guides');
-    expect(sitemap).toContain('/privacy');
+    expect(sitemap).toContain('<lastmod>');
+    expect(sitemap).toContain('/tools</loc>');
+    expect(sitemap).toContain('/guides</loc>');
+    expect(sitemap).toContain('/privacy</loc>');
     expect(sitemap).not.toContain('/search');
     expect(sitemap).not.toContain('/offline');
     expect(sitemap).not.toContain('/404');
+    expect(sitemap).not.toContain('/apps');
   });
 
-  test('robots.txt references the sitemap and disallows search/offline', () => {
+  test('robots.txt references the sitemap and relies on noindex for private pages', () => {
     const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
     expect(robots).toContain('User-agent: *');
     expect(robots).toContain('Allow: /');
-    expect(robots).toContain('Disallow: /search');
-    expect(robots).toContain('Disallow: /offline');
-    expect(robots).toContain(`Sitemap: ${SITE.url}/sitemap-index.xml`);
+    expect(robots).not.toContain('Disallow: /search');
+    expect(robots).toContain(`Sitemap: ${SITE.url}/sitemap.xml`);
   });
 
   test('private pages are noindex and canonical still present', () => {
@@ -116,6 +126,23 @@ test.describe('Static SEO', () => {
       const html = htmlFor(route);
       expect(html).toContain('content="noindex, follow"');
       expect(html).toContain('rel="canonical"');
+    }
+  });
+
+  test('tool, category and guide pages have unique OG images', async () => {
+    const images = new Map<string, string>();
+    for (const tool of PUBLISHED_TOOLS) {
+      const html = htmlFor(`/tools/${tool.slug}`);
+      const image = attr(html, /<meta property="og:image" content="([^"]+)"/);
+      expect(image).toContain(`/og/tool-${tool.slug}.png`);
+      expect(existsSync(join(DIST, 'og', `tool-${tool.slug}.png`))).toBe(true);
+      expect(images.has(image ?? '')).toBe(false);
+      images.set(image ?? '', tool.slug);
+    }
+    for (const route of ['/category/image', '/guides/json-formatting-validation']) {
+      const image = attr(htmlFor(route), /<meta property="og:image" content="([^"]+)"/);
+      expect(image).toContain('/og/');
+      expect(existsSync(join(DIST, new URL(image ?? '/og-default.png').pathname.slice(1)))).toBe(true);
     }
   });
 

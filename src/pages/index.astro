@@ -7,9 +7,47 @@ import { CATEGORIES } from '../data/categories';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config/site';
 
-const popular = getPopularTools(8);
-const heroTools = getPopularTools(5);
-const guides = (await getCollection('guides')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)).slice(0, 3);
+const popular = getPopularTools(12);
+const heroTools = [
+  { label: 'Compress an image', slug: 'image-compressor' },
+  { label: 'Format JSON', slug: 'json-formatter' },
+  { label: 'Generate a QR code', slug: 'qr-generator' },
+  { label: 'Count words', slug: 'word-counter' },
+];
+
+const useCases = [
+  {
+    title: 'For developers',
+    links: [
+      { label: 'JSON formatter', slug: 'json-formatter' },
+      { label: 'Base64 encoder', slug: 'base64' },
+      { label: 'UUID generator', slug: 'uuid-generator' },
+      { label: 'Text diff', slug: 'text-diff' },
+    ],
+  },
+  {
+    title: 'For designers',
+    links: [
+      { label: 'Color palette', slug: 'color-palette' },
+      { label: 'Color converter', slug: 'color-converter' },
+      { label: 'Image converter', slug: 'image-converter' },
+      { label: 'QR generator', slug: 'qr-generator' },
+    ],
+  },
+  {
+    title: 'Everyday tasks',
+    links: [
+      { label: 'Word counter', slug: 'word-counter' },
+      { label: 'Percentage calculator', slug: 'percentage-calculator' },
+      { label: 'Date calculator', slug: 'date-calculator' },
+      { label: 'Unit converter', slug: 'unit-converter' },
+    ],
+  },
+];
+const guides = (await getCollection('guides'))
+  .filter((guide) => !guide.data.draft)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  .slice(0, 3);
 const toolCount = PUBLISHED_TOOLS.length;
 
 const catalog = PUBLISHED_TOOLS.map((tool) => ({
@@ -31,9 +69,21 @@ const websiteSchema = {
     'query-input': 'required name=search_term_string',
   },
 };
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  logo: `${SITE.url}/logo.svg`,
+};
 ---
 
-<BaseLayout title={`${SITE.name} — ${SITE.tagline}`} description={SITE.description} schema={[websiteSchema]}>
+<BaseLayout
+  title="Free Online Tools: JSON, Image, QR & Text | TinkerFern"
+  description={SITE.description}
+  schema={[websiteSchema, organizationSchema]}
+>
   <section class="hero">
     <div class="container hero-inner">
       <span class="tag tag--primary"><Icon name="lock" size={12} /> {toolCount} tools · everything runs locally</span>
@@ -58,11 +108,11 @@ const websiteSchema = {
       </form>
 
       <div class="hero-popular">
-        <span>Popular:</span>
+        <span>Quick start:</span>
         {
           heroTools.map((tool) => (
             <a class="chip-link" href={`/tools/${tool.slug}`}>
-              {tool.name}
+              {tool.label}
             </a>
           ))
         }
@@ -102,7 +152,7 @@ const websiteSchema = {
     </div>
   </section>
 
-  <section class="container section--tight" id="categories" aria-labelledby="categories-heading">
+  <section class="container section--tight section--defer" id="categories" aria-labelledby="categories-heading">
     <div class="section-head">
       <div>
         <h2 id="categories-heading">Browse categories</h2>
@@ -126,7 +176,32 @@ const websiteSchema = {
     </div>
   </section>
 
-  <section class="container section--tight" aria-labelledby="guides-heading">
+  <section class="container section--tight section--defer" aria-labelledby="use-cases-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="use-cases-heading">Use cases</h2>
+        <p>Jump straight to the tools that fit your work.</p>
+      </div>
+    </div>
+    <div class="tool-grid tool-grid--3">
+      {
+        useCases.map((group) => (
+          <div class="panel">
+            <h3 class="text-lg">{group.title}</h3>
+            <ul class="toc">
+              {group.links.map((link) => (
+                <li>
+                  <a href={`/tools/${link.slug}`}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section--tight section--defer" aria-labelledby="guides-heading">
     <div class="section-head">
       <div>
         <h2 id="guides-heading">Guides and resources</h2>
@@ -152,7 +227,7 @@ const websiteSchema = {
     </div>
   </section>
 
-  <section class="container section--tight">
+  <section class="container section--tight section--defer">
     <div class="panel panel--muted" style="display:grid;gap:var(--space-4);padding:var(--space-6)">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4)">
         <div>
@@ -179,25 +254,42 @@ const websiteSchema = {
 
   <script type="application/json" id="tool-catalog" set:html={JSON.stringify(catalog)} />
 
-  {
-    PUBLISHED_TOOLS.map((tool) => (
-      <template data-tool-template={tool.id}>
-        <ToolCard tool={tool} compact />
-      </template>
-    ))
-  }
-
   <script>
     import { getFavoriteIds, getRecentIds, storageAvailable } from '../lib/storage';
+
+    interface CatalogEntry {
+      id: string;
+      name: string;
+      description: string;
+      slug: string;
+    }
+
+    let catalog: CatalogEntry[] = [];
+    try {
+      catalog = JSON.parse(document.getElementById('tool-catalog')?.textContent ?? '[]') as CatalogEntry[];
+    } catch {
+      catalog = [];
+    }
+    const byId = new Map(catalog.map((tool) => [tool.id, tool]));
 
     function renderList(list: HTMLElement | null, ids: string[]): number {
       if (!list) return 0;
       list.textContent = '';
       let rendered = 0;
       for (const id of ids) {
-        const template = document.querySelector<HTMLTemplateElement>(`template[data-tool-template="${id}"]`);
-        if (!template) continue;
-        list.append(template.content.cloneNode(true));
+        const tool = byId.get(id);
+        if (!tool) continue;
+        const card = document.createElement('a');
+        card.className = 'tool-card';
+        card.href = `/tools/${tool.slug}`;
+        const title = document.createElement('h3');
+        title.className = 'tool-card-title';
+        title.textContent = tool.name;
+        const description = document.createElement('p');
+        description.className = 'tool-card-desc';
+        description.textContent = tool.description;
+        card.append(title, description);
+        list.append(card);
         rendered += 1;
       }
       return rendered;

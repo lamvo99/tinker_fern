@@ -8,7 +8,7 @@ import { PUBLISHED_TOOLS } from '../../tools/registry';
 import { SITE } from '../../config/site';
 
 export async function getStaticPaths() {
-  const guides = await getCollection('guides');
+  const guides = (await getCollection('guides')).filter((guide) => !guide.data.draft);
   return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
 }
 
@@ -26,7 +26,7 @@ const reviewedLabel = guide.data.reviewed
     )
   : null;
 
-const title = `${guide.data.title} — ${SITE.name} Guides`;
+const title = guide.data.seoTitle ?? guide.data.title;
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -35,6 +35,8 @@ const schema = [
     description: guide.data.description,
     url: `${SITE.url}/guides/${guide.id}`,
     mainEntityOfPage: `${SITE.url}/guides/${guide.id}`,
+    image: `${SITE.url}/og/guide-${guide.id}.png`,
+    datePublished: guide.data.reviewed ? `${guide.data.reviewed}T00:00:00Z` : undefined,
     dateModified: guide.data.reviewed ? `${guide.data.reviewed}T00:00:00Z` : undefined,
     author: { '@type': 'Organization', name: SITE.name },
     publisher: { '@type': 'Organization', name: SITE.name },
@@ -58,6 +60,8 @@ const schema = [
   canonicalPath={`/guides/${guide.id}`}
   ogType="article"
   schema={schema}
+  ogImagePath={`/og/guide-${guide.id}.png`}
+  ogImageAlt={`${guide.data.title} — TinkerFern guide`}
 >
   <div class="container">
     <Breadcrumbs items={[{ label: 'Guides', href: '/guides' }, { label: guide.data.title }]} />

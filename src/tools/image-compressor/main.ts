@@ -3,6 +3,7 @@ import { drawToCanvas, encodeCanvas, setPreviewImage } from '../../lib/image-can
 import { compareSizes, extensionForFormat, mimeForFormat } from '../../lib/image';
 import { downloadBlob } from '../../lib/download';
 import { setupDropzone, setDropzoneFile, resetDropzone } from '../../lib/dropzone';
+import { getPreference, setPreference } from '../../lib/prefs';
 
 type OutputFormat = 'jpeg' | 'png' | 'webp';
 
@@ -33,6 +34,11 @@ export function mountImageCompressor(): void {
 
   let info: ImageFileInfo | null = null;
   let originalUrl: string | null = null;
+
+  qualityInput.value = getPreference('image-compressor', 'quality', qualityInput.value);
+  formatSelect.value = getPreference('image-compressor', 'format', formatSelect.value);
+  qualityInput.addEventListener('change', () => setPreference('image-compressor', 'quality', qualityInput.value));
+  formatSelect.addEventListener('change', () => setPreference('image-compressor', 'format', formatSelect.value));
   let outputUrl: string | null = null;
   let outputBlob: Blob | null = null;
   let outputExtension = 'jpg';
@@ -160,6 +166,7 @@ export function mountImageCompressor(): void {
 
   qualityInput.addEventListener('input', () => {
     qualityValue.textContent = `${qualityInput.value}%`;
+    qualityInput.setAttribute('aria-valuetext', `${qualityInput.value} percent`);
   });
   qualityInput.addEventListener('change', () => void compress());
   formatSelect.addEventListener('change', () => {
@@ -213,5 +220,6 @@ export function mountImageCompressor(): void {
 
   updateFormatUi();
   qualityValue.textContent = `${qualityInput.value}%`;
+  qualityInput.setAttribute('aria-valuetext', `${qualityInput.value} percent`);
   setStatus(status, 'Your image is processed in this tab. Nothing is uploaded.');
 }

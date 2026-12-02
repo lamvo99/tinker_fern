@@ -206,4 +206,21 @@ writeFileSync(resolve(PUBLIC, 'icons', 'icon-maskable-512.png'), iconPng(512, 0.
 writeFileSync(resolve(PUBLIC, 'icons', 'apple-touch-icon.png'), iconPng(180, 0.86, 0.22));
 writeFileSync(resolve(PUBLIC, 'og-default.png'), makeOg());
 
-console.log('Generated TinkerFern icons and og-default.png');
+// ICO container with one 32x32 PNG payload (supported by current browsers).
+const faviconPng = iconPng(32, 0.86, 0.22);
+const icoHeader = Buffer.alloc(6);
+icoHeader.writeUInt16LE(0, 0);
+icoHeader.writeUInt16LE(1, 2);
+icoHeader.writeUInt16LE(1, 4);
+const icoEntry = Buffer.alloc(16);
+icoEntry[0] = 32;
+icoEntry[1] = 32;
+icoEntry[2] = 0;
+icoEntry[3] = 0;
+icoEntry.writeUInt16LE(1, 4);
+icoEntry.writeUInt16LE(32, 6);
+icoEntry.writeUInt32LE(faviconPng.length, 8);
+icoEntry.writeUInt32LE(22, 12);
+writeFileSync(resolve(PUBLIC, 'favicon.ico'), Buffer.concat([icoHeader, icoEntry, faviconPng]));
+
+console.log('Generated TinkerFern icons, favicon.ico and og-default.png');

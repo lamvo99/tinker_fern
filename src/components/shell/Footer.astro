@@ -1,10 +1,15 @@
 ---
 import { CATEGORIES } from '../../data/categories';
+import { VERIFIED_APPS } from '../../data/apps';
+import { getCollection } from 'astro:content';
 import { SITE } from '../../config/site';
 import { getPopularTools } from '../../tools/registry';
 
 const year = new Date().getFullYear();
 const popular = getPopularTools(5);
+const guides = (await getCollection('guides'))
+  .filter((guide) => !guide.data.draft)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
 
 <footer class="site-footer">
@@ -50,12 +55,31 @@ const popular = getPopularTools(5);
         </ul>
       </nav>
 
+      <nav class="footer-col" aria-label="Guides">
+        <h2>Guides</h2>
+        <ul>
+          {
+            guides.map((guide) => (
+              <li>
+                <a href={`/guides/${guide.id}`}>{guide.data.seoTitle ?? guide.data.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
       <nav class="footer-col" aria-label="Site information">
         <h2>Site</h2>
         <ul>
           <li><a href="/tools">All tools</a></li>
           <li><a href="/guides">Guides</a></li>
-          <li><a href="/apps">Apps</a></li>
+          {
+            VERIFIED_APPS.length > 0 && (
+              <li>
+                <a href="/apps">Apps</a>
+              </li>
+            )
+          }
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
           <li><a href="/privacy">Privacy</a></li>
@@ -66,10 +90,44 @@ const popular = getPopularTools(5);
 
     <div class="footer-bottom">
       <p class="mb-0">© {year} {SITE.name}. Tools run locally in your browser. No account required.</p>
-      <button type="button" data-clear-preferences>Clear local preferences</button>
+      <span class="inline">
+        <button type="button" data-privacy-settings>Privacy and cookie settings</button>
+        <button type="button" data-clear-preferences>Clear local preferences</button>
+      </span>
     </div>
   </div>
 </footer>
+
+<dialog class="settings-dialog" data-privacy-dialog aria-labelledby="privacy-settings-title">
+  <div class="settings-head">
+    <h2 id="privacy-settings-title">Privacy and cookie settings</h2>
+    <button class="icon-btn" type="button" data-close-settings aria-label="Close privacy settings">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg
+      >
+    </button>
+  </div>
+  <p class="text-sm text-muted">
+    This build loads no advertising scripts and no analytics vendor. If analytics is enabled by the owner, it sends only
+    allowlisted event names and tool IDs, never your text, files or generated output.
+  </p>
+  <dl class="settings-list">
+    <div><dt>Analytics</dt><dd>Disabled in this build</dd></div>
+    <div><dt>Advertising</dt><dd>Disabled in this build</dd></div>
+    <div><dt>Local storage</dt><dd>Theme, favorite tool IDs, recent tool IDs</dd></div>
+  </dl>
+  <div class="toolbar">
+    <button class="btn btn-secondary" type="button" data-clear-preferences-dialog>Clear local preferences</button>
+    <button class="btn btn-primary" type="button" data-close-settings>Close</button>
+  </div>
+</dialog>
 
 <script>
   import { clearLocalPreferences, storageAvailable } from '../../lib/storage';
@@ -81,6 +139,19 @@ const popular = getPopularTools(5);
     window.setTimeout(() => {
       clear.textContent = 'Clear local preferences';
     }, 2400);
+  });
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-privacy-dialog]');
+  const openSettings = document.querySelector<HTMLButtonElement>('[data-privacy-settings]');
+  openSettings?.addEventListener('click', () => dialog?.showModal());
+  dialog?.querySelectorAll('[data-close-settings]').forEach((button) => {
+    button.addEventListener('click', () => dialog.close());
+  });
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog?.querySelector('[data-clear-preferences-dialog]')?.addEventListener('click', () => {
+    clearLocalPreferences();
   });
 
   if (!storageAvailable()) {

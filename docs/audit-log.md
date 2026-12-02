@@ -3,7 +3,7 @@
 Started: 2026-12-02
 Source backlog: `docs/AUDIT-TASKS.md`
 
-Each entry records what was verified, what changed, commands run and the actual result. Baseline findings that differ from the audit are corrected here rather than assumed.
+This log records verified facts, implemented work, commands and actual results. Findings that differ from the original audit are corrected here instead of being assumed.
 
 ## Baseline (before changes)
 
@@ -12,33 +12,224 @@ Each entry records what was verified, what changed, commands run and the actual 
 | Framework | Astro 5.16.5, static output |
 | Build | 39 HTML pages |
 | Unit tests | 16 files, 138 assertions — PASS |
-| E2E suite | 136 Chromium tests — PASS (last run before this audit) |
-| Guides | **6**, not 3 (audit was based on the live site's older state) |
-| robots.txt | Exists and returns 200; references `/sitemap-index.xml` |
-| sitemap.xml | 404 live; sitemap-index works |
+| E2E suite | 136 Chromium tests — PASS |
+| Guides | **6**, not 3 (the audit saw an older live deployment) |
+| robots.txt | Existed and returned 200; referenced `/sitemap-index.xml` |
+| sitemap.xml | 404 live; sitemap-index worked |
 | /search robots | `noindex, follow` already present |
 | 404 | Real HTTP 404 already |
-| Host conflict | Confirmed: apex 308 → www, while canonical/OG say apex |
-| Metadata | 32 seo-lint failures initially (titles/descriptions, one canonical edge case) |
+| Host conflict | Confirmed: apex 308 → www, while canonical/OG used apex |
+| Metadata | 32 seo-lint failures (title/description lengths, 404 canonical edge) |
 | OG images | One shared `og-default.png` |
-| Analytics | None configured |
-| Ads | None configured |
-| App listings | 0 verified |
-| App CTA | None |
+| Analytics / ads | None configured |
+| App listings / CTA | 0 verified / none |
+| Live /tools and /tools/ | Both return 200 (duplicate URL) |
 
 ## T0.1 — Repo survey and site map
 
-- Status: PASS
-- Files: `docs/SITE-MAP.md`, `docs/AUDIT-TASKS.md`, `docs/OWNER-TODO.md`
-- Verification: build produces 39 HTML pages; route table matches the built output.
-- Notes: live site is on Vercel; apex→www redirect conflicts with canonical apex. Recorded for T1.1 and owner.
+- **Status:** PASS
+- **Files:** `docs/SITE-MAP.md`, `docs/AUDIT-TASKS.md`, `docs/OWNER-TODO.md`
+- **Verification:** build produced 39 HTML pages; route table matched output at the time. Updated later to 40 after N1.
+- **Notes:** live site is on Vercel. Apex→www redirect conflicts with canonical apex; recorded in `docs/HOSTING.md` and `docs/OWNER-TODO.md`.
 
 ## T0.2 — Test suite and baseline
 
-- Status: IN PROGRESS
-- Work: SEO lint, link checker, sitemap checker, cross-browser Playwright projects, Lighthouse baseline.
-- Files: `scripts/seo-lint.mjs`, `scripts/lib/site.mjs`, `scripts/check-links.mjs`, `scripts/check-sitemap.mjs`, Playwright config.
+- **Status:** PASS (with documented environment limitations)
+- **Implemented:**
+  - `scripts/seo-lint.mjs` — one H1, title ≤ 60, description 110–160, canonical host/path, OG/Twitter, unique metadata, JSON-LD parse, image alt, no non-canonical host.
+  - `scripts/check-links.mjs` — resolves every internal href/src and enforces ≥ 3 inbound links for indexable pages.
+  - `scripts/check-sitemap.mjs` — exact indexable route set, canonical match, lastmod, no noindex URLs; optional preview fetch.
+  - `scripts/check-host.mjs` — canonical host consistency and robots/sitemap/noindex alignment.
+  - `scripts/lighthouse.mjs` — five-URL mobile Lighthouse baseline/gate on system Chrome.
+  - Playwright projects: chromium (full suite), firefox, webkit, Pixel 7, iPhone 14 (cross-browser smoke suite).
+- **Commands:** `npm run build && npm run seo:lint && npm run check:links && npm run check:sitemap && npm run check:host && npm run check:ads`
+- **Actual result:** all static checks PASS; 36 indexable URLs. Lighthouse final: home 92/100/100/100, tools 100/98/100/100, JSON 98/100/100/100, image compressor 97/100/100/100, guide 100/100/100/100; thresholds passed.
+- **Limitation:** Firefox/WebKit offline reload via `context.setOffline` is unreliable in this environment (Firefox does not serve the cached navigation; WebKit crashes). Offline is verified on Chromium and the limitation is marked skipped, not passed.
 
 ## T0.3 — Shared registry
 
-- Status: PENDING REVIEW (tools already use a registry; gaps: guide draft status, reviewedAt, relatedApps, app schema fixtures)
+- **Status:** PARTIAL → strengthened
+- **Implemented:** `reviewedAt`, `relatedGuides`, `relatedApps` in the tool registry; guide `draft` status filtered from pages/index/footer/search/sitemap; build-time validation for dates/arrays; tests assert guide references exist.
+- **Not fully implemented:** a destructive “add fake tool, rebuild, revert” integration script was not added. Public surfaces already derive from `PUBLISHED_TOOLS`/guide collections, and unit/E2E tests verify count propagation.
+
+## T1.1 — Host and redirects
+
+- **Status:** CODE PASS / LIVE BLOCKED (owner)
+- **Implemented:** single `SITE_URL` drives canonical, OG, sitemap, robots; internal links stay root-relative; `vercel.json` sets `trailingSlash:false` and 301s `/:path+/`; `check-host` fails on `www`/apex mismatch.
+- **Live blocker:** `tinkerfern.work` still 308s to `www.tinkerfern.work`. Owner must flip the Vercel primary domain (or choose www and rebuild). See `docs/HOSTING.md`.
+
+## T1.2 — robots.txt and sitemap.xml
+
+- **Status:** PASS
+- **Implemented:** removed the sitemap integration; added `src/pages/sitemap.xml.ts` generated from the registry/guides with real `lastmod` and indexable-only routes; robots points to `/sitemap.xml`; `/search` remains noindex (not Disallow).
+- **Verification:** `sitemap.xml` 36 URLs, valid XML, all have lastmod, canonical self-match; `/apps`, `/search`, `/offline`, `/404` excluded.
+
+## T1.3 — Titles and descriptions
+
+- **Status:** PASS
+- **Implemented:** rewrote home/tools/guide/tool titles and descriptions; added guide `seoTitle`; category `seoDescription`; enforced by seo-lint.
+- **Verification:** `npm run seo:lint` — 40 pages, 0 errors. No duplicate titles/descriptions.
+
+## T1.4 — Per-page OG images
+
+- **Status:** PASS
+- **Implemented:** `src/pages/og/[slug].png.ts` with sharp; 29 unique 1200×630 PNGs for 16 tools, 7 categories, 6 guides. Tool/category/guide pages reference their own image and alt.
+- **Verification:** generated images exist in `dist/og/`; SEO spec checks uniqueness and file existence. Sample visual review completed.
+
+## T1.5 — Structured data
+
+- **Status:** PASS
+- **Implemented:** home WebSite + Organization; tool WebApplication with category-specific applicationCategory, operating system, browser requirements, free offer; FAQPage; BreadcrumbList; Article with datePublished/dateModified/image.
+- **Verification:** JSON-LD parses; matches visible content; no ratings/reviews.
+
+## T1.6 — Thin pages, 404, search
+
+- **Status:** PASS
+- **Implemented:** `/apps` noindex while `VERIFIED_APPS` is empty and hidden from header/footer; `/search` noindex; 404 noindex with real 404; sitemap excludes all noindex pages.
+- **Verification:** `check-host` and seo checks.
+
+## T1.7 — Favicon, manifest, headers, cache
+
+- **Status:** PARTIAL
+- **Implemented:** `favicon.ico` + SVG + 180×180 apple touch icon; manifest unchanged; Vercel and `_headers` security headers; CSP Report-Only; immutable hashed assets; service worker no-cache.
+- **Not verified:** live host headers (deployment not performed). Vercel’s live response currently only shows HSTS from the platform, so the owner must deploy `vercel.json` and re-check with securityheaders.com.
+
+## T1.8 — Duplicate content and internal links
+
+- **Status:** PASS
+- **Implemented:** tool Privacy block reduced to 1–2 sentences + policy link; “Read the guide” block on mapped tools; guide links in footer; related tools now 4 (explicit + same category + popular fill); inbound-link checker.
+- **Verification:** `check-links` passes with ≥ 3 inbound links per indexable page.
+
+## T2.1 — Privacy analytics and events
+
+- **Status:** PASS (wrapper disabled by default; vendor not selected)
+- **Implemented:** `src/lib/analytics.ts`: event/property allowlists, DNT/GPC opt-out, numeric/string sanitisation, no-op unless `PUBLIC_ANALYTICS_ENABLED=true` and an endpoint is configured. Instruments tool_view/start/success/error, result_copy/download, related_click, search_used.
+- **Verification:** unit tests prove content-like properties are dropped and unknown events rejected; privacy E2E still sees no content requests. Real vendor activation is owner-blocked.
+
+## T2.2 — Search Console / Bing
+
+- **Status:** BLOCKED (owner tokens/property access)
+- **Owner checklist:** `docs/OWNER-TODO.md`.
+
+## T2.3 — Real Core Web Vitals
+
+- **Status:** PENDING
+- **Note:** a privacy wrapper exists, but no owner-selected endpoint is configured, so field RUM is not enabled. Synthetic Lighthouse/local metrics are reported instead.
+
+## T3.1 — Privacy copy and consent
+
+- **Status:** PARTIAL (ads disabled)
+- **Implemented:** privacy copy distinguishes browser-local content from future analytics/ads; footer “Privacy and cookie settings” dialog; analytics wrapper opt-out.
+- **Not implemented:** CMP/Consent Mode v2 and ad-partner documentation require an ad network decision; no ad script is loaded.
+
+## T3.2 — AdSlot component
+
+- **Status:** PENDING (ads are off; no publisher ID)
+- **Reason:** rendering ad slots without an ad network would be placeholder functionality. `ADS_ENABLED` is not enabled and no ad script is loaded.
+
+## T3.3 — ads.txt
+
+- **Status:** PASS (no ads)
+- **Implemented:** `public/ads.txt` with no seller lines; `scripts/check-ads.mjs` fails if `ADS_ENABLED=true` with placeholder/malformed lines, and fails if seller lines exist while ads are disabled.
+
+## T3.4 — Ad readiness report
+
+- **Status:** PASS (report generated; thresholds not met)
+- **File:** `docs/ADS-READINESS.md`
+- **Actual:** 16 live tools, 6 guides, 4 noindex pages. Below the 30 tools / 15 guides guideline. No ads should be submitted yet.
+
+## T4.1 — App model and detail page
+
+- **Status:** PARTIAL / BLOCKED (owner data)
+- **Implemented:** expanded `AppEntry` schema with required verified fields, HTTPS downloads per platform, screenshots/alt, features, data handling, verification date; build throws for invalid verified entries; `/apps` noindex and hidden while empty; detail route uses new fields.
+- **Verification:** unit tests for valid/invalid fixtures.
+
+## T4.2 — Contextual app CTA
+
+- **Status:** PARTIAL / BLOCKED (no verified app)
+- **Implemented:** pure platform detection (desktop/Android/iOS), CTA eligibility, per-platform HTTPS URL and UTM construction, labels; unit tests.
+- **Not implemented:** visible AppCta component because rendering an app CTA without verified app data would be fabricated. No production app references are set.
+
+## T4.3 / T4.4 — App touchpoints / PWA install prompt
+
+- **Status:** PENDING (T4.3 depends on T4.1 data). T4.4 basic PWA install works; a custom install prompt was not added.
+
+## T5.0 — Visual baseline
+
+- **Status:** PASS
+- **Implemented:** `scripts/capture-baseline.mjs`; captured 240 full-page JPEGs (40 routes × 390/768/1440 × light/dark) in `docs/baseline/screens/`. Existing QA screenshots remain in `docs/qa/screenshots/`.
+- **Note:** baseline image folder is gitignored due size (≈48 MB); it remains available locally for review. Full QA screenshots are regenerated by the responsive spec.
+
+## T5.1 — Home page
+
+- **Status:** PASS
+- **Implemented:** keyword home title, 12 popular tools (including images/calculators), Quick start chips with distinct task labels, 3-column use-case block, guides, local-processing benefits.
+- **Verification:** SEO lint and link check; screenshot review.
+
+## T5.2 — Tool page layout and states
+
+- **Status:** PARTIAL
+- **Implemented:** duplicate Local-processing badge reduced to one on tool pages; workbench `data-state` (empty/processing/success/error) driven by status; Ctrl/Cmd+Enter runs the primary action; remembered preferences for JSON indent, QR size/EC, image compressor quality/format; word-counter empty/success states; JSON/text output hidden until a result.
+- **Not implemented:** universal sample loader, next-step handoff, sticky mobile action bar, preference coverage for every tool, focus-on-error. These remain backlog.
+
+## T5.3 — Mobile and touch
+
+- **Status:** PARTIAL
+- **Implemented:** 16px input font under 768px (prevents iOS zoom), existing 44px buttons/dropzone, 320/390 overflow tests, drag/drop and paste-friendly file input.
+- **Not implemented:** explicit clipboard image paste handler for all image tools.
+
+## T5.4 — Accessibility
+
+- **Status:** PASS (automated) / PARTIAL (manual)
+- **Implemented:** axe scans every template, visible focus, labels, contrast, reduced motion, dropzone keyboard input, quality range `aria-valuetext`, footer settings dialog focus handling.
+- **Verification:** axe full suite pending in final run; manual screen-reader still NOT VERIFIED.
+
+## T5.5 — Search
+
+- **Status:** PASS
+- **Implemented:** 150 ms debounce, match highlighting with `<mark>`, keyword matching from registry, ↑/↓/Enter/Escape navigation, empty-state “Request a tool” link, noindex retained.
+- **Verification:** search E2E (including hostile query).
+
+## T5.6 — Dark mode
+
+- **Status:** PASS (already existed; verified)
+- No new work needed; theme toggle persists and respects system preference.
+
+## N1 — Word Counter & Character Counter
+
+- **Status:** PASS
+- **Files:** `src/tools/word-counter/` (logic, UI, main), registry entry, unit/E2E tests.
+- **Features:** grapheme characters / no-spaces, words (Intl.Segmenter + URL protection; fast path for >50 KB), sentences, paragraphs, lines, reading/speaking time, longest/average word, top keywords, X/SMS/meta/custom limits, live counts, copy summary, sample, .txt load.
+- **Verification:** 12 unit tests including 1 MiB under 300 ms (fast path), 6 E2E tests.
+- **SEO:** title/description, 5 FAQs, limits, related tools, sitemap/category/search integration, unique OG image.
+
+## T9.1 — Full 15-tool functional sweep
+
+- **Status:** PASS
+- **Final run:** Chromium-only suite = **150 passed**; full multi-project run = **167 passed, 3 skipped, 0 failed**; unit = **171 passed / 20 files**; axe = **29 passed**.
+- Existing Chromium E2E covers all tools plus the new word counter. QR downloaded PNG is decoded with jsQR to verify the exact payload; added date/base64/unit/password/word-counter cases.
+- **Skip reason:** offline reload on Firefox/WebKit is unreliable in this environment; Chromium offline (desktop and Pixel 7) passes.
+
+## T9.2 — Cross-browser/mobile/offline
+
+- **Status:** PARTIAL
+- **Implemented:** Firefox, WebKit, Pixel 7, iPhone 14 projects running a 5-test smoke suite (home/tools/JSON, text/percentage, QR download, offline where reliable, overflow).
+- **Limitation:** offline reload skipped on non-Chromium (environment issue, see T0.2).
+
+## T9.3 — Release checklist
+
+- **Status:** PENDING final verification and deployment.
+- See `docs/RELEASE_REPORT.md` and `docs/OWNER-TODO.md`.
+
+## Not implemented in this pass
+
+- F1 image compressor batch/WASM/target-size overhaul (license and codec decisions; large task).
+- F2 HEIC/AVIF batch resize/converter.
+- F3 JSON worker/CodeMirror/tree/sort keys.
+- F4 split Text Toolkit into intent pages.
+- F5 calculator enhancements.
+- F6 IndexedDB handoff.
+- N3–N9 tools and C1–C4 content/localisation programme.
+- T3.2 AdSlot and T4.2 visible app CTA (blocked by owner data/ads decision).
+
+These remain backlog items, not silently claimed as complete.

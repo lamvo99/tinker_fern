@@ -1,5 +1,6 @@
 ---
 title: 'QR code use cases that actually work'
+seoTitle: 'QR Code Use Cases That Work'
 description: 'Where QR codes help, what makes them fail to scan, and how to choose payload, size and contrast for print and screens.'
 category: workflow
 relatedTools: ['qr-generator', 'image-resizer', 'uuid-generator']

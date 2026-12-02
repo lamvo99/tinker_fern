@@ -7,14 +7,14 @@ The application is implemented, browser-tested, accessibility-tested and product
 
 ## 1. What is included
 
-- 39 static routes built by Astro: home, tools index, 7 category pages, 15 tool pages, guides index + 6 original guides, apps index, about, privacy, terms, contact, search, offline, 404, robots.txt and generated sitemap.
+- 40 static routes built by Astro: home, tools index, 7 category pages, 16 tool pages, guides index + 6 original guides, apps index, about, privacy, terms, contact, search, offline, 404, robots.txt and generated sitemap.
 - All 15 documented MVP tools, each with its own UI, pure logic module, validation, error/empty/success states, copy/download/reset, tests and metadata.
 - Complete light/dark responsive design system, accessible navigation, mobile drawer, keyboard support and visible focus.
 - Static SEO: unique titles/descriptions/canonical URLs, Open Graph/Twitter metadata, breadcrumbs, JSON-LD, sitemap, robots.txt.
 - PWA: manifest, generated PNG/maskable icons, versioned service worker, offline fallback, update banner.
 - Privacy: no backend, no uploads, no analytics, no user content in storage or network requests.
 - Security header template in `public/_headers` (CSP, HSTS, nosniff, referrer policy, frame denial, permissions policy).
-- Automated test suite: 138 unit assertions, 137 Playwright tests, 28 axe scans.
+- Automated test suite: 171 unit assertions, 167 Playwright tests, 29 axe scans.
 - QA artifacts: screenshots, performance measurements and execution report.
 
 ## 2. Verified quality gates
@@ -25,14 +25,15 @@ The application is implemented, browser-tested, accessibility-tested and product
 | Lint | `npm run lint` | 0 errors |
 | Format | `npm run format:check` | PASS |
 | Types | `npm run typecheck` | 0 errors |
-| Unit tests | `npm run test:unit` | 138 passed / 16 files |
-| Production build | `npm run build` | 39 pages in `dist/` |
-| Browser tests | `npx playwright test` (build + static preview) | 137 passed, 0 failed (final run) |
+| Unit tests | `npm run test:unit` | 171 passed / 20 files |
+| Production build | `npm run build` | 40 pages in `dist/` |
+| Browser tests | `npx playwright test` (build + static preview) | 167 passed, 3 skipped, 0 failed |
 | Accessibility | axe in E2E suite | 28 scans passed, 0 serious/critical |
 | Bundle budgets | `npm run measure:bundles` | PASS: home JS 1.5 KiB gzip / CSS 6.3 KiB; tool JS 3.2 KiB / CSS 6.8 KiB |
 | Privacy audit | `privacy.spec.ts` | PASS: no input/filename/secret transmitted |
 | Offline audit | `pwa.spec.ts` | PASS: cached tool works offline; uncached route shows fallback |
 | SEO audit | `seo.spec.ts` | PASS: metadata, canonical, sitemap, robots, JSON-LD |
+| Lighthouse | `npm run lighthouse` | PASS: home 92, tools 100, JSON 98, image 97, guide 100 (mobile preset) |
 | Dependency audit | `npm audit --omit=dev` | 0 vulnerabilities in production dependencies |
 | Release gate | `npm run release:check` | placeholder build fails by design; synthetic production-value build **passed** |
 
@@ -42,7 +43,7 @@ The application is implemented, browser-tested, accessibility-tested and product
 
 - [x] Brand, canonical domain and logo configured — TinkerFern / `https://tinkerfern.work`
 - [ ] Monitored contact address and legal operator identity finalized — **BLOCKED (owner)**
-- [x] All 15 tools implemented and tested
+- [x] All 16 tools implemented and tested
 - [x] Every tool has specific content, limitations and privacy statement
 - [ ] Pixora/Namerly metadata, screenshots and official URLs verified — **BLOCKED (owner); no app detail pages published**
 - [ ] About, contact, privacy, terms reviewed and completed by owner — **BLOCKED (legal/owner review)**
@@ -80,8 +81,8 @@ The application is implemented, browser-tested, accessibility-tested and product
 - [x] Static HTML includes title, H1, description, canonical and crawlable links
 - [x] Sitemap and robots.txt valid; search/offline excluded
 - [x] Structured data parses and matches visible content
-- [x] Synthetic CLS within budget; JS/CSS budgets pass
-- [ ] Lighthouse/Core Web Vitals field data — **NOT VERIFIED (not available)**
+- [x] Synthetic Lighthouse thresholds pass (home 92, tools 100, JSON 98, image 97, guide 100; accessibility ≥98)
+- [ ] Lighthouse/Core Web Vitals field data - **NOT VERIFIED (no field traffic yet)**
 - [ ] Search Console property verified and sitemap submitted — **BLOCKED (needs live domain)**
 
 ### Deployment
@@ -123,10 +124,10 @@ The application is implemented, browser-tested, accessibility-tested and product
 5. Configure the host to serve `404.html` for unknown paths with status 404, and redirect trailing-slash variants (`/tools/` → `/tools`) to the canonical URL.
 6. Verify after deploy:
    - `/`, `/tools`, one tool, `/guides`, `/privacy`, `/404` (unknown path)
-   - `/robots.txt`, `/sitemap-index.xml`, `/manifest.webmanifest`
+   - `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`
    - service worker installs, offline reload works, update banner appears after a new deploy
    - no console errors and no unexpected network requests.
-7. Submit `https://tinkerfern.work/sitemap-index.xml` in Google Search Console after the live domain is verified.
+7. Submit `https://tinkerfern.work/sitemap.xml` in Google Search Console after the live domain is verified.
 
 ### Rollback
 
@@ -158,9 +159,10 @@ Result: **Release gate passed** with a synthetic contact address used only to ex
 
 ## 7. Known issues / not verified
 
-- Synthetic LCP/CLS were measured in headless Chromium (home 268 ms / 0, tool page 192 ms / 0) on localhost. No Lighthouse or field Core Web Vitals data is available.
+- Synthetic Lighthouse (mobile, localhost) passed the audit thresholds; field Core Web Vitals are not available until real traffic exists. Reports: `docs/baseline/lighthouse/`.
 - Manual screen-reader and physical QR scan checks are pending (environment limitation).
-- Only Chromium was automated. Firefox, WebKit/Safari, Edge and Android Chrome are not verified.
+- Chromium runs the full browser suite. Firefox, WebKit, Pixel 7 and iPhone 14 run a dedicated cross-browser smoke suite; they are not a full-matrix run (see `docs/audit-log.md` T9.2).
+- Live host headers/redirects still need owner deployment; see `docs/HOSTING.md`.
 - App detail pages intentionally do not exist yet.
 - The service worker update flow is unit-reviewed but not exercised across two real deployments.
 - No live host header/TLS verification has been performed.
@@ -168,3 +170,20 @@ Result: **Release gate passed** with a synthetic contact address used only to ex
 ## 8. Exact next action
 
 Provide the four owner values and approvals in section 4, then run the build and release gate commands in section 5. The code requires no further implementation work for the documented MVP scope.
+
+## 9. Audit backlog progress (2026-12-02)
+
+The owner supplied an additional audit/backlog (docs/AUDIT-TASKS.md). Sprint 1 work is recorded in docs/audit-log.md; notable changes:
+
+- 16th tool: Word Counter & Character Counter (/tools/word-counter).
+- Registry-generated sitemap.xml with real lastmod; robots now points to it.
+- Unique OG images for tools/categories/guides at /og/*.png.
+- Titles/descriptions normalised and enforced by seo-lint (40 pages, 0 errors).
+- Empty /apps is noindex and hidden from navigation; search/offline/404 excluded from sitemap.
+- Privacy analytics wrapper (disabled by default, allowlisted events only) and ads.txt gate.
+- Guide links on tool pages, four related tools, footer guides and inbound-link checker.
+- Cross-browser Playwright projects and a 240-screenshot visual baseline.
+- Privacy/cookie settings dialog and mobile input/aria fixes.
+
+Still pending from the backlog: image-compressor batch/WASM overhaul, HEIC/AVIF, JSON worker/tree, Text Toolkit intent pages, app CTA UI (no verified app data), AdSlot (no publisher ID), extra tools N3-N9, guide expansion and localisation. These are not claimed as complete.
+

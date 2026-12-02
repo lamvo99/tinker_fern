@@ -1,0 +1,80 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config/site';
+import { CATEGORIES } from '../data/categories';
+import { VERIFIED_APPS } from '../data/apps';
+import { PUBLISHED_TOOLS } from '../tools/registry';
+
+interface SitemapEntry {
+  path: string;
+  lastmod: string;
+}
+
+function escapeXml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+export const GET: APIRoute = async () => {
+  const guides = (await getCollection('guides')).filter((guide) => !guide.data.draft);
+  const entries: SitemapEntry[] = [
+    { path: '/', lastmod: SITE.contentReviewedAt },
+    { path: '/tools', lastmod: SITE.contentReviewedAt },
+    ...CATEGORIES.map((category) => ({
+      path: `/category/${category.slug}`,
+      lastmod:
+        PUBLISHED_TOOLS.filter((tool) => tool.category === category.id)
+          .map((tool) => tool.reviewedAt)
+          .sort()
+          .at(-1) ?? SITE.contentReviewedAt,
+    })),
+    ...PUBLISHED_TOOLS.map((tool) => ({ path: `/tools/${tool.slug}`, lastmod: tool.reviewedAt })),
+    {
+      path: '/guides',
+      lastmod:
+        guides
+          .map((guide) => guide.data.reviewed ?? SITE.contentReviewedAt)
+          .sort()
+          .at(-1) ?? SITE.contentReviewedAt,
+    },
+    ...guides.map((guide) => ({
+      path: `/guides/${guide.id}`,
+      lastmod: guide.data.reviewed ?? SITE.contentReviewedAt,
+    })),
+    { path: '/about', lastmod: SITE.contentReviewedAt },
+    { path: '/contact', lastmod: SITE.contentReviewedAt },
+    { path: '/privacy', lastmod: SITE.contentReviewedAt },
+    { path: '/terms', lastmod: SITE.contentReviewedAt },
+    ...(VERIFIED_APPS.length > 0
+      ? [
+          { path: '/apps', lastmod: SITE.contentReviewedAt },
+          ...VERIFIED_APPS.map((app) => ({ path: `/apps/${app.slug}`, lastmod: SITE.contentReviewedAt })),
+        ]
+      : []),
+  ];
+
+  const seen = new Set<string>();
+  const unique = entries.filter((entry) => {
+    if (seen.has(entry.path)) return false;
+    seen.add(entry.path);
+    return true;
+  });
+
+  const urls = unique
+    .map(
+      (entry) => `  <url>
+    <loc>${escapeXml(`${SITE.url}${entry.path === '/' ? '/' : entry.path}`)}</loc>
+    <lastmod>${entry.lastmod}</lastmod>
+  </url>`,
+    )
+    .join('\n');
+
+  const body = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`;
+
+  return new Response(body, {
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+  });
+};

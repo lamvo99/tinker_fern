@@ -8,3 +8,7 @@ playwright-report/
 !.env.example
 .DS_Store
 Thumbs.db
+
+docs/baseline/screens/
+docs/baseline/lighthouse/*.json
+!docs/baseline/lighthouse/summary.json

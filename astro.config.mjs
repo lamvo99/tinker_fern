@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 
 const site = process.env.SITE_URL || 'https://tinkerfern.work';
 
@@ -13,19 +12,7 @@ export default defineConfig({
     format: 'directory',
     inlineStylesheets: 'auto',
   },
-  integrations: [
-    sitemap({
-      filter: (page) => !page.includes('/offline') && !page.includes('/search'),
-      serialize(item) {
-        const url = new URL(item.url);
-        if (url.pathname !== '/') {
-          url.pathname = url.pathname.replace(/\/+$/, '');
-          item.url = url.href;
-        }
-        return item;
-      },
-    }),
-  ],
+  integrations: [],
   vite: {
     // Expose the canonical origin to client/build config even though it is not
     // a PUBLIC_ variable. The value is public by definition (canonical URLs).

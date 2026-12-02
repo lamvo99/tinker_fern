@@ -73,6 +73,7 @@ export function clearLocalPreferences(): void {
     window.localStorage.removeItem(STORAGE_KEYS.theme);
     window.localStorage.removeItem(STORAGE_KEYS.favorites);
     window.localStorage.removeItem(STORAGE_KEYS.recent);
+    window.localStorage.removeItem('tinkerfern.prefs.v1');
   } catch {
     /* Storage unavailable: nothing to clear. */
   }

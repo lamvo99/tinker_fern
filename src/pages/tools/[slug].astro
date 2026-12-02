@@ -17,6 +17,7 @@ import UnitConverterTool from '../../tools/units/UnitConverterTool.astro';
 import ImageCompressorTool from '../../tools/image-compressor/ImageCompressorTool.astro';
 import ImageResizerTool from '../../tools/image-resizer/ImageResizerTool.astro';
 import ImageConverterTool from '../../tools/image-converter/ImageConverterTool.astro';
+import WordCounterTool from '../../tools/word-counter/WordCounterTool.astro';
 
 export function getStaticPaths() {
   return PUBLISHED_TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -40,6 +41,7 @@ const WORKBENCHES: Record<ToolId, typeof JsonFormatterTool> = {
   'image-compressor': ImageCompressorTool,
   'image-resizer': ImageResizerTool,
   'image-converter': ImageConverterTool,
+  'word-counter': WordCounterTool,
 };
 
 const Workbench = WORKBENCHES[tool.id];

@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-01T16:56:33.534Z",
+  "measuredAt": "2026-12-02T08:55:04.916Z",
   "environment": {
     "browser": "Chromium (Playwright headless shell)",
     "server": "astro preview (static dist)",
@@ -7,19 +7,19 @@
     "note": "Synthetic local measurement, not field data and not Lighthouse."
   },
   "home": {
-    "lcpMs": 292,
+    "lcpMs": 384,
     "cls": 0,
-    "domContentLoadedMs": 242,
-    "loadMs": 243,
-    "scriptTransferBytes": 3233,
-    "styleTransferBytes": 6467
+    "domContentLoadedMs": 465,
+    "loadMs": 466,
+    "scriptTransferBytes": 2949,
+    "styleTransferBytes": 6643
   },
   "toolPage": {
-    "lcpMs": 204,
+    "lcpMs": 264,
     "cls": 0,
-    "domContentLoadedMs": 227,
-    "loadMs": 229,
-    "scriptTransferBytes": 13900,
-    "styleTransferBytes": 34071
+    "domContentLoadedMs": 335,
+    "loadMs": 336,
+    "scriptTransferBytes": 17946,
+    "styleTransferBytes": 35125
   }
 }

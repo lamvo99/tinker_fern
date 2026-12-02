@@ -20,8 +20,13 @@ const title = `${app.name} — ${app.tagline}`;
       <div class="eyebrow"><Icon name="smartphone" size={14} /> App</div>
       <h1>{app.name}</h1>
       <p class="lede">{app.tagline}</p>
-      <a class="btn btn-primary mt-4" href={app.downloadUrl} rel="noopener noreferrer nofollow" target="_blank">
-        {app.downloadLabel}
+      <a
+        class="btn btn-primary mt-4"
+        href={Object.values(app.downloads ?? {})[0] ?? '#'}
+        rel="noopener noreferrer nofollow"
+        target="_blank"
+      >
+        Download
         <Icon name="external-link" size={16} />
       </a>
     </header>
@@ -29,7 +34,7 @@ const title = `${app.name} — ${app.tagline}`;
     <div class="article-layout">
       <div class="prose">
         <h2>What it does</h2>
-        <ul>{app.useCases.map((useCase) => <li>{useCase}</li>)}</ul>
+        <ul>{(app.features ?? []).map((feature) => <li>{feature}</li>)}</ul>
         <h2>Platform and requirements</h2>
         <p>{app.platforms.join(', ')}. {app.requirements}</p>
         <h2>Privacy model</h2>

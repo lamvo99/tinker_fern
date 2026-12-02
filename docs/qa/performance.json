@@ -1,69 +1,69 @@
 {
-  "measuredAt": "2026-12-01T08:03:46.694Z",
+  "measuredAt": "2026-12-02T09:09:40.131Z",
   "environment": {
     "build": "astro static preview (production output)",
     "compression": "gzip (zlib level 6) for budget measurement",
     "note": "No Lighthouse/field data was available in this environment."
   },
   "home": {
-    "jsGzipKiB": 1.5,
-    "cssGzipKiB": 6.3,
+    "jsGzipKiB": 1.7,
+    "cssGzipKiB": 6.5,
     "scripts": [
-      "/_astro/Header.astro_astro_type_script_index_0_lang.bNceVKdF.js",
-      "/_astro/index.astro_astro_type_script_index_0_lang.B-9EaJLL.js",
-      "/_astro/Footer.astro_astro_type_script_index_0_lang.Bu1kSE1y.js"
+      "/_astro/Header.astro_astro_type_script_index_0_lang.f_XRqkZf.js",
+      "/_astro/index.astro_astro_type_script_index_0_lang.DcJsu1ve.js",
+      "/_astro/Footer.astro_astro_type_script_index_0_lang.DzqoZX0R.js"
     ]
   },
   "toolPage": {
-    "jsGzipKiB": 3.2,
-    "cssGzipKiB": 6.8,
+    "jsGzipKiB": 3.6,
+    "cssGzipKiB": 7.7,
     "scripts": [
-      "/_astro/Header.astro_astro_type_script_index_0_lang.bNceVKdF.js",
-      "/_astro/JsonFormatterTool.astro_astro_type_script_index_0_lang.BOmGPsob.js",
-      "/_astro/Footer.astro_astro_type_script_index_0_lang.Bu1kSE1y.js",
-      "/_astro/ToolLayout.astro_astro_type_script_index_0_lang.BV1YR2ul.js"
+      "/_astro/Header.astro_astro_type_script_index_0_lang.f_XRqkZf.js",
+      "/_astro/JsonFormatterTool.astro_astro_type_script_index_0_lang.JfVll23x.js",
+      "/_astro/Footer.astro_astro_type_script_index_0_lang.DzqoZX0R.js",
+      "/_astro/ToolLayout.astro_astro_type_script_index_0_lang.CMCHRMa7.js"
     ]
   },
   "largestChunks": [
     {
-      "file": "dist/_astro/QrGeneratorTool.astro_astro_type_script_index_0_lang.Os2saFRt.js",
-      "raw": 31346,
-      "gzip": 12399
+      "file": "dist/_astro/QrGeneratorTool.astro_astro_type_script_index_0_lang.BJ8mvH4d.js",
+      "raw": 31645,
+      "gzip": 12478
     },
     {
-      "file": "dist/_astro/TextDiffTool.astro_astro_type_script_index_0_lang.DrQ1W1-n.js",
-      "raw": 8624,
-      "gzip": 3435
+      "file": "dist/_astro/TextDiffTool.astro_astro_type_script_index_0_lang.DrD6bAy4.js",
+      "raw": 8656,
+      "gzip": 3456
     },
     {
-      "file": "dist/_astro/UnitConverterTool.astro_astro_type_script_index_0_lang.-UXGNNht.js",
-      "raw": 6584,
-      "gzip": 2438
+      "file": "dist/_astro/WordCounterTool.astro_astro_type_script_index_0_lang.BqUSkdqs.js",
+      "raw": 6987,
+      "gzip": 2873
     },
     {
-      "file": "dist/_astro/DateCalculatorTool.astro_astro_type_script_index_0_lang.DcPCkMRE.js",
-      "raw": 5617,
-      "gzip": 2213
+      "file": "dist/_astro/UnitConverterTool.astro_astro_type_script_index_0_lang.DsEpG6YV.js",
+      "raw": 6616,
+      "gzip": 2457
     },
     {
-      "file": "dist/_astro/ImageResizerTool.astro_astro_type_script_index_0_lang.C6JwjMcl.js",
-      "raw": 4965,
-      "gzip": 2040
+      "file": "dist/_astro/DateCalculatorTool.astro_astro_type_script_index_0_lang.35LFEdSR.js",
+      "raw": 5649,
+      "gzip": 2232
     },
     {
-      "file": "dist/_astro/PasswordGeneratorTool.astro_astro_type_script_index_0_lang.FBjM5mBf.js",
-      "raw": 4416,
-      "gzip": 1964
+      "file": "dist/_astro/ToolExplorer.astro_astro_type_script_index_0_lang.Dm69ohlb.js",
+      "raw": 5316,
+      "gzip": 2115
     },
     {
-      "file": "dist/_astro/tool-ui.DJezjeJD.js",
-      "raw": 4374,
-      "gzip": 1944
+      "file": "dist/_astro/tool-ui.Cfd97f0h.js",
+      "raw": 4700,
+      "gzip": 2096
     },
     {
-      "file": "dist/_astro/ImageCompressorTool.astro_astro_type_script_index_0_lang.pw6Rdqmv.js",
-      "raw": 4190,
-      "gzip": 1935
+      "file": "dist/_astro/ImageResizerTool.astro_astro_type_script_index_0_lang.CdK3p0a9.js",
+      "raw": 5105,
+      "gzip": 2078
     }
   ],
   "budgets": {

@@ -2,7 +2,7 @@
 
 Simple, useful, privacy-friendly online tools at **https://tinkerfern.work**.
 
-TinkerFern is a static Astro site with 15 browser tools. Every tool runs entirely in the browser: there is no backend, database, account system or file upload.
+TinkerFern is a static Astro site with 16 browser tools. Every tool runs entirely in the browser: there is no backend, database, account system or file upload.
 
 ## Brand
 
@@ -34,12 +34,18 @@ npm run preview             # preview the built static site
 npm run typecheck           # Astro + TypeScript diagnostics
 npm run lint                # ESLint
 npm run format:check        # Prettier check
-npm run test:unit           # Vitest unit tests
-npm run test:e2e            # build + Playwright browser tests
-npm run test:a11y           # build + axe accessibility scans
-npm run verify              # full quality gate
+npm run test:unit           # Vitest
+npm run test:e2e            # build + Playwright
+npm run seo:lint            # static title/canonical/OG checks
+npm run check:links         # internal links + inbound minimum
+npm run check:sitemap       # sitemap/canonical/lastmod checks
+npm run check:host          # canonical host consistency
+npm run check:ads           # ads.txt / ADS_ENABLED gate
+npm run lighthouse          # 5-URL mobile Lighthouse baseline
+npm run baseline:screens    # 240 screenshots (3 viewports × light/dark)
+npm run verify              # full lint/type/unit/build/SEO/browser/axe gate
 npm run release:check       # owner-value release gate
-npm run icons               # regenerate PNG icons and og-default.png
+npm run icons               # regenerate icons, favicon and og-default
 ```
 
 ## Configuration
@@ -86,7 +92,7 @@ docs/                product documentation, plans, QA and release reports
 2. Upload `dist/` to a static host over HTTPS at `tinkerfern.work`.
 3. Apply the headers in `public/_headers` (Netlify/Cloudflare Pages compatible) or translate them to your host configuration.
 4. Ensure unknown paths return `404.html`, and `/tools/` style trailing slashes redirect to the canonical no-slash URL.
-5. Verify `/robots.txt`, `/sitemap-index.xml`, `/manifest.webmanifest` and offline reload after the service worker installs.
+5. Verify `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest` and offline reload after the service worker installs.
 
 No external services, credentials or runtime secrets are required.
 

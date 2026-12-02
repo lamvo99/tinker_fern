@@ -15,7 +15,8 @@ export type ToolId =
   | 'unit-converter'
   | 'image-compressor'
   | 'image-resizer'
-  | 'image-converter';
+  | 'image-converter'
+  | 'word-counter';
 
 export type OfflineSupport = 'verified' | 'partial' | 'not-guaranteed';
 
@@ -49,11 +50,17 @@ export interface ToolDefinition {
   /** Ordering weight for the popular list (lower first). */
   popularity: number;
   relatedToolIds: ToolId[];
+  /** Guide slugs rendered as "Read the guide" links on the tool page. */
+  relatedGuides: string[];
+  /** Verified app ids that solve a deeper workflow for this tool. */
+  relatedApps: string[];
   localProcessing: true;
   offlineSupport: OfflineSupport;
   inputTypes: string[];
   outputTypes: string[];
   maxInputBytes?: number;
+  /** Date the tool content and behavior were last reviewed (ISO 8601). */
+  reviewedAt: string;
   seo: ToolSeo;
   status: 'published' | 'draft';
 }
@@ -70,15 +77,18 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 1,
     relatedToolIds: ['base64', 'text-toolkit', 'text-diff'],
+    relatedGuides: ['json-formatting-validation'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['JSON text'],
     outputTypes: ['Formatted JSON', 'Minified JSON', 'Validation result'],
     maxInputBytes: 1024 * 1024,
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'JSON Formatter & Validator — Format or Minify JSON Locally',
+      title: 'JSON Formatter & Validator',
       description:
-        'Format, minify and validate JSON in your browser. Get line and column error messages, choose 2-space, 4-space or tab indentation, and download the result. No upload.',
+        'Format, minify and validate JSON in your browser. Get line and column errors, choose indentation, and download the result. No upload.',
       intro:
         'Paste JSON to validate it and produce a clean, readable version. The formatter runs entirely in your browser, so configuration files, API payloads and tokens are never transmitted.',
       howItWorks: [
@@ -121,13 +131,16 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 2,
     relatedToolIds: ['text-diff', 'base64', 'json-formatter'],
+    relatedGuides: ['json-formatting-validation'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['Plain text'],
     outputTypes: ['Transformed text', 'Counts'],
     maxInputBytes: 1024 * 1024,
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Text Toolkit — Case Converter, Cleanup & Word Counter',
+      title: 'Text Toolkit — Case & Line Tools',
       description:
         'Convert case, trim lines, remove blank or duplicate lines, sort and reverse lines, and count words, characters and bytes. Unicode-aware and fully local.',
       intro:
@@ -172,13 +185,16 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 3,
     relatedToolIds: ['text-toolkit', 'json-formatter', 'base64'],
+    relatedGuides: ['json-formatting-validation'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['Two plain-text documents'],
     outputTypes: ['Line diff', 'Copyable unified diff'],
     maxInputBytes: 512000,
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Text Diff Checker — Compare Two Texts Line by Line',
+      title: 'Text Diff Checker — Compare Two Texts',
       description:
         'Compare two texts and review added, removed and unchanged lines with text labels as well as color. Deterministic line diff, copyable unified output, no upload.',
       intro:
@@ -223,13 +239,16 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 4,
     relatedToolIds: ['json-formatter', 'text-toolkit', 'uuid-generator'],
+    relatedGuides: ['json-formatting-validation'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['UTF-8 text', 'Base64 text'],
     outputTypes: ['Base64 text', 'UTF-8 text'],
     maxInputBytes: 1024 * 1024,
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Base64 Encoder / Decoder — UTF-8 Safe, Local Conversion',
+      title: 'Base64 Encoder & Decoder',
       description:
         'Encode text to Base64 or decode Base64 back to UTF-8 in your browser. Strict validation rejects malformed input. Unicode and emoji safe, nothing uploaded.',
       intro:
@@ -274,12 +293,15 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 5,
     relatedToolIds: ['color-palette', 'uuid-generator', 'image-resizer'],
+    relatedGuides: ['qr-code-use-cases'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['URL', 'Plain text', 'Wi-Fi credentials'],
     outputTypes: ['PNG image', 'SVG image'],
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'QR Code Generator — Download PNG or SVG, No Upload',
+      title: 'QR Code Generator — PNG & SVG',
       description:
         'Generate QR codes for links, plain text or Wi-Fi networks. Choose size and download a PNG or clean SVG. All encoding happens locally in your browser.',
       intro:
@@ -324,12 +346,15 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 6,
     relatedToolIds: ['uuid-generator', 'base64', 'qr-generator'],
+    relatedGuides: ['naming-workflow'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['Length and character options'],
     outputTypes: ['Generated password'],
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Password Generator — Cryptographically Secure, Local Only',
+      title: 'Password Generator — Secure & Local',
       description:
         'Generate strong passwords with crypto.getRandomValues. Choose length, character groups and ambiguous-character exclusion. Nothing is stored, logged or sent.',
       intro:
@@ -374,12 +399,15 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: false,
     popularity: 9,
     relatedToolIds: ['password-generator', 'base64', 'json-formatter'],
+    relatedGuides: ['naming-workflow'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['Count'],
     outputTypes: ['UUID v4 list', 'TXT file'],
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'UUID Generator — RFC 9562 Version 4, Crypto Secure',
+      title: 'UUID Generator — Version 4',
       description:
         'Generate 1 to 100 random version 4 UUIDs in your browser. Cryptographically secure, canonical format, copy all or download as a text file.',
       intro:
@@ -424,12 +452,15 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 7,
     relatedToolIds: ['color-converter', 'qr-generator', 'image-compressor'],
+    relatedGuides: ['color-contrast-basics'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['Seed color', 'Palette mode', 'Count'],
     outputTypes: ['HEX swatches', 'CSS variables', 'JSON'],
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Color Palette Generator — Harmonies, HEX & Contrast',
+      title: 'Color Palette Generator',
       description:
         'Generate analogous, complementary, triadic or monochromatic palettes from a seed color. Copy HEX values, export CSS variables or JSON, and check WCAG contrast.',
       intro:
@@ -474,12 +505,15 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 8,
     relatedToolIds: ['color-palette', 'image-converter', 'qr-generator'],
+    relatedGuides: ['color-contrast-basics'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['HEX', 'RGB', 'HSL'],
     outputTypes: ['HEX', 'RGB', 'HSL', 'Color preview'],
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Color Converter — HEX, RGB and HSL Conversion',
+      title: 'Color Converter — HEX, RGB, HSL',
       description:
         'Convert colors between HEX, RGB and HSL with range validation, shorthand HEX support and a live preview. Copy any format. Runs locally in your browser.',
       intro:
@@ -524,12 +558,15 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 10,
     relatedToolIds: ['date-calculator', 'unit-converter', 'color-converter'],
+    relatedGuides: [],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['Numeric values'],
     outputTypes: ['Numeric result', 'Formula explanation'],
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Percentage Calculator — Percent Of, Share and Change',
+      title: 'Percentage Calculator',
       description:
         'Calculate X% of Y, what percent X is of Y, and percentage change between two values. Formulas shown, decimals supported, zero denominators explained.',
       intro:
@@ -574,12 +611,15 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 11,
     relatedToolIds: ['percentage-calculator', 'unit-converter', 'text-toolkit'],
+    relatedGuides: [],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['Calendar dates', 'Duration amounts'],
     outputTypes: ['Day difference', 'Resulting date'],
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Date Calculator — Days Between Dates & Date Addition',
+      title: 'Date Calculator — Days & Dates',
       description:
         'Calculate the number of days between two dates or add and subtract days, weeks and months. Calendar-date math without timezone drift, with month-end clamping.',
       intro:
@@ -624,14 +664,17 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 12,
     relatedToolIds: ['percentage-calculator', 'date-calculator', 'image-resizer'],
+    relatedGuides: [],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['Numeric value', 'Unit pair'],
     outputTypes: ['Converted value', 'Conversion reference'],
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Unit Converter — Length, Mass, Temperature, Data & More',
+      title: 'Unit Converter — Length, Mass & More',
       description:
-        'Convert length, mass, temperature, area, volume, data storage and speed units with an explicit tested conversion table. Decimal and binary data units are separate.',
+        'Convert length, mass, temperature, area, volume, data and speed units with a tested table. Decimal and binary data units stay distinct.',
       intro:
         'A transparent converter built on an explicit factor table rather than an auto-parsed unit string. Temperature uses affine formulas, and decimal (kB) and binary (KiB) data units are kept distinct.',
       howItWorks: [
@@ -674,13 +717,16 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 13,
     relatedToolIds: ['image-resizer', 'image-converter', 'qr-generator'],
+    relatedGuides: ['image-compression-basics', 'image-formats-explained'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'partial',
     inputTypes: ['JPG', 'PNG', 'WebP'],
     outputTypes: ['Compressed image'],
     maxInputBytes: 20971520,
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Image Compressor — Compress JPG, PNG & WebP Locally',
+      title: 'Image Compressor — JPG, PNG, WebP',
       description:
         'Compress JPG, PNG and WebP images in your browser with a quality control and before/after size comparison. Files never leave your device. 20 MiB limit.',
       intro:
@@ -725,13 +771,16 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 14,
     relatedToolIds: ['image-compressor', 'image-converter', 'qr-generator'],
+    relatedGuides: ['image-compression-basics', 'image-formats-explained'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'partial',
     inputTypes: ['JPG', 'PNG', 'WebP'],
     outputTypes: ['Resized image'],
     maxInputBytes: 20971520,
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Image Resizer — Resize JPG, PNG & WebP in Your Browser',
+      title: 'Image Resizer — Resize Photos Online',
       description:
         'Resize images to exact dimensions with an aspect-ratio lock, presets and contain or cover fit. Transparent formats stay transparent. Nothing is uploaded.',
       intro:
@@ -776,13 +825,16 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 15,
     relatedToolIds: ['image-compressor', 'image-resizer', 'color-converter'],
+    relatedGuides: ['image-formats-explained'],
+    relatedApps: [],
     localProcessing: true,
     offlineSupport: 'partial',
     inputTypes: ['JPG', 'PNG', 'WebP'],
     outputTypes: ['JPG', 'PNG', 'WebP'],
     maxInputBytes: 20971520,
+    reviewedAt: '2026-12-02',
     seo: {
-      title: 'Image Format Converter — JPG, PNG & WebP Locally',
+      title: 'Image Format Converter',
       description:
         'Convert images between JPG, PNG and WebP in your browser. Actual output MIME is verified, transparency is handled explicitly, and no image is uploaded.',
       intro:
@@ -816,6 +868,73 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
       ],
     },
   },
+  {
+    id: 'word-counter',
+    slug: 'word-counter',
+    name: 'Word Counter & Character Counter',
+    shortDescription: 'Count words, characters, sentences and reading time as you type.',
+    category: 'text-data',
+    keywords: ['word counter', 'character counter', 'word count', 'reading time', 'sentence counter'],
+    icon: 'type',
+    featured: true,
+    popularity: 7,
+    relatedToolIds: ['text-toolkit', 'text-diff', 'json-formatter', 'base64'],
+    relatedGuides: [],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['Plain text', '.txt files'],
+    outputTypes: ['Word and character counts', 'Reading time', 'Post-limit status', 'Top keywords'],
+    maxInputBytes: 1024 * 1024,
+    reviewedAt: '2026-12-02',
+    seo: {
+      title: 'Word Counter & Character Counter',
+      description:
+        'Count words, characters, sentences, paragraphs and reading time in your browser. Check post and meta limits, top keywords. No upload.',
+      intro:
+        'Paste text or load a .txt file to see words, characters, sentences, paragraphs, reading time and post-limit status instantly. Counting happens in your browser, so drafts and client copy are never uploaded.',
+      howItWorks: [
+        'Paste or type text, or load a .txt file up to 1 MiB.',
+        'Read the live counts and the post-limit bars for X, SMS, meta title and meta description, plus any custom limit you set.',
+        'Copy a one-line summary of the counts. Use the top-keywords panel to spot accidental repetition.',
+      ],
+      faq: [
+        {
+          question: 'How are characters counted, including emoji?',
+          answer:
+            'Characters are counted as grapheme clusters with Intl.Segmenter where available, so a family emoji or a skin-tone modifier counts as one visible character. Without Intl.Segmenter the tool falls back to Unicode code points.',
+        },
+        {
+          question: 'How are words counted for Vietnamese or CJK text?',
+          answer:
+            'Words use Intl.Segmenter word boundaries. Space-separated languages such as English and Vietnamese count naturally; Chinese, Japanese and Thai text without spaces may count as one segment per run. The tool does not claim linguistic accuracy for every language.',
+        },
+        {
+          question: 'Does a URL count as one word?',
+          answer:
+            'Yes. URLs are protected as a single token before word segmentation, so https://example.com counts as one word rather than several pieces.',
+        },
+        {
+          question: 'What reading and speaking speeds are used?',
+          answer:
+            'Reading time uses 225 words per minute and speaking time uses 130 words per minute. They are estimates rounded to one decimal place, not measurements of a specific reader.',
+        },
+        {
+          question: 'Are my drafts stored or sent anywhere?',
+          answer:
+            'No. The text stays in the page, and there is no upload, account, server-side processing or analytics property containing your text. Local preferences contain only theme and tool IDs.',
+        },
+      ],
+      limitations: [
+        'Maximum input is 1 MiB of text.',
+        'Word segmentation depends on browser Intl.Segmenter support.',
+        'Top keywords and longest word are skipped above 50,000 characters to keep counting responsive.',
+        'Above 50,000 characters, characters are counted as UTF-16 code units for speed.',
+        'Reading and speaking times are estimates.',
+        'Top keywords exclude a short English stop-word list.',
+      ],
+    },
+  },
 ];
 
 // --- Registry validation (fails the build/import if metadata is inconsistent) ---
@@ -845,6 +964,8 @@ function validateRegistry(tools: ToolDefinition[]): void {
     assert(tool.seo.howItWorks.length > 0, `missing how-it-works for "${tool.id}"`);
     assert(tool.seo.limitations.length > 0, `missing limitations for "${tool.id}"`);
     assert(tool.relatedToolIds.length >= 1, `missing related tools for "${tool.id}"`);
+    assert(Array.isArray(tool.relatedGuides), `missing related guides for "${tool.id}"`);
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(tool.reviewedAt), `invalid reviewedAt for "${tool.id}"`);
     assert(!tool.relatedToolIds.includes(tool.id), `"${tool.id}" links to itself as related`);
     assert(tool.localProcessing === true, `"${tool.id}" must declare local processing`);
     assert(tool.status === 'published' || tool.status === 'draft', `invalid status for "${tool.id}"`);
@@ -877,9 +998,25 @@ export function getPopularTools(limit = 8): ToolDefinition[] {
   return [...PUBLISHED_TOOLS].sort((a, b) => a.popularity - b.popularity).slice(0, limit);
 }
 
-export function getRelatedTools(tool: ToolDefinition, limit = 3): ToolDefinition[] {
-  return tool.relatedToolIds
-    .slice(0, limit)
-    .map((id) => PUBLISHED_TOOLS.find((entry) => entry.id === id))
-    .filter((entry): entry is ToolDefinition => entry !== undefined);
+export function getRelatedTools(tool: ToolDefinition, limit = 4): ToolDefinition[] {
+  const result: ToolDefinition[] = [];
+  for (const id of tool.relatedToolIds) {
+    const match = PUBLISHED_TOOLS.find((entry) => entry.id === id);
+    if (match && !result.includes(match)) result.push(match);
+  }
+  if (result.length < limit) {
+    for (const candidate of PUBLISHED_TOOLS.filter(
+      (entry) => entry.category === tool.category && entry.id !== tool.id && !result.includes(entry),
+    )) {
+      result.push(candidate);
+      if (result.length >= limit) break;
+    }
+  }
+  if (result.length < limit) {
+    for (const candidate of [...PUBLISHED_TOOLS].sort((a, b) => a.popularity - b.popularity)) {
+      if (!result.includes(candidate) && candidate.id !== tool.id) result.push(candidate);
+      if (result.length >= limit) break;
+    }
+  }
+  return result.slice(0, limit);
 }

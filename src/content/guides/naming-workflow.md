@@ -1,5 +1,6 @@
 ---
 title: 'A practical naming workflow for products and side projects'
+seoTitle: 'A Practical Product Naming Workflow'
 description: 'A repeatable process for generating, checking and choosing a product name, including the checks people skip before committing.'
 category: workflow
 relatedTools: ['uuid-generator', 'text-toolkit', 'password-generator']

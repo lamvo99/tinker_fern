@@ -12,6 +12,38 @@ export async function readClipboard(page: Page): Promise<string> {
   return text.replace(/\r\n/g, '\n');
 }
 
+/** Forces content-visibility sections to render before screenshots or full-page axe scans. */
+export async function primePage(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    // Full-page screenshots/axe scans need deferred sections rendered.
+    if (!document.getElementById('test-visibility-override')) {
+      const style = document.createElement('style');
+      style.id = 'test-visibility-override';
+      style.textContent =
+        '.section--defer, .article-layout { content-visibility: visible !important; contain-intrinsic-size: none !important; }';
+      document.head.append(style);
+    }
+    const step = Math.max(300, Math.floor(window.innerHeight * 0.8));
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    for (let attempt = 0; attempt < 200; attempt += 1) {
+      const before = window.scrollY;
+      window.scrollBy(0, step);
+      await new Promise((resolve) => setTimeout(resolve, 40));
+      const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 4;
+      if (atBottom || window.scrollY === before) break;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    window.scrollTo(0, 0);
+    for (let attempt = 0; attempt < 20 && window.scrollY !== 0; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    root.style.scrollBehavior = previousScrollBehavior;
+    await new Promise((resolve) => setTimeout(resolve, 120));
+  });
+}
+
 export interface ImageOptions {
   width?: number;
   height?: number;

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { PUBLISHED_TOOLS } from '../../src/tools/registry';
-import { gotoRoute } from './helpers';
+import { gotoRoute, primePage } from './helpers';
 
 const screenshotDir = join(process.cwd(), 'docs', 'qa', 'screenshots');
 mkdirSync(screenshotDir, { recursive: true });
@@ -57,13 +57,16 @@ test.describe('Screenshots for the visual QA report', () => {
     for (const route of coreRoutes) {
       await gotoRoute(page, route);
       const name = route === '/' ? 'home' : route.replace(/\//g, '-').replace(/^-|-$/g, '');
+      await primePage(page);
       await page.screenshot({ path: join(screenshotDir, `desktop-${name}.png`), fullPage: true });
     }
     for (const tool of PUBLISHED_TOOLS) {
       await gotoRoute(page, `/tools/${tool.slug}`);
+      await primePage(page);
       await page.screenshot({ path: join(screenshotDir, `desktop-tool-${tool.slug}.png`), fullPage: true });
     }
     await gotoRoute(page, '/guides/image-formats-explained');
+    await primePage(page);
     await page.screenshot({ path: join(screenshotDir, 'desktop-guide-image-formats.png'), fullPage: true });
   });
 
@@ -72,6 +75,7 @@ test.describe('Screenshots for the visual QA report', () => {
     for (const route of ['/', '/tools', '/tools/json-formatter', '/guides', '/privacy']) {
       await gotoRoute(page, route);
       const name = route === '/' ? 'home' : route.replace(/\//g, '-').replace(/^-|-$/g, '');
+      await primePage(page);
       await page.screenshot({ path: join(screenshotDir, `mobile-${name}.png`), fullPage: true });
     }
   });
@@ -81,6 +85,7 @@ test.describe('Screenshots for the visual QA report', () => {
     await gotoRoute(page, '/');
     await page.click('[data-theme-toggle]');
     await page.waitForTimeout(200);
+    await primePage(page);
     await page.screenshot({ path: join(screenshotDir, 'desktop-home-dark.png'), fullPage: true });
     await page.click('[data-theme-toggle]');
   });

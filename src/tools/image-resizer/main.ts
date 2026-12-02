@@ -242,6 +242,7 @@ export function mountImageResizer(): void {
   });
   qualityInput.addEventListener('input', () => {
     qualityValue.textContent = `${qualityInput.value}%`;
+    qualityInput.setAttribute('aria-valuetext', `${qualityInput.value} percent`);
   });
   qualityInput.addEventListener('change', () => {
     if (info) void resize();
@@ -275,5 +276,6 @@ export function mountImageResizer(): void {
 
   updateFormatUi();
   qualityValue.textContent = `${qualityInput.value}%`;
+  qualityInput.setAttribute('aria-valuetext', `${qualityInput.value} percent`);
   setStatus(status, 'Your image is processed in this tab. Nothing is uploaded.');
 }

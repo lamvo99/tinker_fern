@@ -6,11 +6,12 @@ import { APPS, VERIFIED_APPS } from '../../data/apps';
 import { SITE } from '../../config/site';
 
 const title = `Apps — Desktop and Mobile Tools from ${SITE.name}`;
-const description = `The ${SITE.name} app directory lists verified desktop and mobile products. Listings publish only after features, platform requirements and official download links are confirmed.`;
+const description = `The ${SITE.name} app directory lists desktop and mobile products only after their features, platform requirements and official download links are verified.`;
 const pending = APPS.filter((app) => app.status === 'pending-verification');
+const hasVerifiedApps = VERIFIED_APPS.length > 0;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} noindex={!hasVerifiedApps}>
   <div class="container">
     <Breadcrumbs items={[{ label: 'Apps' }]} />
     <header class="page-head">

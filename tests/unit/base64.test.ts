@@ -20,6 +20,10 @@ describe('base64', () => {
     expect(decodeBase64('')).toEqual({ ok: false, error: 'Enter Base64 text to decode.' });
   });
 
+  it('encodes the exact documented string', () => {
+    expect(encodeBase64('héllo €')).toBe('aMOpbGxvIOKCrA==');
+  });
+
   it('rejects malformed alphabet and padding', () => {
     expect(decodeBase64('not base64!').ok).toBe(false);
     expect(decodeBase64('abc').ok).toBe(false);

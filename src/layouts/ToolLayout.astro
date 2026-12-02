@@ -5,6 +5,7 @@ import Icon from '../components/ui/Icon.astro';
 import ToolCard from '../components/ui/ToolCard.astro';
 import { getCategory } from '../data/categories';
 import { getRelatedTools, type ToolDefinition } from '../tools/registry';
+import { getCollection } from 'astro:content';
 import { SITE } from '../config/site';
 
 interface Props {
@@ -15,7 +16,11 @@ interface Props {
 
 const { tool, title = tool.seo.title, description = tool.seo.description } = Astro.props;
 const category = getCategory(tool.category);
-const related = getRelatedTools(tool, 3);
+const related = getRelatedTools(tool, 4);
+const allGuides = (await getCollection('guides')).filter((guide) => !guide.data.draft);
+const relatedGuides = tool.relatedGuides
+  .map((slug) => allGuides.find((guide) => guide.id === slug))
+  .filter((guide) => guide !== undefined);
 const url = `${SITE.url}/tools/${tool.slug}`;
 
 const breadcrumbSchema = {
@@ -29,15 +34,24 @@ const breadcrumbSchema = {
   ],
 };
 
+const applicationCategory =
+  tool.category === 'image'
+    ? 'MultimediaApplication'
+    : tool.category === 'developer'
+      ? 'DeveloperApplication'
+      : tool.category === 'design'
+        ? 'DesignApplication'
+        : 'UtilitiesApplication';
+
 const appSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: tool.name,
   url,
   description: tool.seo.description,
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Any',
-  browserRequirements: 'Requires a modern browser with JavaScript enabled',
+  applicationCategory,
+  operatingSystem: 'Any (web browser)',
+  browserRequirements: 'Requires JavaScript',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   featureList: tool.seo.howItWorks,
@@ -59,6 +73,9 @@ const faqSchema = {
   description={description}
   canonicalPath={`/tools/${tool.slug}`}
   schema={[breadcrumbSchema, appSchema, faqSchema]}
+  toolId={tool.id}
+  ogImagePath={`/og/tool-${tool.slug}.png`}
+  ogImageAlt={`${tool.name} — ${tool.shortDescription}`}
 >
   <div class="container">
     <Breadcrumbs
@@ -135,14 +152,9 @@ const faqSchema = {
         <h2 id="privacy">Privacy</h2>
         <p>
           This tool runs entirely in your browser. Your input{
-            tool.category === 'image' ? ', including the image file and its filename,' : ''
+            tool.category === 'image' ? ', including the image file and filename,' : ''
           }
-          is processed in memory and is not uploaded, logged or stored by {SITE.name}. There is no account, no
-          server-side processing and no analytics payload containing your content.
-        </p>
-        <p class="text-sm text-muted">
-          Client-side processing reduces data transfer, but it does not protect against bugs in your browser or in a
-          file you choose to open. Keep backups of important files.
+          is not uploaded, logged or stored by {SITE.name}. <a href="/privacy">Read the privacy policy</a>.
         </p>
 
         <h2 id="faq">Frequently asked questions</h2>
@@ -190,16 +202,59 @@ const faqSchema = {
         </div>
         <a class="section-link" href="/tools">All tools →</a>
       </div>
-      <div class="tool-grid tool-grid--3">
+      <div class="tool-grid">
         {related.map((item) => <ToolCard tool={item} compact />)}
       </div>
     </section>
+
+    {
+      relatedGuides.length > 0 && (
+        <section class="section" aria-labelledby="related-guides">
+          <div class="section-head">
+            <div>
+              <h2 id="related-guides">Read the guide</h2>
+              <p>Background for this task, with the trade-offs explained.</p>
+            </div>
+            <a class="section-link" href="/guides">
+              All guides →
+            </a>
+          </div>
+          <div class="tool-grid">
+            {relatedGuides.map((guide) => (
+              <a class="tool-card" href={`/guides/${guide.id}`}>
+                <span class="tool-card-icon" aria-hidden="true">
+                  <Icon name="book" size={22} />
+                </span>
+                <h3 class="tool-card-title">{guide.data.title}</h3>
+                <p class="tool-card-desc">{guide.data.description}</p>
+                <div class="tool-card-meta">
+                  <span class="tag">{guide.data.category}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
   </div>
 </BaseLayout>
 
 <script>
   import { isFavorite, recordRecent, toggleFavorite, storageAvailable } from '../lib/storage';
   import { showToast } from '../lib/tool-ui';
+  import { activeToolId, initToolAnalytics, track } from '../lib/analytics';
+
+  initToolAnalytics();
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest<HTMLAnchorElement>('a[href^="/tools/"]');
+    if (!link) return;
+    const from = activeToolId();
+    const to = link.getAttribute('href')?.replace('/tools/', '');
+    if (from && to && !to.includes('/')) track('related_click', { from, to });
+  });
 
   const favoriteButton = document.querySelector<HTMLButtonElement>('[data-favorite]');
   const toolId = favoriteButton?.dataset.favorite;

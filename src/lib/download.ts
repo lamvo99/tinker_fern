@@ -1,5 +1,7 @@
 /** Browser download and clipboard helpers with lifecycle cleanup. */
 
+import { trackResult } from './analytics';
+
 export function sanitizeFilename(name: string, fallback = 'download'): string {
   const cleaned = name
     // eslint-disable-next-line no-control-regex -- strip control characters that are invalid in filenames
@@ -25,6 +27,8 @@ export function downloadBlob(filename: string, blob: Blob): void {
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
+  const format = filename.split('.').pop()?.toLowerCase();
+  trackResult('download', format && format.length <= 5 ? format : undefined);
   // Give the browser a tick to start the download before releasing memory.
   window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
@@ -38,6 +42,7 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
+      trackResult('copy');
       return true;
     }
   } catch {
@@ -54,6 +59,7 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
     area.select();
     const ok = document.execCommand('copy');
     area.remove();
+    if (ok) trackResult('copy');
     return ok;
   } catch {
     return false;

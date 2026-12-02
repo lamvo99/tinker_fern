@@ -1,0 +1,4 @@
+# TinkerFern ads.txt
+# No advertising network is enabled in this build.
+# When ADS_ENABLED=true, replace this file with the authorized seller lines
+# provided by the ad network (for example an AdSense pub- ID line) before deploy.

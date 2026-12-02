@@ -13,6 +13,10 @@ interface Props {
   ogType?: 'website' | 'article';
   schema?: Record<string, unknown>[];
   bodyClass?: string;
+  /** Tool id exposed to the privacy-preserving analytics wrapper. */
+  toolId?: string;
+  ogImagePath?: string;
+  ogImageAlt?: string;
 }
 
 const {
@@ -23,6 +27,9 @@ const {
   ogType = 'website',
   schema = [],
   bodyClass = '',
+  toolId,
+  ogImagePath = '/og-default.png',
+  ogImageAlt = `${SITE.name} — free browser tools that run locally`,
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
@@ -31,7 +38,7 @@ const canonical =
   canonicalPathValue === '/'
     ? new URL('/', SITE.url).href
     : new URL(canonicalPathValue.replace(/\/+$/, ''), SITE.url).href;
-const ogImage = new URL('/og-default.png', SITE.url).href;
+const ogImage = new URL(ogImagePath, SITE.url).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 
 const websiteSchema = {
@@ -64,7 +71,7 @@ const websiteSchema = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${SITE.name} — simple, useful online tools that run locally`} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -72,9 +79,10 @@ const websiteSchema = {
 
     <meta name="theme-color" content={SITE.themeColor} />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
 
     <script is:inline define:vars={{ themeKey: STORAGE_KEYS.theme }}>
       (function () {
@@ -97,7 +105,7 @@ const websiteSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     {schema.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
-  <body class={bodyClass}>
+  <body class={bodyClass} data-tool-id={toolId}>
     <a class="skip-link" href="#main">Skip to main content</a>
     <Header />
     <main id="main" tabindex="-1">

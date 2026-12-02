@@ -1,61 +1,65 @@
 # Implementation progress
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
 ## Current phase
 
-Phase 9 complete — release candidate built and verified. Public launch is blocked only by owner-supplied values and legal/manual review recorded in `docs/RELEASE_REPORT.md`.
+Phase 9 complete and audit backlog Sprint 1 implemented. Release candidate verified. Public launch is blocked only by owner-supplied values and legal/manual review recorded in `docs/RELEASE_REPORT.md`.
 
 ## Completed
 
-- Phase 0: repository and documentation audit. Repo was docs-only; Node 22/npm 10 detected; pnpm absent.
-- Phase 1: Astro static foundation, TypeScript strict, design tokens, global CSS, base layout, header/footer, responsive mobile drawer, theme persistence, 404/offline/legal/contact pages.
-- Phase 2: typed tool registry with validation, 7 categories, 6 guides, search index, sitemap, robots.txt, manifest, SEO metadata and JSON-LD.
-- Phase 3: shared tool framework (status regions, toasts, copy/download adapters, dropzone, canvas helpers, image validation, diff worker).
-- Phase 4: JSON Formatter, Text Toolkit, Text Diff, Base64, Password Generator, UUID Generator.
-- Phase 5: QR Generator, Color Palette, Color Converter, Percentage, Date, Unit Converter.
-- Phase 6: Image Compressor, Image Resizer, Image Format Converter.
-- Phase 7: tools index, category pages, guides, app directory with honest unverified state.
-- Phase 8: PWA, offline fallback, accessibility, SEO, performance and privacy hardening.
-- Unit tests: 138 assertions in 16 files — PASS.
-- Tool E2E: 15 tool specs — PASS (Chromium).
-- Global E2E: navigation, search, runtime health, privacy/network, PWA/offline, SEO, brand, performance, axe, responsive, screenshots - PASS (137 browser tests total).
-- Visual review: 28 screenshots captured under `docs/qa/screenshots/` (every route/tool desktop, key mobile screens, dark theme).
-- Bundle budgets: home JS 1.5 KiB gzip, CSS 6.3 KiB; tool JS 3.2 KiB, CSS 6.8 KiB — PASS.
+- Phases 0–8 from the original plan: static Astro foundation, design system, 15 MVP tools, images/PWA/SEO/quality hardening.
+- Audit Sprint 1: T0.1, T0.2, T0.3, T1.1 (code), T1.2, T1.3, T1.4, T1.5, T1.6, T1.7 (code), T1.8, T2.1, T3.3, T4.1 model, T5.0, T5.1, T5.2 (partial), T5.4, T5.5, N1, T9.1/T9.2.
+- 16th tool: Word Counter & Character Counter (`/tools/word-counter`).
+- Registry-generated `sitemap.xml` (36 indexable URLs, real lastmod), noindex pages excluded.
+- Unique OG images for 16 tools, 7 categories and 6 guides via build-time sharp.
+- Titles/descriptions normalized (title ≤ 60, description 110–160) and enforced by `seo-lint`.
+- `/apps` noindex and hidden from navigation while no verified app exists.
+- Guide cross-links, four related tools, footer guide links, inbound-link checker.
+- Privacy analytics wrapper (disabled by default, allowlisted events only) and ads.txt gate.
+- Cross-browser Playwright projects (Firefox, WebKit, Pixel 7, iPhone 14) and 240-screenshot baseline.
+- Mobile 16px inputs, range `aria-valuetext`, privacy/cookie settings dialog, Ctrl/Cmd+Enter, remembered preferences.
 
 ## In progress
 
-Nothing. Implementation and verification are complete for the documented MVP scope.
+Nothing from the implemented scope. The remaining audit backlog is listed below.
 
-## Remaining
+## Remaining backlog
 
-- Owner configuration: brand, domain, legal identity, contact email, app metadata/download URLs.
-- Legal review of privacy/terms; manual screen-reader and physical QR scan checks.
-- Deploy to the chosen static host and configure headers.
+- F1 image compressor batch/WASM/target-size overhaul; F2 HEIC/AVIF batch; F3 JSON worker/tree; F4 Text Toolkit intent pages; F5 calculator extras; F6 IndexedDB handoff.
+- N3–N9 tools, C1 guide expansion (15 guides), C2 intent pages, C3 localisation, C4 owner distribution.
+- T3.1 CMP/consent and T3.2 AdSlot require an ad-network/publisher decision.
+- T4.2 visible app CTA requires verified app data.
+- Owner: canonical host DNS/Vercel primary domain, monitored contact email, legal identity/review, app metadata, analytics vendor, ad publisher ID, Search Console/Bing tokens, WASM codec licenses.
 
-## Test results (latest executed)
+## Test results (final)
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Unit | `npm run test:unit` | 138 passed / 16 files |
-| E2E tool + global | `npm run build` + `npx playwright test` | 137 passed |
-| Accessibility | `npx playwright test tests/e2e/a11y.spec.ts` | 28 passed (axe serious/critical = 0) |
+| Unit | `npm run test:unit` | 171 passed / 20 files |
+| Chromium E2E | `npx playwright test --project=chromium` | 150 passed |
+| All projects | `npx playwright test` | 167 passed, 3 skipped, 0 failed |
+| Accessibility | `npx playwright test tests/e2e/a11y.spec.ts` | 29 passed (axe serious/critical = 0) |
+| Lighthouse | `npm run lighthouse` | PASS: 92/100/98/97/100 performance; a11y ≥98 |
+| Static checks | `seo:lint`, `check:links`, `check:sitemap`, `check:host`, `check:ads` | PASS |
 | Type check | `npm run typecheck` | 0 errors |
-| Lint | `npm run lint` | 0 errors |
-| Build | `npm run build` | 39 static pages |
+| Lint / format | `npm run lint`, `npm run format:check` | PASS |
+| Build | `npm run build` | 40 static pages |
 | Dependency audit | `npm audit --omit=dev` | 0 vulnerabilities |
-| Release gate | `npm run release:check` | fails on placeholder build by design; passed with synthetic production values |
+| Release gate | `npm run release:check` | placeholder fails by design; passed with synthetic values |
 
 ## Known issues
 
-- Brand and canonical domain are configured as TinkerFern / `https://tinkerfern.work`. A monitored contact address and legal operator identity are still owner-supplied; release remains blocked until they are provided.
-- App detail pages are not published because Pixora/Namerly metadata and download links are unverified. Release blocked for that section only.
-- QR scanning was verified structurally (valid matrix, downloadable PNG/SVG, contrast gate) but not with a physical scanner in this environment.
-- Screen-reader testing is limited to automated axe checks plus keyboard verification; manual NVDA/VoiceOver review is pending.
-- Lighthouse was not available in the environment; performance is measured with Chromium navigation timings, LCP/CLS observers and gzip asset sizes.
+- Live host still redirects apex → www while canonical is apex; owner must flip Vercel primary domain or choose www and rebuild (`docs/HOSTING.md`).
+- A monitored contact address and legal operator identity are still owner-supplied; release remains blocked until provided.
+- App detail pages are not published because Pixora/Namerly metadata and download links are unverified.
+- QR scanning is verified structurally and by automated jsQR decode, not by a physical phone scan.
+- Manual screen-reader testing (NVDA/VoiceOver) is pending.
+- Firefox/WebKit offline reload is skipped due to Playwright/browser limitations; Chromium offline is verified.
+- No field Core Web Vitals or Search Console data until deployment.
 
 ## Next actions
 
-1. Owner supplies legal/contact values and verified app metadata; brand and domain are configured.
-2. Run the production build and release gate with those values.
-3. Deploy to the chosen static host, configure headers, and perform live smoke tests plus manual QR/screen-reader checks.
+1. Owner resolves the canonical host and supplies contact/legal values and verified app metadata.
+2. Run `npm run release:check` with production values and deploy `dist/`.
+3. Apply `vercel.json`/`_headers`, submit sitemap, monitor Search Console/Core Web Vitals.

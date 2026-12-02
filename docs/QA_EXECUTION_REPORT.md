@@ -35,11 +35,11 @@ npm run measure:bundles
 | Type checking | PASS — 0 errors | `astro check` output (deprecation hint only) |
 | Lint | PASS — 0 errors | `eslint .` |
 | Formatting | PASS | `prettier --check` |
-| Unit tests | PASS — 16 files, 138 assertions | `npm run test:unit` |
-| Production build | PASS — 39 static pages | `dist/`, `astro build` log |
-| Tool E2E | PASS — 15 tool specs (60 browser tests) | Playwright results in this report |
-| Global E2E | PASS - navigation, search, runtime, privacy, PWA, SEO, brand, performance, accessibility, responsive, screenshots | 137 browser tests passed (final run) |
-| Accessibility | PASS — axe serious/critical = 0 on 27 routes + keyboard check | 28 a11y tests passed |
+| Unit tests | PASS — 20 files, 171 assertions | `npm run test:unit` |
+| Production build | PASS — 40 static pages | `dist/`, `astro build` log |
+| Tool E2E | PASS — 16 tool specs | Playwright results in this report |
+| Global E2E | PASS — navigation, search, runtime, privacy, PWA, SEO, brand, performance, accessibility, responsive, screenshots | 167 passed, 3 skipped (final run) |
+| Accessibility | PASS — axe serious/critical = 0 on 28 routes + keyboard check | 29 a11y tests passed |
 | Responsive | PASS — 320/390/768/1366/1920, no page overflow | `responsive.spec.ts` |
 | Privacy network audit | PASS — no content requests, no POST/PUT, no cross-origin requests | `privacy.spec.ts` |
 | PWA/offline | PASS — manifest, SW control, cached tool offline, offline fallback, no user-file caching | `pwa.spec.ts` |
@@ -69,10 +69,11 @@ Every tool has a unit test file and a dedicated E2E spec. Each spec covers the h
 | Image Compressor | dimension/quality/size helpers | PNG in/out signature, corrupt file rejection, JPEG background, reset |
 | Image Resizer | contain/cover plans, pixel limits, aspect link | exact dimensions, presets, invalid dimensions, PNG signature, reset |
 | Image Converter | format/MIME mapping | PNG→JPEG and JPEG→PNG signatures, SVG/corrupt rejection, reset |
+| Word Counter | empty zeroes, graphemes, Vietnamese, URL-as-word, paragraphs/lines/sentences, 1 MiB under 300 ms, limits | live counts, custom limit, sample, copy, reset |
 
 ## Accessibility
 
-- axe-core scans with `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` tags on home, tools index, a category, guides index, a guide, apps, about, privacy, terms, contact, search, offline and all 15 tool pages.
+- axe-core scans with `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` tags on home, tools index, a category, guides index, a guide, apps, about, privacy, terms, contact, search, offline and all 16 tool pages.
 - Result: 0 serious or critical violations.
 - Keyboard checks: skip link, header navigation, mobile dialog Escape + focus return, Tab focus visible, tool controls reachable, password reveal/copy/reset.
 - Color: design tokens reviewed; axe contrast checks pass.
@@ -81,7 +82,7 @@ Every tool has a unit test file and a dedicated E2E spec. Each spec covers the h
 
 ## Privacy and network
 
-- Intercepted every request while using all 15 tools with a marker string and generated image uploads.
+- Intercepted every request while using all 16 tools with a marker string and generated image uploads.
 - No request URL or body contained the marker; no POST/PUT requests; no cross-origin requests.
 - Local storage contained only `tinkerfern.theme.v1`, `tinkerfern.favorites.v1`, `tinkerfern.recent.v1`; no secrets or user input.
 - Service worker cache inspection showed no `blob:` or user filename entries.
@@ -101,7 +102,7 @@ Every tool has a unit test file and a dedicated E2E spec. Each spec covers the h
 - Unique title, description, canonical, OG/Twitter metadata and exactly one H1 on all core routes and all tool pages.
 - Canonical and sitemap URLs omit trailing slashes except root (decision D-005).
 - Sitemap includes published tools/guides/pages; excludes `/search`, `/offline`, 404 and draft app pages.
-- robots.txt allows public pages, disallows `/search` and `/offline`, references the sitemap.
+- robots.txt allows public pages and references the sitemap. `/search`, `/offline`, `/apps` (empty state) and 404 rely on `noindex` instead of `Disallow` so crawlers can read the directive.
 - JSON-LD blocks parse: WebSite, BreadcrumbList, WebApplication, FAQPage, Article.
 - Tool intro, limits, FAQ and privacy copy are present in the static HTML without executing JavaScript.
 - NOT VERIFIED: Search Console indexing/submission (requires owner property and live domain).
@@ -127,17 +128,28 @@ Chromium local preview timings:
 
 - No layout-shift-causing animation; CLS well within the 0.1 budget.
 - Image tools enforce 20 MiB input and 8192 px / 40 MP output limits; large diffs use a worker.
-- Field Core Web Vitals / Lighthouse scores were not available in this environment and are NOT VERIFIED.
+
+Lighthouse (mobile preset, system Chrome 158, local production preview):
+
+| URL | Performance | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- | --- |
+| `/` | 92 | 100 | 100 | 100 |
+| `/tools` | 100 | 98 | 100 | 100 |
+| `/tools/json-formatter` | 98 | 100 | 100 | 100 |
+| `/tools/image-compressor` | 97 | 100 | 100 | 100 |
+| `/guides/json-formatting-validation` | 100 | 100 | 100 | 100 |
+
+Thresholds: Performance ≥ 90, Accessibility/Best Practices/SEO ≥ 95. Full reports: `docs/baseline/lighthouse/`. These are synthetic localhost Lighthouse runs, not field Core Web Vitals.
 
 ## Browser matrix
 
 | Browser | Status |
 | --- | --- |
-| Chromium 143 (Playwright) | PASS — full suite |
-| Microsoft Edge / Chrome stable (manual) | NOT VERIFIED (not installed/automated here) |
-| Firefox | NOT VERIFIED |
-| WebKit/Safari | NOT VERIFIED |
-| Android Chrome | NOT VERIFIED |
+| Chromium 143 (Playwright) | PASS — full 167-test suite (3 environment skips) |
+| Firefox 144 | PASS — cross-browser smoke suite (offline skipped) |
+| WebKit 26 | PASS — cross-browser smoke suite (offline skipped) |
+| Pixel 7 / iPhone 14 emulation | PASS — cross-browser smoke suite |
+| Edge / real Android device | NOT VERIFIED |
 
 ## Visual QA
 
@@ -149,6 +161,7 @@ Chromium local preview timings:
 
 1. No physical QR scanner or second device: QR is verified structurally, not by an actual scan.
 2. No manual screen-reader session.
-3. No Lighthouse/field Core Web Vitals; synthetic local measurements only.
+3. Lighthouse was run synthetically (mobile preset); field Core Web Vitals were not available.
 4. No live deployment, DNS, TLS or header verification.
-5. Brand and canonical domain are configured; the release gate still blocks publication on the missing monitored contact address, legal operator details and unverified app metadata.
+5. Firefox/WebKit offline reload is skipped due to browser/Playwright limitations; Chromium offline is verified.
+6. Brand and canonical domain are configured; the release gate still blocks publication on the missing monitored contact address, legal operator details and unverified app metadata.

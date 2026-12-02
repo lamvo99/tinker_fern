@@ -1,5 +1,6 @@
 import { formatJson, minifyJson, validateJson, sizeWarning, type IndentOption } from './logic';
 import { copyTextToClipboard, downloadText } from '../../lib/download';
+import { getPreference, setPreference } from '../../lib/prefs';
 import { formatBytes, required, setFieldError, setStatus, showToast, el } from '../../lib/tool-ui';
 
 export function mountJsonFormatter(): void {
@@ -19,6 +20,9 @@ export function mountJsonFormatter(): void {
   const fileInput = el<HTMLInputElement>('#json-file', root);
 
   let currentOutput = '';
+
+  indent.value = getPreference('json-formatter', 'indent', indent.value);
+  indent.addEventListener('change', () => setPreference('json-formatter', 'indent', indent.value));
 
   const updateCounter = (): void => {
     const bytes = new TextEncoder().encode(input.value).length;

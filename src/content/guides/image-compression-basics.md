@@ -1,5 +1,6 @@
 ---
 title: 'How image compression works, and how to judge the result'
+seoTitle: 'How Image Compression Works'
 description: 'Learn what quality settings, resizing and re-encoding do to an image, why output can get larger, and how to compare files honestly.'
 category: images
 relatedTools: ['image-compressor', 'image-resizer', 'image-converter']

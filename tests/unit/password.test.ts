@@ -60,6 +60,11 @@ describe('password generator', () => {
     expect(first).not.toBe(second);
   });
 
+  it('generates 1,000 unique passwords', () => {
+    const values = new Set(Array.from({ length: 1000 }, () => generatePassword(baseOptions)));
+    expect(values.size).toBe(1000);
+  });
+
   it('validates length and group selection', () => {
     expect(validatePasswordOptions({ ...baseOptions, length: 7 })).toContain('at least 8');
     expect(validatePasswordOptions({ ...baseOptions, length: 129 })).toContain('128');

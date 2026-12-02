@@ -13,11 +13,17 @@ const { slug } = Astro.params;
 const category = getCategory(CATEGORIES.find((entry) => entry.slug === slug)?.id ?? 'text-data');
 const tools = getToolsByCategory(category.id);
 
-const title = `${category.name} Tools — ${tools.length} Free Browser Utilities`;
-const description = `${category.description} ${tools.map((tool) => tool.name).join(', ')}. Free, client-side tools with no upload.`;
+const title = `${category.name} Tools — Free Browser Utilities`;
+const description = category.seoDescription;
 ---
 
-<BaseLayout title={title} description={description} canonicalPath={`/category/${category.slug}`}>
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={`/category/${category.slug}`}
+  ogImagePath={`/og/category-${category.slug}.png`}
+  ogImageAlt={`${category.name} tools on TinkerFern`}
+>
   <div class="container">
     <Breadcrumbs items={[{ label: 'Tools', href: '/tools' }, { label: category.name }]} />
     <header class="page-head">

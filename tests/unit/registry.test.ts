@@ -23,12 +23,13 @@ const EXPECTED_IDS = [
   'image-compressor',
   'image-resizer',
   'image-converter',
+  'word-counter',
 ];
 
 describe('tool registry and documentation compliance', () => {
-  it('contains exactly the 15 documented MVP tools in catalog order', () => {
+  it('contains the documented MVP tools plus the word counter in registry order', () => {
     expect(TOOLS.map((tool) => tool.id)).toEqual(EXPECTED_IDS);
-    expect(PUBLISHED_TOOLS).toHaveLength(15);
+    expect(PUBLISHED_TOOLS).toHaveLength(16);
   });
 
   it('has complete, unique metadata for every tool', () => {
@@ -41,6 +42,9 @@ describe('tool registry and documentation compliance', () => {
       expect(tool.seo.limitations.length).toBeGreaterThanOrEqual(1);
       expect(tool.keywords.length).toBeGreaterThanOrEqual(3);
       expect(tool.relatedToolIds.length).toBeGreaterThanOrEqual(1);
+      expect(tool.reviewedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Array.isArray(tool.relatedGuides)).toBe(true);
+      expect(Array.isArray(tool.relatedApps)).toBe(true);
       expect(tool.localProcessing).toBe(true);
       expect(tool.slug).toBe(tool.id);
     }
@@ -86,6 +90,7 @@ describe('tool registry and documentation compliance', () => {
       'image-compressor': 'image.test.ts',
       'image-resizer': 'image.test.ts',
       'image-converter': 'image.test.ts',
+      'word-counter': 'word-counter.test.ts',
     };
     for (const tool of TOOLS) {
       const unitName = unitKeys[tool.id];
@@ -117,15 +122,21 @@ describe('tool registry and documentation compliance', () => {
       for (const id of related) expect(ids.has(id)).toBe(true);
       expect(content.split(/\s+/).length).toBeGreaterThan(300);
     }
+
+    for (const tool of TOOLS) {
+      for (const guideSlug of tool.relatedGuides) {
+        expect(files, `${tool.id} references unknown guide ${guideSlug}`).toContain(`${guideSlug}.md`);
+      }
+    }
   });
 
   it('does not publish unverified app claims', () => {
     expect(VERIFIED_APPS).toHaveLength(0);
     for (const app of APPS) {
       if (app.status === 'verified') {
-        expect(app.downloadUrl).toMatch(/^https:\/\//);
+        expect(Object.values(app.downloads ?? {}).every((url) => /^https:\/\//.test(url ?? ''))).toBe(true);
         expect(app.platforms.length).toBeGreaterThan(0);
-        expect(app.useCases.length).toBeGreaterThan(0);
+        expect((app.features ?? []).length).toBeGreaterThan(0);
       } else {
         expect(app.tagline).toBe('Pending verification');
       }

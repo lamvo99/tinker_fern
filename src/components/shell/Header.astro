@@ -1,6 +1,7 @@
 ---
 import Icon from '../ui/Icon.astro';
 import { SITE } from '../../config/site';
+import { VERIFIED_APPS } from '../../data/apps';
 
 const path = Astro.url.pathname;
 const isActive = (href: string, match?: string): boolean => {
@@ -13,7 +14,7 @@ const links = [
   { href: '/tools', label: 'Tools' },
   { href: '/tools#categories', label: 'Categories', match: '/category' },
   { href: '/guides', label: 'Guides' },
-  { href: '/apps', label: 'Apps' },
+  ...(VERIFIED_APPS.length > 0 ? [{ href: '/apps', label: 'Apps' }] : []),
   { href: '/about', label: 'About' },
 ];
 ---

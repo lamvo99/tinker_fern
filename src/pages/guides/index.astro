@@ -4,12 +4,14 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { getCollection } from 'astro:content';
 
-const guides = (await getCollection('guides')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const guides = (await getCollection('guides'))
+  .filter((guide) => !guide.data.draft)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 const categories = ['all', 'images', 'data', 'design', 'workflow'] as const;
 
-const title = 'Guides — Practical Explanations for Everyday Digital Tasks';
+const title = 'Guides — Practical Digital Task Explainers';
 const description =
-  'Original guides on image formats, compression, JSON validation, QR code use, naming workflows and color contrast. Each guide links to the tool that does the task.';
+  'Original guides on image formats, compression, JSON validation, QR codes, naming and color contrast. Each guide links to a tool that does the task locally.';
 ---
 
 <BaseLayout title={title} description={description}>

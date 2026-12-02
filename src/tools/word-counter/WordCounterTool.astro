@@ -1,0 +1,159 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="word-counter">
+  <ToolShell label="Word counter" icon="type">
+    <div class="tool-grid-2">
+      <div class="field mb-0">
+        <div class="panel-title">
+          <label class="label" for="wc-input">Text</label>
+          <span class="hint">1 MiB max · counts update as you type</span>
+        </div>
+        <textarea
+          class="textarea"
+          id="wc-input"
+          rows="14"
+          spellcheck="false"
+          placeholder="Paste or type text here. Counts update after a short pause."
+          aria-describedby="wc-status"></textarea>
+        <div class="toolbar">
+          <label class="btn btn-ghost btn-sm">
+            <Icon name="upload" size={15} /> Load .txt
+            <input class="visually-hidden" id="wc-file" type="file" accept=".txt,text/plain" />
+          </label>
+          <button class="btn btn-secondary btn-sm" type="button" id="wc-sample">Load sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="wc-clear">
+            <Icon name="trash" size={14} /> Reset
+          </button>
+        </div>
+        <p class="hint" id="wc-file-meta"></p>
+      </div>
+
+      <div class="field mb-0">
+        <div class="panel-title">
+          <span class="label">Counts</span>
+          <button class="btn btn-primary btn-sm" type="button" id="wc-copy" disabled>
+            <Icon name="copy" size={14} /> Copy summary
+          </button>
+        </div>
+        <div class="output-empty" id="wc-empty">
+          Paste text or load a .txt file. Word, character, sentence and reading-time counts will appear here.
+        </div>
+        <div id="wc-results" hidden>
+          <div class="stat-grid">
+            <div class="stat"><span class="stat-label">Words</span><span class="stat-value" id="wc-words">0</span></div>
+            <div class="stat">
+              <span class="stat-label">Characters</span><span class="stat-value" id="wc-characters">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">No spaces</span><span class="stat-value" id="wc-characters-no-spaces">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Sentences</span><span class="stat-value" id="wc-sentences">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Paragraphs</span><span class="stat-value" id="wc-paragraphs">0</span>
+            </div>
+            <div class="stat"><span class="stat-label">Lines</span><span class="stat-value" id="wc-lines">0</span></div>
+            <div class="stat">
+              <span class="stat-label">Reading</span><span class="stat-value" id="wc-reading">0 min</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Speaking</span><span class="stat-value" id="wc-speaking">0 min</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Longest word</span><span class="stat-value" id="wc-longest">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Avg word</span><span class="stat-value" id="wc-average">0 chars</span>
+            </div>
+          </div>
+
+          <div class="panel panel--muted mt-4">
+            <div class="panel-title"><span class="label">Post limits</span></div>
+            <div class="toolbar" style="margin-top:0;margin-bottom:var(--space-3)">
+              <label class="label" for="wc-custom-limit"
+                >Custom limit
+                <input
+                  class="input"
+                  id="wc-custom-limit"
+                  type="number"
+                  min="1"
+                  max="100000"
+                  step="1"
+                  placeholder="e.g. 500"
+                  inputmode="numeric"
+                  style="width:110px;min-height:34px"
+                />
+              </label>
+            </div>
+            <div id="wc-limits" class="limit-list"></div>
+          </div>
+
+          <div class="panel panel--muted mt-4">
+            <div class="panel-title">
+              <span class="label">Top keywords</span><span class="hint">English stop words excluded</span>
+            </div>
+            <div id="wc-top-words"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status" id="wc-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountWordCounter } from './main';
+  mountWordCounter();
+</script>
+
+<style>
+  .limit-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+  :global(.limit-row) {
+    display: grid;
+    gap: 4px;
+  }
+  :global(.limit-head) {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: var(--text-xs);
+  }
+  :global(.limit-track) {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-border);
+    overflow: hidden;
+  }
+  :global(.limit-fill) {
+    height: 100%;
+    background: var(--color-primary);
+    transition: width var(--transition);
+  }
+  :global(.limit-fill--over) {
+    background: var(--color-danger);
+  }
+  :global(.keyword-list) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-1) var(--space-4);
+    font-size: var(--text-sm);
+  }
+  :global(.keyword-list li) {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 2px 0;
+    border-bottom: 1px dotted var(--color-border);
+  }
+</style>

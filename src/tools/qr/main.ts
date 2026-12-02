@@ -8,6 +8,7 @@ import {
   type QrMode,
 } from './logic';
 import { downloadBlob } from '../../lib/download';
+import { getPreference, setPreference } from '../../lib/prefs';
 import { required, setFieldError, setStatus } from '../../lib/tool-ui';
 
 export function mountQrGenerator(): void {
@@ -43,6 +44,11 @@ export function mountQrGenerator(): void {
 
   let mode: QrMode = 'url';
   let previewUrl: string | null = null;
+
+  sizeSelect.value = getPreference('qr-generator', 'size', sizeSelect.value);
+  ecSelect.value = getPreference('qr-generator', 'ec', ecSelect.value);
+  sizeSelect.addEventListener('change', () => setPreference('qr-generator', 'size', sizeSelect.value));
+  ecSelect.addEventListener('change', () => setPreference('qr-generator', 'ec', ecSelect.value));
   let pngBlob: Blob | null = null;
   let svgMarkup = '';
 

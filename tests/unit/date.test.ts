@@ -47,6 +47,11 @@ describe('date calculator', () => {
     expect(result.remainderDays).toBe(1);
   });
 
+  it('counts a full non-leap year as 364 days exclusive', () => {
+    expect(diff('2026-01-01', '2026-12-31').absoluteDays).toBe(364);
+    expect(diff('2028-02-28', '2028-02-29').absoluteDays).toBe(1);
+  });
+
   it('handles reversed dates with signed direction', () => {
     const result = diff('2026-12-10', '2026-12-01');
     expect(result.absoluteDays).toBe(9);

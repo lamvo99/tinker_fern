@@ -20,6 +20,11 @@ test.describe('QR Code Generator', () => {
     if (path) {
       const { readFileSync } = await import('node:fs');
       expect(isPng(readFileSync(path))).toBe(true);
+      const jsQR = (await import('jsqr')).default;
+      const { PNG } = await import('pngjs');
+      const image = PNG.sync.read(readFileSync(path));
+      const decoded = jsQR(new Uint8ClampedArray(image.data), image.width, image.height);
+      expect(decoded?.data).toBe('https://example.com/tools');
     }
 
     const svgPromise = page.waitForEvent('download');

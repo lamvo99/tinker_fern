@@ -74,11 +74,18 @@ const updated = 'December 1, 2026';
           keys. If storage is unavailable or blocked, tools continue to work and preferences are simply not saved.
         </p>
 
-        <h2 id="cookies">Cookies and analytics</h2>
+        <h2 id="cookies">Cookies, analytics and ads</h2>
         <p>
-          This build sets no tracking cookies and loads no analytics service. Search Console or other aggregate
-          measurement, if enabled by the owner later, must be documented here and must never receive tool inputs,
-          filenames, generated passwords or output.
+          This build sets no tracking cookies, loads no advertising script and has no analytics vendor configured. An
+          owner may optionally enable the built-in privacy wrapper with a self-hosted or privacy-focused analytics
+          endpoint; when enabled it sends only allowlisted event names and tool identifiers (for example
+          <code>tool_success</code> with a tool id) and never sends text, files, filenames, URLs, generated secrets or outputs.
+          It respects Do Not Track and Global Privacy Control.
+        </p>
+        <p>
+          If advertising is enabled later, this page and the footer settings must be updated before the first ad script
+          is loaded, including the ad partners, cookie categories and consent requirements for the visitor's region. No
+          ad network is enabled in this build.
         </p>
 
         <h2 id="files">Files and metadata</h2>

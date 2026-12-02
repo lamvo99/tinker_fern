@@ -1,5 +1,6 @@
 ---
 title: 'Image formats explained: JPG, PNG, WebP and when to use each'
+seoTitle: 'Image Formats: JPG, PNG, WebP'
 description: 'A practical comparison of JPEG, PNG and WebP for photos, screenshots, transparency and the web, including what conversion loses.'
 category: images
 relatedTools: ['image-converter', 'image-compressor', 'image-resizer']

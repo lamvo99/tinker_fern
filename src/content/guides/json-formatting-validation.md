@@ -1,5 +1,6 @@
 ---
 title: 'JSON formatting and validation: a practical guide'
+seoTitle: 'JSON Formatting & Validation Guide'
 description: 'Understand why JSON fails to parse, how to read line and column errors, and what formatting and minifying actually change.'
 category: data
 relatedTools: ['json-formatter', 'text-toolkit', 'base64']

@@ -59,13 +59,13 @@ if (!existsSync(DIST)) {
     }
   }
 
-  if (!existsSync(join(DIST, 'sitemap-index.xml'))) problems.push('sitemap-index.xml is missing.');
+  if (!existsSync(join(DIST, 'sitemap.xml'))) problems.push('sitemap.xml is missing.');
   if (!existsSync(join(DIST, 'robots.txt'))) problems.push('robots.txt is missing.');
   if (!existsSync(join(DIST, 'og-default.png'))) problems.push('og-default.png is missing.');
   if (!existsSync(join(DIST, 'sw.js'))) problems.push('sw.js is missing.');
 
   const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
-  const sitemap = readFileSync(join(DIST, 'sitemap-index.xml'), 'utf8');
+  const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   if (siteUrl && !robots.includes(siteUrl)) problems.push('robots.txt sitemap URL does not match SITE_URL.');
   if (siteUrl && !sitemap.includes(siteUrl)) problems.push('sitemap does not use SITE_URL.');
 

@@ -19,6 +19,7 @@ describe('unit converter', () => {
     expect(value('1', 'length', 'km', 'm')).toBeCloseTo(1000, 10);
     expect(value('1', 'length', 'mi', 'km')).toBeCloseTo(1.609344, 10);
     expect(value('12', 'length', 'in', 'ft')).toBeCloseTo(1, 10);
+    expect(value('1', 'length', 'in', 'cm')).toBeCloseTo(2.54, 10);
     expect(value('1', 'length', 'nmi', 'm')).toBeCloseTo(1852, 10);
   });
 
