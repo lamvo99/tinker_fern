@@ -42,9 +42,33 @@ import Icon from '../../components/ui/Icon.astro';
           </select>
         </div>
         <div class="field">
+          <label class="label" for="ic-mode">Compression mode</label>
+          <select class="select" id="ic-mode">
+            <option value="quality" selected>Quality slider</option>
+            <option value="target">Target file size</option>
+          </select>
+        </div>
+        <div class="field" id="ic-quality-field">
           <label class="label" for="ic-quality">Quality <span class="optional" id="ic-quality-value">80%</span></label>
           <input type="range" id="ic-quality" min="10" max="100" step="1" value="80" />
           <p class="hint" id="ic-quality-hint">Lower quality reduces size and detail.</p>
+        </div>
+        <div class="field" id="ic-target-field" hidden>
+          <label class="label" for="ic-target">Target size (KB)</label>
+          <input
+            class="input"
+            id="ic-target"
+            type="number"
+            min="5"
+            max="20000"
+            step="1"
+            value="200"
+            inputmode="numeric"
+          />
+          <p class="hint" id="ic-target-hint">
+            The tool searches for the highest quality that fits. If the target is impossible, it keeps the smallest
+            result and says so.
+          </p>
         </div>
         <div class="field" id="ic-bg-field" hidden>
           <label class="label" for="ic-bg">Background for JPEG</label>

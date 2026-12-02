@@ -1755,6 +1755,11 @@ td code {
 }
 
 .toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 24px;
+  scroll-margin-block: 96px;
   color: var(--color-text-muted);
   text-decoration: none;
 }
@@ -1762,6 +1767,10 @@ td code {
 .toc a:hover {
   color: var(--color-primary);
   text-decoration: underline;
+}
+
+.panel .toc a {
+  min-height: 44px;
 }
 
 .toc .toc-sub {
@@ -2155,4 +2164,79 @@ details.faq .faq-answer {
   .brand span:last-child {
     display: none;
   }
+}
+
+.json-tree-leaf {
+  padding: 1px 0 1px 1.2em;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.json-tree-value--string {
+  color: var(--color-success);
+}
+.json-tree-value--number {
+  color: var(--color-primary);
+}
+.json-tree-value--boolean {
+  color: var(--color-warning);
+}
+.json-tree-value--null {
+  color: var(--color-text-muted);
+}
+#json-tree details {
+  margin-left: 1.1em;
+}
+#json-tree summary {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+#json-tree summary .btn {
+  margin-left: auto;
+}
+
+.guide-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.guide-pager-link {
+  display: grid;
+  gap: 2px;
+  max-width: 48%;
+  text-decoration: none;
+}
+.guide-pager-link span:last-child {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.guide-pager-link:hover span:last-child {
+  color: var(--color-primary);
+}
+.guide-pager-link--next {
+  text-align: right;
+  margin-left: auto;
+}
+@media (max-width: 640px) {
+  .guide-pager {
+    flex-direction: column;
+  }
+  .guide-pager-link {
+    max-width: 100%;
+  }
+  .guide-pager-link--next {
+    text-align: left;
+  }
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
 }

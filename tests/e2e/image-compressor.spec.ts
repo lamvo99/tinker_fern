@@ -34,6 +34,48 @@ test.describe('Image Compressor', () => {
     await expect(page.locator('#ic-download')).toBeDisabled();
   });
 
+  test('meets a target file size and reports when it cannot', async ({ page }) => {
+    const base64 = await page.evaluate(async () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 900;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('no canvas');
+      const image = context.createImageData(canvas.width, canvas.height);
+      for (let index = 0; index < image.data.length; index += 4) {
+        image.data[index] = Math.floor(Math.random() * 256);
+        image.data[index + 1] = Math.floor(Math.random() * 256);
+        image.data[index + 2] = Math.floor(Math.random() * 256);
+        image.data[index + 3] = 255;
+      }
+      context.putImageData(image, 0, 0);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.95));
+      if (!blob) throw new Error('encoding failed');
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      let binary = '';
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      return btoa(binary);
+    });
+    await page.setInputFiles('#ic-file', {
+      name: 'photo.jpg',
+      mimeType: 'image/jpeg',
+      buffer: Buffer.from(base64, 'base64'),
+    });
+    await page.selectOption('#ic-mode', 'target');
+    await page.fill('#ic-target', '100');
+    await page.click('#ic-run');
+    await expect(page.locator('#ic-status')).toContainText('Target met', { timeout: 30000 });
+    const meta = (await page.locator('#ic-output-meta').textContent()) ?? '';
+    const kb = Number(/([\d.]+) KB/.exec(meta)?.[1] ?? '0');
+    expect(kb).toBeGreaterThan(0);
+    expect(kb).toBeLessThanOrEqual(105);
+
+    await page.fill('#ic-target', '5');
+    await page.click('#ic-run');
+    await expect(page.locator('#ic-status')).toContainText('Target not reached', { timeout: 30000 });
+    await expect(page.locator('#ic-warning')).toContainText('could not be reached');
+  });
+
   test('offers JPEG output with an explicit background', async ({ page }) => {
     await uploadImage(page, '#ic-file', { width: 200, height: 120, mime: 'image/png', transparent: true });
     await page.selectOption('#ic-format', 'jpeg');

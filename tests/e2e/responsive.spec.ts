@@ -38,6 +38,7 @@ test.describe('Responsive layout', () => {
   }
 
   test('tool workbenches do not overflow at 320px', async ({ page }) => {
+    test.setTimeout(180_000);
     await page.setViewportSize({ width: 320, height: 640 });
     for (const tool of PUBLISHED_TOOLS) {
       await gotoRoute(page, `/tools/${tool.slug}`);
@@ -45,6 +46,17 @@ test.describe('Responsive layout', () => {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow, `tool overflow: ${tool.slug}`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test('guides with tables and code blocks do not overflow at 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const slug of ['unix-timestamps-explained', 'url-encoding-explained', 'images-to-pdf-guide']) {
+      await gotoRoute(page, `/guides/${slug}`);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `guide overflow: ${slug}`).toBeLessThanOrEqual(1);
     }
   });
 });

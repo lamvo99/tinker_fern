@@ -13,6 +13,10 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   integrations: [],
+  markdown: {
+    // High-contrast token colours keep code comments readable on the dark code background.
+    shikiConfig: { theme: 'github-dark-high-contrast' },
+  },
   vite: {
     // Expose the canonical origin to client/build config even though it is not
     // a PUBLIC_ variable. The value is public by definition (canonical URLs).

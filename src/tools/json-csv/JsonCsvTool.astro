@@ -1,0 +1,158 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+interface Props {
+  mode: 'json-to-csv' | 'csv-to-json';
+}
+
+const { mode } = Astro.props;
+const isJsonToCsv = mode === 'json-to-csv';
+---
+
+<div data-tool={mode} data-json-csv-mode={mode}>
+  <ToolShell label={isJsonToCsv ? 'JSON to CSV' : 'CSV to JSON'} icon="grid">
+    <div class="tool-grid-2">
+      <div>
+        <div class="field">
+          <label class="label" for="jc-input">{isJsonToCsv ? 'JSON input' : 'CSV input'}</label>
+          <textarea
+            class="textarea"
+            id="jc-input"
+            rows="12"
+            spellcheck="false"
+            placeholder={isJsonToCsv ? '[{"name":"An","role":"designer"}]' : 'name,role\nAn,designer'}></textarea>
+        </div>
+
+        {
+          isJsonToCsv ? (
+            <div class="panel panel--muted">
+              <div class="panel-title">
+                <span class="label">CSV options</span>
+              </div>
+              <div class="input-row">
+                <div class="field">
+                  <label class="label" for="jc-delimiter">
+                    Delimiter
+                  </label>
+                  <select class="select" id="jc-delimiter">
+                    <option value="," selected>
+                      Comma
+                    </option>
+                    <option value=";">Semicolon</option>
+                    <option value={'\t'}>Tab</option>
+                    <option value="|">Pipe</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label" for="jc-newline">
+                    Line endings
+                  </label>
+                  <select class="select" id="jc-newline">
+                    <option value="lf" selected>
+                      LF
+                    </option>
+                    <option value="crlf">CRLF</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label" for="jc-arrays">
+                    Arrays
+                  </label>
+                  <select class="select" id="jc-arrays">
+                    <option value="join" selected>
+                      Join with ;
+                    </option>
+                    <option value="json">JSON string</option>
+                  </select>
+                </div>
+                <div class="field" style="max-width:110px">
+                  <label class="label" for="jc-depth">
+                    Depth
+                  </label>
+                  <input class="input" id="jc-depth" type="number" min="1" max="10" value="3" />
+                </div>
+              </div>
+              <div class="stack" style="gap:var(--space-2)">
+                <label class="checkbox-row" for="jc-flatten">
+                  <input type="checkbox" id="jc-flatten" checked /> Flatten nested objects
+                </label>
+                <label class="checkbox-row" for="jc-bom">
+                  <input type="checkbox" id="jc-bom" /> Add UTF-8 BOM for Excel
+                </label>
+                <label class="checkbox-row" for="jc-formulas">
+                  <input type="checkbox" id="jc-formulas" /> Protect spreadsheet formulas
+                </label>
+              </div>
+            </div>
+          ) : (
+            <div class="panel panel--muted">
+              <div class="panel-title">
+                <span class="label">CSV options</span>
+              </div>
+              <div class="field">
+                <label class="label" for="jc-csv-delimiter">
+                  Delimiter
+                </label>
+                <select class="select" id="jc-csv-delimiter">
+                  <option value="auto" selected>
+                    Auto-detect
+                  </option>
+                  <option value=",">Comma</option>
+                  <option value=";">Semicolon</option>
+                  <option value={'\t'}>Tab</option>
+                  <option value="|">Pipe</option>
+                </select>
+              </div>
+              <div class="stack" style="gap:var(--space-2)">
+                <label class="checkbox-row" for="jc-header">
+                  <input type="checkbox" id="jc-header" checked /> First row is a header
+                </label>
+                <label class="checkbox-row" for="jc-trim">
+                  <input type="checkbox" id="jc-trim" checked /> Trim cell whitespace
+                </label>
+                <label class="checkbox-row" for="jc-infer">
+                  <input type="checkbox" id="jc-infer" /> Infer numbers, booleans and null
+                </label>
+                <label class="checkbox-row" for="jc-pretty">
+                  <input type="checkbox" id="jc-pretty" checked /> Pretty-print JSON
+                </label>
+              </div>
+            </div>
+          )
+        }
+
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="jc-run">Convert</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="jc-sample">Load sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="jc-clear">
+            <Icon name="trash" size={14} /> Clear
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-title">
+          <span class="label">Output</span>
+          <span class="inline">
+            <button class="btn btn-secondary btn-sm" type="button" id="jc-copy" disabled>
+              <Icon name="copy" size={14} /> Copy
+            </button>
+            <button class="btn btn-secondary btn-sm" type="button" id="jc-download" disabled>
+              <Icon name="download" size={14} /> Download
+            </button>
+          </span>
+        </div>
+        <pre class="code-output" id="jc-output" tabindex="0" role="region" aria-label="Conversion output">—</pre>
+        <p class="hint" id="jc-stats"></p>
+      </div>
+    </div>
+
+    <div class="status" id="jc-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountJsonCsv } from './main';
+  mountJsonCsv();
+</script>

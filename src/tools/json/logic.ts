@@ -13,8 +13,8 @@ export type JsonResult =
   | { ok: true; output: string; valueType: string; bytes: number }
   | { ok: false; error: JsonErrorLocation };
 
-const MAX_BYTES = 1024 * 1024;
-const WARN_BYTES = 256 * 1024;
+const MAX_BYTES = 10 * 1024 * 1024;
+const WARN_BYTES = 2 * 1024 * 1024;
 
 export function indentValue(indent: IndentOption): string | number {
   if (indent === 'tab') return '\t';
@@ -25,6 +25,44 @@ function typeOf(value: unknown): string {
   if (value === null) return 'null';
   if (Array.isArray(value)) return 'array';
   return typeof value;
+}
+
+/** Recursively sorts object keys without changing array order. */
+export function sortKeysDeep(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(sortKeysDeep);
+  if (value && typeof value === 'object') {
+    const result: Record<string, unknown> = {};
+    for (const key of Object.keys(value as Record<string, unknown>).sort((a, b) => a.localeCompare(b))) {
+      result[key] = sortKeysDeep((value as Record<string, unknown>)[key]);
+    }
+    return result;
+  }
+  return value;
+}
+
+export interface SuggestedFix {
+  fixed: string;
+  notes: string[];
+}
+
+/** Conservative fixes for the two most common JSON mistakes. */
+export function suggestJsonFix(text: string): SuggestedFix | null {
+  let fixed = text;
+  const notes: string[] = [];
+  if (/\/\//.test(fixed) || /\/\*/.test(fixed)) {
+    const withoutComments = fixed.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    if (withoutComments !== fixed) {
+      fixed = withoutComments;
+      notes.push('Removed JavaScript-style comments.');
+    }
+  }
+  const withoutTrailing = fixed.replace(/,\s*([}\]])/g, '$1');
+  if (withoutTrailing !== fixed) {
+    fixed = withoutTrailing;
+    notes.push('Removed trailing commas before a closing brace or bracket.');
+  }
+  if (notes.length === 0) return null;
+  return { fixed, notes };
 }
 
 export function locateError(text: string, error: unknown): JsonErrorLocation {
@@ -98,11 +136,12 @@ export function validateJson(text: string): JsonResult {
   }
 }
 
-export function formatJson(text: string, indent: IndentOption = '2'): JsonResult {
+export function formatJson(text: string, indent: IndentOption = '2', sortKeys = false): JsonResult {
   const validated = validateJson(text);
   if (!validated.ok) return validated;
   try {
-    const value: unknown = JSON.parse(text);
+    const parsed: unknown = JSON.parse(text);
+    const value = sortKeys ? sortKeysDeep(parsed) : parsed;
     const output = JSON.stringify(value, null, indentValue(indent));
     return { ok: true, output, valueType: typeOf(value), bytes: byteLength(output) };
   } catch (error) {
@@ -110,11 +149,12 @@ export function formatJson(text: string, indent: IndentOption = '2'): JsonResult
   }
 }
 
-export function minifyJson(text: string): JsonResult {
+export function minifyJson(text: string, sortKeys = false): JsonResult {
   const validated = validateJson(text);
   if (!validated.ok) return validated;
   try {
-    const value: unknown = JSON.parse(text);
+    const parsed: unknown = JSON.parse(text);
+    const value = sortKeys ? sortKeysDeep(parsed) : parsed;
     const output = JSON.stringify(value);
     return { ok: true, output, valueType: typeOf(value), bytes: byteLength(output) };
   } catch (error) {

@@ -83,6 +83,7 @@ const websiteSchema = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} guides`} href={`${SITE.url}/rss.xml`} />
 
     <script is:inline define:vars={{ themeKey: STORAGE_KEYS.theme }}>
       (function () {

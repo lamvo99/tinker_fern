@@ -24,12 +24,24 @@ const EXPECTED_IDS = [
   'image-resizer',
   'image-converter',
   'word-counter',
+  'url-encoder-decoder',
+  'unix-timestamp-converter',
+  'hash-generator',
+  'jwt-decoder',
+  'json-to-csv',
+  'csv-to-json',
+  'case-converter',
+  'remove-duplicate-lines',
+  'sort-lines',
+  'remove-extra-spaces',
+  'jpg-to-pdf',
+  'merge-pdf',
 ];
 
 describe('tool registry and documentation compliance', () => {
-  it('contains the documented MVP tools plus the word counter in registry order', () => {
+  it('contains the documented MVP tools plus the audit additions in registry order', () => {
     expect(TOOLS.map((tool) => tool.id)).toEqual(EXPECTED_IDS);
-    expect(PUBLISHED_TOOLS).toHaveLength(16);
+    expect(PUBLISHED_TOOLS).toHaveLength(28);
   });
 
   it('has complete, unique metadata for every tool', () => {
@@ -91,12 +103,30 @@ describe('tool registry and documentation compliance', () => {
       'image-resizer': 'image.test.ts',
       'image-converter': 'image.test.ts',
       'word-counter': 'word-counter.test.ts',
+      'url-encoder-decoder': 'url-encoder.test.ts',
+      'unix-timestamp-converter': 'unix-timestamp.test.ts',
+      'hash-generator': 'hash-generator.test.ts',
+      'jwt-decoder': 'jwt-decoder.test.ts',
+      'json-to-csv': 'json-csv.test.ts',
+      'csv-to-json': 'json-csv.test.ts',
+      'case-converter': 'text.test.ts',
+      'remove-duplicate-lines': 'text.test.ts',
+      'sort-lines': 'text.test.ts',
+      'remove-extra-spaces': 'text.test.ts',
+      'jpg-to-pdf': 'pdf.test.ts',
+      'merge-pdf': 'pdf.test.ts',
+    };
+    const e2eKeys: Record<string, string> = {
+      'case-converter': 'text-presets.spec.ts',
+      'remove-duplicate-lines': 'text-presets.spec.ts',
+      'sort-lines': 'text-presets.spec.ts',
+      'remove-extra-spaces': 'text-presets.spec.ts',
     };
     for (const tool of TOOLS) {
       const unitName = unitKeys[tool.id];
       expect(unitName).toBeDefined();
       expect(unitTestNames).toContain(unitName);
-      expect(existsSync(join(ROOT, 'tests', 'e2e', `${tool.id}.spec.ts`))).toBe(true);
+      expect(existsSync(join(ROOT, 'tests', 'e2e', e2eKeys[tool.id] ?? `${tool.id}.spec.ts`))).toBe(true);
       expect(e2eTestNames.length).toBeGreaterThan(0);
     }
   });

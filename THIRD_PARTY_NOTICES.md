@@ -5,6 +5,8 @@ All runtime dependencies are browser-compatible and pinned in `package-lock.json
 | Package                | Version | License      | Use                                                        |
 | ---------------------- | ------- | ------------ | ---------------------------------------------------------- |
 | `qrcode`               | 1.5.4   | MIT          | QR matrix generation only; SVG/PNG rendering is custom     |
+| `pdf-lib`              | 1.17.1  | MIT          | Client-side JPG→PDF creation and PDF merging               |
+| `spark-md5`            | 3.0.2   | MIT          | MD5 legacy checksum in the hash generator                  |
 | `diff`                 | 8.0.4   | BSD-3-Clause | Line diff in the text-diff tool (lazy tool chunk)          |
 | `astro`                | 5.16.5  | MIT          | Static site framework                                      |
 | `sharp`                | 0.35.6  | Apache-2.0   | Build-time Open Graph PNG generation only (dev dependency) |

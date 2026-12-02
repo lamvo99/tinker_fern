@@ -1,0 +1,85 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="url-encoder-decoder">
+  <ToolShell label="URL workbench" icon="link">
+    <div class="tool-grid-2">
+      <div>
+        <div class="tabs" role="group" aria-label="Direction">
+          <button class="tab" type="button" data-url-direction="encode" aria-pressed="true">Encode</button>
+          <button class="tab" type="button" data-url-direction="decode" aria-pressed="false">Decode</button>
+        </div>
+        <div class="field">
+          <label class="label" for="url-mode">Encoding mode</label>
+          <select class="select" id="url-mode">
+            <option value="component" selected>Component (encodeURIComponent)</option>
+            <option value="full">Full URL (encodeURI)</option>
+            <option value="form">Form (space becomes +)</option>
+          </select>
+          <p class="hint">
+            Component encodes reserved characters; Full URL keeps :/?#&= intact; Form uses
+            application/x-www-form-urlencoded rules.
+          </p>
+        </div>
+        <div class="field">
+          <label class="label" for="url-input">Input</label>
+          <textarea class="textarea" id="url-input" rows="8" spellcheck="false" placeholder="a b&c=d/é"></textarea>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="url-run">Encode</button>
+          <button class="btn btn-secondary" type="button" id="url-swap">
+            <Icon name="swap" size={16} /> Swap
+          </button>
+          <button class="btn btn-ghost" type="button" id="url-clear">
+            <Icon name="trash" size={16} /> Clear
+          </button>
+        </div>
+      </div>
+      <div>
+        <div class="panel-title">
+          <span class="label">Output</span>
+          <span class="inline">
+            <button class="btn btn-secondary btn-sm" type="button" id="url-copy" disabled>
+              <Icon name="copy" size={14} /> Copy
+            </button>
+            <button class="btn btn-secondary btn-sm" type="button" id="url-download" disabled>
+              <Icon name="download" size={14} /> .txt
+            </button>
+          </span>
+        </div>
+        <textarea class="textarea" id="url-output" rows="8" readonly aria-label="URL conversion output"></textarea>
+        <div class="output-empty mt-2">The converted value appears here.</div>
+      </div>
+    </div>
+
+    <div class="panel panel--muted mt-6">
+      <div class="panel-title"><span class="label">Analyse a URL</span></div>
+      <div class="input-row">
+        <div class="field">
+          <label class="label" for="url-analyze">URL</label>
+          <input
+            class="input"
+            id="url-analyze"
+            type="url"
+            placeholder="https://example.com/search?x=1&x=2"
+            autocomplete="off"
+          />
+        </div>
+        <button class="btn btn-secondary" type="button" id="url-analyze-run">Analyse</button>
+      </div>
+      <div id="url-analysis" class="text-sm text-muted"></div>
+      <p class="hint mb-0">
+        Duplicate query parameters are preserved. Editing a parameter and rebuilding keeps the order.
+      </p>
+    </div>
+
+    <div class="status" id="url-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountUrlEncoder } from './main';
+  mountUrlEncoder();
+</script>

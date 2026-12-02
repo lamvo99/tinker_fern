@@ -187,3 +187,15 @@ The owner supplied an additional audit/backlog (docs/AUDIT-TASKS.md). Sprint 1 w
 
 Still pending from the backlog: image-compressor batch/WASM overhaul, HEIC/AVIF, JSON worker/tree, Text Toolkit intent pages, app CTA UI (no verified app data), AdSlot (no publisher ID), extra tools N3-N9, guide expansion and localisation. These are not claimed as complete.
 
+
+## 10. Audit Sprint 2 (2026-12-03)
+
+- Tool count increased from 16 to 28: URL encoder/decoder, Unix timestamp converter, hash generator, JWT decoder, JSON?CSV, four text-intent pages, JPG?PDF and merge PDF.
+- JSON formatter gained sort keys, tree view, jump-to-error and conservative fix suggestions; the limit is now 10 MiB.
+- Image compressor gained a target-file-size mode for JPEG/WebP with explicit failure reporting.
+- Six original guides added (12 total), with previous/next navigation, related-guide cards and an RSS feed at /rss.xml.
+- Accessibility: code blocks use a high-contrast Shiki theme; axe reports no serious or critical violations on guide routes.
+- Playwright now serves the built dist/ with scripts/serve-dist.mjs, exercising the deployable output directly.
+
+Final command results and counts are recorded in docs/audit-log.md and docs/IMPLEMENTATION_PROGRESS.md.
+

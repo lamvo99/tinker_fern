@@ -18,6 +18,18 @@ import ImageCompressorTool from '../../tools/image-compressor/ImageCompressorToo
 import ImageResizerTool from '../../tools/image-resizer/ImageResizerTool.astro';
 import ImageConverterTool from '../../tools/image-converter/ImageConverterTool.astro';
 import WordCounterTool from '../../tools/word-counter/WordCounterTool.astro';
+import UrlEncoderTool from '../../tools/url-encoder/UrlEncoderTool.astro';
+import UnixTimestampTool from '../../tools/unix-timestamp/UnixTimestampTool.astro';
+import HashGeneratorTool from '../../tools/hash-generator/HashGeneratorTool.astro';
+import JwtDecoderTool from '../../tools/jwt-decoder/JwtDecoderTool.astro';
+import JsonToCsvTool from '../../tools/json-csv/JsonToCsvTool.astro';
+import CsvToJsonTool from '../../tools/json-csv/CsvToJsonTool.astro';
+import CaseConverterTool from '../../tools/text-preset/CaseConverterTool.astro';
+import RemoveDuplicateLinesTool from '../../tools/text-preset/RemoveDuplicateLinesTool.astro';
+import SortLinesTool from '../../tools/text-preset/SortLinesTool.astro';
+import RemoveExtraSpacesTool from '../../tools/text-preset/RemoveExtraSpacesTool.astro';
+import JpgToPdfTool from '../../tools/pdf/JpgToPdfTool.astro';
+import MergePdfTool from '../../tools/pdf/MergePdfTool.astro';
 
 export function getStaticPaths() {
   return PUBLISHED_TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -42,6 +54,18 @@ const WORKBENCHES: Record<ToolId, typeof JsonFormatterTool> = {
   'image-resizer': ImageResizerTool,
   'image-converter': ImageConverterTool,
   'word-counter': WordCounterTool,
+  'url-encoder-decoder': UrlEncoderTool,
+  'unix-timestamp-converter': UnixTimestampTool,
+  'hash-generator': HashGeneratorTool,
+  'jwt-decoder': JwtDecoderTool,
+  'json-to-csv': JsonToCsvTool,
+  'csv-to-json': CsvToJsonTool,
+  'case-converter': CaseConverterTool,
+  'remove-duplicate-lines': RemoveDuplicateLinesTool,
+  'sort-lines': SortLinesTool,
+  'remove-extra-spaces': RemoveExtraSpacesTool,
+  'jpg-to-pdf': JpgToPdfTool,
+  'merge-pdf': MergePdfTool,
 };
 
 const Workbench = WORKBENCHES[tool.id];

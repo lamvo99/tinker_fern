@@ -41,6 +41,7 @@ test.describe('Runtime health', () => {
   });
 
   test('every tool module mounts and exposes its primary control', async ({ page }) => {
+    test.setTimeout(120_000);
     for (const tool of PUBLISHED_TOOLS) {
       await gotoRoute(page, `/tools/${tool.slug}`);
       const root = page.locator(`[data-tool="${tool.id}"]`);

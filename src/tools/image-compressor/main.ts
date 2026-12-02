@@ -20,6 +20,10 @@ export function mountImageCompressor(): void {
   const qualityInput = required<HTMLInputElement>('#ic-quality', root);
   const qualityValue = required<HTMLElement>('#ic-quality-value', root);
   const qualityHint = required<HTMLElement>('#ic-quality-hint', root);
+  const qualityField = required<HTMLElement>('#ic-quality-field', root);
+  const modeSelect = required<HTMLSelectElement>('#ic-mode', root);
+  const targetField = required<HTMLElement>('#ic-target-field', root);
+  const targetInput = required<HTMLInputElement>('#ic-target', root);
   const formatSelect = required<HTMLSelectElement>('#ic-format', root);
   const backgroundField = required<HTMLElement>('#ic-bg-field', root);
   const backgroundInput = required<HTMLInputElement>('#ic-bg', root);
@@ -43,6 +47,8 @@ export function mountImageCompressor(): void {
   let outputBlob: Blob | null = null;
   let outputExtension = 'jpg';
   let outputBaseName = 'image';
+  let running = false;
+  let pending = false;
 
   const revoke = (url: string | null): null => {
     if (url) URL.revokeObjectURL(url);
@@ -62,23 +68,64 @@ export function mountImageCompressor(): void {
   const updateFormatUi = (): void => {
     const format = formatSelect.value as OutputFormat;
     const lossy = format !== 'png';
-    qualityInput.disabled = !lossy;
+    const targetMode = modeSelect.value === 'target' && lossy;
+    if (modeSelect.value === 'target' && !lossy) {
+      modeSelect.value = 'quality';
+    }
+    qualityField.hidden = modeSelect.value === 'target';
+    targetField.hidden = modeSelect.value !== 'target';
+    qualityInput.disabled = !lossy || modeSelect.value === 'target';
+    targetInput.disabled = !lossy;
     qualityHint.textContent = lossy
       ? 'Lower quality reduces size and detail.'
       : 'PNG is lossless in the browser canvas encoder; the quality slider does not apply.';
     backgroundField.hidden = format !== 'jpeg';
+    if (modeSelect.value !== 'target') qualityValue.textContent = `${qualityInput.value}%`;
+    else if (!targetMode) qualityValue.textContent = 'n/a';
+  };
+
+  const encodeAtQuality = async (canvas: HTMLCanvasElement, mime: string, quality: number): Promise<Blob> =>
+    encodeCanvas(canvas, mime, quality);
+
+  const compressToTarget = async (
+    canvas: HTMLCanvasElement,
+    mime: string,
+    targetBytes: number,
+  ): Promise<{ blob: Blob; quality: number; missed: boolean }> => {
+    let low = 10;
+    let high = 95;
+    let best: { blob: Blob; quality: number } | null = null;
+    for (let attempt = 0; attempt < 8 && low <= high; attempt += 1) {
+      const quality = Math.round((low + high) / 2);
+      const candidate = await encodeAtQuality(canvas, mime, quality / 100);
+      if (candidate.size <= targetBytes) {
+        best = { blob: candidate, quality };
+        low = quality + 1;
+      } else {
+        high = quality - 1;
+      }
+    }
+    if (best) return { ...best, missed: false };
+    const fallback = await encodeAtQuality(canvas, mime, 0.1);
+    return { blob: fallback, quality: 10, missed: true };
   };
 
   const compress = async (): Promise<void> => {
     if (!info) return;
+    if (running) {
+      pending = true;
+      return;
+    }
+    running = true;
     const format = formatSelect.value as OutputFormat;
     const mime = mimeForFormat(format);
-    const quality = Number(qualityInput.value) / 100;
+    const targetMode = modeSelect.value === 'target' && format !== 'png';
+    const targetKb = Math.min(20000, Math.max(5, Number(targetInput.value) || 200));
     const background = format === 'jpeg' ? backgroundInput.value : null;
 
     runButton.disabled = true;
     runButton.setAttribute('aria-busy', 'true');
-    setStatus(status, 'Compressing locally…', 'info');
+    setStatus(status, targetMode ? 'Searching for the best quality under the target…' : 'Compressing locally…', 'info');
 
     try {
       const canvas = drawToCanvas(info.source, {
@@ -90,7 +137,18 @@ export function mountImageCompressor(): void {
         offsetY: 0,
         background,
       });
-      const blob = await encodeCanvas(canvas, mime, format === 'png' ? undefined : quality);
+      let blob: Blob;
+      let usedQuality = Number(qualityInput.value);
+      let missedTarget = false;
+      if (targetMode) {
+        const result = await compressToTarget(canvas, mime, targetKb * 1024);
+        blob = result.blob;
+        usedQuality = result.quality;
+        missedTarget = result.missed;
+        qualityValue.textContent = `auto (${usedQuality}%)`;
+      } else {
+        blob = await encodeCanvas(canvas, mime, format === 'png' ? undefined : usedQuality / 100);
+      }
       resetOutput();
       outputBlob = blob;
       outputUrl = URL.createObjectURL(blob);
@@ -103,28 +161,38 @@ export function mountImageCompressor(): void {
       savings.textContent = comparison.isLarger
         ? `Output is ${formatBytes(Math.abs(comparison.savedBytes))} larger (${percent}% increase).`
         : `Saved ${formatBytes(comparison.savedBytes)} (${percent}% smaller).`;
-      warning.hidden = !comparison.isLarger;
-      if (comparison.isLarger) {
+      warning.hidden = !comparison.isLarger && !missedTarget;
+      if (missedTarget) {
+        warning.textContent = `The ${targetKb} KB target could not be reached. The smallest result at 10% quality is ${formatBytes(blob.size)}; keep the original if that is smaller.`;
+        setStatus(status, `Target not reached. Smallest result: ${formatBytes(blob.size)} at 10% quality.`, 'warning');
+      } else if (comparison.isLarger) {
         warning.textContent =
           'The compressed file is larger than the original. Keep the original unless the format change is what you need.';
+        setStatus(status, 'Compression finished, but the output is larger. The original may be better.', 'warning');
+      } else {
+        setStatus(
+          status,
+          targetMode
+            ? `Target met: ${formatBytes(blob.size)} is within ${targetKb} KB at ${usedQuality}% quality (${percent}% smaller).`
+            : `Compression finished: ${percent}% smaller.`,
+          'success',
+        );
       }
 
       outputExtension = extensionForFormat(format);
       outputBaseName = info.file.name.replace(/\.[^.]+$/, '') || 'image';
       downloadButton.disabled = false;
-      setStatus(
-        status,
-        comparison.isLarger
-          ? 'Compression finished, but the output is larger. The original may be better.'
-          : `Compression finished: ${percent}% smaller.`,
-        comparison.isLarger ? 'warning' : 'success',
-      );
     } catch (error) {
       resetOutput();
       setStatus(status, error instanceof Error ? error.message : 'Compression failed.', 'error');
     } finally {
       runButton.disabled = false;
       runButton.removeAttribute('aria-busy');
+      running = false;
+      if (pending) {
+        pending = false;
+        if (info) void compress();
+      }
     }
   };
 
@@ -169,6 +237,9 @@ export function mountImageCompressor(): void {
     qualityInput.setAttribute('aria-valuetext', `${qualityInput.value} percent`);
   });
   qualityInput.addEventListener('change', () => void compress());
+  modeSelect.addEventListener('change', () => {
+    updateFormatUi();
+  });
   formatSelect.addEventListener('change', () => {
     updateFormatUi();
     if (info) void compress();

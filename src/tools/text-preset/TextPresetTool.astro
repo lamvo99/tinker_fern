@@ -1,0 +1,100 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+interface Props {
+  preset: 'case-converter' | 'remove-duplicate-lines' | 'sort-lines' | 'remove-extra-spaces';
+}
+
+const { preset } = Astro.props;
+const labels: Record<Props['preset'], { label: string; placeholder: string; ops: Array<[string, string]> }> = {
+  'case-converter': {
+    label: 'Case converter',
+    placeholder: 'Paste text to change case…',
+    ops: [
+      ['upper', 'UPPERCASE'],
+      ['lower', 'lowercase'],
+      ['title', 'Title Case'],
+      ['sentence', 'Sentence case'],
+    ],
+  },
+  'remove-duplicate-lines': {
+    label: 'Duplicate line remover',
+    placeholder: 'Paste a list with duplicate lines…',
+    ops: [
+      ['dedupe', 'Remove duplicates'],
+      ['dedupe-trim', 'Dedupe after trimming'],
+    ],
+  },
+  'sort-lines': {
+    label: 'Line sorter',
+    placeholder: 'Paste lines to sort…',
+    ops: [
+      ['sort', 'Sort by code point'],
+      ['sort-locale', 'Sort (English)'],
+    ],
+  },
+  'remove-extra-spaces': {
+    label: 'Whitespace cleaner',
+    placeholder: 'Paste text with repeated spaces…',
+    ops: [
+      ['collapse', 'Collapse spaces'],
+      ['trim', 'Trim line edges'],
+    ],
+  },
+};
+const config = labels[preset];
+---
+
+<div data-text-preset={preset} data-tool={preset}>
+  <ToolShell label={config.label} icon="type">
+    <div class="tool-grid-2">
+      <div class="field mb-0">
+        <div class="panel-title">
+          <label class="label" for="tp-input">Input text</label>
+          <span class="hint" id="tp-count">0 words · 0 characters · 0 lines</span>
+        </div>
+        <textarea class="textarea" id="tp-input" rows="14" spellcheck="false" placeholder={config.placeholder}
+        ></textarea>
+        <div class="toolbar">
+          {
+            config.ops.map(([operation, label], index) => (
+              <button
+                class={index === 0 ? 'btn btn-primary' : 'btn btn-secondary'}
+                type="button"
+                data-tp-op={operation}
+              >
+                {label}
+              </button>
+            ))
+          }
+          <button class="btn btn-ghost btn-sm" type="button" id="tp-clear">
+            <Icon name="trash" size={14} /> Reset
+          </button>
+        </div>
+      </div>
+      <div class="field mb-0">
+        <div class="panel-title">
+          <span class="label">Result</span>
+          <span class="inline">
+            <button class="btn btn-secondary btn-sm" type="button" id="tp-copy" disabled>
+              <Icon name="copy" size={14} /> Copy
+            </button>
+            <button class="btn btn-secondary btn-sm" type="button" id="tp-download" disabled>
+              <Icon name="download" size={14} /> .txt
+            </button>
+          </span>
+        </div>
+        <textarea class="textarea" id="tp-output" rows="14" readonly aria-label="Transformed text" hidden></textarea>
+        <div class="output-empty" id="tp-empty">Apply an operation to see the result here.</div>
+      </div>
+    </div>
+
+    <div class="status" id="tp-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountTextPreset } from './main';
+  mountTextPreset();
+</script>

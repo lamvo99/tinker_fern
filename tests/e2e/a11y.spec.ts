@@ -1,14 +1,20 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { PUBLISHED_TOOLS } from '../../src/tools/registry';
 import { gotoRoute, primePage } from './helpers';
+
+const guideRoutes = readdirSync(join(process.cwd(), 'dist', 'guides'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => `/guides/${entry.name}`);
 
 const routes = [
   '/',
   '/tools',
   '/category/image',
   '/guides',
-  '/guides/image-formats-explained',
+  ...guideRoutes,
   '/apps',
   '/about',
   '/privacy',

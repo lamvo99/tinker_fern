@@ -48,6 +48,23 @@ test.describe('JSON Formatter & Validator', () => {
     await expect(page.locator('#json-copy')).toBeDisabled();
   });
 
+  test('sorts keys, shows a tree and jumps to errors', async ({ page }) => {
+    await page.fill('#json-input', '{"b":1,"a":{"d":1,"c":2}}');
+    await page.check('#json-sort');
+    await page.click('#json-format');
+    await expect(page.locator('#json-output')).toContainText('"a": {');
+    await page.click('#json-tree-toggle');
+    await expect(page.locator('#json-tree')).toContainText('$');
+    await expect(page.locator('#json-tree')).toContainText('Copy path');
+
+    await page.fill('#json-input', '{\n  "a": 1,\n}');
+    await page.click('#json-format');
+    await expect(page.locator('#json-jump')).toBeVisible();
+    await page.click('#json-suggest');
+    await expect(page.locator('#json-input')).toHaveValue('{\n  "a": 1}');
+    await expect(page.locator('#json-status')).toContainText('Formatted');
+  });
+
   test('does not run on empty input and is keyboard operable', async ({ page }) => {
     await page.click('#json-format');
     await expect(page.locator('#json-status')).toContainText('Enter JSON');

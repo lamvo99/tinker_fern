@@ -1,0 +1,101 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="hash-generator">
+  <ToolShell label="Hash generator" icon="shield">
+    <div class="tool-grid-2">
+      <div>
+        <div class="field">
+          <label class="label" for="hash-algorithm">Algorithm</label>
+          <select class="select" id="hash-algorithm">
+            <option value="SHA-256" selected>SHA-256</option>
+            <option value="SHA-1">SHA-1</option>
+            <option value="SHA-384">SHA-384</option>
+            <option value="SHA-512">SHA-512</option>
+            <option value="MD5">MD5 (legacy checksum only)</option>
+          </select>
+          <p class="hint" id="hash-note"></p>
+        </div>
+        <div class="field">
+          <label class="checkbox-row" for="hash-hmac">
+            <input type="checkbox" id="hash-hmac" />
+            <span>Use HMAC (SHA algorithms only)</span>
+          </label>
+        </div>
+        <div class="field">
+          <label class="label" for="hash-key">HMAC key</label>
+          <input
+            class="input"
+            id="hash-key"
+            type="text"
+            disabled
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Secret key"
+          />
+          <p class="hint">The key stays in this tab and is never stored.</p>
+        </div>
+        <div class="field">
+          <div class="panel-title"><label class="label" for="hash-input">Text</label></div>
+          <textarea
+            class="textarea textarea--short"
+            id="hash-input"
+            rows="6"
+            placeholder="Text to hash"
+            spellcheck="false"></textarea>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="hash-run">Generate hash</button>
+          <label class="btn btn-ghost btn-sm">
+            <Icon name="upload" size={15} /> Choose file
+            <input class="visually-hidden" id="hash-file" type="file" />
+          </label>
+          <button class="btn btn-ghost btn-sm" type="button" id="hash-clear">
+            <Icon name="trash" size={14} /> Clear
+          </button>
+        </div>
+        <p class="hint" id="hash-file-meta"></p>
+      </div>
+
+      <div>
+        <div class="panel-title">
+          <span class="label">Hash</span>
+          <span class="inline">
+            <button class="btn btn-secondary btn-sm" type="button" id="hash-copy" disabled>
+              <Icon name="copy" size={14} /> Copy
+            </button>
+            <button class="btn btn-secondary btn-sm" type="button" id="hash-download" disabled>
+              <Icon name="download" size={14} /> .txt
+            </button>
+          </span>
+        </div>
+        <pre class="code-output" id="hash-output" tabindex="0" role="region" aria-label="Generated hash">—</pre>
+        <div class="field mt-4">
+          <label class="label" for="hash-compare">Compare with a known hash</label>
+          <input
+            class="input mono"
+            id="hash-compare"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Paste expected hash"
+          />
+          <p class="text-sm mb-0" id="hash-compare-result"></p>
+        </div>
+        <div class="notice mt-4">
+          <strong>Security note.</strong> MD5 is not collision-resistant. SHA-1 is also legacy. Use SHA-256 or stronger for
+          integrity and signatures.
+        </div>
+      </div>
+    </div>
+
+    <div class="status" id="hash-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountHashGenerator } from './main';
+  mountHashGenerator();
+</script>

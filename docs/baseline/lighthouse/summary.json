@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-02T09:07:05.297Z",
+  "measuredAt": "2026-12-02T23:21:05.390Z",
   "environment": {
     "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
     "formFactor": "mobile",
@@ -16,7 +16,7 @@
     {
       "route": "/",
       "scores": {
-        "performance": 92,
+        "performance": 95,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -26,7 +26,7 @@
       "route": "/tools",
       "scores": {
         "performance": 100,
-        "accessibility": 98,
+        "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       }
@@ -34,7 +34,7 @@
     {
       "route": "/tools/json-formatter",
       "scores": {
-        "performance": 98,
+        "performance": 100,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -43,7 +43,7 @@
     {
       "route": "/tools/image-compressor",
       "scores": {
-        "performance": 97,
+        "performance": 92,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100

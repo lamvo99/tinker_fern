@@ -15,6 +15,16 @@ export async function getStaticPaths() {
 const { guide } = Astro.props;
 const { Content, headings } = await render(guide);
 
+const allGuides = (await getCollection('guides'))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const currentIndex = allGuides.findIndex((entry) => entry.id === guide.id);
+const previousGuide = currentIndex > 0 ? allGuides[currentIndex - 1] : undefined;
+const nextGuide = currentIndex >= 0 && currentIndex < allGuides.length - 1 ? allGuides[currentIndex + 1] : undefined;
+const relatedGuides = allGuides
+  .filter((entry) => entry.id !== guide.id && entry.data.category === guide.data.category)
+  .slice(0, 3);
+
 const related = guide.data.relatedTools
   .map((id) => PUBLISHED_TOOLS.find((tool) => tool.id === id))
   .filter((tool) => tool !== undefined);
@@ -114,6 +124,56 @@ const schema = [
       )
     }
 
-    <p class="mt-8"><a href="/guides">← All guides</a></p>
+    {
+      relatedGuides.length > 0 && (
+        <section class="section" aria-labelledby="more-guides">
+          <div class="section-head">
+            <div>
+              <h2 id="more-guides">More {guide.data.category} guides</h2>
+              <p>Continue with a related explainer from the same topic.</p>
+            </div>
+            <a class="section-link" href="/guides">
+              All guides →
+            </a>
+          </div>
+          <div class="tool-grid tool-grid--3">
+            {relatedGuides.map((entry) => (
+              <a class="tool-card" href={`/guides/${entry.id}`}>
+                <span class="tool-card-icon" aria-hidden="true">
+                  <Icon name="book" size={22} />
+                </span>
+                <h3 class="tool-card-title">{entry.data.title}</h3>
+                <p class="tool-card-desc">{entry.data.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <nav class="guide-pager" aria-label="Guide pagination">
+      {
+        previousGuide ? (
+          <a class="guide-pager-link" href={`/guides/${previousGuide.id}`} rel="prev">
+            <span class="text-xs text-muted">Previous guide</span>
+            <span>{previousGuide.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        nextGuide ? (
+          <a class="guide-pager-link guide-pager-link--next" href={`/guides/${nextGuide.id}`} rel="next">
+            <span class="text-xs text-muted">Next guide</span>
+            <span>{nextGuide.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </nav>
+
+    <p class="mt-8"><a href="/guides">← All guides</a> · <a href="/rss.xml">RSS feed</a></p>
   </div>
 </BaseLayout>

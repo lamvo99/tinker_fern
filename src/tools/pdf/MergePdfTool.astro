@@ -1,0 +1,67 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="merge-pdf">
+  <ToolShell label="Merge PDF" icon="file-text">
+    <div class="field">
+      <label class="dropzone" for="mp-file">
+        <Icon name="upload" size={28} />
+        <span class="dropzone-title">Add PDF files</span>
+        <span class="dropzone-hint">Up to 20 PDFs · total 100 MiB · password-protected files are rejected</span>
+        <span class="btn btn-secondary btn-sm mt-2">Choose PDFs</span>
+        <input id="mp-file" type="file" accept="application/pdf,.pdf" multiple />
+      </label>
+      <p class="hint" id="mp-total"></p>
+    </div>
+
+    <div class="panel panel--muted">
+      <div class="panel-title"><span class="label">Merge order</span></div>
+      <div class="output-empty" id="mp-empty">Add at least two PDFs to see the merge order.</div>
+      <ol class="pdf-list" id="mp-list"></ol>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" type="button" id="mp-merge" disabled>
+        <Icon name="layers" size={16} /> Merge PDFs
+      </button>
+      <button class="btn btn-ghost" type="button" id="mp-clear" disabled>Clear</button>
+      <button class="btn btn-secondary" type="button" id="mp-download" disabled>
+        <Icon name="download" size={16} /> Download merged PDF
+      </button>
+    </div>
+
+    <div class="status" id="mp-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountMergePdf } from './merge-main';
+  mountMergePdf();
+</script>
+
+<style>
+  .pdf-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  :global(.pdf-row) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    background: var(--color-surface);
+  }
+  :global(.pdf-name) {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+</style>

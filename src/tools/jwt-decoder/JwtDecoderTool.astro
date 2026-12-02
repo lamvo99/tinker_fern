@@ -1,0 +1,95 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="jwt-decoder">
+  <ToolShell label="JWT decoder" icon="key">
+    <div class="field">
+      <label class="label" for="jwt-input">JWT</label>
+      <textarea
+        class="textarea textarea--short mono"
+        id="jwt-input"
+        rows="5"
+        spellcheck="false"
+        placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        aria-describedby="jwt-status"></textarea>
+      <p class="hint">
+        Three dot-separated base64url parts. Decoding is local; the token is never stored, logged, put in the URL or
+        sent to analytics.
+      </p>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-primary" type="button" id="jwt-decode">Decode token</button>
+      <button class="btn btn-secondary" type="button" id="jwt-sample">Load sample</button>
+      <button class="btn btn-ghost" type="button" id="jwt-clear">
+        <Icon name="trash" size={16} /> Clear
+      </button>
+    </div>
+
+    <div class="tool-grid-2 mt-4">
+      <div class="panel">
+        <div class="panel-title"><span class="label">Header</span></div>
+        <pre class="code-output" id="jwt-header" tabindex="0" role="region" aria-label="JWT header">—</pre>
+      </div>
+      <div class="panel">
+        <div class="panel-title">
+          <span class="label">Payload</span>
+          <button class="btn btn-secondary btn-sm" type="button" id="jwt-copy-payload" disabled>
+            <Icon name="copy" size={14} /> Copy
+          </button>
+        </div>
+        <pre class="code-output" id="jwt-payload" tabindex="0" role="region" aria-label="JWT payload">—</pre>
+      </div>
+    </div>
+
+    <div class="panel mt-4">
+      <div class="panel-title"><span class="label">Claims</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Claim</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead>
+          <tbody id="jwt-claims"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel panel--muted mt-4">
+      <div class="panel-title"><span class="label">Verify signature (optional)</span></div>
+      <div class="notice">
+        <strong>Do not paste production secrets into any website.</strong> This verification runs only in this tab, but a
+        compromised browser extension could still read it. Prefer a local tool for real secrets.
+      </div>
+      <div class="field">
+        <label class="label" for="jwt-verify-mode">Verification method</label>
+        <select class="select" id="jwt-verify-mode">
+          <option value="HS256" selected>HS256 / HMAC secret</option>
+          <option value="RS256">RS256 / PEM public key</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="jwt-secret">Secret or public key</label>
+        <textarea
+          class="textarea textarea--short mono"
+          id="jwt-secret"
+          rows="4"
+          spellcheck="false"
+          placeholder="Paste HMAC secret"></textarea>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-secondary" type="button" id="jwt-verify">Verify signature</button>
+        <span class="text-sm" id="jwt-verify-result" role="status" aria-live="polite"></span>
+      </div>
+      <p class="hint mb-0">
+        Verification does not prove the issuer is trustworthy; it only checks the signature against the key or secret
+        you supply.
+      </p>
+    </div>
+
+    <div class="status" id="jwt-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountJwtDecoder } from './main';
+  mountJwtDecoder();
+</script>

@@ -21,7 +21,9 @@ import Icon from '../../components/ui/Icon.astro';
           autocomplete="off"
           placeholder={'{"name": "TinkerFern", "tools": 15, "local": true}'}
           aria-describedby="json-hint json-error"></textarea>
-        <p class="hint" id="json-hint">Strict JSON only. No comments or trailing commas. Limit 1 MiB.</p>
+        <p class="hint" id="json-hint">
+          Strict JSON only. No comments or trailing commas. Limit 10 MiB (warning above 2 MiB).
+        </p>
         <p class="field-error" id="json-error" role="alert"></p>
 
         <div class="toolbar">
@@ -30,6 +32,7 @@ import Icon from '../../components/ui/Icon.astro';
           </button>
           <button class="btn btn-secondary" type="button" id="json-minify">Minify</button>
           <button class="btn btn-secondary" type="button" id="json-validate">Validate</button>
+          <label class="checkbox-row" for="json-sort"><input type="checkbox" id="json-sort" /> Sort keys</label>
           <label class="label" for="json-indent" style="margin-left:auto"
             >Indent
             <select class="select" id="json-indent" style="width:auto;min-height:34px">
@@ -47,13 +50,17 @@ import Icon from '../../components/ui/Icon.astro';
           <button class="btn btn-ghost btn-sm" type="button" id="json-clear">
             <Icon name="trash" size={15} /> Clear
           </button>
+          <button class="btn btn-secondary btn-sm" type="button" id="json-jump" hidden>Jump to error</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="json-suggest" hidden>Suggest fix</button>
         </div>
+        <p class="hint" id="json-suggest-note"></p>
       </div>
 
       <div class="field mb-0">
         <div class="panel-title">
           <span class="label">Formatted output</span>
           <span class="inline">
+            <button class="btn btn-secondary btn-sm" type="button" id="json-tree-toggle" disabled>Tree</button>
             <button class="btn btn-secondary btn-sm" type="button" id="json-copy" disabled>
               <Icon name="copy" size={14} /> Copy
             </button>
@@ -65,6 +72,7 @@ import Icon from '../../components/ui/Icon.astro';
         <pre class="code-output" id="json-output" tabindex="0" role="region" aria-label="Formatted JSON output" hidden>
         </pre>
         <div class="output-empty" id="json-empty">Choose Format, Minify or Validate to see the result here.</div>
+        <div class="tool-panel mt-3" id="json-tree" hidden aria-label="JSON tree"></div>
         <div class="status" id="json-status" role="status" aria-live="polite"></div>
       </div>
     </div>

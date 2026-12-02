@@ -221,15 +221,85 @@ This log records verified facts, implemented work, commands and actual results. 
 - **Status:** PENDING final verification and deployment.
 - See `docs/RELEASE_REPORT.md` and `docs/OWNER-TODO.md`.
 
-## Not implemented in this pass
+## Sprint 2 — tools, content and UI (2026-12-03)
 
-- F1 image compressor batch/WASM/target-size overhaul (license and codec decisions; large task).
-- F2 HEIC/AVIF batch resize/converter.
-- F3 JSON worker/CodeMirror/tree/sort keys.
-- F4 split Text Toolkit into intent pages.
-- F5 calculator enhancements.
-- F6 IndexedDB handoff.
-- N3–N9 tools and C1–C4 content/localisation programme.
-- T3.2 AdSlot and T4.2 visible app CTA (blocked by owner data/ads decision).
+### N4 — JPG to PDF and Merge PDF
 
-These remain backlog items, not silently claimed as complete.
+- **Status:** PASS
+- **Files:** `src/lib/pdf.ts`, `src/tools/pdf/`, registry entries, unit and E2E specs.
+- **Features:** image PDFs with A4/Letter/fit-to-image, auto/portrait/landscape, none/small/large margins, contain/cover, reorder and 90° rotation; merge up to 20 PDFs with order controls and encrypted/corrupt-file rejection. `pdf-lib` (MIT) is bundled; processing stays in the tab.
+- **Verification:** unit tests cover placement maths, fit mode, merge order and corrupt input; E2E downloads both outputs and reads the PDFs back with `pdf-lib` (5 pages after merging 2 + 3).
+
+### N5 — JSON ↔ CSV
+
+- **Status:** PASS
+- **Files:** `src/lib/json-csv.ts`, `src/tools/json-csv/`, unit and E2E specs.
+- **Features:** union headers, nested-object flattening with a depth cap, RFC 4180 quoting, delimiter choice, LF/CRLF, optional UTF-8 BOM, formula protection; CSV parser handles quoted commas/newlines/doubled quotes, header mode, delimiter detection and opt-in type inference.
+- **Verification:** 8 unit tests and 6 E2E tests, including clipboard and invalid input.
+
+### N6–N9 — URL, Unix time, JWT and hash tools
+
+- **Status:** PASS
+- **N6 URL encoder/decoder:** encode/decode component and full URL, query parser, UTF-8 handling, explicit error states.
+- **N7 Unix timestamp converter:** seconds/milliseconds, ISO/local output, IANA-zone wall-clock input, DST-aware reverse conversion.
+- **N8 JWT decoder:** local header/payload decode, claim display, expiry status, optional HMAC verification without transmitting the token.
+- **N9 Hash generator:** MD5, SHA-1, SHA-256, SHA-384, SHA-512, text or file input, hex/Base64 output.
+- **Verification:** dedicated unit and E2E specs; all tool pages are registry-driven (index, category, search, sitemap, OG image).
+
+### F1 — Image compressor target size
+
+- **Status:** PARTIAL
+- **Implemented:** JPEG/WebP target-size mode with an eight-step quality search, explicit “target not reached” warning, and the existing honest “output is larger” state. PNG remains lossless and target size is disabled.
+- **Not implemented:** batch/ZIP, Web Workers, AVIF/HEIC, WASM codecs. These need codec licensing and a larger UI; they are not silently claimed.
+
+### F3 — JSON formatter
+
+- **Status:** PASS (except worker)
+- **Implemented:** 10 MiB limit with 2 MiB warning, recursive key sorting (opt-in), tree view with per-path copy, jump-to-error cursor, conservative “suggest fix” for trailing commas and comments, keyboard run.
+- **Not implemented:** Web Worker and CodeMirror; parsing remains synchronous. The tree is capped at 2,000 nodes to protect the main thread.
+
+### F4 — Text Toolkit intent pages
+
+- **Status:** PASS
+- **Implemented:** `/tools/case-converter`, `/tools/remove-duplicate-lines`, `/tools/sort-lines`, `/tools/remove-extra-spaces` share one engine but have distinct copy, FAQs and presets. Text Toolkit links to them and keeps its combined workflow.
+- **Verification:** shared E2E spec covers each preset and reset state; registry test maps the tools to their unit/E2E files.
+
+### C1 — Content expansion
+
+- **Status:** PARTIAL (12 of 15 guides)
+- **Added:** Unix timestamps, JWT structure, CSV vs JSON, images to PDF, URL encoding and hash functions. Each is original, links to at least three tools and is referenced from at least three tool pages.
+- **Also added:** `/rss.xml` feed, RSS discovery link, previous/next guide navigation and same-category recommendations.
+- **Verification:** `seo:lint` passes with 58 pages; guide E2E checks listing, filtering, pagination and feed contents; axe passes for all guide routes (including syntax-highlighted code after switching to the high-contrast Shiki theme).
+
+### Test infrastructure
+
+- Playwright now serves `dist/` through `scripts/serve-dist.mjs` instead of `astro preview`. This removes a framework-preview startup dependency and exercises the exact static files that deploy. `npm run preview:dist` exposes the same server locally.
+
+## Remaining backlog
+
+- F1 batch/ZIP, Web Worker pool and WASM codecs; F2 HEIC/AVIF batch.
+- F5 calculator extras and F6 IndexedDB handoff.
+- N3 HEIC (license decision) and C1's last three guides.
+- C2 intent pages only where a preset genuinely differs; C3 localisation after Search Console data; C4 owner distribution.
+- T3.1 CMP/consent and T3.2 AdSlot (publisher decision); T4.2 visible app CTA (verified app data).
+- T5.3 clipboard image paste; manual screen-reader and physical-device checks.
+- Owner: canonical host, contact email, legal identity/review, app metadata, analytics vendor, ad publisher ID, Search Console/Bing tokens, codec licenses.
+
+## Sprint 2 verification (2026-12-03)
+
+| Check | Result |
+| --- | --- |
+| Build | 58 HTML pages, 54 indexable URLs |
+| Unit | 215 passed / 26 files |
+| Chromium E2E | 242 passed |
+| Cross-browser smoke | 22 passed, 3 skipped (offline on non-Chromium) |
+| Accessibility | 52 passed; zero serious/critical axe violations |
+| Lighthouse | Thresholds passed; home/tools/JSON/guide accessibility 100, image compressor 100 |
+| Static checks | seo-lint, links, sitemap, host and ads checks passed |
+| Type check | 0 errors |
+| Lint / format | Passed |
+| Dependency audit | 0 production vulnerabilities |
+| Release gate | Expected owner block: PUBLIC_CONTACT_EMAIL missing |
+
+New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-json, images-to-pdf-guide, url-encoding-explained, hash-functions-explained.
+

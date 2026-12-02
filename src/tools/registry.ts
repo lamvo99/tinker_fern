@@ -16,7 +16,19 @@ export type ToolId =
   | 'image-compressor'
   | 'image-resizer'
   | 'image-converter'
-  | 'word-counter';
+  | 'word-counter'
+  | 'url-encoder-decoder'
+  | 'unix-timestamp-converter'
+  | 'hash-generator'
+  | 'jwt-decoder'
+  | 'json-to-csv'
+  | 'csv-to-json'
+  | 'case-converter'
+  | 'remove-duplicate-lines'
+  | 'sort-lines'
+  | 'remove-extra-spaces'
+  | 'jpg-to-pdf'
+  | 'merge-pdf';
 
 export type OfflineSupport = 'verified' | 'partial' | 'not-guaranteed';
 
@@ -77,7 +89,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 1,
     relatedToolIds: ['base64', 'text-toolkit', 'text-diff'],
-    relatedGuides: ['json-formatting-validation'],
+    relatedGuides: ['json-formatting-validation', 'csv-vs-json'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -130,7 +142,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'type',
     featured: true,
     popularity: 2,
-    relatedToolIds: ['text-diff', 'base64', 'json-formatter'],
+    relatedToolIds: ['case-converter', 'remove-duplicate-lines', 'sort-lines', 'remove-extra-spaces'],
     relatedGuides: ['json-formatting-validation'],
     relatedApps: [],
     localProcessing: true,
@@ -239,7 +251,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 4,
     relatedToolIds: ['json-formatter', 'text-toolkit', 'uuid-generator'],
-    relatedGuides: ['json-formatting-validation'],
+    relatedGuides: ['json-formatting-validation', 'jwt-structure-common-mistakes', 'url-encoding-explained'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -346,7 +358,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 6,
     relatedToolIds: ['uuid-generator', 'base64', 'qr-generator'],
-    relatedGuides: ['naming-workflow'],
+    relatedGuides: ['naming-workflow', 'hash-functions-explained'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -611,7 +623,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 11,
     relatedToolIds: ['percentage-calculator', 'unit-converter', 'text-toolkit'],
-    relatedGuides: [],
+    relatedGuides: ['unix-timestamps-explained'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -712,28 +724,29 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     name: 'Image Compressor',
     shortDescription: 'Reduce JPG, PNG and WebP file size in your browser.',
     category: 'image',
-    keywords: ['image compressor', 'compress jpg', 'compress png', 'reduce image size'],
+    keywords: ['image compressor', 'compress jpg', 'compress png', 'reduce image size', 'compress image to size'],
     icon: 'compress',
     featured: true,
     popularity: 13,
     relatedToolIds: ['image-resizer', 'image-converter', 'qr-generator'],
-    relatedGuides: ['image-compression-basics', 'image-formats-explained'],
+    relatedGuides: ['image-compression-basics', 'image-formats-explained', 'images-to-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'partial',
     inputTypes: ['JPG', 'PNG', 'WebP'],
     outputTypes: ['Compressed image'],
     maxInputBytes: 20971520,
-    reviewedAt: '2026-12-02',
+    reviewedAt: '2026-12-03',
     seo: {
-      title: 'Image Compressor — JPG, PNG, WebP',
+      title: 'Image Compressor - JPG, PNG, WebP',
       description:
-        'Compress JPG, PNG and WebP images in your browser with a quality control and before/after size comparison. Files never leave your device. 20 MiB limit.',
+        'Compress JPG, PNG and WebP images in your browser with a quality slider or a target file size. Compare before and after; files never leave your device.',
       intro:
         'Shrink an image before uploading it to a site, sending it in a message or adding it to a project. Decoding and encoding happen in the browser tab, and the tool tells you honestly when compression made the file larger.',
       howItWorks: [
         'Drop a JPG, PNG or WebP file into the dropzone, or use the file picker.',
         'Adjust the quality for lossy output and choose an output format where supported.',
+        'Or switch to target file size and enter a limit in KB; the tool searches for the highest quality that fits.',
         'Compare the original and compressed size, then download the result with a safe filename.',
       ],
       faq: [
@@ -752,10 +765,16 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
           answer:
             'No. Canvas re-encoding strips EXIF and other metadata, including location data. Pixel orientation follows the browser’s decoded image.',
         },
+        {
+          question: 'How does target file size work?',
+          answer:
+            'It encodes the image up to eight times, narrowing the quality range each time, and keeps the highest quality that fits the target. If even 10% quality is too large, it says the target was not reached instead of claiming success. PNG uses lossless encoding, so target size is available for JPEG and WebP only.',
+        },
       ],
       limitations: [
         'Accepts JPG, PNG and WebP up to 20 MiB.',
         'SVG and animated GIF are rejected in this version.',
+        'Target size applies to JPEG and WebP; PNG stays lossless.',
         'Canvas encoding strips metadata; transparent images converted to JPEG need a background color.',
       ],
     },
@@ -771,7 +790,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 14,
     relatedToolIds: ['image-compressor', 'image-converter', 'qr-generator'],
-    relatedGuides: ['image-compression-basics', 'image-formats-explained'],
+    relatedGuides: ['image-compression-basics', 'image-formats-explained', 'images-to-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'partial',
@@ -932,6 +951,761 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         'Above 50,000 characters, characters are counted as UTF-16 code units for speed.',
         'Reading and speaking times are estimates.',
         'Top keywords exclude a short English stop-word list.',
+      ],
+    },
+  },
+  {
+    id: 'url-encoder-decoder',
+    slug: 'url-encoder-decoder',
+    name: 'URL Encoder & Decoder',
+    shortDescription: 'Encode or decode URLs and inspect query parameters safely.',
+    category: 'developer',
+    keywords: ['url encoder', 'url decoder', 'encodeuri', 'query string parser', 'percent encoding'],
+    icon: 'link',
+    featured: false,
+    popularity: 17,
+    relatedToolIds: ['base64', 'json-formatter', 'text-toolkit', 'qr-generator'],
+    relatedGuides: ['url-encoding-explained'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['Plain text', 'URLs', 'Percent-encoded text'],
+    outputTypes: ['Encoded text', 'Decoded text', 'Parsed URL parts'],
+    reviewedAt: '2026-12-02',
+    seo: {
+      title: 'URL Encoder & Decoder',
+      description:
+        'Encode or decode URLs in component, full-URL or form mode. Inspect scheme, host, path and duplicate query parameters. Nothing leaves your browser.',
+      intro:
+        'Convert text to percent-encoded URLs and back, then break a URL into its scheme, host, path and query parameters. The tool handles Unicode, rejects malformed sequences and keeps duplicate query keys in order.',
+      howItWorks: [
+        'Choose Encode or Decode and select component, full-URL or form rules.',
+        'Paste the value and run the conversion. Malformed percent sequences produce an error instead of a partial decode.',
+        'Use the URL analyser to inspect and edit query parameters, then rebuild the URL.',
+      ],
+      faq: [
+        {
+          question: 'What is the difference between component and full URL encoding?',
+          answer:
+            'Component mode uses encodeURIComponent, which encodes reserved characters such as /, ?, & and =. Full URL mode uses encodeURI, which preserves the structural characters of a complete URL while encoding spaces and non-ASCII text.',
+        },
+        {
+          question: 'When should I use form mode?',
+          answer:
+            'Form mode follows application/x-www-form-urlencoded rules: spaces become +. Use it for HTML form bodies and some legacy query-string APIs. Use component mode for a single query value.',
+        },
+        {
+          question: 'Why is %E0%A4%A rejected?',
+          answer:
+            'A percent escape needs two hexadecimal digits. The final A is incomplete, so decoding would be ambiguous. The tool reports a malformed sequence rather than guessing a replacement character.',
+        },
+        {
+          question: 'Are duplicate query parameters preserved?',
+          answer:
+            'Yes. The analyser lists every occurrence of a repeated key in order. Rebuilding the URL preserves that order, which matters for APIs that treat repeated keys as a list.',
+        },
+        {
+          question: 'Is the URL sent anywhere?',
+          answer:
+            'No. Conversion and analysis happen in the page. The tool does not fetch the URL, follow redirects, store it or send it to analytics.',
+        },
+      ],
+      limitations: [
+        'Full URL mode still requires a valid absolute URL when analysed.',
+        'The analyser does not fetch the URL or resolve redirects.',
+        'Very large documents are not supported; this is a text utility.',
+      ],
+    },
+  },
+  {
+    id: 'unix-timestamp-converter',
+    slug: 'unix-timestamp-converter',
+    name: 'Unix Timestamp Converter',
+    shortDescription: 'Convert epoch seconds or milliseconds to dates and back across time zones.',
+    category: 'developer',
+    keywords: ['unix timestamp', 'epoch converter', 'timestamp to date', 'epoch milliseconds', 'time zone converter'],
+    icon: 'clock',
+    featured: false,
+    popularity: 18,
+    relatedToolIds: ['date-calculator', 'url-encoder-decoder', 'json-formatter', 'unit-converter'],
+    relatedGuides: ['json-formatting-validation', 'unix-timestamps-explained'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['Unix timestamp', 'Date and time'],
+    outputTypes: ['ISO date', 'Zoned date', 'Epoch seconds/milliseconds', 'Calendar details'],
+    reviewedAt: '2026-12-02',
+    seo: {
+      title: 'Unix Timestamp Converter',
+      description:
+        'Convert Unix epoch seconds, milliseconds, microseconds or nanoseconds to readable dates in any time zone. Reverse conversion and calendar details included.',
+      intro:
+        'Turn a Unix timestamp into UTC, local and IANA-zone dates, or convert a wall-clock time back into epoch seconds and milliseconds. Unit detection, ISO week and relative time are shown without sending anything to a server.',
+      howItWorks: [
+        'Paste an epoch value and let auto-detect infer seconds, milliseconds, microseconds or nanoseconds.',
+        'Pick an IANA time zone to see the exact zoned date, weekday, day of year and ISO week.',
+        'Use the reverse panel to convert a wall-clock date/time back to epoch seconds and milliseconds.',
+      ],
+      faq: [
+        {
+          question: 'How does unit auto-detection work?',
+          answer:
+            'It uses the number of digits: 10 digits are treated as seconds, 13 as milliseconds, 16 as microseconds and 19 as nanoseconds. You can override the unit explicitly when a value is ambiguous.',
+        },
+        {
+          question: 'Does the converter use my local time zone?',
+          answer:
+            'It shows the browser local time and also lets you choose any IANA zone supported by Intl. The canonical output is the UTC ISO string, so daylight-saving changes do not alter the instant.',
+        },
+        {
+          question: 'What happens for negative timestamps?',
+          answer:
+            'Negative values represent dates before 1970 and are supported, for example -1 becomes 1969-12-31T23:59:59Z.',
+        },
+        {
+          question: 'Can I convert a date in another time zone?',
+          answer:
+            'Yes. The reverse panel treats the entered wall-clock time as belonging to the selected IANA zone and resolves it to an instant, including daylight-saving rules for that date.',
+        },
+        {
+          question: 'Is the timestamp stored or sent anywhere?',
+          answer:
+            'No. Conversion is local and the value is not written to storage, the URL or analytics. It is not an authentication timestamp and is not checked against any server clock.',
+        },
+      ],
+      limitations: [
+        'Years must be between 1 and 9999.',
+        'Microsecond and nanosecond values are converted with JavaScript millisecond precision.',
+        'The reverse panel uses the browser Intl time-zone database.',
+      ],
+    },
+  },
+  {
+    id: 'hash-generator',
+    slug: 'hash-generator',
+    name: 'Hash Generator',
+    shortDescription: 'Generate SHA-1, SHA-256, SHA-384, SHA-512 and legacy MD5 hashes.',
+    category: 'developer',
+    keywords: ['hash generator', 'sha256', 'sha1', 'md5', 'hmac', 'checksum'],
+    icon: 'shield',
+    featured: false,
+    popularity: 19,
+    relatedToolIds: ['password-generator', 'base64', 'uuid-generator', 'url-encoder-decoder'],
+    relatedGuides: ['hash-functions-explained'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['Text', 'Files up to 100 MiB'],
+    outputTypes: ['Hex hash', 'HMAC signature', 'Match result'],
+    reviewedAt: '2026-12-02',
+    seo: {
+      title: 'Hash Generator — SHA & MD5',
+      description:
+        'Generate SHA-1, SHA-256, SHA-384, SHA-512 and legacy MD5 hashes for text or files. HMAC and hash comparison run locally in your browser.',
+      intro:
+        'Create a checksum or HMAC for text and files with Web Crypto, plus legacy MD5 for compatibility. The input and key stay in the page; you can copy the digest or compare it with a known value.',
+      howItWorks: [
+        'Choose an algorithm and paste text or select a file.',
+        'Enable HMAC and enter a key if you need a keyed signature.',
+        'Generate the hash, copy it, or paste an expected digest to compare.',
+      ],
+      faq: [
+        {
+          question: 'Which algorithms are available?',
+          answer:
+            'SHA-1, SHA-256, SHA-384 and SHA-512 use the browser Web Crypto API. MD5 is provided for legacy checksums only and is clearly marked as unsuitable for security.',
+        },
+        {
+          question: 'Is HMAC available for every algorithm?',
+          answer:
+            'HMAC is available for the SHA family through Web Crypto. MD5 HMAC is not exposed because the MD5 implementation is a compatibility checksum, not a security primitive.',
+        },
+        {
+          question: 'How large a file can I hash?',
+          answer:
+            'Files up to 100 MiB are accepted and read in the browser. Larger files should use a native tool or a streaming hash utility. No file is uploaded.',
+        },
+        {
+          question: 'Can I verify a download checksum?',
+          answer:
+            'Yes. Hash the downloaded file with the same algorithm the publisher used, then paste the published digest into the compare field. Matching hex is reported, but the comparison is not a signature verification.',
+        },
+        {
+          question: 'Is the hash or HMAC key stored?',
+          answer:
+            'No. Text, files and keys are processed in memory and are not written to localStorage, the URL or analytics. Clearing the page discards them.',
+        },
+      ],
+      limitations: [
+        'MD5 and SHA-1 are legacy and not collision-resistant.',
+        'HMAC is limited to SHA algorithms.',
+        'Files above 100 MiB are rejected.',
+        'This is a checksum tool, not a password hashing or key-derivation tool.',
+      ],
+    },
+  },
+  {
+    id: 'jwt-decoder',
+    slug: 'jwt-decoder',
+    name: 'JWT Decoder',
+    shortDescription: 'Decode JWT header and payload, inspect claims and optionally verify signatures.',
+    category: 'developer',
+    keywords: ['jwt decoder', 'json web token', 'verify jwt', 'jwt claims', 'hs256 rs256'],
+    icon: 'key',
+    featured: false,
+    popularity: 20,
+    relatedToolIds: ['hash-generator', 'base64', 'json-formatter', 'url-encoder-decoder'],
+    relatedGuides: ['jwt-structure-common-mistakes'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['JWT string', 'HMAC secret', 'PEM public key'],
+    outputTypes: ['Decoded header/payload', 'Claim table', 'Signature status'],
+    reviewedAt: '2026-12-03',
+    seo: {
+      title: 'JWT Decoder — Inspect Tokens Locally',
+      description:
+        'Decode JWT headers and payloads, read exp/nbf/iat claims, and optionally verify HS256 or RS256 signatures. Tokens are never stored or uploaded.',
+      intro:
+        'Inspect a JSON Web Token without sending it to a server. The decoder shows the header, payload and time claims, warns about alg=none, and can verify HS256 or RS256 signatures against a key you supply.',
+      howItWorks: [
+        'Paste the token or load the sample and select Decode.',
+        'Review the header, payload and claim status table; expired and not-yet-valid times are labelled.',
+        'Optionally paste an HMAC secret or RSA public key and verify the signature.',
+      ],
+      faq: [
+        {
+          question: 'Does decoding verify the token?',
+          answer:
+            'No. Decoding only base64url-decodes the header and payload. Signature verification is a separate action and uses the secret or public key you provide. A decoded token is untrusted data.',
+        },
+        {
+          question: 'Which verification algorithms are supported?',
+          answer:
+            'HS256/384/512 with an HMAC secret and RS256 with a PEM public key. The UI verifies with the method you select; it does not silently trust the alg header.',
+        },
+        {
+          question: 'Why is an expired token still decoded?',
+          answer:
+            'Decoding and claim inspection are separate from validity. The claim table marks exp as expired so you can diagnose a rejected request without assuming the parser failed.',
+        },
+        {
+          question: 'Is it safe to paste a production token?',
+          answer:
+            'The token stays in the page and is not stored or transmitted, but any browser extension with page access could read it. For high-value production secrets, use a trusted local tool or rotate the token afterwards.',
+        },
+        {
+          question: 'What does alg=none mean?',
+          answer:
+            'It declares an unsigned token. Such a token cannot be trusted for authentication. The decoder shows a warning and never treats it as verified.',
+        },
+      ],
+      limitations: [
+        'Only HS256/384/512 and RS256 verification are implemented.',
+        'JWKS discovery and automatic key fetching are not supported.',
+        'The tool does not validate issuer, audience or business claims for you.',
+        'Token values are not stored, logged or sent to analytics.',
+      ],
+    },
+  },
+  {
+    id: 'json-to-csv',
+    slug: 'json-to-csv',
+    name: 'JSON to CSV Converter',
+    shortDescription: 'Turn an array of JSON objects into a spreadsheet-ready CSV.',
+    category: 'text-data',
+    keywords: ['json to csv', 'convert json to csv', 'flatten json', 'csv export', 'spreadsheet'],
+    icon: 'grid',
+    featured: false,
+    popularity: 21,
+    relatedToolIds: ['csv-to-json', 'json-formatter', 'text-toolkit', 'word-counter'],
+    relatedGuides: ['json-formatting-validation', 'csv-vs-json'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['JSON array', 'Single JSON object', 'JSON file'],
+    outputTypes: ['CSV', 'UTF-8 BOM option'],
+    reviewedAt: '2026-12-03',
+    seo: {
+      title: 'JSON to CSV Converter',
+      description:
+        'Convert a JSON array to CSV with union headers, nested-object flattening, RFC 4180 quoting, delimiter choice and optional Excel BOM. Runs locally.',
+      intro:
+        'Turn API output or a JSON export into a CSV file that opens cleanly in Excel, Numbers or Google Sheets. Nested objects can be flattened, arrays joined, and cells quoted according to RFC 4180.',
+      howItWorks: [
+        'Paste an array of JSON objects, or a single object to convert as one row.',
+        'Choose a delimiter, line endings, flattening depth and array handling.',
+        'Convert, review the row and column count, then copy or download the CSV.',
+      ],
+      faq: [
+        {
+          question: 'How are columns chosen?',
+          answer:
+            'The header is the union of all keys in first-seen order. Rows that do not contain a key leave that cell empty, so heterogeneous objects remain aligned.',
+        },
+        {
+          question: 'How are nested objects represented?',
+          answer:
+            'By default nested objects are flattened with dot paths such as user.address.city up to the chosen depth. Deeper objects are serialized as JSON in a single cell.',
+        },
+        {
+          question: 'Why does Excel show Vietnamese text incorrectly?',
+          answer:
+            'Excel may assume the system code page for a plain CSV. Enable the UTF-8 BOM option to make Excel detect UTF-8, and keep the comma or semicolon delimiter that matches your locale.',
+        },
+        {
+          question: 'What does formula protection do?',
+          answer:
+            'Cells beginning with =, +, - or @ can be interpreted as formulas by spreadsheet apps. Protection prefixes them with an apostrophe so they display as text. It is off by default.',
+        },
+        {
+          question: 'Is the JSON uploaded?',
+          answer:
+            'No. Parsing and CSV generation happen in this page. The tool does not fetch, store or transmit your data.',
+        },
+      ],
+      limitations: [
+        'Input must be a JSON object or an array of objects.',
+        'Flattening depth is capped at 10 levels.',
+        'Dates remain strings; no timezone conversion is attempted.',
+      ],
+    },
+  },
+  {
+    id: 'csv-to-json',
+    slug: 'csv-to-json',
+    name: 'CSV to JSON Converter',
+    shortDescription: 'Parse CSV with quoted cells and export clean JSON.',
+    category: 'text-data',
+    keywords: ['csv to json', 'convert csv to json', 'csv parser', 'spreadsheet to json'],
+    icon: 'braces',
+    featured: false,
+    popularity: 22,
+    relatedToolIds: ['json-to-csv', 'json-formatter', 'text-toolkit', 'base64'],
+    relatedGuides: ['json-formatting-validation', 'csv-vs-json'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['CSV text', '.csv data'],
+    outputTypes: ['JSON array of objects', 'JSON array of arrays'],
+    reviewedAt: '2026-12-03',
+    seo: {
+      title: 'CSV to JSON Converter',
+      description:
+        'Parse CSV into JSON with automatic delimiter detection, quoted multiline cells, header mode and optional number/boolean inference. Nothing is uploaded.',
+      intro:
+        'Convert spreadsheet or export CSV into JSON for an API, fixture or script. Quoted commas, embedded newlines and duplicate whitespace are handled, and you can keep everything as strings or infer simple types.',
+      howItWorks: [
+        'Paste CSV or load a .csv file up to 5 MiB.',
+        'Choose automatic or explicit delimiter, header mode and type inference.',
+        'Convert and review the JSON, then copy or download it.',
+      ],
+      faq: [
+        {
+          question: 'Does it handle commas inside quotes?',
+          answer:
+            'Yes. Cells wrapped in double quotes may contain the delimiter, doubled quotes and line breaks. The parser follows RFC 4180 behaviour rather than splitting on every comma.',
+        },
+        {
+          question: 'How is the delimiter detected?',
+          answer:
+            'The first non-empty line is scanned for comma, semicolon, tab and pipe counts. The delimiter with the highest count wins; you can override it if a cell contains misleading punctuation.',
+        },
+        {
+          question: 'Should I enable type inference?',
+          answer:
+            'It is off by default because leading zeros, IDs and phone numbers must remain strings. Enable it only when you want numeric, boolean and null values in the resulting JSON.',
+        },
+        {
+          question: 'What happens to duplicate or empty headers?',
+          answer:
+            'Empty header names are rejected with an error. Duplicate names overwrite earlier values in the object; rename duplicates in the CSV first if both columns matter.',
+        },
+        {
+          question: 'Is my spreadsheet uploaded?',
+          answer:
+            'No. Parsing and JSON generation happen in the browser. No cell values, filenames or outputs are sent to analytics or a server.',
+        },
+      ],
+      limitations: [
+        'CSV input is limited to 5 MiB.',
+        'Duplicate header names resolve to the last column.',
+        'The parser supports RFC 4180 quoting, not arbitrary Excel formulas.',
+      ],
+    },
+  },
+  {
+    id: 'case-converter',
+    slug: 'case-converter',
+    name: 'Case Converter',
+    shortDescription: 'Convert text to uppercase, lowercase, title case or sentence case.',
+    category: 'text-data',
+    keywords: ['case converter', 'uppercase converter', 'lowercase converter', 'title case', 'sentence case'],
+    icon: 'type',
+    featured: false,
+    popularity: 23,
+    relatedToolIds: ['text-toolkit', 'word-counter', 'remove-extra-spaces', 'text-diff'],
+    relatedGuides: [],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['Plain text'],
+    outputTypes: ['Transformed text'],
+    reviewedAt: '2026-12-03',
+    seo: {
+      title: 'Case Converter — Upper, Lower, Title',
+      description:
+        'Convert text to UPPERCASE, lowercase, Title Case or Sentence case in your browser. Unicode-aware and instant, with copy and download. No upload.',
+      intro:
+        'Change the capitalization of a paragraph, list or heading without retyping it. Four case modes use Unicode-aware conversion, and nothing you paste leaves the page.',
+      howItWorks: [
+        'Paste or type the text you want to change.',
+        'Choose UPPERCASE, lowercase, Title Case or Sentence case.',
+        'Copy the result or download it as a text file.',
+      ],
+      faq: [
+        {
+          question: 'Is title case linguistically accurate?',
+          answer:
+            'No. It uses simple word-boundary logic: the first letter of each whitespace-separated word is capitalized and the rest is lowercased. It does not special-case small words or hyphenated names.',
+        },
+        {
+          question: 'Does it preserve Vietnamese accents?',
+          answer:
+            'Yes. JavaScript Unicode case mapping is used, so Vietnamese diacritics and most accented characters keep their marks. Some locale-specific mappings may differ from a word processor.',
+        },
+        {
+          question: 'What is sentence case?',
+          answer:
+            'Sentence case lowercases the text, then uppercases the first letter after a sentence ending or a new line. Abbreviations and proper nouns are not detected.',
+        },
+        {
+          question: 'Will emoji or CJK text break?',
+          answer:
+            'No. Characters without case are left unchanged, and emoji are preserved as-is. Case conversion only affects characters that have upper/lower mappings.',
+        },
+        {
+          question: 'Is the text uploaded?',
+          answer: 'No. The conversion runs locally and the text is not stored, logged or sent to analytics.',
+        },
+      ],
+      limitations: [
+        'Title and sentence case use simple rules, not natural-language parsing.',
+        'Locale-specific casing such as Turkish dotted I is not selectable.',
+        'Maximum input is 1 MiB of text.',
+      ],
+    },
+  },
+  {
+    id: 'remove-duplicate-lines',
+    slug: 'remove-duplicate-lines',
+    name: 'Remove Duplicate Lines',
+    shortDescription: 'Remove repeated lines while keeping the first occurrence and original order.',
+    category: 'text-data',
+    keywords: ['remove duplicate lines', 'dedupe lines', 'unique lines', 'delete repeats'],
+    icon: 'diff',
+    featured: false,
+    popularity: 24,
+    relatedToolIds: ['text-toolkit', 'sort-lines', 'word-counter', 'text-diff'],
+    relatedGuides: [],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['Plain text lines'],
+    outputTypes: ['Deduplicated text'],
+    reviewedAt: '2026-12-03',
+    seo: {
+      title: 'Remove Duplicate Lines',
+      description:
+        'Remove duplicate lines from a list while preserving the first occurrence and original order. Optional trim-before-compare. Local and instant.',
+      intro:
+        'Clean a list, keyword export or log excerpt by removing repeated lines. The first occurrence is kept, the original order is preserved, and comparison happens in your browser.',
+      howItWorks: [
+        'Paste the list into the input.',
+        'Choose Remove duplicates, or Dedupe after trimming to ignore leading/trailing spaces.',
+        'Copy the cleaned list or download it as a text file.',
+      ],
+      faq: [
+        {
+          question: 'Which duplicate is kept?',
+          answer:
+            'The first occurrence is kept and later identical lines are removed. The relative order of the remaining lines does not change.',
+        },
+        {
+          question: 'Is comparison case-sensitive?',
+          answer:
+            'Yes. “Apple” and “apple” are different lines. Normalize case first with the Text Toolkit or case converter if they should be treated as the same.',
+        },
+        {
+          question: 'What does trim-before-compare do?',
+          answer:
+            'It removes leading and trailing spaces only for comparison, so “item” and “ item ” count as duplicates. The kept line is still the first original line.',
+        },
+        {
+          question: 'Can it deduplicate very large lists?',
+          answer:
+            'The tool accepts up to 1 MiB of text and uses a Set for exact comparisons, so it stays fast for typical keyword and log lists. Huge datasets belong in a command-line tool.',
+        },
+        {
+          question: 'Is my list uploaded?',
+          answer: 'No. Deduplication is local and no lines are stored or transmitted.',
+        },
+      ],
+      limitations: [
+        'Exact line comparison only; use trim mode to ignore edge whitespace.',
+        'Line endings are normalized to LF.',
+        'Maximum input is 1 MiB.',
+      ],
+    },
+  },
+  {
+    id: 'sort-lines',
+    slug: 'sort-lines',
+    name: 'Sort Lines Online',
+    shortDescription: 'Sort lines alphabetically by Unicode code point or English locale.',
+    category: 'text-data',
+    keywords: ['sort lines', 'alphabetize list', 'line sorter', 'sort text alphabetically'],
+    icon: 'diff',
+    featured: false,
+    popularity: 25,
+    relatedToolIds: ['text-toolkit', 'remove-duplicate-lines', 'word-counter', 'text-diff'],
+    relatedGuides: [],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['Plain text lines'],
+    outputTypes: ['Sorted text'],
+    reviewedAt: '2026-12-03',
+    seo: {
+      title: 'Sort Lines Online',
+      description:
+        'Sort lines alphabetically by Unicode code point or English locale. Stable, deterministic and local, with copy and download. No upload or account.',
+      intro:
+        'Alphabetize a list, bibliography or keyword set in one step. Choose deterministic code-point order or locale-aware English comparison, then copy or download the sorted result.',
+      howItWorks: [
+        'Paste one item per line.',
+        'Choose code-point sorting or English locale sorting.',
+        'Review the order, then copy or download the result.',
+      ],
+      faq: [
+        {
+          question: 'What is code-point sorting?',
+          answer:
+            'Lines are compared by JavaScript string order, which follows Unicode code points. It is deterministic and language-independent but puts uppercase letters before lowercase and does not treat accents as variants.',
+        },
+        {
+          question: 'What does English locale sorting change?',
+          answer:
+            'It uses Intl.Collator("en"), which orders accented letters near their base letters and handles language-aware comparisons. Results can differ from code-point order.',
+        },
+        {
+          question: 'Is the sort stable for equal lines?',
+          answer:
+            'Modern JavaScript engines use a stable sort, so identical lines remain in their original relative order.',
+        },
+        {
+          question: 'Does it remove duplicates?',
+          answer: 'No. Use the Remove Duplicate Lines tool after sorting if you also need a unique list.',
+        },
+        {
+          question: 'Is the text uploaded?',
+          answer: 'No. Sorting runs in the page and nothing is stored or transmitted.',
+        },
+      ],
+      limitations: [
+        'Line endings are normalized to LF.',
+        'Only code-point and English locale ordering are offered.',
+        'Maximum input is 1 MiB.',
+      ],
+    },
+  },
+  {
+    id: 'remove-extra-spaces',
+    slug: 'remove-extra-spaces',
+    name: 'Remove Extra Spaces',
+    shortDescription: 'Collapse repeated spaces and trim whitespace at line edges.',
+    category: 'text-data',
+    keywords: ['remove extra spaces', 'collapse spaces', 'trim whitespace', 'clean text spacing'],
+    icon: 'type',
+    featured: false,
+    popularity: 26,
+    relatedToolIds: ['text-toolkit', 'case-converter', 'word-counter', 'text-diff'],
+    relatedGuides: [],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['Plain text'],
+    outputTypes: ['Cleaned text'],
+    reviewedAt: '2026-12-03',
+    seo: {
+      title: 'Remove Extra Spaces',
+      description:
+        'Collapse repeated spaces and tabs and trim whitespace from line edges. Clean pasted text locally with copy and download. No upload required.',
+      intro:
+        'Fix text pasted from PDFs, emails and spreadsheets by collapsing runs of spaces and tabs and removing leading/trailing whitespace on each line. Everything stays in the browser.',
+      howItWorks: [
+        'Paste the text that contains extra spacing.',
+        'Choose Collapse spaces or Trim line edges.',
+        'Copy or download the cleaned text.',
+      ],
+      faq: [
+        {
+          question: 'Does collapsing spaces affect line breaks?',
+          answer:
+            'No. Spaces and tabs within each line are collapsed to one space, but line breaks are preserved. Blank lines remain unless you remove them separately.',
+        },
+        {
+          question: 'What is the difference between collapse and trim?',
+          answer:
+            'Collapse reduces repeated spaces and tabs anywhere in a line. Trim removes only leading and trailing whitespace, leaving interior spacing untouched.',
+        },
+        {
+          question: 'Are non-breaking spaces removed?',
+          answer:
+            'The collapse operation targets regular spaces and tabs. Non-breaking spaces are preserved to avoid breaking intentional formatting; replace them explicitly if needed.',
+        },
+        {
+          question: 'Can I clean code with this?',
+          answer:
+            'Be careful. Collapsing spaces can destroy indentation and string literals. Use it on prose or plain lists, not source code.',
+        },
+        {
+          question: 'Is the text uploaded?',
+          answer: 'No. Cleaning is local; no text is stored or sent anywhere.',
+        },
+      ],
+      limitations: [
+        'Collapsing spaces is not safe for code indentation.',
+        'Line endings are normalized to LF.',
+        'Maximum input is 1 MiB.',
+      ],
+    },
+  },
+  {
+    id: 'jpg-to-pdf',
+    slug: 'jpg-to-pdf',
+    name: 'JPG to PDF Converter',
+    shortDescription: 'Combine JPG, PNG and WebP images into a single PDF.',
+    category: 'text-data',
+    keywords: ['jpg to pdf', 'png to pdf', 'images to pdf', 'photo to pdf', 'create pdf'],
+    icon: 'file-text',
+    featured: false,
+    popularity: 27,
+    relatedToolIds: ['merge-pdf', 'image-resizer', 'image-compressor', 'image-converter'],
+    relatedGuides: ['image-formats-explained', 'images-to-pdf-guide'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['JPG', 'PNG', 'WebP', 'Up to 50 images'],
+    outputTypes: ['PDF'],
+    maxInputBytes: 157286400,
+    reviewedAt: '2026-12-03',
+    seo: {
+      title: 'JPG to PDF Converter',
+      description:
+        'Combine JPG, PNG and WebP images into one PDF. Choose A4, Letter or fit-to-image, margins, orientation and contain/cover. Nothing is uploaded.',
+      intro:
+        'Turn photos, screenshots or scanned pages into a single PDF without an office suite. Reorder and rotate images, choose a page size and margin, then download the finished PDF.',
+      howItWorks: [
+        'Add up to 50 JPG, PNG or WebP images (150 MiB total).',
+        'Reorder or rotate images and choose page size, orientation, margin and fit.',
+        'Create the PDF, review the page count, then download it.',
+      ],
+      faq: [
+        {
+          question: 'Are my images uploaded?',
+          answer:
+            'No. Images are decoded and re-encoded in the browser and assembled with pdf-lib. The PDF is created as a local Blob; no file or filename is transmitted.',
+        },
+        {
+          question: 'What happens to transparency?',
+          answer:
+            'Images are embedded as JPEG, which has no alpha channel. Transparent areas are flattened onto a white background so they do not turn black.',
+        },
+        {
+          question: 'Can I choose the paper size?',
+          answer:
+            'Yes: A4, US Letter or fit-to-image. Auto orientation chooses portrait or landscape from the image shape, and margins can be none, small or large.',
+        },
+        {
+          question: 'Does contain or cover crop my image?',
+          answer:
+            'Contain fits the entire image inside the page and may leave margins. Cover fills the page and crops overflow. Choose fit-to-image with no margin if nothing may be cropped.',
+        },
+        {
+          question: 'Is metadata preserved?',
+          answer:
+            'No. Re-encoding strips EXIF and GPS metadata. The visual result follows the browser-decoded orientation and any rotation you apply.',
+        },
+      ],
+      limitations: [
+        'Maximum 50 images and 150 MiB total.',
+        'SVG and animated images are rejected.',
+        'All images are flattened to JPEG; metadata is removed.',
+        'Password protection and PDF/A are not supported.',
+      ],
+    },
+  },
+  {
+    id: 'merge-pdf',
+    slug: 'merge-pdf',
+    name: 'Merge PDF Files',
+    shortDescription: 'Combine multiple PDFs in a chosen order, locally.',
+    category: 'text-data',
+    keywords: ['merge pdf', 'combine pdf', 'join pdf files', 'pdf merger'],
+    icon: 'layers',
+    featured: false,
+    popularity: 28,
+    relatedToolIds: ['jpg-to-pdf', 'text-diff', 'word-counter', 'image-converter'],
+    relatedGuides: ['images-to-pdf-guide'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['PDF files', 'Up to 20 files'],
+    outputTypes: ['Merged PDF'],
+    maxInputBytes: 104857600,
+    reviewedAt: '2026-12-03',
+    seo: {
+      title: 'Merge PDF Files',
+      description:
+        'Merge up to 20 PDFs into one file in the order you choose. Password-protected and corrupt files are rejected clearly. Processing stays local.',
+      intro:
+        'Combine contracts, scans or exported pages into a single PDF without uploading them. Reorder the file list, merge, and download the result; encrypted or corrupt PDFs are reported instead of silently skipped.',
+      howItWorks: [
+        'Add two or more PDFs (maximum 20 files, 100 MiB total).',
+        'Use Up/Down to set the merge order.',
+        'Merge and download the combined PDF.',
+      ],
+      faq: [
+        {
+          question: 'Are my PDFs uploaded?',
+          answer:
+            'No. pdf-lib loads and copies pages in the browser. Files are never transmitted to a server, and no filenames are sent to analytics.',
+        },
+        {
+          question: 'Can it open password-protected PDFs?',
+          answer:
+            'No. Encrypted files are rejected with a clear message. Remove the password in a trusted PDF application first, then merge the unlocked copy.',
+        },
+        {
+          question: 'Is the page order preserved?',
+          answer:
+            'Yes. Files are merged in the displayed list order, and pages inside each PDF keep their original order. Use Up/Down before merging to change the order.',
+        },
+        {
+          question: 'What happens to bookmarks and forms?',
+          answer:
+            'Pages are copied into a new document. Interactive forms, bookmarks and document-level metadata may not survive; visual page content is preserved.',
+        },
+        {
+          question: 'What is the file limit?',
+          answer: 'Up to 20 PDFs and 100 MiB combined. Very large documents may be slow on low-memory devices.',
+        },
+      ],
+      limitations: [
+        'Password-protected and corrupt PDFs are rejected.',
+        'Forms, bookmarks and document metadata may not be preserved.',
+        'Maximum 20 files and 100 MiB total.',
       ],
     },
   },

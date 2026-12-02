@@ -5,23 +5,22 @@ import { gotoRoute, makeImageBuffer } from './helpers';
 const MARKER = 'PRIVACY_MARKER_9f3a7c';
 
 test.describe('Privacy and network isolation', () => {
-  test('no tool transmits input, filenames or output', async ({ page }) => {
-    test.setTimeout(180_000);
-    const requests: Array<{ url: string; method: string; body: string | null }> = [];
-    page.on('request', (request) => {
-      requests.push({
-        url: request.url(),
-        method: request.method(),
-        body: request.postData() ?? null,
+  for (const tool of PUBLISHED_TOOLS) {
+    test(`no input or filename transmission on ${tool.slug}`, async ({ page }) => {
+      const requests: Array<{ url: string; method: string; body: string | null }> = [];
+      page.on('request', (request) => {
+        requests.push({
+          url: request.url(),
+          method: request.method(),
+          body: request.postData() ?? null,
+        });
       });
-    });
 
-    for (const tool of PUBLISHED_TOOLS) {
       await gotoRoute(page, `/tools/${tool.slug}`);
       const textInput = page
         .locator('textarea:visible, input[type="text"]:visible, input[type="search"]:visible')
         .first();
-      if (await textInput.count()) {
+      if ((await textInput.count()) && (await textInput.isEnabled())) {
         await textInput.fill(MARKER);
       }
 
@@ -37,17 +36,17 @@ test.describe('Privacy and network isolation', () => {
         await action.click({ timeout: 2500 }).catch(() => undefined);
       }
       await page.waitForTimeout(40);
-    }
 
-    const offender = requests.find(
-      (request) =>
-        request.url.includes(MARKER) ||
-        (request.body ?? '').includes(MARKER) ||
-        request.method === 'POST' ||
-        request.method === 'PUT',
-    );
-    expect(offender, JSON.stringify(offender, null, 2)).toBeUndefined();
-  });
+      const offender = requests.find(
+        (request) =>
+          request.url.includes(MARKER) ||
+          (request.body ?? '').includes(MARKER) ||
+          request.method === 'POST' ||
+          request.method === 'PUT',
+      );
+      expect(offender, JSON.stringify(offender, null, 2)).toBeUndefined();
+    });
+  }
 
   test('all requests stay on the site origin', async ({ page }) => {
     const external: string[] = [];

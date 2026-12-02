@@ -62,6 +62,7 @@ const sorted = [...tools].sort((a, b) => a.popularity - b.popularity);
     {sorted.length} tools
   </p>
 
+  <h2 class="visually-hidden">Available tools</h2>
   <div class="tool-grid tool-grid--3" data-tool-results>
     {
       sorted.map((tool) => (

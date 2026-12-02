@@ -6,6 +6,7 @@ import {
   locateError,
   minifyJson,
   sizeWarning,
+  suggestJsonFix,
   validateJson,
 } from '../../src/tools/json/logic';
 
@@ -73,9 +74,23 @@ describe('json formatter', () => {
     expect(validateJson(huge).ok).toBe(false);
   });
 
-  it('warns above 256 KiB', () => {
-    expect(sizeWarning('a'.repeat(300_000))).toContain('Large input');
+  it('warns above 2 MiB', () => {
+    expect(sizeWarning('a'.repeat(2 * 1024 * 1024 + 100))).toContain('Large input');
     expect(sizeWarning('small')).toBeNull();
+  });
+
+  it('sorts keys recursively when requested', () => {
+    const result = formatJson('{"b":1,"a":{"d":1,"c":2}}', '2', true);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.output).toBe('{\n  "a": {\n    "c": 2,\n    "d": 1\n  },\n  "b": 1\n}');
+    }
+  });
+
+  it('suggests only conservative fixes', () => {
+    expect(suggestJsonFix('{"a":1,}')?.fixed).toBe('{"a":1}');
+    expect(suggestJsonFix('{\n// note\n"a":1\n}')?.fixed).not.toContain('// note');
+    expect(suggestJsonFix('{"a":1}')).toBeNull();
   });
 
   it('computes byte length as UTF-8', () => {

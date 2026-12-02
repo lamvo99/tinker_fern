@@ -1,0 +1,104 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="unix-timestamp-converter">
+  <ToolShell label="Timestamp converter" icon="clock">
+    <div class="panel panel--muted">
+      <div class="panel-title">
+        <span class="label">Current epoch</span>
+        <button class="btn btn-secondary btn-sm" type="button" id="ts-copy-now">
+          <Icon name="copy" size={14} /> Copy seconds
+        </button>
+      </div>
+      <div class="input-row">
+        <div class="stat">
+          <span class="stat-label">Seconds</span><span class="stat-value" id="ts-now-seconds">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Milliseconds</span><span class="stat-value" id="ts-now-millis">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-row mt-6">
+      <div class="field">
+        <label class="label" for="ts-input">Timestamp</label>
+        <input
+          class="input mono"
+          id="ts-input"
+          type="text"
+          inputmode="numeric"
+          placeholder="1700000000"
+          autocomplete="off"
+        />
+      </div>
+      <div class="field" style="max-width:160px">
+        <label class="label" for="ts-unit">Unit</label>
+        <select class="select" id="ts-unit">
+          <option value="auto" selected>Auto-detect</option>
+          <option value="s">Seconds</option>
+          <option value="ms">Milliseconds</option>
+          <option value="us">Microseconds</option>
+          <option value="ns">Nanoseconds</option>
+        </select>
+      </div>
+      <div class="field" style="max-width:240px">
+        <label class="label" for="ts-zone">Time zone</label>
+        <select class="select" id="ts-zone"></select>
+      </div>
+      <div class="toolbar" style="margin-top:0">
+        <button class="btn btn-primary" type="button" id="ts-convert">Convert</button>
+        <button class="btn btn-ghost" type="button" id="ts-clear">Clear</button>
+      </div>
+    </div>
+
+    <div class="panel mt-4">
+      <div class="panel-title">
+        <span class="label">Decoded date</span>
+        <button class="btn btn-secondary btn-sm" type="button" id="ts-copy-details" disabled>
+          <Icon name="copy" size={14} /> Copy details
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th scope="row">UTC ISO</th><td><code id="ts-iso">—</code></td></tr>
+            <tr><th scope="row">Selected zone</th><td id="ts-zoned">—</td></tr>
+            <tr><th scope="row">Browser local</th><td id="ts-local">—</td></tr>
+            <tr><th scope="row">Relative</th><td id="ts-relative">—</td></tr>
+            <tr><th scope="row">Weekday</th><td id="ts-weekday">—</td></tr>
+            <tr><th scope="row">Day of year</th><td id="ts-day-of-year">—</td></tr>
+            <tr><th scope="row">ISO week</th><td id="ts-iso-week">—</td></tr>
+            <tr><th scope="row">Epoch seconds</th><td><code id="ts-epoch-seconds">—</code></td></tr>
+            <tr><th scope="row">Epoch milliseconds</th><td><code id="ts-epoch-millis">—</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel panel--muted mt-6">
+      <div class="panel-title"><span class="label">Date/time → epoch</span></div>
+      <div class="input-row">
+        <div class="field">
+          <label class="label" for="ts-reverse-input">Wall-clock date and time</label>
+          <input class="input" id="ts-reverse-input" type="datetime-local" step="1" />
+        </div>
+        <div class="field" style="max-width:240px">
+          <label class="label" for="ts-reverse-zone">Time zone</label>
+          <select class="select" id="ts-reverse-zone"></select>
+        </div>
+        <button class="btn btn-secondary" type="button" id="ts-reverse-run">Convert to epoch</button>
+      </div>
+      <p class="mono text-sm mb-0" id="ts-reverse-result">—</p>
+    </div>
+
+    <div class="status" id="ts-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountUnixTimestamp } from './main';
+  mountUnixTimestamp();
+</script>

@@ -4,6 +4,8 @@ import { gotoRoute, readClipboard } from './helpers';
 test.describe('Base64 Encoder / Decoder', () => {
   test.beforeEach(async ({ page }) => {
     await gotoRoute(page, '/tools/base64');
+    // Wait for the tool module to mount before interacting.
+    await expect(page.locator('#b64-status')).toContainText('Encoding uses UTF-8');
   });
 
   test('encodes UTF-8 text and copies it', async ({ page }) => {
@@ -11,7 +13,7 @@ test.describe('Base64 Encoder / Decoder', () => {
     await page.click('#b64-run');
     await expect(page.locator('#b64-output')).toHaveValue('WGluIGNow6BvIPCfkYs=');
     await page.click('#b64-copy');
-    expect(await readClipboard(page)).toBe('WGluIGNow6BvIPCfkYs=');
+    await expect.poll(() => readClipboard(page)).toBe('WGluIGNow6BvIPCfkYs=');
   });
 
   test('decodes back and swaps the panels', async ({ page }) => {

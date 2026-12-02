@@ -1,0 +1,117 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="jpg-to-pdf">
+  <ToolShell label="Images to PDF" icon="file-text">
+    <label class="dropzone" for="jp-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title">Add images</span>
+      <span class="dropzone-hint">JPG, PNG or WebP · up to 50 images · total 150 MiB</span>
+      <span class="btn btn-secondary btn-sm mt-2">Choose images</span>
+      <input id="jp-file" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+    </label>
+    <p class="hint" id="jp-total"></p>
+
+    <div class="panel panel--muted">
+      <div class="panel-title"><span class="label">Page order</span></div>
+      <div class="output-empty" id="jp-empty">No images selected.</div>
+      <ol class="pdf-list" id="jp-list"></ol>
+    </div>
+
+    <div class="tool-grid-2">
+      <div class="panel">
+        <div class="panel-title"><span class="label">Page layout</span></div>
+        <div class="input-row">
+          <div class="field">
+            <label class="label" for="jp-page">Page size</label>
+            <select class="select" id="jp-page">
+              <option value="a4" selected>A4</option>
+              <option value="letter">Letter</option>
+              <option value="fit">Fit to image</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="jp-orientation">Orientation</label>
+            <select class="select" id="jp-orientation">
+              <option value="auto" selected>Auto</option>
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="jp-margin">Margin</label>
+            <select class="select" id="jp-margin">
+              <option value="none">None</option>
+              <option value="small" selected>Small</option>
+              <option value="large">Large</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="jp-fit">Image fit</label>
+            <select class="select" id="jp-fit">
+              <option value="contain" selected>Contain</option>
+              <option value="cover">Cover (crop)</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="jp-create" disabled>
+            <Icon name="file-text" size={16} /> Create PDF
+          </button>
+          <button class="btn btn-ghost" type="button" id="jp-clear" disabled>Clear</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span class="label">Output</span></div>
+        <button class="btn btn-secondary btn-block" type="button" id="jp-download" disabled>
+          <Icon name="download" size={16} /> Download PDF
+        </button>
+        <p class="hint mt-3 mb-0">
+          Images are re-encoded as JPEG at high quality and metadata is stripped. Transparent areas use a white
+          background.
+        </p>
+      </div>
+    </div>
+
+    <div class="status" id="jp-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountJpgToPdf } from './jpg-main';
+  mountJpgToPdf();
+</script>
+
+<style>
+  .pdf-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  :global(.pdf-row) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    background: var(--color-surface);
+  }
+  :global(.pdf-thumb) {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+  }
+  :global(.pdf-name) {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+</style>
