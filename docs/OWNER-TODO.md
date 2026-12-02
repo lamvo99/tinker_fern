@@ -1,0 +1,34 @@
+# Owner TODO — external inputs and approvals
+
+These items cannot be completed truthfully by the engineering agent. They are release blockers or inputs for backlog tasks.
+
+## Hosting and search
+
+1. **Choose the canonical host** (T1.1):
+   - Option A (current canonical): `https://tinkerfern.work` (apex). Change the Vercel primary domain to apex so `www` redirects to apex.
+   - Option B: `https://www.tinkerfern.work`. Then set `SITE_URL` to www everywhere and keep the current live redirect.
+   - Current live behavior: apex 308 → www, while canonical tags say apex. One of the two must change.
+2. Confirm one trailing-slash convention. Project convention is no trailing slash; host must 301 `/tools/` → `/tools`.
+3. Verify Search Console and Bing Webmaster; supply DNS/meta tokens (T2.2), submit `sitemap.xml`, check Coverage at 7/14/28 days.
+
+## Identity and content
+
+4. Real monitored contact email (`PUBLIC_CONTACT_EMAIL`).
+5. Legal operator name, address, jurisdiction; legal review of Privacy and Terms.
+6. Approved About/team wording (no invented credentials).
+
+## Apps (T4.1/T4.2)
+
+7. For each of Pixora/Namerly: slug, name, tagline, description, platforms, official store/download URL, version, price/free tier, data handling, 3–6 screenshots with alt text, icon, feature list, related web tools. Mark `verified` only after checking every field.
+
+## Measurement / monetisation
+
+8. Choose analytics vendor and endpoint (T2.1). Options: Plausible, Umami, Cloudflare Web Analytics. No vendor is configured by default.
+9. Decide whether ads will be enabled (T3.x). If yes: AdSense/ad-network publisher ID, CMP choice, consent regions, ads.txt lines.
+10. Approve privacy copy for the analytics/ads configuration actually chosen.
+
+## Backlog research and licenses
+
+11. Keyword data export for N0 (Search Console/Keyword Planner) — no invented volumes.
+12. Approve WASM codec licenses for F1/F2/N3 (`@jsquash/*`, libheif is LGPL and needs explicit approval).
+13. Decide whether to proceed with HEIC support given the LGPL license question.
