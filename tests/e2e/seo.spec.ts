@@ -26,7 +26,18 @@ function decodeHtml(value: string): string {
     .replace(/&gt;/g, '>');
 }
 
-const coreRoutes = ['/', '/tools', '/category/image', '/guides', '/apps', '/about', '/privacy', '/terms', '/contact'];
+const coreRoutes = [
+  '/',
+  '/tools',
+  '/category/image',
+  '/guides',
+  '/private-tools',
+  '/apps',
+  '/about',
+  '/privacy',
+  '/terms',
+  '/contact',
+];
 
 test.describe('Static SEO', () => {
   test('brand identity uses TinkerFern and the canonical host', () => {

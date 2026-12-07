@@ -3,7 +3,7 @@ title: 'Color contrast basics for readable interfaces'
 seoTitle: 'Color Contrast Basics for UI'
 description: 'How WCAG contrast ratios are calculated, which thresholds apply to text and controls, and how to fix a palette that looks fine but fails.'
 category: design
-relatedTools: ['color-palette', 'color-converter', 'image-converter']
+relatedTools: ['color-contrast-checker', 'color-palette', 'color-converter']
 reviewed: '2026-12-01'
 order: 6
 ---
@@ -66,8 +66,12 @@ A color with alpha is composited with whatever is behind it. The effective contr
 ## A quick workflow
 
 - Pick a text color and a surface.
-- Compute the ratio with the [color palette generator](/tools/color-palette), which reports AA results for each swatch.
+- Compute the ratio with the [color contrast checker](/tools/color-contrast-checker), then try the [color palette generator](/tools/color-palette) if you need a new palette.
 - Convert the approved values to the format your CSS uses with the [color converter](/tools/color-converter).
 - Verify again in the browser with real content and states.
+
+## Contrast checker and contrast color generator
+
+A contrast checker answers a narrow question: do these two colors pass? A contrast color generator goes one step further and proposes a replacement. Start with the pair you actually ship, then adjust the failing side rather than inventing a new palette from scratch. The [WCAG contrast checker](/tools/color-contrast-checker) reports normal text, large text and UI-component thresholds, and can suggest black or white as the strongest fallback.
 
 Contrast checks are cheap. Retrofitting a design system after launch is not.

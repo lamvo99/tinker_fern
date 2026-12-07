@@ -1,0 +1,65 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="image-to-base64">
+  <ToolShell label="Image to Base64" icon="binary">
+    <label class="dropzone" for="ib-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title">Choose an image</span>
+      <span class="dropzone-hint">PNG, JPEG, WebP, GIF or SVG · up to 8 MiB · nothing is uploaded</span>
+      <span class="btn btn-secondary btn-sm mt-2">Choose image</span>
+      <input id="ib-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" />
+    </label>
+
+    <div class="status" id="ib-status" role="status" aria-live="polite"></div>
+
+    <div class="preview-grid mt-4" id="ib-preview-panel" hidden>
+      <figure class="preview">
+        <div class="preview-header"><span>Preview</span><span class="mono" id="ib-meta"></span></div>
+        <div class="preview-canvas">
+          <img id="ib-preview" alt="Selected image preview" />
+        </div>
+      </figure>
+      <div class="panel">
+        <div class="panel-title"><span class="label">Output options</span></div>
+        <div class="field">
+          <label class="label" for="ib-mode">Format</label>
+          <select class="select" id="ib-mode">
+            <option value="dataurl" selected>Data URL</option>
+            <option value="raw">Raw Base64</option>
+            <option value="css">CSS background</option>
+            <option value="html">HTML image tag</option>
+          </select>
+        </div>
+        <p class="hint" id="ib-size-note"></p>
+        <button class="btn btn-secondary btn-block" type="button" id="ib-copy" disabled>
+          <Icon name="copy" size={16} /> Copy output
+        </button>
+        <button class="btn btn-secondary btn-block mt-2" type="button" id="ib-download" disabled>
+          <Icon name="download" size={16} /> Download
+        </button>
+      </div>
+    </div>
+
+    <div class="field mt-4" id="ib-output-field" hidden>
+      <div class="panel-title">
+        <label class="label" for="ib-output">Base64 output</label>
+        <span class="hint" id="ib-length"></span>
+      </div>
+      <textarea class="textarea code-output" id="ib-output" rows="10" readonly aria-label="Base64 output"></textarea>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-ghost" type="button" id="ib-clear">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountImageBase64 } from './main';
+  mountImageBase64();
+</script>

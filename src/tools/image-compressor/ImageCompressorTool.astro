@@ -1,9 +1,16 @@
 ---
 import ToolShell from '../../components/tool/ToolShell.astro';
 import Icon from '../../components/ui/Icon.astro';
+
+interface Props {
+  /** Default target size in KB for a preset landing page. */
+  target?: number;
+}
+
+const { target } = Astro.props;
 ---
 
-<div data-tool="image-compressor">
+<div data-tool="image-compressor" data-default-target={target}>
   <ToolShell label="Image compressor" icon="compress">
     <label class="dropzone" id="ic-zone" for="ic-file">
       <Icon name="upload" size={28} />
@@ -65,6 +72,12 @@ import Icon from '../../components/ui/Icon.astro';
             value="200"
             inputmode="numeric"
           />
+          <div class="toolbar">
+            <button class="btn btn-ghost btn-sm" type="button" data-target-preset="100">100 KB</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-target-preset="200">200 KB</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-target-preset="500">500 KB</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-target-preset="1024">1 MB</button>
+          </div>
           <p class="hint" id="ic-target-hint">
             The tool searches for the highest quality that fits. If the target is impossible, it keeps the smallest
             result and says so.
@@ -96,6 +109,13 @@ import Icon from '../../components/ui/Icon.astro';
         </p>
       </div>
     </div>
+
+    <p class="hint mt-4 mb-0">
+      Target-size guides:
+      <a href="/tools/image-compressor/100kb">compress to 100 KB</a>,
+      <a href="/tools/image-compressor/200kb">200 KB</a>,
+      <a href="/tools/image-compressor/500kb">500 KB</a>.
+    </p>
   </ToolShell>
 </div>
 

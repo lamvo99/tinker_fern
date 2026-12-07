@@ -1,7 +1,7 @@
 ---
-title: 'JSON formatting and validation: a practical guide'
-seoTitle: 'JSON Formatting & Validation Guide'
-description: 'Understand why JSON fails to parse, how to read line and column errors, and what formatting and minifying actually change.'
+title: 'Correct JSON format: a practical validation guide'
+seoTitle: 'Correct JSON Format & Validation'
+description: 'See what correct JSON format looks like, why parsing fails, how to read line and column errors, and what formatting and minifying change.'
 category: data
 relatedTools: ['json-formatter', 'text-toolkit', 'base64']
 reviewed: '2026-12-01'
@@ -22,6 +22,21 @@ JSON is a data interchange format, not JavaScript. Several conveniences that are
 - Functions or expressions
 
 If a payload contains any of these, a strict parser rejects the whole document. That strictness is the point: every JSON parser in every language agrees on what the document means.
+
+## What correct JSON format looks like
+
+A correct JSON document uses double-quoted keys and strings, commas only between members, and no trailing comma before a closing brace or bracket:
+
+```json
+{
+  "name": "TinkerFern",
+  "tools": 30,
+  "local": true,
+  "tags": ["json", "privacy"]
+}
+```
+
+The same value on one line is still correct JSON. Whitespace is insignificant outside strings, so formatting changes readability, not meaning. A JSON document may also be a single string, number, boolean, `null`, or an array at the top level; an object is common but not required.
 
 ## Reading a parse error
 

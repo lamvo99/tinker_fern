@@ -15,7 +15,7 @@ const viewports = [
   { name: 'wide-1920', width: 1920, height: 1080 },
 ];
 
-const coreRoutes = ['/', '/tools', '/search', '/guides', '/apps', '/privacy'];
+const coreRoutes = ['/', '/tools', '/search', '/guides', '/private-tools', '/apps', '/privacy'];
 
 test.describe('Responsive layout', () => {
   for (const viewport of viewports) {

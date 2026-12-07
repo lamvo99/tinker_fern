@@ -7,6 +7,14 @@ import Icon from '../../components/ui/Icon.astro';
   <ToolShell label="UUID generator" icon="fingerprint">
     <div class="input-row">
       <div class="field" style="max-width:220px">
+        <label class="label" for="uuid-version">Version</label>
+        <select class="select" id="uuid-version">
+          <option value="4" selected>Version 4 (random)</option>
+          <option value="7">Version 7 (time-ordered)</option>
+        </select>
+        <p class="hint">v7 starts with a timestamp and sorts by creation time.</p>
+      </div>
+      <div class="field" style="max-width:220px">
         <label class="label" for="uuid-count">How many UUIDs?</label>
         <input
           class="input"
@@ -34,7 +42,7 @@ import Icon from '../../components/ui/Icon.astro';
 
     <div class="panel panel--muted">
       <div class="panel-title">
-        <span class="label">Version 4 UUIDs</span>
+        <span class="label" id="uuid-list-label">Version 4 UUIDs</span>
         <span class="inline">
           <button class="btn btn-secondary btn-sm" type="button" id="uuid-copy-all" disabled>
             <Icon name="copy" size={14} /> Copy all

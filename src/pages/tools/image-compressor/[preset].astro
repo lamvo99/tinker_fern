@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import ImageCompressorTool from '../../../tools/image-compressor/ImageCompressorTool.astro';
+import { PUBLISHED_TOOLS } from '../../../tools/registry';
+import { SITE } from '../../../config/site';
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { preset: '100kb' },
+      props: {
+        target: 100,
+        title: 'Compress Image to 100 KB Online',
+        description:
+          'Compress a JPG, PNG or WebP image to about 100 KB in your browser. Choose the target, compare the result and download it without uploading.',
+        lead: 'A 100 KB target is common for profile photos, application forms and email attachments where the receiving system enforces a hard limit.',
+        audience: 'profile photos, ID photos and forms that reject larger files',
+      },
+    },
+    {
+      params: { preset: '200kb' },
+      props: {
+        target: 200,
+        title: 'Compress Image to 200 KB Online',
+        description:
+          'Reduce a JPG, PNG or WebP image to about 200 KB with a target-size search. Compare quality and size, then download locally without upload.',
+        lead: 'A 200 KB target balances visible detail and file size for blog images, marketplace listings and ordinary email attachments.',
+        audience: 'blog images, marketplace listings and email attachments',
+      },
+    },
+    {
+      params: { preset: '500kb' },
+      props: {
+        target: 500,
+        title: 'Compress Image to 500 KB Online',
+        description:
+          'Compress a photo to about 500 KB while keeping more detail than a 100 KB export. Target-size search, before/after preview, no upload.',
+        lead: 'A 500 KB target keeps more detail for wide screenshots, product photos and documentation images without returning a huge file.',
+        audience: 'product photos, screenshots and documentation images',
+      },
+    },
+  ];
+}
+
+const { target, title, description, lead, audience } = Astro.props;
+const tool = PUBLISHED_TOOLS.find((entry) => entry.id === 'image-compressor');
+if (!tool) throw new Error('Image compressor is missing from the registry.');
+
+const canonicalPath = `/tools/image-compressor/${Astro.params.preset}`;
+const faqs = [
+  {
+    question: `Can every image reach ${target} KB?`,
+    answer:
+      'No. A very large or detailed image may still be above the target at the lowest quality. The tool says the target was not reached and shows the smallest result instead of pretending it succeeded.',
+  },
+  {
+    question: 'Does the image get uploaded?',
+    answer:
+      'No. The image is decoded and re-encoded with the browser canvas. The file, filename and pixels stay in this tab.',
+  },
+  {
+    question: 'Why does the preview look different from the original?',
+    answer:
+      'Compression removes detail to reduce size. Use the before/after preview and lower the target only as far as the image remains usable. For print, a larger target or a lossless format is usually better.',
+  },
+  {
+    question: 'Is metadata removed?',
+    answer:
+      'Yes. Canvas re-encoding strips EXIF and GPS metadata. Orientation follows the browser-decoded image, and transparent areas are flattened when you choose JPEG.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: title,
+    url: `${SITE.url}${canonicalPath}`,
+    description,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any (web browser)',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE.url}/tools` },
+      { '@type': 'ListItem', position: 3, name: 'Image Compressor', item: `${SITE.url}/tools/image-compressor` },
+      { '@type': 'ListItem', position: 4, name: title, item: `${SITE.url}${canonicalPath}` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  schema={schema}
+  ogImagePath="/og/tool-image-compressor.png"
+  ogImageAlt="Compress an image to a target size in the browser"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: 'Tools', href: '/tools' },
+        { label: 'Image compressor', href: '/tools/image-compressor' },
+        { label: `${target} KB` },
+      ]}
+    />
+
+    <header class="page-head">
+      <div class="eyebrow"><Icon name="compress" size={14} /> Target-size preset</div>
+      <h1>Compress an image to {target} KB</h1>
+      <p class="lede">{lead}</p>
+      <p class="hint">
+        Built for {audience}. Runs locally in this tab; no upload or account.
+      </p>
+    </header>
+
+    <ImageCompressorTool target={target} />
+
+    <div class="article-layout mt-8">
+      <article class="prose">
+        <h2>How the {target} KB target works</h2>
+        <p>
+          The compressor encodes the image repeatedly, narrowing the quality range until it finds the highest quality
+          that stays within {target} KB. If even the lowest quality is too large, it reports the smallest achievable size
+          instead of claiming success. That distinction matters when a form rejects the file: you need the real result, not
+          a misleading label.
+        </p>
+        <p>
+          Results depend on the image content. A flat graphic compresses far more than a detailed photo at the same
+          quality. If the target is not reached, resize the image first with the
+          <a href="/tools/image-resizer">image resizer</a> or choose a smaller dimension, then try again.
+        </p>
+
+        <h2>When {target} KB is the right target</h2>
+        <p>
+          Use it for {audience}. If the image is going to print, or if it is a hero image on a large display, a higher
+          target or a modern format such as WebP is usually a better trade-off than forcing a very low quality.
+        </p>
+
+        <h2>Check the result before you send it</h2>
+        <p>
+          Download the file, open it at the size it will be viewed and check faces, small text and sharp edges. The
+          preview is useful, but the final check should use the downloaded file in the destination application.
+        </p>
+
+        <h2>Other target sizes</h2>
+        <ul>
+          <li><a href="/tools/image-compressor/100kb">Compress to 100 KB</a></li>
+          <li><a href="/tools/image-compressor/200kb">Compress to 200 KB</a></li>
+          <li><a href="/tools/image-compressor/500kb">Compress to 500 KB</a></li>
+          <li><a href="/tools/image-compressor">Use the full compressor with custom quality</a></li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          {
+            faqs.map((item) => (
+              <details class="faq">
+                <summary>{item.question}</summary>
+                <p class="faq-answer">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+
+        <p>
+          Background: <a href="/guides/image-compression-basics">how image compression works</a>.
+        </p>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

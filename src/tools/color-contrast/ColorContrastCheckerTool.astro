@@ -1,0 +1,106 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="color-contrast-checker">
+  <ToolShell label="Contrast checker" icon="palette">
+    <div class="preview-contrast" id="cc-preview" aria-live="polite">
+      <div class="preview-contrast-card">
+        <p class="preview-contrast-large" id="cc-preview-large">Large text sample</p>
+        <p class="preview-contrast-normal" id="cc-preview-normal">Normal body text sample at 16px.</p>
+      </div>
+    </div>
+
+    <div class="tool-grid-2 mt-4">
+      <div class="field">
+        <label class="label" for="cc-foreground">Text colour</label>
+        <div class="inline">
+          <input type="color" id="cc-foreground-picker" value="#1F2937" aria-label="Choose text colour" />
+          <input class="input" id="cc-foreground" type="text" value="#1F2937" spellcheck="false" autocomplete="off" />
+        </div>
+        <p class="field-error" id="cc-foreground-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="cc-background">Background</label>
+        <div class="inline">
+          <input type="color" id="cc-background-picker" value="#FFFFFF" aria-label="Choose background colour" />
+          <input class="input" id="cc-background" type="text" value="#FFFFFF" spellcheck="false" autocomplete="off" />
+        </div>
+        <p class="field-error" id="cc-background-error" role="alert"></p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-secondary" type="button" id="cc-swap">
+        <Icon name="swap" size={16} /> Swap colours
+      </button>
+      <button class="btn btn-secondary" type="button" id="cc-best"> Best text colour </button>
+      <button class="btn btn-ghost" type="button" id="cc-reset">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+
+    <div class="panel mt-4">
+      <div class="panel-title">
+        <span class="label">WCAG 2.2 result</span>
+        <span class="badge" id="cc-ratio">21.00:1</span>
+      </div>
+      <div class="tool-grid-2" id="cc-results">
+        <div class="contrast-row"><span>Normal text (AA, 4.5:1)</span><strong id="cc-normal-aa"></strong></div>
+        <div class="contrast-row"><span>Normal text (AAA, 7:1)</span><strong id="cc-normal-aaa"></strong></div>
+        <div class="contrast-row"><span>Large text (AA, 3:1)</span><strong id="cc-large-aa"></strong></div>
+        <div class="contrast-row"><span>Large text (AAA, 4.5:1)</span><strong id="cc-large-aaa"></strong></div>
+        <div class="contrast-row"><span>UI components (AA, 3:1)</span><strong id="cc-ui-aa"></strong></div>
+      </div>
+      <p class="hint mt-3 mb-0">
+        Large text means at least 24px regular or 18.66px bold. Ratios follow the WCAG 2.2 relative-luminance formula.
+      </p>
+    </div>
+
+    <div class="status" id="cc-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountColorContrast } from './main';
+  mountColorContrast();
+</script>
+
+<style>
+  .preview-contrast {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    padding: var(--space-6);
+    background: #ffffff;
+  }
+  .preview-contrast-large {
+    margin: 0 0 var(--space-2);
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .preview-contrast-normal {
+    margin: 0;
+    font-size: 16px;
+  }
+  .contrast-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+  }
+  .contrast-row:last-child {
+    border-bottom: 0;
+  }
+  .contrast-row strong {
+    white-space: nowrap;
+  }
+  .contrast-pass {
+    color: var(--color-success);
+  }
+  .contrast-fail {
+    color: var(--color-danger);
+  }
+</style>

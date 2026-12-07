@@ -28,6 +28,7 @@ const useCases = [
       { label: 'Hash generator', slug: 'hash-generator' },
       { label: 'JSON to CSV', slug: 'json-to-csv' },
       { label: 'CSV to JSON', slug: 'csv-to-json' },
+      { label: 'Image to Base64', slug: 'image-to-base64' },
     ],
   },
   {
@@ -35,6 +36,7 @@ const useCases = [
     links: [
       { label: 'Color palette', slug: 'color-palette' },
       { label: 'Color converter', slug: 'color-converter' },
+      { label: 'Contrast checker', slug: 'color-contrast-checker' },
       { label: 'Image converter', slug: 'image-converter' },
       { label: 'QR generator', slug: 'qr-generator' },
     ],
@@ -49,6 +51,8 @@ const useCases = [
       { label: 'Unix timestamp', slug: 'unix-timestamp-converter' },
       { label: 'JPG to PDF', slug: 'jpg-to-pdf' },
       { label: 'Merge PDF', slug: 'merge-pdf' },
+      { label: 'Split PDF', slug: 'split-pdf' },
+      { label: 'Batch compress', slug: 'batch-image-compressor' },
       { label: 'Case converter', slug: 'case-converter' },
     ],
   },
@@ -89,14 +93,14 @@ const organizationSchema = {
 ---
 
 <BaseLayout
-  title="Free Online Tools: JSON, Image, QR & Text | TinkerFern"
-  description={SITE.description}
+  title="Free Online Tools – No Upload, No Signup"
+  description="Free online tools for PDF, images, JSON, text and calculations. No upload, no signup; everything runs locally in your browser."
   schema={[websiteSchema, organizationSchema]}
 >
   <section class="hero">
     <div class="container hero-inner">
       <span class="tag tag--primary"><Icon name="lock" size={12} /> {toolCount} tools · everything runs locally</span>
-      <h1 class="hero-title mt-4">Simple, useful <span class="accent">online tools.</span></h1>
+      <h1 class="hero-title mt-4">Free online tools that <span class="accent">run in your browser.</span></h1>
       <p class="hero-sub">
         Privacy-friendly tools for text, data, images, colors and everyday math. No account, no upload — your files and
         input stay on your device.
@@ -243,6 +247,7 @@ const organizationSchema = {
           <div class="inline"><Icon name="lock" size={16} /><strong>Private by design</strong></div>
           <p class="text-sm text-muted mt-2 mb-0">
             Files and text are processed in your browser. Nothing is uploaded to a server.
+            <a href="/private-tools">How local processing works</a>.
           </p>
         </div>
         <div>

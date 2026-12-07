@@ -30,6 +30,10 @@ import SortLinesTool from '../../tools/text-preset/SortLinesTool.astro';
 import RemoveExtraSpacesTool from '../../tools/text-preset/RemoveExtraSpacesTool.astro';
 import JpgToPdfTool from '../../tools/pdf/JpgToPdfTool.astro';
 import MergePdfTool from '../../tools/pdf/MergePdfTool.astro';
+import SplitPdfTool from '../../tools/pdf/SplitPdfTool.astro';
+import ColorContrastCheckerTool from '../../tools/color-contrast/ColorContrastCheckerTool.astro';
+import ImageToBase64Tool from '../../tools/image-base64/ImageToBase64Tool.astro';
+import BatchImageCompressorTool from '../../tools/image-batch/BatchImageCompressorTool.astro';
 
 export function getStaticPaths() {
   return PUBLISHED_TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -66,6 +70,10 @@ const WORKBENCHES: Record<ToolId, typeof JsonFormatterTool> = {
   'remove-extra-spaces': RemoveExtraSpacesTool,
   'jpg-to-pdf': JpgToPdfTool,
   'merge-pdf': MergePdfTool,
+  'split-pdf': SplitPdfTool,
+  'color-contrast-checker': ColorContrastCheckerTool,
+  'image-to-base64': ImageToBase64Tool,
+  'batch-image-compressor': BatchImageCompressorTool,
 };
 
 const Workbench = WORKBENCHES[tool.id];

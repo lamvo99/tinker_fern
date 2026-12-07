@@ -1,0 +1,97 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="batch-image-compressor">
+  <ToolShell label="Batch image compressor" icon="compress">
+    <label class="dropzone" for="bc-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title">Add images to compress</span>
+      <span class="dropzone-hint">JPG, PNG or WebP · up to 20 files · 150 MiB total · nothing is uploaded</span>
+      <span class="btn btn-secondary btn-sm mt-2">Choose images</span>
+      <input id="bc-file" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+    </label>
+
+    <div class="status" id="bc-status" role="status" aria-live="polite"></div>
+
+    <div class="tool-grid-2 mt-4">
+      <div class="panel">
+        <div class="panel-title"><span class="label">Settings</span></div>
+        <div class="field">
+          <label class="label" for="bc-format">Output format</label>
+          <select class="select" id="bc-format">
+            <option value="jpeg" selected>JPEG</option>
+            <option value="webp">WebP</option>
+            <option value="png">PNG (lossless)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="bc-quality">Quality <span class="optional" id="bc-quality-value">80%</span></label>
+          <input type="range" id="bc-quality" min="10" max="100" step="1" value="80" />
+          <p class="hint">PNG ignores quality; canvas uses lossless encoding.</p>
+        </div>
+        <div class="field" id="bc-bg-field">
+          <label class="label" for="bc-bg">Background for JPEG</label>
+          <input type="color" id="bc-bg" value="#FFFFFF" aria-label="Background for flattened transparency" />
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="bc-run" disabled>
+            <Icon name="compress" size={16} /> Compress all
+          </button>
+          <button class="btn btn-ghost" type="button" id="bc-clear" disabled>Clear</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">
+          <span class="label">Results</span>
+          <span class="badge" id="bc-total"></span>
+        </div>
+        <div class="output-empty" id="bc-empty">Add images, then compress the whole batch.</div>
+        <ul class="batch-list" id="bc-list"></ul>
+        <button class="btn btn-secondary btn-block mt-3" type="button" id="bc-download" disabled>
+          <Icon name="download" size={16} /> Download all (ZIP)
+        </button>
+      </div>
+    </div>
+
+    <p class="hint mt-4 mb-0">
+      Need a specific size? Use the single <a href="/tools/image-compressor">image compressor</a> target mode.
+    </p>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountBatchImageCompressor } from './main';
+  mountBatchImageCompressor();
+</script>
+
+<style>
+  .batch-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  :global(.batch-row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    font-size: var(--text-xs);
+  }
+  :global(.batch-row-name) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  :global(.batch-row-size) {
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+</style>

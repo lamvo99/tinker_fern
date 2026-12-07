@@ -1,4 +1,4 @@
-import { generateUuidV4, parseCount } from './logic';
+import { generateUuidV4, generateUuidV7, parseCount, type UuidVersion } from './logic';
 import { copyTextToClipboard, downloadText } from '../../lib/download';
 import { required, setFieldError, setStatus, showToast } from '../../lib/tool-ui';
 
@@ -7,6 +7,8 @@ export function mountUuidGenerator(): void {
   if (!root) return;
 
   const countInput = required<HTMLInputElement>('#uuid-count', root);
+  const versionSelect = required<HTMLSelectElement>('#uuid-version', root);
+  const listLabel = required<HTMLElement>('#uuid-list-label', root);
   const generateButton = required<HTMLButtonElement>('#uuid-generate', root);
   const copyAllButton = required<HTMLButtonElement>('#uuid-copy-all', root);
   const downloadButton = required<HTMLButtonElement>('#uuid-download', root);
@@ -63,14 +65,27 @@ export function mountUuidGenerator(): void {
     }
     setFieldError(countInput, errorText, '');
     try {
-      const next = Array.from({ length: parsed.count }, () => generateUuidV4());
+      const version = Number(versionSelect.value) as UuidVersion;
+      const next = Array.from({ length: parsed.count }, () => (version === 7 ? generateUuidV7() : generateUuidV4()));
       setValues(next);
-      setStatus(status, `Generated ${parsed.count} version 4 UUID${parsed.count === 1 ? '' : 's'}.`, 'success');
+      setStatus(
+        status,
+        `Generated ${parsed.count} version ${version} UUID${parsed.count === 1 ? '' : 's'}.`,
+        'success',
+      );
     } catch {
       setStatus(status, 'This browser cannot generate secure random values.', 'error');
     }
   };
 
+  versionSelect.addEventListener('change', () => {
+    listLabel.textContent = versionSelect.value === '7' ? 'Version 7 UUIDs' : 'Version 4 UUIDs';
+    setValues([]);
+    setStatus(
+      status,
+      versionSelect.value === '7' ? 'Version 7 UUIDs include a millisecond timestamp.' : 'Version 4 UUIDs are random.',
+    );
+  });
   generateButton.addEventListener('click', generate);
   countInput.addEventListener('input', () => setFieldError(countInput, errorText, ''));
 

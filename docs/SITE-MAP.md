@@ -35,22 +35,24 @@ Verified: 2026-12-03
 | Manifest/icons | `public/manifest.webmanifest`, `public/icons/` |
 | Security headers | `public/_headers` |
 
-## Routes in the build (58 HTML files)
+## Routes in the build (69 HTML files)
 
 | Type | Routes |
 | --- | --- |
 | Home | `/` |
 | Tools | `/tools` |
-| Tools (28) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/word-counter`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/image-resizer`, `/tools/image-converter`, `/tools/url-encoder-decoder`, `/tools/unix-timestamp-converter`, `/tools/hash-generator`, `/tools/jwt-decoder`, `/tools/json-to-csv`, `/tools/csv-to-json`, `/tools/case-converter`, `/tools/remove-duplicate-lines`, `/tools/sort-lines`, `/tools/remove-extra-spaces`, `/tools/jpg-to-pdf`, `/tools/merge-pdf` |
+| Tools (32) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/word-counter`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/image-resizer`, `/tools/image-converter`, `/tools/url-encoder-decoder`, `/tools/unix-timestamp-converter`, `/tools/hash-generator`, `/tools/jwt-decoder`, `/tools/json-to-csv`, `/tools/csv-to-json`, `/tools/case-converter`, `/tools/remove-duplicate-lines`, `/tools/sort-lines`, `/tools/remove-extra-spaces`, `/tools/jpg-to-pdf`, `/tools/merge-pdf`, `/tools/split-pdf`, `/tools/color-contrast-checker`, `/tools/image-to-base64`, `/tools/batch-image-compressor` |
 | Categories (7) | `/category/image`, `/category/text-data`, `/category/generators`, `/category/calculators`, `/category/design`, `/category/developer`, `/category/security` |
-| Guides | `/guides` + 12 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained` |
+| Guides | `/guides` + 15 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained`, `base64-explained`, `uuid-v4-vs-v7`, `split-merge-pdf-guide` |
+| Private hub | `/private-tools` (local-processing explainer and tool directory) |
+| Target presets | `/tools/image-compressor/100kb`, `/200kb`, `/500kb` |
 | Apps | `/apps` (no published detail pages while unverified) |
 | Site | `/about`, `/contact`, `/privacy`, `/terms` |
 | Utility | `/search` (noindex), `/offline` (noindex), `/404.html` (noindex, real 404 status) |
 | Machine | `/robots.txt`, `/sitemap.xml` (registry-generated), `/rss.xml` (guide feed), `/og/*.png` (build-generated) |
 | Private | `/search`, `/offline`, `/apps` (while no verified app), `/404.html` |
 
-`find dist -name '*.html' | wc -l` = 58, matching the table above. The sitemap contains 54 indexable URLs (58 minus 4 noindex pages).
+`find dist -name '*.html' | wc -l` = 69, matching the table above. The sitemap contains 65 indexable URLs (69 minus 4 noindex pages).
 
 ## Live baseline observed 2026-12-02
 

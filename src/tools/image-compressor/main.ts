@@ -240,6 +240,15 @@ export function mountImageCompressor(): void {
   modeSelect.addEventListener('change', () => {
     updateFormatUi();
   });
+
+  for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-target-preset]'))) {
+    button.addEventListener('click', () => {
+      targetInput.value = button.dataset.targetPreset ?? targetInput.value;
+      modeSelect.value = 'target';
+      updateFormatUi();
+      if (info) void compress();
+    });
+  }
   formatSelect.addEventListener('change', () => {
     updateFormatUi();
     if (info) void compress();
@@ -288,6 +297,15 @@ export function mountImageCompressor(): void {
       /* Leave the option available; encoding errors are reported on use. */
     }
   })();
+
+  const queryParam = new URLSearchParams(window.location.search).get('target');
+  const queryTarget = queryParam === null ? Number.NaN : Number(queryParam);
+  const defaultTarget = Number(root.dataset.defaultTarget);
+  const targetParam = Number.isFinite(queryTarget) ? queryTarget : defaultTarget;
+  if (Number.isFinite(targetParam) && targetParam >= 5 && targetParam <= 20000) {
+    targetInput.value = String(Math.round(targetParam));
+    modeSelect.value = 'target';
+  }
 
   updateFormatUi();
   qualityValue.textContent = `${qualityInput.value}%`;

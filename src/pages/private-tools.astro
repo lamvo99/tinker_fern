@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import ToolCard from '../components/ui/ToolCard.astro';
+import Icon from '../components/ui/Icon.astro';
+import { PUBLISHED_TOOLS } from '../tools/registry';
+import { SITE } from '../config/site';
+
+const title = 'Private Online Tools — No Upload or Signup';
+const description =
+  'Browse free browser tools that process files and text locally: PDF, images, JSON, JWT, hashes, QR codes and more. No upload or account.';
+
+const faqs = [
+  {
+    question: 'Are my files uploaded to a server?',
+    answer:
+      'No. The tools use browser APIs such as Canvas, Web Crypto and pdf-lib. Files are read from your device and the result is created in the tab. There is no upload endpoint for tool data.',
+  },
+  {
+    question: 'How can I verify that processing is local?',
+    answer:
+      'Open the browser developer tools, switch to the Network panel and clear the request list, then use a tool. Tool data does not appear in requests. You can also disconnect from the internet after the page has loaded and repeat the operation.',
+  },
+  {
+    question: 'Why do some pages still load scripts from the site?',
+    answer:
+      'The first visit needs the page, styles and tool script. After that, the service worker can cache them for offline use. Loading code is not the same as uploading your file; the file itself never leaves the tab.',
+  },
+  {
+    question: 'Do you use analytics or ads?',
+    answer:
+      'Analytics and ads are disabled by default in this build. If they are enabled later, the privacy policy and consent UI must be updated first, and tool inputs must never be sent to analytics.',
+  },
+  {
+    question: 'What are the limits of local processing?',
+    answer:
+      'Very large files depend on device memory, and browser codecs differ. Some formats, such as HEIC, need a licensed decoder and are intentionally not faked. Each tool page lists its real input limit.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: `${SITE.url}/private-tools`,
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/private-tools"
+  schema={schema}
+  ogImagePath="/og-default.png"
+  ogImageAlt="TinkerFern private browser tools"
+>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Private tools' }]} />
+
+    <header class="page-head">
+      <div class="eyebrow"><Icon name="lock" size={14} /> Local processing</div>
+      <h1>Free online tools that never upload your files</h1>
+      <p class="lede">
+        Merge a PDF, compress a photo, decode a JWT or format JSON without handing the file to a server. Every tool on
+        this page runs in your browser, and the limits are stated instead of hidden.
+      </p>
+      <p class="hint">
+        <a href="/tools">Browse the full tool directory</a> · <a href="/about">How this site works</a>
+      </p>
+    </header>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2>What “local processing” actually means</h2>
+        <p>
+          A normal online converter uploads your file, processes it on a server and sends the result back. That model is
+          convenient, but it means a copy of your document exists somewhere else. These tools take a different route:
+          the browser reads the file with the File API, decodes it in memory and builds the result with Canvas, Web
+          Crypto or <code>pdf-lib</code>. The output is downloaded from a local Blob.
+        </p>
+        <p>
+          You can verify the claim instead of trusting a badge. Open DevTools, select the Network panel, clear the list
+          and run a conversion. The page may request its own scripts and styles, but your file content and filename are
+          not in a request. After the page has loaded, you can also switch the network offline and repeat the task.
+        </p>
+
+        <h2>Tools for documents</h2>
+        <p>
+          Build a PDF from images, merge files in a chosen order or extract only the pages you need. Encryption is
+          rejected rather than bypassed, and the page count is shown before you download.
+        </p>
+
+        <h2>Tools for images</h2>
+        <p>
+          Compress to a quality level or a target file size, resize with contain/cover, convert between JPG, PNG and
+          WebP, and turn an image into a Base64 data URL. Metadata is stripped by re-encoding, which is stated on each
+          page.
+        </p>
+
+        <h2>Tools for developers and data</h2>
+        <p>
+          Format or validate JSON, convert JSON to CSV and back, encode URLs, decode JWTs, hash text or files, generate
+          UUIDs and inspect timestamps. Cryptographic operations use the browser's Web Crypto API; secrets are not
+          written to storage or analytics.
+        </p>
+
+        <h2>Tools for writing and design</h2>
+        <p>
+          Count words, change case, deduplicate or sort lines, clean whitespace, compare text, check WCAG contrast and
+          build colour palettes. These are small utilities, but they are the tasks people repeat every week.
+        </p>
+
+        <h2>What we do not do</h2>
+        <ul>
+          <li>We do not claim a format works when the browser cannot encode it.</li>
+          <li>We do not keep a server copy of a file or send filenames to analytics.</li>
+          <li>We do not require an account to use a tool.</li>
+          <li>We do not silently skip an encrypted PDF in a merge.</li>
+          <li>We do not promise “unlimited” sizes; each tool lists its real limit.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          {
+            faqs.map((item) => (
+              <details class="faq">
+                <summary>{item.question}</summary>
+                <p class="faq-answer">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+
+        <h2>All local tools</h2>
+        <p>
+          Every published tool is listed below. If a format needs a licensed codec, it is left out rather than
+          approximated with a misleading conversion.
+        </p>
+      </article>
+    </div>
+
+    <div class="tool-grid tool-grid--3">
+      {PUBLISHED_TOOLS.map((tool) => <ToolCard tool={tool} compact />)}
+    </div>
+
+    <p class="mt-8"><a href="/tools">← Back to the tool directory</a></p>
+  </div>
+</BaseLayout>

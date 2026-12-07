@@ -19,7 +19,7 @@ export const SITE = {
   url: rawUrl.replace(/\/$/, ''),
   locale: 'en',
   /** Date the static pages were last editorially reviewed (ISO 8601). */
-  contentReviewedAt: '2026-12-02',
+  contentReviewedAt: '2026-12-07',
   /** Brand operator shown on the site; legal entity details remain owner-supplied. */
   studioName: env.PUBLIC_STUDIO_NAME || 'TinkerFern',
   contactEmail: env.PUBLIC_CONTACT_EMAIL || 'TODO: contact email',

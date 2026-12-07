@@ -14,6 +14,7 @@ const routes = [
   '/tools',
   '/category/image',
   '/guides',
+  '/private-tools',
   ...guideRoutes,
   '/apps',
   '/about',

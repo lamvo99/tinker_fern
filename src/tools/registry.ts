@@ -28,7 +28,11 @@ export type ToolId =
   | 'sort-lines'
   | 'remove-extra-spaces'
   | 'jpg-to-pdf'
-  | 'merge-pdf';
+  | 'merge-pdf'
+  | 'split-pdf'
+  | 'color-contrast-checker'
+  | 'image-to-base64'
+  | 'batch-image-compressor';
 
 export type OfflineSupport = 'verified' | 'partial' | 'not-guaranteed';
 
@@ -250,8 +254,13 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'binary',
     featured: true,
     popularity: 4,
-    relatedToolIds: ['json-formatter', 'text-toolkit', 'uuid-generator'],
-    relatedGuides: ['json-formatting-validation', 'jwt-structure-common-mistakes', 'url-encoding-explained'],
+    relatedToolIds: ['json-formatter', 'text-toolkit', 'uuid-generator', 'image-to-base64'],
+    relatedGuides: [
+      'json-formatting-validation',
+      'jwt-structure-common-mistakes',
+      'url-encoding-explained',
+      'base64-explained',
+    ],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -304,7 +313,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'qr',
     featured: true,
     popularity: 5,
-    relatedToolIds: ['color-palette', 'uuid-generator', 'image-resizer'],
+    relatedToolIds: ['color-palette', 'uuid-generator', 'image-resizer', 'color-contrast-checker'],
     relatedGuides: ['qr-code-use-cases'],
     relatedApps: [],
     localProcessing: true,
@@ -403,42 +412,47 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
   {
     id: 'uuid-generator',
     slug: 'uuid-generator',
-    name: 'UUID Generator',
-    shortDescription: 'Generate up to 100 RFC 9562 version 4 UUIDs.',
+    name: 'UUID Generator (v4 & v7)',
+    shortDescription: 'Generate RFC 9562 version 4 or version 7 UUIDs.',
     category: 'developer',
-    keywords: ['uuid generator', 'guid generator', 'uuid v4', 'random uuid'],
+    keywords: ['uuid generator', 'guid generator', 'uuid v4', 'uuid v7', 'time ordered uuid'],
     icon: 'fingerprint',
     featured: false,
     popularity: 9,
-    relatedToolIds: ['password-generator', 'base64', 'json-formatter'],
-    relatedGuides: ['naming-workflow'],
+    relatedToolIds: ['password-generator', 'base64', 'json-formatter', 'hash-generator'],
+    relatedGuides: ['naming-workflow', 'uuid-v4-vs-v7'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
-    inputTypes: ['Count'],
-    outputTypes: ['UUID v4 list', 'TXT file'],
-    reviewedAt: '2026-12-02',
+    inputTypes: ['Count', 'Version 4 or 7'],
+    outputTypes: ['UUID list', 'TXT file'],
+    reviewedAt: '2026-12-07',
     seo: {
-      title: 'UUID Generator — Version 4',
+      title: 'UUID Generator – v4 & v7',
       description:
-        'Generate 1 to 100 random version 4 UUIDs in your browser. Cryptographically secure, canonical format, copy all or download as a text file.',
+        'Generate version 4 or time-ordered version 7 UUIDs in your browser. Up to 100 at once, copy all or download, no account or upload.',
       intro:
-        'Produce random version 4 UUIDs for database keys, request identifiers and test fixtures. Generation uses the Web Crypto API and the canonical 8-4-4-4-12 format, and no identifiers are stored.',
+        'Create UUIDs for database keys, request IDs and test fixtures. Choose random version 4 or time-ordered version 7, generate up to 100 values and copy them without sending anything to a server.',
       howItWorks: [
-        'Enter how many UUIDs you need, from 1 to 100.',
-        'Select Generate. Each value is produced with cryptographic randomness and the correct version and variant bits.',
-        'Copy all values or download them as a plain text file.',
+        'Choose version 4 (random) or version 7 (time-ordered).',
+        'Enter how many UUIDs you need, from 1 to 100, and generate.',
+        'Copy one value, copy all, or download the list as text.',
       ],
       faq: [
         {
-          question: 'Are these real version 4 UUIDs?',
+          question: 'What is the difference between UUID v4 and v7?',
           answer:
-            'Yes. The version nibble is 4 and the variant bits are 10xx, as required by RFC 9562. When crypto.randomUUID is unavailable, the generator builds the same format from crypto.getRandomValues.',
+            'Version 4 is 122 random bits. Version 7 starts with a 48-bit Unix millisecond timestamp followed by random data, so new values sort close to creation order. v7 is useful for database keys; v4 reveals no time information.',
+        },
+        {
+          question: 'Are these real RFC 9562 UUIDs?',
+          answer:
+            'Yes. The version nibble and RFC variant bits are set correctly for v4 and v7. Random parts use crypto.getRandomValues, or crypto.randomUUID for v4 when available.',
         },
         {
           question: 'Can two generated UUIDs collide?',
           answer:
-            'Version 4 UUIDs have 122 random bits. Collisions are theoretically possible but practically negligible; no generator can guarantee absolute uniqueness.',
+            'Both versions carry at least 74 random bits. Collisions are theoretically possible but practically negligible; no generator can guarantee absolute uniqueness.',
         },
         {
           question: 'Are UUIDs stored anywhere?',
@@ -447,9 +461,9 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         },
       ],
       limitations: [
-        'Version 4 only; time-based and name-based UUIDs are out of scope.',
+        'Version 4 and version 7 only.',
         'Maximum 100 UUIDs per batch.',
-        'Randomness quality depends on the browser’s crypto implementation.',
+        'Randomness quality depends on the browser crypto implementation.',
       ],
     },
   },
@@ -463,7 +477,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'palette',
     featured: true,
     popularity: 7,
-    relatedToolIds: ['color-converter', 'qr-generator', 'image-compressor'],
+    relatedToolIds: ['color-converter', 'qr-generator', 'image-compressor', 'color-contrast-checker'],
     relatedGuides: ['color-contrast-basics'],
     relatedApps: [],
     localProcessing: true,
@@ -516,7 +530,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'droplet',
     featured: true,
     popularity: 8,
-    relatedToolIds: ['color-palette', 'image-converter', 'qr-generator'],
+    relatedToolIds: ['color-palette', 'image-converter', 'qr-generator', 'color-contrast-checker'],
     relatedGuides: ['color-contrast-basics'],
     relatedApps: [],
     localProcessing: true,
@@ -565,7 +579,13 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     name: 'Percentage Calculator',
     shortDescription: 'Work out percentages, shares and percentage change.',
     category: 'calculators',
-    keywords: ['percentage calculator', 'percent of', 'percentage change', 'percent increase'],
+    keywords: [
+      'percentage calculator',
+      'percent of',
+      'share percentage calculator',
+      'percentage change',
+      'percent increase',
+    ],
     icon: 'percent',
     featured: true,
     popularity: 10,
@@ -578,9 +598,9 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     outputTypes: ['Numeric result', 'Formula explanation'],
     reviewedAt: '2026-12-02',
     seo: {
-      title: 'Percentage Calculator',
+      title: 'Percentage Calculator – Share & Change',
       description:
-        'Calculate X% of Y, what percent X is of Y, and percentage change between two values. Formulas shown, decimals supported, zero denominators explained.',
+        'Calculate X% of Y, the share percentage X is of Y, and percentage change between two values. Formulas shown, decimals supported.',
       intro:
         'Three percentage questions, answered with the formula visible: a percentage of a number, the share one number is of another, and the change from one value to another. Results are computed at full precision and rounded only for display.',
       howItWorks: [
@@ -1592,7 +1612,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: false,
     popularity: 27,
     relatedToolIds: ['merge-pdf', 'image-resizer', 'image-compressor', 'image-converter'],
-    relatedGuides: ['image-formats-explained', 'images-to-pdf-guide'],
+    relatedGuides: ['image-formats-explained', 'images-to-pdf-guide', 'split-merge-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -1657,7 +1677,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: false,
     popularity: 28,
     relatedToolIds: ['jpg-to-pdf', 'text-diff', 'word-counter', 'image-converter'],
-    relatedGuides: ['images-to-pdf-guide'],
+    relatedGuides: ['images-to-pdf-guide', 'split-merge-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -1706,6 +1726,259 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         'Password-protected and corrupt PDFs are rejected.',
         'Forms, bookmarks and document metadata may not be preserved.',
         'Maximum 20 files and 100 MiB total.',
+      ],
+    },
+  },
+  {
+    id: 'split-pdf',
+    slug: 'split-pdf',
+    name: 'Split PDF & Extract Pages',
+    shortDescription: 'Extract selected pages or ranges from a PDF locally.',
+    category: 'text-data',
+    keywords: ['split pdf', 'extract pdf pages', 'pdf page range', 'separate pdf pages', 'pdf splitter'],
+    icon: 'layers',
+    featured: false,
+    popularity: 29,
+    relatedToolIds: ['merge-pdf', 'jpg-to-pdf', 'text-diff', 'image-converter'],
+    relatedGuides: ['split-merge-pdf-guide'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['PDF', 'Page ranges'],
+    outputTypes: ['New PDF'],
+    maxInputBytes: 104857600,
+    reviewedAt: '2026-12-07',
+    seo: {
+      title: 'Split PDF & Extract Pages',
+      description:
+        'Extract selected pages or ranges from a PDF and download a new file. Page order is preserved; encrypted or corrupt PDFs are rejected locally.',
+      intro:
+        'Keep only the pages you need from a long PDF. Enter ranges such as 1-3,5 and the browser copies those pages into a new document without uploading the original.',
+      howItWorks: [
+        'Choose a PDF up to 100 MiB.',
+        'Enter the pages to keep, for example 1-3,5,8-10.',
+        'Extract and download the new PDF.',
+      ],
+      faq: [
+        {
+          question: 'What range syntax is supported?',
+          answer:
+            'Comma-separated page numbers and inclusive ranges: 1,3,5 or 1-3,5,8-10. Pages are written in the order you enter, so 5,1 puts page 5 first.',
+        },
+        {
+          question: 'Can I split every page into a separate file?',
+          answer:
+            'This version extracts one custom selection into one PDF. For separate files, repeat with one page per run until multi-file ZIP export is added.',
+        },
+        {
+          question: 'Are password-protected PDFs supported?',
+          answer:
+            'No. Encrypted files are rejected with a clear message. Remove the password in a trusted PDF application, then extract from the unlocked copy.',
+        },
+        {
+          question: 'What is lost?',
+          answer:
+            'Copied pages keep their visual content. Bookmarks, interactive forms and document-level metadata may not survive because a new PDF is created.',
+        },
+        {
+          question: 'Is the PDF uploaded?',
+          answer: 'No. pdf-lib loads and copies the pages in this tab. No file, filename or page text is transmitted.',
+        },
+      ],
+      limitations: [
+        'One output PDF per run; no ZIP of separate files yet.',
+        'Password-protected and corrupt PDFs are rejected.',
+        'Forms, bookmarks and some metadata may not be preserved.',
+      ],
+    },
+  },
+  {
+    id: 'color-contrast-checker',
+    slug: 'color-contrast-checker',
+    name: 'Color Contrast Checker',
+    shortDescription: 'Check WCAG contrast ratios for text and background colours.',
+    category: 'design',
+    keywords: ['color contrast checker', 'wcag contrast', 'contrast ratio', 'accessible colors', 'a11y checker'],
+    icon: 'palette',
+    featured: false,
+    popularity: 30,
+    relatedToolIds: ['color-palette', 'color-converter', 'image-compressor', 'text-diff'],
+    relatedGuides: ['color-contrast-basics'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['Foreground colour', 'Background colour'],
+    outputTypes: ['Contrast ratio', 'AA/AAA result'],
+    reviewedAt: '2026-12-07',
+    seo: {
+      title: 'Color Contrast Checker (WCAG)',
+      description:
+        'Check the contrast ratio between text and background colours against WCAG 2.2 AA and AAA, with a live preview and best-text suggestion.',
+      intro:
+        'Test a text colour against a background before shipping a design. The tool calculates the WCAG relative-luminance ratio, shows normal and large-text results, and suggests black or white when a combination fails.',
+      howItWorks: [
+        'Choose or paste the text and background colours.',
+        'Review the ratio and AA/AAA results for normal and large text.',
+        'Use Best text colour or swap the colours to fix a failing pair.',
+      ],
+      faq: [
+        {
+          question: 'What ratio do I need?',
+          answer:
+            'WCAG 2.2 AA requires 4.5:1 for normal text and 3:1 for large text and UI components. AAA raises those to 7:1 and 4.5:1. Large text is at least 24px regular or 18.66px bold.',
+        },
+        {
+          question: 'Does it check APCA or WCAG 3?',
+          answer:
+            'No. It uses the WCAG 2.x relative-luminance formula, which is what current accessibility audits use. APCA is a separate draft model with different thresholds.',
+        },
+        {
+          question: 'Why does my colour picker value change?',
+          answer:
+            'Values are normalised to six-digit uppercase hex. The picker and text field stay in sync, and a three-digit value is expanded.',
+        },
+        {
+          question: 'Does it support transparency?',
+          answer:
+            'No. Alpha hex values are rejected because the effective background may be a stack of layers. Composite the final colours first, then test them.',
+        },
+        {
+          question: 'Are the colours uploaded?',
+          answer: 'No. The calculation is local and nothing is stored or transmitted.',
+        },
+      ],
+      limitations: [
+        'WCAG 2.x formula only; no APCA.',
+        'Eight-digit alpha hex is not supported.',
+        'Gradients and images require a representative solid colour.',
+      ],
+    },
+  },
+  {
+    id: 'image-to-base64',
+    slug: 'image-to-base64',
+    name: 'Image to Base64 Converter',
+    shortDescription: 'Turn an image into a Base64 data URL, CSS or HTML snippet.',
+    category: 'developer',
+    keywords: ['image to base64', 'base64 image', 'data url', 'png to base64', 'svg to base64'],
+    icon: 'binary',
+    featured: false,
+    popularity: 31,
+    relatedToolIds: ['base64', 'image-converter', 'image-compressor', 'json-formatter'],
+    relatedGuides: ['base64-explained'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['PNG', 'JPEG', 'WebP', 'GIF', 'SVG', 'Up to 8 MiB'],
+    outputTypes: ['Data URL', 'Raw Base64', 'CSS', 'HTML'],
+    maxInputBytes: 8388608,
+    reviewedAt: '2026-12-07',
+    seo: {
+      title: 'Image to Base64 Converter',
+      description:
+        'Convert PNG, JPEG, WebP, GIF or SVG to a Base64 data URL, CSS background or HTML img tag. Runs in your browser; no upload.',
+      intro:
+        'Embed a small icon or image directly in HTML, CSS or JSON without a separate file request. The tool reads the file locally, preserves its MIME type and produces a copy-ready data URL.',
+      howItWorks: [
+        'Choose an image up to 8 MiB.',
+        'Pick a data URL, raw Base64, CSS or HTML output.',
+        'Copy the snippet or download it as a text file.',
+      ],
+      faq: [
+        {
+          question: 'How much larger does Base64 make a file?',
+          answer:
+            'Base64 encodes three bytes as four characters, so the text is about 33% larger than the binary file. HTTP compression can reduce that overhead for text responses.',
+        },
+        {
+          question: 'When should I embed an image?',
+          answer:
+            'Small icons, logos and one-off images can benefit from removing a request. Large photos should stay as files so the browser can cache and decode them efficiently.',
+        },
+        {
+          question: 'Does it support SVG?',
+          answer:
+            'Yes, SVG is read as UTF-8 bytes and encoded with its image/svg+xml MIME type. Scripts inside an untrusted SVG are a separate security concern; sanitise third-party SVGs before using them.',
+        },
+        {
+          question: 'Is the image uploaded?',
+          answer: 'No. The file is read with the File API and converted in this tab. Nothing is stored or transmitted.',
+        },
+        {
+          question: 'Why is my output cut off?',
+          answer:
+            'The input is capped at 8 MiB to keep the page responsive. Resize or compress the image first, then convert the smaller file.',
+        },
+      ],
+      limitations: [
+        'Maximum input is 8 MiB.',
+        'Animated GIFs are embedded as-is; animation support depends on the browser.',
+        'No automatic image optimisation or resizing.',
+      ],
+    },
+  },
+  {
+    id: 'batch-image-compressor',
+    slug: 'batch-image-compressor',
+    name: 'Batch Image Compressor',
+    shortDescription: 'Compress up to 20 JPG, PNG or WebP images and download a ZIP.',
+    category: 'image',
+    keywords: ['batch image compressor', 'bulk compress images', 'compress multiple images', 'image zip'],
+    icon: 'compress',
+    featured: false,
+    popularity: 32,
+    relatedToolIds: ['image-compressor', 'image-resizer', 'image-converter', 'jpg-to-pdf'],
+    relatedGuides: ['image-compression-basics', 'image-formats-explained'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'partial',
+    inputTypes: ['JPG', 'PNG', 'WebP', 'Up to 20 files'],
+    outputTypes: ['Compressed images', 'ZIP archive'],
+    maxInputBytes: 157286400,
+    reviewedAt: '2026-12-07',
+    seo: {
+      title: 'Batch Image Compressor (ZIP)',
+      description:
+        'Compress up to 20 JPG, PNG or WebP images at once and download a single ZIP. Choose quality and format; everything runs locally, no upload.',
+      intro:
+        'Shrink a folder of photos, screenshots or product images in one pass. The batch runs in your browser, shows the size saved for every file and packages the results into a ZIP.',
+      howItWorks: [
+        'Add up to 20 images (150 MiB total).',
+        'Choose JPEG, WebP or PNG and the quality level.',
+        'Compress all, review each result, then download the ZIP.',
+      ],
+      faq: [
+        {
+          question: 'Are the images uploaded?',
+          answer:
+            'No. Each file is decoded with the browser image APIs and re-encoded with canvas. The ZIP is assembled locally with fflate; no file or filename is transmitted.',
+        },
+        {
+          question: 'Does PNG compression use the quality slider?',
+          answer:
+            'No. Canvas PNG encoding is lossless, so the quality value is ignored for PNG. Choose JPEG or WebP when file size matters more than lossless pixels.',
+        },
+        {
+          question: 'What happens if one image fails?',
+          answer:
+            'The error names the file and the rest of the batch continues. Successfully compressed images can still be downloaded as a ZIP.',
+        },
+        {
+          question: 'Is there a target file size per image?',
+          answer:
+            'Not in the batch view. Use the single image compressor target mode when each image must be under a specific KB limit, then batch-compress the remaining set.',
+        },
+        {
+          question: 'Are metadata and animation preserved?',
+          answer:
+            'Canvas re-encoding strips EXIF and GPS metadata. Animated images are not part of the accepted input set; use static JPG, PNG or WebP files.',
+        },
+      ],
+      limitations: [
+        'Maximum 20 images and 150 MiB total.',
+        'PNG is lossless; quality applies to JPEG and WebP only.',
+        'No per-image target size or resize in the batch view.',
+        'Animated images and SVG are rejected.',
       ],
     },
   },

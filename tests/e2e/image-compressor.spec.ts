@@ -76,6 +76,19 @@ test.describe('Image Compressor', () => {
     await expect(page.locator('#ic-warning')).toContainText('could not be reached');
   });
 
+  test('opens in target mode from a query parameter', async ({ page }) => {
+    await gotoRoute(page, '/tools/image-compressor?target=100');
+    await expect(page.locator('#ic-mode')).toHaveValue('target');
+    await expect(page.locator('#ic-target')).toHaveValue('100');
+  });
+
+  test('preset landing page configures the target', async ({ page }) => {
+    await gotoRoute(page, '/tools/image-compressor/100kb');
+    await expect(page.locator('h1')).toContainText('100 KB');
+    await expect(page.locator('#ic-mode')).toHaveValue('target');
+    await expect(page.locator('#ic-target')).toHaveValue('100');
+  });
+
   test('offers JPEG output with an explicit background', async ({ page }) => {
     await uploadImage(page, '#ic-file', { width: 200, height: 120, mime: 'image/png', transparent: true });
     await page.selectOption('#ic-format', 'jpeg');

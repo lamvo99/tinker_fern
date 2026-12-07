@@ -5,7 +5,7 @@ test.describe('Guides hub and feed', () => {
   test('lists guides, filters by category and links to an article', async ({ page }) => {
     await gotoRoute(page, '/guides');
     await expect(page.locator('h1')).toHaveText('Practical guides');
-    await expect(page.locator('[data-guide-item]')).toHaveCount(12);
+    await expect(page.locator('[data-guide-item]')).toHaveCount(15);
     await page.getByRole('button', { name: 'Data' }).click();
     await expect(page.locator('[data-guide-count]')).toContainText('guides');
     const visible = await page.locator('[data-guide-item]:visible').count();
@@ -31,7 +31,7 @@ test.describe('Guides hub and feed', () => {
     expect(response.headers()['content-type']).toMatch(/application\/rss\+xml|text\/xml/);
     const body = await response.text();
     expect(body).toContain('<rss version="2.0"');
-    expect(body.match(/<item>/g)?.length).toBe(12);
+    expect(body.match(/<item>/g)?.length).toBe(15);
     expect(body).toContain('https://tinkerfern.work/guides/unix-timestamps-explained');
     expect(body).toContain('<atom:link');
   });

@@ -1,0 +1,53 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="split-pdf">
+  <ToolShell label="Split PDF" icon="file-text">
+    <label class="dropzone" for="sp-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title">Choose a PDF</span>
+      <span class="dropzone-hint"
+        >Up to 100 MiB · page ranges are extracted locally · password-protected files are rejected</span
+      >
+      <span class="btn btn-secondary btn-sm mt-2">Choose PDF</span>
+      <input id="sp-file" type="file" accept="application/pdf,.pdf" />
+    </label>
+
+    <div class="status" id="sp-status" role="status" aria-live="polite"></div>
+
+    <div class="panel panel--muted mt-4" id="sp-panel" hidden>
+      <div class="panel-title">
+        <span class="label">Page selection</span>
+        <span class="badge" id="sp-meta"></span>
+      </div>
+      <div class="field">
+        <label class="label" for="sp-range">Pages to extract</label>
+        <input class="input" id="sp-range" type="text" value="1" spellcheck="false" autocomplete="off" />
+        <p class="hint">Use commas and ranges: <code>1-3,5,8-10</code>. The order you enter is preserved.</p>
+        <p class="field-error" id="sp-error" role="alert"></p>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary" type="button" id="sp-run">
+          <Icon name="file-text" size={16} /> Extract pages
+        </button>
+        <button class="btn btn-secondary" type="button" id="sp-all">Select all</button>
+        <button class="btn btn-secondary" type="button" id="sp-download" disabled>
+          <Icon name="download" size={16} /> Download PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar mt-4">
+      <button class="btn btn-ghost" type="button" id="sp-clear">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountSplitPdf } from './split-main';
+  mountSplitPdf();
+</script>

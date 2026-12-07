@@ -56,4 +56,4 @@ Do not rely on the file size alone. Compare at the size the image will actually 
 
 A small file that looks wrong is not a successful compression. A slightly larger file that preserves the detail you need is.
 
-Use the [image compressor](/tools/image-compressor) for quality and size comparison, and the [image resizer](/tools/image-resizer) when dimensions are the real problem.
+Use the [image compressor](/tools/image-compressor) for quality and size comparison, and the [image resizer](/tools/image-resizer) when dimensions are the real problem. If a form gives you a hard limit, start with the [100 KB](/tools/image-compressor/100kb), [200 KB](/tools/image-compressor/200kb) or [500 KB](/tools/image-compressor/500kb) target presets.

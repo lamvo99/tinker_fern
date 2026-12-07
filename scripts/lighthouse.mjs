@@ -34,7 +34,7 @@ if (!chromePath) {
 
 mkdirSync(OUT_DIR, { recursive: true });
 
-const preview = spawn('npx', ['astro', 'preview', '--port', String(PORT), '--host', '127.0.0.1'], {
+const preview = spawn('node', ['scripts/serve-dist.mjs', String(PORT)], {
   shell: true,
   stdio: 'ignore',
   env: process.env,
@@ -105,7 +105,7 @@ writeFileSync(
   `${JSON.stringify(
     {
       measuredAt: new Date().toISOString(),
-      environment: { chrome: chromePath, formFactor: 'mobile', viewport: '390x844', server: `astro preview ${BASE}` },
+      environment: { chrome: chromePath, formFactor: 'mobile', viewport: '390x844', server: `static dist ${BASE}` },
       thresholds: THRESHOLDS,
       results: summary,
     },

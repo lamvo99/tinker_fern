@@ -8,6 +8,7 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const root = resolve('dist');
 const port = Number(process.argv[2] ?? 4321);
@@ -61,12 +62,20 @@ const server = createServer(async (request, response) => {
   }
 
   try {
-    const body = await readFile(filePath);
-    response.writeHead(status, {
-      'Content-Type': MIME.get(extname(filePath).toLowerCase()) ?? 'application/octet-stream',
-      'Content-Length': body.byteLength,
+    let body = await readFile(filePath);
+    const type = MIME.get(extname(filePath).toLowerCase()) ?? 'application/octet-stream';
+    const compressible = /^(text\/|application\/(json|manifest\+json)|image\/svg\+xml)/.test(type);
+    const headers = {
+      'Content-Type': type,
       'Cache-Control': 'no-store',
-    });
+      Vary: 'Accept-Encoding',
+    };
+    if (compressible && String(request.headers['accept-encoding'] ?? '').includes('gzip')) {
+      body = gzipSync(body);
+      headers['Content-Encoding'] = 'gzip';
+    }
+    headers['Content-Length'] = body.byteLength;
+    response.writeHead(status, headers);
     response.end(body);
   } catch {
     response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });

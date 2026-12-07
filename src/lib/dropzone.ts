@@ -44,6 +44,17 @@ export function setupDropzone({ zone, input, onFile, onReject }: DropzoneOptions
     }
     onFile(file);
   });
+
+  // Paste an image from the clipboard unless the user is editing a field.
+  document.addEventListener('paste', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+    const item = Array.from(event.clipboardData?.items ?? []).find((entry) => entry.type.startsWith('image/'));
+    const file = item?.getAsFile();
+    if (!file) return;
+    event.preventDefault();
+    onFile(file);
+  });
 }
 
 export function setDropzoneFile(zone: HTMLElement, name: string, meta: string): void {

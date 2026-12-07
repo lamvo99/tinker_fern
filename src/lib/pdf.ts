@@ -125,3 +125,45 @@ export async function countPdfPages(buffer: ArrayBuffer): Promise<number> {
   const pdf = await PDFDocument.load(buffer);
   return pdf.getPageCount();
 }
+
+/** Parse a 1-based page selection such as "1-3,5" into sorted, unique page indices. */
+export function parsePageRanges(
+  expression: string,
+  pageCount: number,
+): { ok: true; indices: number[] } | { ok: false; error: string } {
+  const value = expression.trim();
+  if (!value) return { ok: false, error: 'Enter at least one page or range.' };
+  const indices: number[] = [];
+  for (const part of value.split(',')) {
+    const token = part.trim();
+    if (!token) return { ok: false, error: 'Remove the empty range near a comma.' };
+    const match = /^(\d+)(?:\s*-\s*(\d+))?$/.exec(token);
+    if (!match) return { ok: false, error: `"${token}" is not a page number or range.` };
+    const start = Number(match[1]);
+    const end = Number(match[2] ?? match[1]);
+    if (start < 1 || end < 1) return { ok: false, error: 'Page numbers start at 1.' };
+    if (start > end) return { ok: false, error: `Range "${token}" runs backwards.` };
+    if (end > pageCount) return { ok: false, error: `This PDF has ${pageCount} pages; "${token}" is out of range.` };
+    for (let page = start; page <= end; page += 1) if (!indices.includes(page - 1)) indices.push(page - 1);
+  }
+  return { ok: true, indices };
+}
+
+export async function extractPdfPages(
+  buffer: ArrayBuffer,
+  expression: string,
+): Promise<{ ok: true; data: Uint8Array; pages: number } | { ok: false; error: string }> {
+  try {
+    const source = await PDFDocument.load(buffer, { ignoreEncryption: false });
+    const parsed = parsePageRanges(expression, source.getPageCount());
+    if (!parsed.ok) return parsed;
+    const output = await PDFDocument.create();
+    const pages = await output.copyPages(source, parsed.indices);
+    for (const page of pages) output.addPage(page);
+    return { ok: true, data: await output.save(), pages: parsed.indices.length };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : '';
+    if (/encrypt|password/i.test(message)) return { ok: false, error: 'Password-protected PDFs are not supported.' };
+    return { ok: false, error: 'That file is corrupt or is not a PDF.' };
+  }
+}

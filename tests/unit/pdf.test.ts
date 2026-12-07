@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
-import { computeImagePlacement, countPdfPages, mergePdfs } from '../../src/lib/pdf';
+import { computeImagePlacement, countPdfPages, extractPdfPages, mergePdfs, parsePageRanges } from '../../src/lib/pdf';
 
 async function samplePdf(pages: number): Promise<ArrayBuffer> {
   const pdf = await PDFDocument.create();
@@ -59,6 +59,36 @@ describe('pdf utilities', () => {
 
   it('rejects corrupt input', async () => {
     const result = await mergePdfs([new Uint8Array([1, 2, 3]).buffer]);
+    expect(result.ok).toBe(false);
+  });
+
+  it('parses page ranges in the entered order without duplicates', () => {
+    expect(parsePageRanges('1-3,5', 10)).toEqual({ ok: true, indices: [0, 1, 2, 4] });
+    expect(parsePageRanges('5,1', 10)).toEqual({ ok: true, indices: [4, 0] });
+    expect(parsePageRanges('1-2,2-3', 10)).toEqual({ ok: true, indices: [0, 1, 2] });
+    expect(parsePageRanges('3-1', 10).ok).toBe(false);
+    expect(parsePageRanges('0', 10).ok).toBe(false);
+    expect(parsePageRanges('11', 10).ok).toBe(false);
+    expect(parsePageRanges('1,,2', 10).ok).toBe(false);
+    expect(parsePageRanges('abc', 10).ok).toBe(false);
+  });
+
+  it('extracts selected pages into a new PDF', async () => {
+    const source = await samplePdf(4);
+    const result = await extractPdfPages(source, '4,1-2');
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.pages).toBe(3);
+    const buffer = result.data.buffer.slice(
+      result.data.byteOffset,
+      result.data.byteOffset + result.data.byteLength,
+    ) as ArrayBuffer;
+    expect(await countPdfPages(buffer)).toBe(3);
+  });
+
+  it('rejects an out-of-range extraction', async () => {
+    const source = await samplePdf(2);
+    const result = await extractPdfPages(source, '1-3');
     expect(result.ok).toBe(false);
   });
 });

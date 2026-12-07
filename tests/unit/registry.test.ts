@@ -36,12 +36,16 @@ const EXPECTED_IDS = [
   'remove-extra-spaces',
   'jpg-to-pdf',
   'merge-pdf',
+  'split-pdf',
+  'color-contrast-checker',
+  'image-to-base64',
+  'batch-image-compressor',
 ];
 
 describe('tool registry and documentation compliance', () => {
   it('contains the documented MVP tools plus the audit additions in registry order', () => {
     expect(TOOLS.map((tool) => tool.id)).toEqual(EXPECTED_IDS);
-    expect(PUBLISHED_TOOLS).toHaveLength(28);
+    expect(PUBLISHED_TOOLS).toHaveLength(32);
   });
 
   it('has complete, unique metadata for every tool', () => {
@@ -115,6 +119,10 @@ describe('tool registry and documentation compliance', () => {
       'remove-extra-spaces': 'text.test.ts',
       'jpg-to-pdf': 'pdf.test.ts',
       'merge-pdf': 'pdf.test.ts',
+      'split-pdf': 'pdf.test.ts',
+      'color-contrast-checker': 'color-contrast.test.ts',
+      'image-to-base64': 'image-base64.test.ts',
+      'batch-image-compressor': 'image-batch.test.ts',
     };
     const e2eKeys: Record<string, string> = {
       'case-converter': 'text-presets.spec.ts',

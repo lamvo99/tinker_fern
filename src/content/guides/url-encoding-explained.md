@@ -1,5 +1,5 @@
 ---
-title: 'URL encoding explained: reserved characters and query strings'
+title: 'URL encoding explained: dashes, reserved characters and query strings'
 seoTitle: 'URL Encoding Explained'
 description: 'Percent-encoding is not encryption. Learn reserved characters, UTF-8 bytes, encodeURIComponent and common double-encoding bugs.'
 category: data
@@ -24,6 +24,12 @@ Everything else may need encoding. Reserved characters are reserved because they
 - **Sub-delimiters:** `! $ & ' ( ) * + , ; =`
 
 A reserved character can still appear literally when its structural role is intended. The same character inside a data value must be encoded so it is not mistaken for a delimiter.
+
+## Do dashes need URL encoding?
+
+No. The hyphen or dash (`-`) is in the unreserved set, so `my-file-name` is valid in a path or query without percent-encoding. `%2D` decodes to the same dash in most contexts but is unnecessary and harder to read.
+
+This trips people up when they compare languages. Java's `URLEncoder.encode` encodes many characters that JavaScript's `encodeURIComponent` leaves alone, and it also turns a space into `+`. Neither output is universal: use the rules of the component you are building, and decode with the matching variant.
 
 ## How percent-encoding works
 

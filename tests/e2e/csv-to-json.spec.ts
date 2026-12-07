@@ -12,7 +12,7 @@ test.describe('CSV to JSON', () => {
     await expect(page.locator('#jc-output')).toContainText('"name": "An"');
     await expect(page.locator('#jc-output')).toContainText('line one\\nline two');
     await page.click('#jc-copy');
-    expect(await readClipboard(page)).toContain('"name": "An"');
+    await expect.poll(() => readClipboard(page)).toContain('"name": "An"');
   });
 
   test('infers types when enabled', async ({ page }) => {

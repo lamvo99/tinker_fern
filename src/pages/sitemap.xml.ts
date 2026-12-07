@@ -19,6 +19,7 @@ export const GET: APIRoute = async () => {
   const entries: SitemapEntry[] = [
     { path: '/', lastmod: SITE.contentReviewedAt },
     { path: '/tools', lastmod: SITE.contentReviewedAt },
+    { path: '/private-tools', lastmod: '2026-12-07' },
     ...CATEGORIES.map((category) => ({
       path: `/category/${category.slug}`,
       lastmod:
@@ -28,6 +29,9 @@ export const GET: APIRoute = async () => {
           .at(-1) ?? SITE.contentReviewedAt,
     })),
     ...PUBLISHED_TOOLS.map((tool) => ({ path: `/tools/${tool.slug}`, lastmod: tool.reviewedAt })),
+    { path: '/tools/image-compressor/100kb', lastmod: '2026-12-07' },
+    { path: '/tools/image-compressor/200kb', lastmod: '2026-12-07' },
+    { path: '/tools/image-compressor/500kb', lastmod: '2026-12-07' },
     {
       path: '/guides',
       lastmod:

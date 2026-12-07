@@ -303,3 +303,30 @@ This log records verified facts, implemented work, commands and actual results. 
 
 New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-json, images-to-pdf-guide, url-encoding-explained, hash-functions-explained.
 
+
+## Sprint 3 — growth audit and new intents (2026-12-07)
+
+- **Live data:** Search Console shows 0 clicks, 88 impressions, 0% CTR and average position 56.2 over the previous 3 months; 43 pages indexed and 54 known at the time of the audit. Mobile accounts for 79 of 88 impressions. Full evidence is in docs/growth-audit-2026-12-07.md.
+- **PageSpeed:** desktop 100/96/100/100 and mobile 100/100/96/100. The only best-practices warning was upgrade-insecure-requests inside a report-only CSP; removed from ercel.json and public/_headers.
+- **New tools:** Split PDF, Color Contrast Checker, Image to Base64 and Batch Image Compressor (32 total). UUID generator now supports v7 as well as v4.
+- **New intent pages:** /tools/image-compressor/100kb, /200kb, /500kb, each with a configured target and unique content.
+- **New hub:** /private-tools, explaining and proving local processing, linked from the home page and footer.
+- **New guides:** Base64 explained, UUID v4 vs v7, split and merge PDFs (15 total).
+- **Metadata tuned to observed queries:** correct JSON format, URL encoding dash, share percentage calculator, colour contrast, UUID v7.
+- **Tests:** unit, browser, accessibility, privacy, responsive and Lighthouse gates are rerun after the changes; final counts are recorded below.
+
+
+
+### Sprint 3 verification
+
+| Check | Result |
+| --- | --- |
+| Build | 69 HTML pages, 65 indexable URLs |
+| Unit | 233 passed / 29 files |
+| Chromium E2E | 270 passed (includes 60 axe checks) |
+| Cross-browser smoke | 22 passed, 3 skipped |
+| Lighthouse | Thresholds passed; home 100/100/100/100 |
+| Static checks | SEO, links, sitemap, host, ads passed |
+| Type check / lint / format | Passed |
+| Release gate | Only PUBLIC_CONTACT_EMAIL missing |
+

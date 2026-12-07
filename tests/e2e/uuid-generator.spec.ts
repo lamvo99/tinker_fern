@@ -17,6 +17,16 @@ test.describe('UUID Generator', () => {
     expect(new Set(values).size).toBe(3);
   });
 
+  test('generates time-ordered v7 UUIDs', async ({ page }) => {
+    await page.selectOption('#uuid-version', '7');
+    await expect(page.locator('#uuid-list-label')).toHaveText('Version 7 UUIDs');
+    await page.fill('#uuid-count', '3');
+    await page.click('#uuid-generate');
+    const values = await page.locator('.uuid-value').allTextContents();
+    expect(values).toHaveLength(3);
+    for (const value of values) expect(value[14]).toBe('7');
+  });
+
   test('copies one and all values', async ({ page }) => {
     await page.fill('#uuid-count', '2');
     await page.click('#uuid-generate');

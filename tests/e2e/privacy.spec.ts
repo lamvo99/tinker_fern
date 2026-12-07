@@ -26,7 +26,13 @@ test.describe('Privacy and network isolation', () => {
 
       if (tool.category === 'image') {
         const inputSelector =
-          tool.slug === 'image-compressor' ? '#ic-file' : tool.slug === 'image-resizer' ? '#ir-file' : '#iv-file';
+          tool.slug === 'image-compressor'
+            ? '#ic-file'
+            : tool.slug === 'image-resizer'
+              ? '#ir-file'
+              : tool.slug === 'batch-image-compressor'
+                ? '#bc-file'
+                : '#iv-file';
         const file = await makeImageBuffer(page, { width: 60, height: 40 });
         await page.setInputFiles(inputSelector, { ...file, name: `${MARKER}.png` });
       }
