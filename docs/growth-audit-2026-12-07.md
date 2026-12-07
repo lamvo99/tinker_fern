@@ -51,9 +51,9 @@ Guides are doing the discovery work; tool pages are barely visible. That is the 
 
 ## 2. PageSpeed Insights
 
-Desktop (live, 2026-12-07): **100 performance, 96 accessibility, 100 best practices, 100 SEO**. Mobile: **100 performance, 100 accessibility, 96 best practices, 100 SEO**; FCP 0.9 s, LCP 0.9 s, TBT 0 ms, CLS 0, Speed Index 2.5 s.
+Desktop (live, 2026-12-07): **100 performance, 96 accessibility, 100 best practices, 100 SEO**. Mobile before the CSP fix: **100 performance, 100 accessibility, 96 best practices, 100 SEO**; FCP 0.9 s, LCP 0.9 s, TBT 0 ms, CLS 0, Speed Index 2.5 s.
 
-The best-practices score is 96 because the report-only CSP contains `upgrade-insecure-requests`, which browsers ignore in a report-only policy. The code now removes that directive from both `vercel.json` and `public/_headers`; the next deployment should restore 100.
+The best-practices score was 96 because the report-only CSP contained `upgrade-insecure-requests`, which browsers ignore in a report-only policy. The directive was removed from both `vercel.json` and `public/_headers`. After deploying commit `aa5d957`, the live mobile run reports **100 performance, 100 accessibility, 100 best practices, 100 SEO**.
 
 The earlier desktop screenshot showed a 769 ms dependency chain through `storage.*.js`. The LCP is already 0.2–0.9 s and performance is 100, so this is not the growth bottleneck. The real bottleneck is ranking, not speed.
 
@@ -139,3 +139,8 @@ After deployment:
 2. Check Coverage after 48 hours: 64 indexable URLs, 0 unexpected noindex.
 3. Check Performance after 14 and 28 days: impressions, average position, and whether the JSON/URL/contrast pages move from page 5–8 into page 2–3.
 4. Use the first queries with impressions ≥10 and position ≤30 to decide the next content page, not guesses.
+
+## 7. Deployment result (2026-12-07)
+
+Commit a5d957 deployed successfully to Vercel. The live sitemap was resubmitted and reports **65 pages discovered**, Success, last read 2026-12-07. The live mobile PageSpeed run after deployment is **100 performance / 100 accessibility / 100 best practices / 100 SEO**.
+
