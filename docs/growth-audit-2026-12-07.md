@@ -142,5 +142,4 @@ After deployment:
 
 ## 7. Deployment result (2026-12-07)
 
-Commit a5d957 deployed successfully to Vercel. The live sitemap was resubmitted and reports **65 pages discovered**, Success, last read 2026-12-07. The live mobile PageSpeed run after deployment is **100 performance / 100 accessibility / 100 best practices / 100 SEO**.
-
+Commit `1a889f1` deployed successfully to Vercel. The live canonical, OG URL and sitemap now all use `https://www.tinkerfern.work`, matching the apex → www redirect. The live sitemap was resubmitted and reports **65 pages discovered**, Success, last read 2026-12-07. The live mobile PageSpeed run after deployment is **100 performance / 100 accessibility / 100 best practices / 100 SEO**.
