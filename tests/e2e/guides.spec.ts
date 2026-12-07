@@ -32,7 +32,7 @@ test.describe('Guides hub and feed', () => {
     const body = await response.text();
     expect(body).toContain('<rss version="2.0"');
     expect(body.match(/<item>/g)?.length).toBe(15);
-    expect(body).toContain('https://tinkerfern.work/guides/unix-timestamps-explained');
+    expect(body).toContain('https://www.tinkerfern.work/guides/unix-timestamps-explained');
     expect(body).toContain('<atom:link');
   });
 });

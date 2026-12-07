@@ -4,10 +4,7 @@ These items cannot be completed truthfully by the engineering agent. They are re
 
 ## Hosting and search
 
-1. **Choose the canonical host** (T1.1):
-   - Option A (current canonical): `https://tinkerfern.work` (apex). Change the Vercel primary domain to apex so `www` redirects to apex.
-   - Option B: `https://www.tinkerfern.work`. Then set `SITE_URL` to www everywhere and keep the current live redirect.
-   - Current live behavior: apex 308 → www, while canonical tags say apex. One of the two must change.
+1. **Canonical host** (T1.1): `https://www.tinkerfern.work` is now the canonical origin and matches the live Vercel redirect. Confirm the Vercel primary domain remains `www.tinkerfern.work`; do not flip it to apex without rebuilding canonical URLs. See `docs/HOSTING.md` if apex is preferred later.
 2. Confirm one trailing-slash convention. Project convention is no trailing slash; host must 301 `/tools/` → `/tools`.
 3. Verify Search Console and Bing Webmaster; supply DNS/meta tokens (T2.2), submit `sitemap.xml`, check Coverage at 7/14/28 days.
 

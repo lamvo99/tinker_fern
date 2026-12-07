@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-const site = process.env.SITE_URL || 'https://tinkerfern.work';
+const site = process.env.SITE_URL || 'https://www.tinkerfern.work';
 
 // Static output only. No adapter, no SSR, no server runtime.
 export default defineConfig({

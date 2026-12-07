@@ -57,7 +57,7 @@ Verified: 2026-12-03
 ## Live baseline observed 2026-12-02
 
 - `https://tinkerfern.work/` → **308 to `https://www.tinkerfern.work/`**; www serves 200.
-- Canonicals/OG URLs point to apex `https://tinkerfern.work`, while the serving host is www — **conflict (F-01)**.
+- Canonicals/OG URLs now use `https://www.tinkerfern.work`, matching the serving host and the apex → www redirect.
 - `/robots.txt` → 200, references `/sitemap.xml` after the sprint-1 change.
 - `/sitemap-index.xml` → 200 before the change; the new build emits `/sitemap.xml` instead.
 - `/search` has `noindex, follow`; unknown URLs return 404.

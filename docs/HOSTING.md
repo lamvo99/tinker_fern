@@ -2,38 +2,27 @@
 
 ## Canonical host decision
 
-Canonical origin: **`https://tinkerfern.work`** (apex, no `www`, no trailing slash).
+Canonical origin: **`https://www.tinkerfern.work`** (no trailing slash). This matches the host Vercel already serves and the URLs Search Console discovered.
 
-The application already emits:
+The application emits:
 
-- canonical and OG URLs on apex,
+- canonical and OG URLs on `www`,
 - relative internal links,
-- a sitemap and robots.txt using apex,
-- no trailing slashes in canonical/sitemap URLs.
+- a sitemap and robots.txt using `www`,
+- no trailing slashes in canonical/sitemap URLs,
+- a 308 from apex `tinkerfern.work` to `www.tinkerfern.work`, which now agrees with the canonical.
 
-## Observed live mismatch (2026-12-02)
+## Observed live behaviour (2026-12-07)
 
-`https://tinkerfern.work/` returns **308 → `https://www.tinkerfern.work/`**, while every canonical says apex. Both `/tools` and `/tools/` return 200.
+`https://tinkerfern.work/` returns **308 → `https://www.tinkerfern.work/`**, and canonical/OG/sitemap URLs use `https://www.tinkerfern.work`. Apex is still reachable only through the redirect, which is the intended setup.
 
-This is a hosting/DNS configuration issue, not a code issue. The owner must choose one of:
+Do not flip the Vercel primary domain to apex unless the canonical is changed back and the whole site is rebuilt. One host must be primary.
 
-### Option A — keep apex (recommended, matches current canonical)
+## If the owner later prefers apex
 
-1. In Vercel → Project → Settings → Domains, set `tinkerfern.work` as the **primary** domain and redirect `www.tinkerfern.work` to it.
-2. Keep `vercel.json` as committed. It sets `trailingSlash: false` and 301s `/:path+/` → `/:path+`.
-3. Re-run:
-   ```bash
-   curl -sI https://www.tinkerfern.work/tools | grep -iE '^(HTTP|location)'
-   curl -sI https://tinkerfern.work/tools/ | grep -iE '^(HTTP|location)'
-   ```
-   Expect one 301 hop to `https://tinkerfern.work/tools`, then 200.
-
-### Option B — switch to www
-
-1. Set `SITE_URL=https://www.tinkerfern.work` in the build environment.
-2. Rebuild so canonical, OG, sitemap and robots all use www.
-3. Keep the existing apex→www redirect.
-4. Re-run all checks with `SITE_URL` set to www.
+1. Change `SITE_URL` (build environment and `src/config/site.ts` fallback) to `https://tinkerfern.work`.
+2. In Vercel → Project → Settings → Domains, make apex primary and redirect `www` to apex.
+3. Rebuild and re-run `check:host`, `check:sitemap`, and a live canonical check.
 
 ## Headers
 

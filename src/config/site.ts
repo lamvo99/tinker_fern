@@ -8,7 +8,7 @@ const env = ((import.meta as ImportMeta & { env?: Record<string, string | undefi
   string,
   string | undefined
 >;
-const rawUrl = env.SITE_URL || env.PUBLIC_SITE_URL || 'https://tinkerfern.work';
+const rawUrl = env.SITE_URL || env.PUBLIC_SITE_URL || 'https://www.tinkerfern.work';
 
 export const SITE = {
   name: 'TinkerFern',

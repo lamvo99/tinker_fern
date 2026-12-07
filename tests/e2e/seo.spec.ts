@@ -43,7 +43,7 @@ test.describe('Static SEO', () => {
   test('brand identity uses TinkerFern and the canonical host', () => {
     const home = htmlFor('/');
     expect(SITE.name).toBe('TinkerFern');
-    expect(new URL(SITE.url).hostname).toBe('tinkerfern.work');
+    expect(new URL(SITE.url).hostname).toBe('www.tinkerfern.work');
     expect(home).toContain('<title>Free Online Tools');
     expect(home).toContain('property="og:site_name" content="TinkerFern"');
     expect(home).toContain('src="/logo.svg"');

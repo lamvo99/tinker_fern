@@ -10,7 +10,7 @@ import { join, relative } from 'node:path';
 const problems = [];
 const DIST = 'dist';
 
-const siteUrl = process.env.SITE_URL ?? 'https://tinkerfern.work';
+const siteUrl = process.env.SITE_URL ?? 'https://www.tinkerfern.work';
 const contactEmail = process.env.PUBLIC_CONTACT_EMAIL ?? '';
 const studioName = process.env.PUBLIC_STUDIO_NAME ?? 'TinkerFern';
 
