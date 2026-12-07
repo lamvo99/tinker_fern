@@ -2,7 +2,7 @@
  * Release gate: fails when owner-supplied production values are missing or
  * placeholder content is still present in the built site.
  *
- * Usage: SITE_URL=https://example.com PUBLIC_CONTACT_EMAIL=... PUBLIC_STUDIO_NAME=... npm run release:check
+ * Usage: PUBLIC_CONTACT_EMAIL=... PUBLIC_STUDIO_NAME=... npm run release:check
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -10,12 +10,12 @@ import { join, relative } from 'node:path';
 const problems = [];
 const DIST = 'dist';
 
-const siteUrl = process.env.SITE_URL ?? 'https://www.tinkerfern.work';
+const siteUrl = 'https://www.tinkerfern.work';
 const contactEmail = process.env.PUBLIC_CONTACT_EMAIL ?? '';
 const studioName = process.env.PUBLIC_STUDIO_NAME ?? 'TinkerFern';
 
 if (!/^https:\/\/[^/]+\.[^/]+/.test(siteUrl)) {
-  problems.push('SITE_URL must be a production HTTPS origin (e.g. https://tinkerfern.work).');
+  problems.push('Canonical origin must be a production HTTPS origin.');
 } else if (siteUrl.endsWith('/')) {
   problems.push('SITE_URL must not end with a slash.');
 }

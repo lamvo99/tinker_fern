@@ -20,7 +20,7 @@ Do not flip the Vercel primary domain to apex unless the canonical is changed ba
 
 ## If the owner later prefers apex
 
-1. Change `SITE_URL` (build environment and `src/config/site.ts` fallback) to `https://tinkerfern.work`.
+1. Change the canonical constant in `src/config/site.ts` and `astro.config.mjs` to `https://tinkerfern.work`.
 2. In Vercel → Project → Settings → Domains, make apex primary and redirect `www` to apex.
 3. Rebuild and re-run `check:host`, `check:sitemap`, and a live canonical check.
 

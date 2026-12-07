@@ -3,7 +3,6 @@ import { join } from 'node:path';
 
 /** Canonical origin used by build checks. Mirrors SITE_URL/astro.config.mjs. */
 export function canonicalOrigin() {
-  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '');
   try {
     const source = readFileSync(join(process.cwd(), 'src', 'config', 'site.ts'), 'utf8');
     const fallback = /'https:\/\/[^']+'/.exec(source)?.[0]?.slice(1, -1);
@@ -11,7 +10,7 @@ export function canonicalOrigin() {
   } catch {
     /* fall through */
   }
-  return 'https://tinkerfern.work';
+  return 'https://www.tinkerfern.work';
 }
 
 export function routeForFile(relativePath) {

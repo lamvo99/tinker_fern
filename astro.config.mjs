@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-const site = process.env.SITE_URL || 'https://www.tinkerfern.work';
+const site = 'https://www.tinkerfern.work';
 
 // Static output only. No adapter, no SSR, no server runtime.
 export default defineConfig({
@@ -21,7 +21,7 @@ export default defineConfig({
     // Expose the canonical origin to client/build config even though it is not
     // a PUBLIC_ variable. The value is public by definition (canonical URLs).
     define: {
-      'import.meta.env.SITE_URL': JSON.stringify(process.env.SITE_URL ?? ''),
+      'import.meta.env.SITE_URL': JSON.stringify('https://www.tinkerfern.work'),
     },
   },
   devToolbar: { enabled: false },

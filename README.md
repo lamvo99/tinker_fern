@@ -10,8 +10,8 @@ TinkerFern is a static Astro site with 16 browser tools. Every tool runs entirel
 | --------------------- | ------------------------------------- |
 | Brand name            | TinkerFern                            |
 | Tagline               | Simple, Useful Online Tools           |
-| Canonical origin      | `https://tinkerfern.work`             |
-| Canonical hostname    | `tinkerfern.work`                     |
+| Canonical origin      | `https://www.tinkerfern.work`         |
+| Canonical hostname    | `www.tinkerfern.work`                 |
 | Logo                  | `public/logo.svg`                     |
 | Favicon / app icons   | `public/favicon.svg`, `public/icons/` |
 | Brand source of truth | `src/config/site.ts`                  |
@@ -50,16 +50,15 @@ npm run icons               # regenerate icons, favicon and og-default
 
 ## Configuration
 
-| Variable               | Purpose                                                 | Default                   |
-| ---------------------- | ------------------------------------------------------- | ------------------------- |
-| `SITE_URL`             | Canonical origin used by canonical tags and the sitemap | `https://tinkerfern.work` |
-| `PUBLIC_CONTACT_EMAIL` | Monitored contact address shown on `/contact`           | unset                     |
-| `PUBLIC_STUDIO_NAME`   | Operator name shown on `/contact`                       | `TinkerFern`              |
+| Variable               | Purpose                                                                         | Default      |
+| ---------------------- | ------------------------------------------------------------------------------- | ------------ |
+| `SITE_URL`             | Deprecated override; canonical origin is fixed to `https://www.tinkerfern.work` | —            |
+| `PUBLIC_CONTACT_EMAIL` | Monitored contact address shown on `/contact`                                   | unset        |
+| `PUBLIC_STUDIO_NAME`   | Operator name shown on `/contact`                                               | `TinkerFern` |
 
 Build with production values:
 
 ```bash
-SITE_URL=https://tinkerfern.work \
 PUBLIC_CONTACT_EMAIL=hello@tinkerfern.work \
 PUBLIC_STUDIO_NAME="TinkerFern" \
 npm run build

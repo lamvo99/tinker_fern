@@ -8,7 +8,12 @@ const env = ((import.meta as ImportMeta & { env?: Record<string, string | undefi
   string,
   string | undefined
 >;
-const rawUrl = env.SITE_URL || env.PUBLIC_SITE_URL || 'https://www.tinkerfern.work';
+/**
+ * The canonical origin is intentionally fixed to the host Vercel serves.
+ * A build-env override caused production to emit apex canonicals while the
+ * live site redirected to www, so the source of truth is this constant.
+ */
+const rawUrl = 'https://www.tinkerfern.work';
 
 export const SITE = {
   name: 'TinkerFern',
