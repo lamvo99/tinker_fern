@@ -167,3 +167,41 @@ export async function extractPdfPages(
     return { ok: false, error: 'That file is corrupt or is not a PDF.' };
   }
 }
+
+export interface PdfPageOperation {
+  /** Zero-based source page index. */
+  sourceIndex: number;
+  /** Clockwise rotation added to the page in degrees (0, 90, 180 or 270). */
+  rotation: number;
+}
+
+export async function organizePdf(
+  buffer: ArrayBuffer,
+  pages: PdfPageOperation[],
+): Promise<{ ok: true; data: Uint8Array; pages: number } | { ok: false; error: string }> {
+  if (pages.length === 0) return { ok: false, error: 'Keep at least one page.' };
+  try {
+    const source = await PDFDocument.load(buffer, { ignoreEncryption: false });
+    const pageCount = source.getPageCount();
+    if (pages.some((page) => page.sourceIndex < 0 || page.sourceIndex >= pageCount)) {
+      return { ok: false, error: 'A page operation points outside this PDF.' };
+    }
+    const output = await PDFDocument.create();
+    const copied = await output.copyPages(
+      source,
+      pages.map((page) => page.sourceIndex),
+    );
+    copied.forEach((page, index) => {
+      const operation = pages[index];
+      const current = page.getRotation().angle;
+      const next = (((current + (operation?.rotation ?? 0)) % 360) + 360) % 360;
+      page.setRotation(degrees(next));
+      output.addPage(page);
+    });
+    return { ok: true, data: await output.save(), pages: pages.length };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : '';
+    if (/encrypt|password/i.test(message)) return { ok: false, error: 'Password-protected PDFs are not supported.' };
+    return { ok: false, error: 'That file is corrupt or is not a PDF.' };
+  }
+}

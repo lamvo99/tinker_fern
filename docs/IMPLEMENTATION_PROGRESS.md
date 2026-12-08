@@ -19,17 +19,18 @@ Phase 9 complete; audit Sprint 1 and Sprint 2 implemented. Release candidate ver
 - Privacy analytics wrapper (disabled by default, allowlisted events only) and ads.txt gate.
 - Cross-browser Playwright projects (Firefox, WebKit, Pixel 7, iPhone 14) and 240-screenshot baseline.
 - Mobile 16px inputs, range `aria-valuetext`, privacy/cookie settings dialog, Ctrl/Cmd+Enter, remembered preferences.
-- Audit Sprint 2: 16 new tools (URL encoder, Unix timestamp, hash, JWT, JSON↔CSV, case converter, dedupe, sort, whitespace, JPG→PDF, merge PDF, split PDF, contrast checker, image to Base64, batch image compressor), bringing the total to 33 with JSON ↔ YAML.
+- Audit Sprint 2: 16 new tools (URL encoder, Unix timestamp, hash, JWT, JSON↔CSV, case converter, dedupe, sort, whitespace, JPG→PDF, merge PDF, split PDF, contrast checker, image to Base64, batch image compressor), bringing the total to 36 with JSON ↔ YAML, Organize PDF, EXIF remover and Favicon generator.
 - JSON formatter: 10 MiB limit, sort keys, tree view with path copy, error jump and conservative fix suggestions.
 - Image compressor: target-file-size mode for JPEG/WebP with explicit failure reporting.
-- Content: 11 new original guides (17 total), previous/next guide navigation, same-topic recommendations and `/rss.xml`.
+- Content: 14 new original guides (20 total), previous/next guide navigation, same-topic recommendations and `/rss.xml`.
 - Accessibility: high-contrast Shiki theme for code blocks; axe passes on every guide route.
-- Tests: Playwright serves the built `dist/` through `scripts/serve-dist.mjs`; privacy/runtime/responsive loops have budgets sized for 33 tools.
+- Tests: Playwright serves the built `dist/` through `scripts/serve-dist.mjs`; privacy/runtime/responsive loops have budgets sized for 36 tools.
 - Growth audit (2026-12-07): live GSC showed 0 clicks / 88 impressions / position 56.2; desktop and mobile PageSpeed were 100 (mobile best-practices warning fixed).
 - Added Split PDF, Color Contrast Checker, Image to Base64 and Batch Image Compressor; UUID v4/v7.
 - Added `/private-tools`, three target-size image presets, three guides and query-matched metadata.
 - Internationalization: fully localized home pages for 12 languages (es, pt, fr, de, it, ru, id, ja, ko, zh, ar, vi), translated chrome/footer, hreflang cluster, sitemap alternates and RTL/CJK checks.
-- New JSON ↔ YAML converter, YAML vs JSON guide and password-length guide (33 tools, 17 guides).
+- New JSON ↔ YAML converter, YAML vs JSON guide and password-length guide (36 tools, 20 guides).
+- Niche privacy tools: Organize PDF (rotate/reorder/delete), EXIF metadata viewer/remover, Favicon generator (ICO/PNG/manifest ZIP).
 
 ## In progress
 
@@ -48,15 +49,15 @@ Nothing from the implemented scope. The remaining audit backlog is listed below.
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Unit | `npm run test:unit` | 242 passed / 31 files |
-| Chromium E2E | `npx playwright test --project=chromium` | 314 passed (includes 12 localized homes and axe checks) |
+| Unit | `npm run test:unit` | 250 passed / 33 files |
+| Chromium E2E | `npx playwright test --project=chromium` | 329 passed + 2 flaky retries (localized, tools, privacy, axe) |
 | Cross-browser smoke | `npx playwright test tests/e2e/cross-browser.spec.ts` | 22 passed, 3 skipped (offline on non-Chromium) |
 | Accessibility | axe in Chromium suite + Lighthouse | 0 serious/critical; Lighthouse accessibility 100 on all five URLs |
-| Lighthouse | `npm run lighthouse` | PASS: home 100/100/100/100; tools 96/100/100/100; JSON 98/100/100/100; image compressor 98/100/100/100; guide 99/100/100/100 |
-| Static checks | `seo:lint`, `check:links`, `check:sitemap`, `check:host`, `check:ads` | PASS (84 pages, 80 indexable URLs) |
+| Lighthouse | `npm run lighthouse` | PASS: home 100/100/100/100; tools 93/100/100/100; JSON 100; image compressor 99; guide 99 |
+| Static checks | `seo:lint`, `check:links`, `check:sitemap`, `check:host`, `check:ads` | PASS (90 pages, 86 indexable URLs) |
 | Type check | `npm run typecheck` | 0 errors |
 | Lint / format | `npm run lint`, `npm run format:check` | PASS |
-| Build | `npm run build` | 84 static pages (80 indexable) |
+| Build | `npm run build` | 90 static pages (86 indexable) |
 | Dependency audit | `npm audit --omit=dev` | 0 vulnerabilities |
 | Release gate | `npm run release:check` | fails only on missing `PUBLIC_CONTACT_EMAIL` (owner) |
 

@@ -341,3 +341,25 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 - **Scope limit:** tool workbenches and long-form guides remain English; this is documented in docs/I18N.md.
 - **Verification:** 242 unit tests, 314 Chromium E2E, 22 cross-browser passed / 3 skipped, Lighthouse thresholds passed, 84 pages / 80 indexable URLs.
 
+
+## Sprint 5 — niche privacy tools (2026-12-08)
+
+- **Research:** live GSC 1 click / 110 impressions / 0.9% CTR / avg position 48.7; Reddit demand for PDF rotate/organize, EXIF removal, PDF-to-JPG; competitor review of PDF24, PDFTool, Barcode.new and iLovePDF. Plan: docs/growth-plan-2026-12-08.md.
+- **New tools:** Organize PDF (rotate/reorder/delete), EXIF Metadata Viewer & Remover, Favicon Generator (ICO + PNG + manifest + ZIP). 36 tools total.
+- **New guides:** rotate/reorder/delete PDF pages, remove EXIF/GPS metadata, favicon sizes and files. 20 guides total.
+- **Why:** these are local-only jobs where upload-based competitors are weak; generic tools are too crowded for a new domain.
+- **Verification:** unit, browser, accessibility, responsive and Lighthouse checks; 90 pages / 86 indexable URLs.
+
+
+### Sprint 5 verification
+
+| Check | Result |
+| --- | --- |
+| Build | 90 HTML pages, 86 indexable URLs |
+| Unit | 250 passed / 33 files |
+| Chromium E2E | 329 passed + 2 flaky retries |
+| Cross-browser | 22 passed, 3 offline skips |
+| Lighthouse | Passed: home 100, tools 93, JSON 100, image compressor 99, guide 99 |
+| Static checks | SEO, links, sitemap, host, ads passed |
+| Release gate | Only PUBLIC_CONTACT_EMAIL missing |
+

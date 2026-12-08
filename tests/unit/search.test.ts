@@ -64,7 +64,7 @@ describe('search', () => {
   it('filters tools by query, category and sort', () => {
     expect(filterTools(PUBLISHED_TOOLS, { query: 'json' }).map((tool) => tool.id)).toContain('json-formatter');
     const images = filterTools(PUBLISHED_TOOLS, { category: 'image' });
-    expect(images).toHaveLength(4);
+    expect(images).toHaveLength(5);
     expect(images.every((tool) => tool.category === 'image')).toBe(true);
     const byName = filterTools(PUBLISHED_TOOLS, { sort: 'name' });
     expect(byName[0]?.name.localeCompare(byName[1]?.name ?? '')).toBeLessThanOrEqual(0);

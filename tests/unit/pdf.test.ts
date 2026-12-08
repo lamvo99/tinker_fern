@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
-import { computeImagePlacement, countPdfPages, extractPdfPages, mergePdfs, parsePageRanges } from '../../src/lib/pdf';
+import {
+  computeImagePlacement,
+  countPdfPages,
+  extractPdfPages,
+  mergePdfs,
+  organizePdf,
+  parsePageRanges,
+} from '../../src/lib/pdf';
 
 async function samplePdf(pages: number): Promise<ArrayBuffer> {
   const pdf = await PDFDocument.create();
@@ -89,6 +96,31 @@ describe('pdf utilities', () => {
   it('rejects an out-of-range extraction', async () => {
     const source = await samplePdf(2);
     const result = await extractPdfPages(source, '1-3');
+    expect(result.ok).toBe(false);
+  });
+
+  it('reorders, rotates and deletes pages', async () => {
+    const source = await samplePdf(3);
+    const result = await organizePdf(source, [
+      { sourceIndex: 2, rotation: 90 },
+      { sourceIndex: 0, rotation: 0 },
+    ]);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.pages).toBe(2);
+    const buffer = result.data.buffer.slice(
+      result.data.byteOffset,
+      result.data.byteOffset + result.data.byteLength,
+    ) as ArrayBuffer;
+    const pdf = await PDFDocument.load(buffer);
+    expect(pdf.getPageCount()).toBe(2);
+    expect(pdf.getPage(0).getRotation().angle).toBe(90);
+    expect(pdf.getPage(0).getWidth()).toBe(302);
+  });
+
+  it('rejects an empty page list', async () => {
+    const source = await samplePdf(1);
+    const result = await organizePdf(source, []);
     expect(result.ok).toBe(false);
   });
 });

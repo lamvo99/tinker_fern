@@ -1,0 +1,76 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="organize-pdf">
+  <ToolShell label="Organize PDF" icon="layers">
+    <label class="dropzone" for="op-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title">Choose a PDF</span>
+      <span class="dropzone-hint">Up to 100 MiB · rotate, reorder and delete pages · nothing is uploaded</span>
+      <span class="btn btn-secondary btn-sm mt-2">Choose PDF</span>
+      <input id="op-file" type="file" accept="application/pdf,.pdf" />
+    </label>
+
+    <div class="status" id="op-status" role="status" aria-live="polite"></div>
+
+    <div class="panel panel--muted mt-4" id="op-panel" hidden>
+      <div class="panel-title">
+        <span class="label">Pages in the new PDF</span>
+        <span class="badge" id="op-meta"></span>
+      </div>
+      <div class="output-empty" id="op-empty">Add a PDF to see its pages.</div>
+      <ol class="pdf-page-list" id="op-list"></ol>
+      <div class="toolbar mt-4">
+        <button class="btn btn-primary" type="button" id="op-create">
+          <Icon name="file-text" size={16} /> Create PDF
+        </button>
+        <button class="btn btn-secondary" type="button" id="op-rotate-all">Rotate all</button>
+        <button class="btn btn-secondary" type="button" id="op-reset">Reset order</button>
+        <button class="btn btn-secondary" type="button" id="op-download" disabled>
+          <Icon name="download" size={16} /> Download
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar mt-4">
+      <button class="btn btn-ghost" type="button" id="op-clear">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountOrganizePdf } from './organize-main';
+  mountOrganizePdf();
+</script>
+
+<style>
+  .pdf-page-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    max-height: 420px;
+    overflow-y: auto;
+  }
+  :global(.pdf-page-row) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+  }
+  :global(.pdf-page-row strong) {
+    min-width: 4.5rem;
+  }
+  :global(.pdf-page-row .inline) {
+    margin-left: auto;
+  }
+</style>

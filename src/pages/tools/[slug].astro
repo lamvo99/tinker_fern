@@ -35,6 +35,9 @@ import ColorContrastCheckerTool from '../../tools/color-contrast/ColorContrastCh
 import ImageToBase64Tool from '../../tools/image-base64/ImageToBase64Tool.astro';
 import BatchImageCompressorTool from '../../tools/image-batch/BatchImageCompressorTool.astro';
 import JsonYamlTool from '../../tools/json-yaml/JsonYamlTool.astro';
+import OrganizePdfTool from '../../tools/pdf/OrganizePdfTool.astro';
+import ExifRemoverTool from '../../tools/exif/ExifRemoverTool.astro';
+import FaviconGeneratorTool from '../../tools/favicon/FaviconGeneratorTool.astro';
 
 export function getStaticPaths() {
   return PUBLISHED_TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -76,6 +79,9 @@ const WORKBENCHES: Record<ToolId, typeof JsonFormatterTool> = {
   'image-to-base64': ImageToBase64Tool,
   'batch-image-compressor': BatchImageCompressorTool,
   'json-yaml': JsonYamlTool,
+  'organize-pdf': OrganizePdfTool,
+  'exif-remover': ExifRemoverTool,
+  'favicon-generator': FaviconGeneratorTool,
 };
 
 const Workbench = WORKBENCHES[tool.id];

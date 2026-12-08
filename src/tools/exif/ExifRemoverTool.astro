@@ -1,0 +1,76 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="exif-remover">
+  <ToolShell label="EXIF viewer & remover" icon="eye-off">
+    <label class="dropzone" id="ex-zone" for="ex-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title" data-dropzone-title>Drop a photo here</span>
+      <span class="dropzone-hint" data-dropzone-hint>JPG, PNG or WebP · up to 20 MiB · paste works</span>
+      <span class="btn btn-secondary btn-sm mt-2">Choose photo</span>
+      <input id="ex-file" type="file" accept="image/jpeg,image/png,image/webp" />
+    </label>
+
+    <div class="status" id="ex-status" role="status" aria-live="polite"></div>
+
+    <div class="preview-grid mt-4" id="ex-panel" hidden>
+      <figure class="preview">
+        <div class="preview-header"><span>Preview</span><span class="mono" id="ex-meta"></span></div>
+        <div class="preview-canvas"><img id="ex-preview" alt="Selected photo preview" /></div>
+      </figure>
+      <div class="panel">
+        <div class="panel-title">
+          <span class="label">Metadata found</span><span class="badge" id="ex-count"></span>
+        </div>
+        <div class="output-empty" id="ex-empty-meta">No readable EXIF fields were found.</div>
+        <dl class="exif-list" id="ex-list"></dl>
+        <p class="hint">
+          The cleaned copy is re-encoded, so EXIF, GPS, XMP and embedded thumbnails are removed. JPEG/WebP quality is
+          95%.
+        </p>
+        <button class="btn btn-primary btn-block" type="button" id="ex-strip" disabled>
+          <Icon name="download" size={16} /> Remove metadata & download
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar mt-4">
+      <button class="btn btn-ghost" type="button" id="ex-clear">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountExifRemover } from './main';
+  mountExifRemover();
+</script>
+
+<style>
+  .exif-list {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0 0 var(--space-4);
+    max-height: 260px;
+    overflow-y: auto;
+    font-size: var(--text-xs);
+  }
+  :global(.exif-row) {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.8fr) 1.2fr;
+    gap: var(--space-3);
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  :global(.exif-row dt) {
+    color: var(--color-text-muted);
+  }
+  :global(.exif-row dd) {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono);
+  }
+</style>

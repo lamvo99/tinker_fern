@@ -1,0 +1,61 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="favicon-generator">
+  <ToolShell label="Favicon generator" icon="image">
+    <label class="dropzone" id="fv-zone" for="fv-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title" data-dropzone-title>Drop a square logo or image</span>
+      <span class="dropzone-hint" data-dropzone-hint
+        >PNG, JPG or WebP · up to 10 MiB · transparent backgrounds welcome</span
+      >
+      <span class="btn btn-secondary btn-sm mt-2">Choose image</span>
+      <input id="fv-file" type="file" accept="image/png,image/jpeg,image/webp" />
+    </label>
+
+    <div class="status" id="fv-status" role="status" aria-live="polite"></div>
+
+    <div class="preview-grid mt-4" id="fv-panel" hidden>
+      <figure class="preview">
+        <div class="preview-header"><span>Source</span><span class="mono" id="fv-meta"></span></div>
+        <div class="preview-canvas"><img id="fv-preview" alt="Source image preview" /></div>
+      </figure>
+      <div class="panel">
+        <div class="panel-title"><span class="label">Package</span><span class="badge">ICO + PNG + manifest</span></div>
+        <ul class="favicon-list">
+          <li>favicon.ico (16, 32, 48)</li>
+          <li>favicon-16x16.png, favicon-32x32.png</li>
+          <li>apple-touch-icon.png (180)</li>
+          <li>android-chrome-192x192.png, 512x512.png</li>
+          <li>site.webmanifest + head snippet</li>
+        </ul>
+        <p class="hint">The image is centred and contained on a transparent square; no crop.</p>
+        <button class="btn btn-primary btn-block" type="button" id="fv-generate" disabled>
+          <Icon name="download" size={16} /> Generate & download ZIP
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar mt-4">
+      <button class="btn btn-ghost" type="button" id="fv-clear">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountFaviconGenerator } from './main';
+  mountFaviconGenerator();
+</script>
+
+<style>
+  .favicon-list {
+    margin: 0 0 var(--space-4);
+    padding-left: 1.2em;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+</style>

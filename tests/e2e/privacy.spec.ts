@@ -32,7 +32,9 @@ test.describe('Privacy and network isolation', () => {
               ? '#ir-file'
               : tool.slug === 'batch-image-compressor'
                 ? '#bc-file'
-                : '#iv-file';
+                : tool.slug === 'exif-remover'
+                  ? '#ex-file'
+                  : '#iv-file';
         const file = await makeImageBuffer(page, { width: 60, height: 40 });
         await page.setInputFiles(inputSelector, { ...file, name: `${MARKER}.png` });
       }

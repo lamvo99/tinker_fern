@@ -33,7 +33,10 @@ export type ToolId =
   | 'color-contrast-checker'
   | 'image-to-base64'
   | 'batch-image-compressor'
-  | 'json-yaml';
+  | 'json-yaml'
+  | 'organize-pdf'
+  | 'exif-remover'
+  | 'favicon-generator';
 
 export type OfflineSupport = 'verified' | 'partial' | 'not-guaranteed';
 
@@ -750,7 +753,12 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 13,
     relatedToolIds: ['image-resizer', 'image-converter', 'qr-generator'],
-    relatedGuides: ['image-compression-basics', 'image-formats-explained', 'images-to-pdf-guide'],
+    relatedGuides: [
+      'image-compression-basics',
+      'image-formats-explained',
+      'images-to-pdf-guide',
+      'remove-exif-metadata',
+    ],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'partial',
@@ -811,7 +819,12 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 14,
     relatedToolIds: ['image-compressor', 'image-converter', 'qr-generator'],
-    relatedGuides: ['image-compression-basics', 'image-formats-explained', 'images-to-pdf-guide'],
+    relatedGuides: [
+      'image-compression-basics',
+      'image-formats-explained',
+      'images-to-pdf-guide',
+      'remove-exif-metadata',
+    ],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'partial',
@@ -865,7 +878,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 15,
     relatedToolIds: ['image-compressor', 'image-resizer', 'color-converter'],
-    relatedGuides: ['image-formats-explained'],
+    relatedGuides: ['image-formats-explained', 'remove-exif-metadata'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'partial',
@@ -1613,7 +1626,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: false,
     popularity: 27,
     relatedToolIds: ['merge-pdf', 'image-resizer', 'image-compressor', 'image-converter'],
-    relatedGuides: ['image-formats-explained', 'images-to-pdf-guide', 'split-merge-pdf-guide'],
+    relatedGuides: ['image-formats-explained', 'images-to-pdf-guide', 'split-merge-pdf-guide', 'organize-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -1678,7 +1691,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: false,
     popularity: 28,
     relatedToolIds: ['jpg-to-pdf', 'text-diff', 'word-counter', 'image-converter'],
-    relatedGuides: ['images-to-pdf-guide', 'split-merge-pdf-guide'],
+    relatedGuides: ['images-to-pdf-guide', 'split-merge-pdf-guide', 'organize-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -2039,6 +2052,182 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         'One YAML document per conversion; multi-document streams are rejected.',
         'JSON comments are not supported because JSON has no comment syntax.',
         'Maximum input is 5 MiB.',
+      ],
+    },
+  },
+  {
+    id: 'organize-pdf',
+    slug: 'organize-pdf',
+    name: 'Organize PDF Pages',
+    shortDescription: 'Rotate, reorder or delete pages and save a new PDF.',
+    category: 'text-data',
+    keywords: ['organize pdf', 'rotate pdf', 'reorder pdf pages', 'delete pdf pages', 'pdf page organizer'],
+    icon: 'layers',
+    featured: false,
+    popularity: 34,
+    relatedToolIds: ['split-pdf', 'merge-pdf', 'jpg-to-pdf', 'text-diff'],
+    relatedGuides: ['organize-pdf-guide', 'split-merge-pdf-guide'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['PDF', 'Page actions'],
+    outputTypes: ['New PDF'],
+    maxInputBytes: 104857600,
+    reviewedAt: '2026-12-08',
+    seo: {
+      title: 'Organize PDF Pages',
+      description:
+        'Rotate, reorder or delete pages from a PDF and download a new file. Works locally in your browser; encrypted and corrupt PDFs are rejected.',
+      intro:
+        'Fix a sideways scan, move a page or remove a blank sheet without paying for a PDF editor. The source stays in the tab and the result is a new PDF with the page order you choose.',
+      howItWorks: [
+        'Choose a PDF up to 100 MiB.',
+        'Rotate, move up/down or delete pages in the list.',
+        'Create the PDF and download it.',
+      ],
+      faq: [
+        {
+          question: 'Can I rotate only one page?',
+          answer:
+            'Yes. Use Rotate on a single row to add 90° clockwise each time. Rotate all applies the same 90° step to every page in the output.',
+        },
+        {
+          question: 'Does reordering change the original?',
+          answer:
+            'No. A new PDF is created from copied pages; the original file on disk is untouched. Download the new file and keep the original as a backup.',
+        },
+        {
+          question: 'What happens to forms and bookmarks?',
+          answer:
+            'Copied pages keep their visual content. Interactive forms, bookmarks, attachments and some document metadata may not survive because a new document is assembled.',
+        },
+        {
+          question: 'Is the PDF uploaded?',
+          answer:
+            'No. pdf-lib loads and copies pages in this tab. No file, filename or page text is transmitted to a server.',
+        },
+      ],
+      limitations: [
+        'Password-protected and corrupt PDFs are rejected.',
+        'Forms, bookmarks and some metadata may not survive.',
+        'Maximum 100 MiB per file.',
+      ],
+    },
+  },
+  {
+    id: 'exif-remover',
+    slug: 'exif-remover',
+    name: 'EXIF Metadata Viewer & Remover',
+    shortDescription: 'Inspect camera/GPS metadata and download a clean photo.',
+    category: 'image',
+    keywords: ['exif remover', 'remove metadata from photo', 'exif viewer', 'remove gps from image', 'photo metadata'],
+    icon: 'eye-off',
+    featured: false,
+    popularity: 35,
+    relatedToolIds: ['image-compressor', 'image-converter', 'image-resizer', 'image-to-base64'],
+    relatedGuides: ['remove-exif-metadata'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['JPG', 'PNG', 'WebP'],
+    outputTypes: ['Metadata list', 'Clean image'],
+    maxInputBytes: 20971520,
+    reviewedAt: '2026-12-08',
+    seo: {
+      title: 'EXIF Metadata Viewer & Remover',
+      description:
+        'View camera, GPS and timestamp metadata and download a clean copy with EXIF removed. Runs in your browser; the photo is never uploaded.',
+      intro:
+        'See what a photo reveals before you post it, then download a copy with EXIF, GPS and embedded thumbnails removed. The inspection and re-encode stay on your device.',
+      howItWorks: [
+        'Choose a JPG, PNG or WebP photo.',
+        'Review the metadata fields that were found.',
+        'Download a clean copy with metadata stripped.',
+      ],
+      faq: [
+        {
+          question: 'What metadata is removed?',
+          answer:
+            'The clean copy is re-encoded with canvas, which removes EXIF, GPS, XMP, IPTC, embedded thumbnails and most container metadata. It does not attempt to preserve colour profiles.',
+        },
+        {
+          question: 'Does removing metadata reduce quality?',
+          answer:
+            'JPEG and WebP are re-encoded at 95% quality, so there can be a small generation loss. PNG is re-encoded losslessly. Keep the original if you need archival quality.',
+        },
+        {
+          question: 'Why does my photo show no fields?',
+          answer:
+            'The image may have no EXIF, or the metadata may be in a format the reader does not expose. You can still generate a clean re-encoded copy.',
+        },
+        {
+          question: 'Is the photo uploaded?',
+          answer:
+            'No. The file is read and re-encoded in this tab. No photo, filename or GPS value is sent to a server.',
+        },
+      ],
+      limitations: [
+        'JPEG/WebP are re-encoded at 95% quality; PNG is lossless.',
+        'Colour profiles and some vendor-specific metadata may not be preserved.',
+        'Maximum input is 20 MiB.',
+      ],
+    },
+  },
+  {
+    id: 'favicon-generator',
+    slug: 'favicon-generator',
+    name: 'Favicon Generator (ICO & PNG)',
+    shortDescription: 'Create favicon.ico, PNG icons, manifest and HTML snippet.',
+    category: 'design',
+    keywords: ['favicon generator', 'ico generator', 'favicon from png', 'apple touch icon', 'site icon'],
+    icon: 'image',
+    featured: false,
+    popularity: 36,
+    relatedToolIds: ['image-resizer', 'image-converter', 'color-palette', 'qr-generator'],
+    relatedGuides: ['favicon-guide'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['PNG', 'JPG', 'WebP'],
+    outputTypes: ['ICO', 'PNG set', 'ZIP', 'Manifest'],
+    maxInputBytes: 10485760,
+    reviewedAt: '2026-12-08',
+    seo: {
+      title: 'Favicon Generator (ICO & PNG)',
+      description:
+        'Turn a logo into favicon.ico, 16–512 px PNGs, a manifest and ready-to-paste HTML. Everything is generated locally; no upload or account.',
+      intro:
+        'Create the icon files a modern site needs from one square image. The ZIP contains an ICO, PNG sizes for browser tabs and mobile home screens, a manifest and a head snippet.',
+      howItWorks: [
+        'Choose a square logo or image up to 10 MiB.',
+        'Generate the ICO, PNG set, manifest and HTML snippet.',
+        'Download the ZIP and copy the files into your site.',
+      ],
+      faq: [
+        {
+          question: 'Which sizes are included?',
+          answer:
+            'The ZIP contains favicon.ico with 16, 32 and 48 px images, PNGs at 16, 32, 180, 192 and 512 px, a web manifest and a head snippet.',
+        },
+        {
+          question: 'How is a non-square image handled?',
+          answer:
+            'The image is scaled to fit inside a transparent square and centred; nothing is cropped. Add padding to the source if the logo needs more breathing room.',
+        },
+        {
+          question: 'Is the ICO valid?',
+          answer:
+            'The ICO is a PNG-based icon container with correct directory offsets. Modern browsers and Windows accept it; very old tools may prefer BMP-based ICO files.',
+        },
+        {
+          question: 'Is the image uploaded?',
+          answer: 'No. Resizing, PNG encoding, ICO assembly and ZIP creation all happen in this tab.',
+        },
+      ],
+      limitations: [
+        'PNG-based ICO only (no BMP fallback).',
+        'Non-square images are contained on a transparent square, not cropped.',
+        'Maximum input is 10 MiB.',
       ],
     },
   },

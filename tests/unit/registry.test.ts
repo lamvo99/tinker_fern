@@ -41,12 +41,15 @@ const EXPECTED_IDS = [
   'image-to-base64',
   'batch-image-compressor',
   'json-yaml',
+  'organize-pdf',
+  'exif-remover',
+  'favicon-generator',
 ];
 
 describe('tool registry and documentation compliance', () => {
   it('contains the documented MVP tools plus the audit additions in registry order', () => {
     expect(TOOLS.map((tool) => tool.id)).toEqual(EXPECTED_IDS);
-    expect(PUBLISHED_TOOLS).toHaveLength(33);
+    expect(PUBLISHED_TOOLS).toHaveLength(36);
   });
 
   it('has complete, unique metadata for every tool', () => {
@@ -125,6 +128,9 @@ describe('tool registry and documentation compliance', () => {
       'image-to-base64': 'image-base64.test.ts',
       'batch-image-compressor': 'image-batch.test.ts',
       'json-yaml': 'json-yaml.test.ts',
+      'organize-pdf': 'pdf.test.ts',
+      'exif-remover': 'exif.test.ts',
+      'favicon-generator': 'favicon.test.ts',
     };
     const e2eKeys: Record<string, string> = {
       'case-converter': 'text-presets.spec.ts',

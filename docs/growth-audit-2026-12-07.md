@@ -158,3 +158,13 @@ Implemented in this pass:
 
 The tool workbenches and long-form guides remain English in this phase. Claiming otherwise would be inaccurate.
 
+
+## 9. Live update — 2026-12-08
+
+- Clicks: **1** (first click on the JSON guide).
+- Impressions: **110** (up from 88).
+- CTR: **0.9%**.
+- Average position: **48.7** (up from 56.2).
+- Top queries: share percentage calculator, correct json format, color contrast, unix timestamp example, hex color palette generator, percent encoding javascript.
+- Interpretation: indexing and relevance are improving, but the site is still on page 5 on average. The niche tools and 12 localized homes are the next attempt to earn queries where large brands are not the default answer.
+

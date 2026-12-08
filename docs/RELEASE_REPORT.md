@@ -220,3 +220,13 @@ Final command results and counts are recorded in docs/audit-log.md and docs/IMPL
 - Verification: 242 unit tests, 314 Chromium tests, 22 cross-browser passes / 3 offline skips, Lighthouse passed.
 - Scope: tool workbenches and long-form guides remain English; native-speaker review is still an owner task.
 
+
+## 13. Niche privacy tools release (2026-12-08)
+
+- Organize PDF, EXIF Metadata Viewer & Remover, and Favicon Generator added (36 tools, 20 guides).
+- Three guides added: PDF page organization, EXIF/GPS removal, favicon sizes.
+- 90 pages / 86 indexable URLs; localized homes retained.
+- Verification: 250 unit tests and full browser/a11y/Lighthouse gates.
+
+- Final niche-tool verification: 90 pages / 86 indexable URLs, 250 unit tests, 329 Chromium tests (2 flaky retries), 22 cross-browser passes, Lighthouse thresholds passed.
+
