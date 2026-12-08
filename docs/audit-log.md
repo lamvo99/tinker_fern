@@ -302,7 +302,8 @@ This log records verified facts, implemented work, commands and actual results. 
 | Release gate | Expected owner block: PUBLIC_CONTACT_EMAIL missing |
 
 New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-json, images-to-pdf-guide, url-encoding-explained, hash-functions-explained.
-
+
+
 
 ## Sprint 3 — growth audit and new intents (2026-12-07)
 
@@ -314,8 +315,10 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 - **New guides:** Base64 explained, UUID v4 vs v7, split and merge PDFs (15 total).
 - **Metadata tuned to observed queries:** correct JSON format, URL encoding dash, share percentage calculator, colour contrast, UUID v7.
 - **Tests:** unit, browser, accessibility, privacy, responsive and Lighthouse gates are rerun after the changes; final counts are recorded below.
-
-
+
+
+
+
 
 ### Sprint 3 verification
 
@@ -329,7 +332,8 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 | Static checks | SEO, links, sitemap, host, ads passed |
 | Type check / lint / format | Passed |
 | Release gate | Only PUBLIC_CONTACT_EMAIL missing |
-
+
+
 
 ## Sprint 4 — internationalization and next feature layer (2026-12-08)
 
@@ -340,7 +344,8 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 - **Checks:** unit tests assert dictionary completeness/metadata; Playwright checks every locale, language selector, RTL/CJK layout, unique titles/descriptions and axe.
 - **Scope limit:** tool workbenches and long-form guides remain English; this is documented in docs/I18N.md.
 - **Verification:** 242 unit tests, 314 Chromium E2E, 22 cross-browser passed / 3 skipped, Lighthouse thresholds passed, 84 pages / 80 indexable URLs.
-
+
+
 
 ## Sprint 5 — niche privacy tools (2026-12-08)
 
@@ -349,7 +354,8 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 - **New guides:** rotate/reorder/delete PDF pages, remove EXIF/GPS metadata, favicon sizes and files. 20 guides total.
 - **Why:** these are local-only jobs where upload-based competitors are weak; generic tools are too crowded for a new domain.
 - **Verification:** unit, browser, accessibility, responsive and Lighthouse checks; 90 pages / 86 indexable URLs.
-
+
+
 
 ### Sprint 5 verification
 
@@ -362,7 +368,8 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 | Lighthouse | Passed: home 100, tools 93, JSON 100, image compressor 99, guide 99 |
 | Static checks | SEO, links, sitemap, host, ads passed |
 | Release gate | Only PUBLIC_CONTACT_EMAIL missing |
-
+
+
 
 ## Sprint 6 — PDF to JPG and PDF to text (2026-12-08)
 
@@ -371,12 +378,28 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 - **New guides:** PDF to JPG without uploading; extracting PDF text and when OCR is needed. 22 guides total.
 - **Engine:** PDF.js 4.10.38 (Apache-2.0), worker bundled, pages rendered sequentially; no upload.
 - **Verification:** 253 unit tests, 342 Chromium E2E, 22 cross-browser passes / 3 skips, Lighthouse thresholds passed (99–100 performance), 95 pages / 91 indexable URLs.
-
+
+
 
 ## Sprint 7 — SERP gap audit (2026-12-08)
 
-- Live Google SERP checks: not in the top 10 for pdf to jpg, organize pdf, emove exif metadata, pdf to text, compress image to 100kb, avicon generator, json formatter, merge pdf offline; GSC average position is 48.7.
+- Live Google SERP checks: not in the top 10 for pdf to jpg, organize pdf, 
+emove exif metadata, pdf to text, compress image to 100kb, avicon generator, json formatter, merge pdf offline; GSC average position is 48.7.
 - Top competitors win on exact-match domains/brands (exifremover.com, favicon.io, jsonformatter.org, image.pi7.org), page authority/backlinks, and an immediate tool above the fold; several top pages have only ~50–600 words.
 - Improvements: exact-intent titles for seven tools, /pdf-tools topical hub with six tools/comparison/FAQ, internal footer/private-hub links, sitemap entry and tests.
 - Final state: 95 pages / 91 indexable URLs. Full test and deploy verification recorded after the release.
-
+
+## Sprint 8 - Search Console page-level diagnosis (2026-12-08)
+
+- Live GSC (28 days): 1 click, 136 impressions, 0.7% CTR, average position 47.4. The index report (last updated 2026-12-04) shows 43 indexed and 3 not indexed; the sitemap reports 90 discovered pages.
+- Almost every page with impressions is a guide, not a tool page:
+  - `/guides/json-formatting-validation` - 1 click, 23 impressions, 4.3% CTR, position 48.0
+  - `/guides/url-encoding-explained` - 19 impressions, position 69.4
+  - `/guides/unix-timestamps-explained` - 16 impressions, position 45.8
+  - `/guides/color-contrast-basics` - 14 impressions, position 58.3
+  - `/guides/hash-functions-explained` - 11 impressions, position 22.7
+  - `/guides/jwt-structure-common-mistakes` - 11 impressions, position 52.5
+  - `/tools/sort-lines` - 9 impressions, position 7.6
+- Interpretation: unique long-form guides are the only pages Google currently surfaces. Generic tool pages lose to exact-match brands and domains with far more authority, so page speed alone cannot win head terms at this stage.
+- Actions: added an exact Unix timestamp examples table (targets `unix timestamp example`, position 17.0) and a worked SHA-256 example (targets the hash guide at position 22.7); clarified the sort-lines title; linked `/pdf-tools` from the home page and added PDF to JPG/text to the use-case list.
+- Next: keep publishing intent-specific guides that link to tools, pursue real backlinks, and request indexing for the pages with the most impressions.

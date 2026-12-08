@@ -1513,7 +1513,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     outputTypes: ['Sorted text'],
     reviewedAt: '2026-12-03',
     seo: {
-      title: 'Sort Lines Online',
+      title: 'Sort Lines Alphabetically – Free Online Tool',
       description:
         'Sort lines alphabetically by Unicode code point or English locale. Stable, deterministic and local, with copy and download. No upload or account.',
       intro:

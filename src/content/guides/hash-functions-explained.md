@@ -4,7 +4,7 @@ seoTitle: 'Hash Functions Explained'
 description: 'Hashes are one-way fingerprints, but MD5 is not safe for passwords. Compare checksums, SHA-256, salting, HMAC and password hashing.'
 category: data
 relatedTools: ['hash-generator', 'password-generator', 'jwt-decoder']
-reviewed: '2026-12-03'
+reviewed: '2026-12-08'
 order: 12
 ---
 
@@ -34,6 +34,20 @@ A useful consequence of determinism is that hashes can detect accidental changes
 | BLAKE3    | 256 bits     | Fast modern hash, less universally available         |
 
 MD5 and SHA-1 still appear in old checksum files and non-security contexts. Do not use them where an attacker benefits from a collision, and do not use either for password storage.
+
+## A worked SHA-256 example
+
+Hashes always operate on bytes, and text is first encoded (usually UTF-8). For the five ASCII bytes of `hello`, the digests are:
+
+| Algorithm | Hex digest                                                         |
+| --------- | ------------------------------------------------------------------ |
+| MD5       | `5d41402abc4b2a76b9719d911017c592`                                 |
+| SHA-1     | `aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d`                         |
+| SHA-256   | `2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824` |
+
+Capitalise the first letter and every output changes completely. SHA-256 of `Hello` is `185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969` — no readable relationship to the lowercase digest. That avalanche effect is expected, not a sign of a different algorithm.
+
+Two practical consequences follow. First, a single byte difference in a file, such as a changed line ending, produces a different checksum, so compare the whole digest rather than a fragment. Second, an online hash tool must use the same encoding and line endings as the producer; hashing text with a trailing newline gives a different value from hashing it without one.
 
 ## Checksums versus authenticity
 

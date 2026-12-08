@@ -4,7 +4,7 @@ seoTitle: 'Unix Timestamps Explained'
 description: 'Unix time is the number of seconds since 1970-01-01 UTC. Learn seconds versus milliseconds, time zones, the 2038 limit and safe conversion.'
 category: data
 relatedTools: ['unix-timestamp-converter', 'date-calculator', 'json-formatter']
-reviewed: '2026-12-03'
+reviewed: '2026-12-08'
 order: 7
 ---
 
@@ -22,6 +22,21 @@ Two representations dominate:
 | Milliseconds   | `1700000000000` | JavaScript `Date.now()`, Java, some APIs |
 
 A quick sanity check: current timestamps in seconds have 10 digits; milliseconds have 13. If a value looks like it belongs in the year 55,000, it is probably milliseconds being read as seconds.
+
+## Unix timestamp examples
+
+These values are exact UTC instants. The local clock differs by your offset, so `1700000000` is `2023-11-14T22:13:20Z` in UTC but `2023-11-15T05:13:20+07:00` in Vietnam.
+
+| Unix timestamp  | UTC date and time    | Why it appears                              |
+| --------------- | -------------------- | ------------------------------------------- |
+| `0`             | 1970-01-01T00:00:00Z | The epoch; also used as an "unset" sentinel |
+| `1000000000`    | 2001-09-09T01:46:40Z | Round number in tests and tutorials         |
+| `1700000000`    | 2023-11-14T22:13:20Z | Widely copied example value                 |
+| `2000000000`    | 2033-05-18T03:33:20Z | Future date for expiry tests                |
+| `2147483647`    | 2038-01-19T03:14:07Z | Largest signed 32-bit value                 |
+| `1700000000000` | 2023-11-14T22:13:20Z | The same instant in milliseconds            |
+
+If a value converts to a plausible date in the 1970s when you expected today, you probably treated a millisecond value as seconds. If it lands thousands of years in the future, the opposite happened.
 
 ## Converting in both directions
 
