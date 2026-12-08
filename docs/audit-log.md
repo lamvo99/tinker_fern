@@ -403,3 +403,12 @@ emove exif metadata, pdf to text, compress image to 100kb, avicon generator, js
 - Interpretation: unique long-form guides are the only pages Google currently surfaces. Generic tool pages lose to exact-match brands and domains with far more authority, so page speed alone cannot win head terms at this stage.
 - Actions: added an exact Unix timestamp examples table (targets `unix timestamp example`, position 17.0) and a worked SHA-256 example (targets the hash guide at position 22.7); clarified the sort-lines title; linked `/pdf-tools` from the home page and added PDF to JPG/text to the use-case list.
 - Next: keep publishing intent-specific guides that link to tools, pursue real backlinks, and request indexing for the pages with the most impressions.
+
+## Sprint 9 - Query-targeted guides, CTR and launch kit (2026-12-09)
+
+- Added four guides aimed at queries the site already ranks for: `share percentage calculator` (position 6.3), `compress image to 100kb`, `remove exif iphone/android`, and `pdf to jpg 300 dpi`.
+- Strengthened the Unix guide with a real examples table (`unix timestamp example`, position 17.0) and the hash guide with a worked SHA-256 example (position 22.7).
+- Retitled four ranking guides for CTR and query match; linked the new guides from the percentage, image compressor, EXIF and PDF-to-JPG tools.
+- Added `docs/launch-kit.md` with owner-only indexing and backlink actions. No automated posting, no purchased links and no invented claims.
+- Build: 99 pages / 95 indexable URLs and 71 generated OG images.
+- Verification: 253 unit tests, guides and SEO 12 passed, a11y on the four new guides passed, responsive 10 passed, Lighthouse thresholds passed, 0 production vulnerabilities.

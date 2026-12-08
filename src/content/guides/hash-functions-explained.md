@@ -1,6 +1,6 @@
 ---
 title: 'Hash functions explained: checksums, passwords and signatures'
-seoTitle: 'Hash Functions Explained'
+seoTitle: 'Hash Functions: Properties & Examples'
 description: 'Hashes are one-way fingerprints, but MD5 is not safe for passwords. Compare checksums, SHA-256, salting, HMAC and password hashing.'
 category: data
 relatedTools: ['hash-generator', 'password-generator', 'jwt-decoder']

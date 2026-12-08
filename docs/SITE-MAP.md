@@ -35,7 +35,7 @@ Verified: 2026-12-03
 | Manifest/icons | `public/manifest.webmanifest`, `public/icons/` |
 | Security headers | `public/_headers` |
 
-## Routes in the build (95 HTML files)
+## Routes in the build (99 HTML files)
 
 | Type | Routes |
 | --- | --- |
@@ -43,7 +43,7 @@ Verified: 2026-12-03
 | Tools | `/tools` |
 | Tools (38) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/word-counter`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/image-resizer`, `/tools/image-converter`, `/tools/url-encoder-decoder`, `/tools/unix-timestamp-converter`, `/tools/hash-generator`, `/tools/jwt-decoder`, `/tools/json-to-csv`, `/tools/csv-to-json`, `/tools/case-converter`, `/tools/remove-duplicate-lines`, `/tools/sort-lines`, `/tools/remove-extra-spaces`, `/tools/jpg-to-pdf`, `/tools/merge-pdf`, `/tools/split-pdf`, `/tools/color-contrast-checker`, `/tools/image-to-base64`, `/tools/batch-image-compressor`, `/tools/json-yaml`, `/tools/organize-pdf`, `/tools/exif-remover`, `/tools/favicon-generator`, `/tools/pdf-to-jpg`, `/tools/pdf-to-text` |
 | Categories (7) | `/category/image`, `/category/text-data`, `/category/generators`, `/category/calculators`, `/category/design`, `/category/developer`, `/category/security` |
-| Guides | `/guides` + 22 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained`, `base64-explained`, `uuid-v4-vs-v7`, `split-merge-pdf-guide`, `yaml-vs-json`, `password-length`, `organize-pdf-guide`, `remove-exif-metadata`, `favicon-guide`, `pdf-to-jpg-guide`, `pdf-to-text-guide` |
+| Guides | `/guides` + 26 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained`, `base64-explained`, `uuid-v4-vs-v7`, `split-merge-pdf-guide`, `yaml-vs-json`, `password-length`, `organize-pdf-guide`, `remove-exif-metadata`, `favicon-guide`, `pdf-to-jpg-guide`, `pdf-to-text-guide`, `share-percentage-calculator`, `compress-image-to-100kb`, `remove-exif-iphone-android`, `pdf-to-jpg-300-dpi` |
 | Private hub | `/private-tools` (local-processing explainer and tool directory) |
 | PDF hub | `/pdf-tools` (six local PDF tools, comparison table and FAQ) |
 | Localized homes | `/es`, `/pt`, `/fr`, `/de`, `/it`, `/ru`, `/id`, `/ja`, `/ko`, `/zh`, `/ar`, `/vi` |
@@ -54,7 +54,7 @@ Verified: 2026-12-03
 | Machine | `/robots.txt`, `/sitemap.xml` (registry-generated), `/rss.xml` (guide feed), `/og/*.png` (build-generated) |
 | Private | `/search`, `/offline`, `/apps` (while no verified app), `/404.html` |
 
-`find dist -name '*.html' | wc -l` = 95, matching the table above. The sitemap contains 91 indexable URLs (95 minus 4 noindex pages).
+`find dist -name '*.html' | wc -l` = 99, matching the table above. The sitemap contains 95 indexable URLs (99 minus 4 noindex pages).
 
 ## Live baseline observed 2026-12-02
 

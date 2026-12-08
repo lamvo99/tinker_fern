@@ -1,6 +1,6 @@
 ---
 title: 'Color contrast basics for readable interfaces'
-seoTitle: 'Color Contrast Basics for UI'
+seoTitle: 'Color Contrast: WCAG Ratios Explained'
 description: 'How WCAG contrast ratios are calculated, which thresholds apply to text and controls, and how to fix a palette that looks fine but fails.'
 category: design
 relatedTools: ['color-contrast-checker', 'color-palette', 'color-converter']

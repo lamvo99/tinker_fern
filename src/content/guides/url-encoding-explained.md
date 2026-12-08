@@ -1,6 +1,6 @@
 ---
 title: 'URL encoding explained: dashes, reserved characters and query strings'
-seoTitle: 'URL Encoding Explained'
+seoTitle: 'URL Encoding & Percent-Encoding Guide'
 description: 'Percent-encoding is not encryption. Learn reserved characters, UTF-8 bytes, encodeURIComponent and common double-encoding bugs.'
 category: data
 relatedTools: ['url-encoder-decoder', 'base64', 'json-formatter']

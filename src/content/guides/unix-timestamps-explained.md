@@ -1,6 +1,6 @@
 ---
 title: 'Unix timestamps explained: seconds, milliseconds and time zones'
-seoTitle: 'Unix Timestamps Explained'
+seoTitle: 'Unix Timestamp Examples & Converter'
 description: 'Unix time is the number of seconds since 1970-01-01 UTC. Learn seconds versus milliseconds, time zones, the 2038 limit and safe conversion.'
 category: data
 relatedTools: ['unix-timestamp-converter', 'date-calculator', 'json-formatter']

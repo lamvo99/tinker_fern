@@ -29,7 +29,7 @@ Phase 9 complete; audit Sprint 1 and Sprint 2 implemented. Release candidate ver
 - Added Split PDF, Color Contrast Checker, Image to Base64 and Batch Image Compressor; UUID v4/v7.
 - Added `/private-tools`, three target-size image presets, three guides and query-matched metadata.
 - Internationalization: fully localized home pages for 12 languages (es, pt, fr, de, it, ru, id, ja, ko, zh, ar, vi), translated chrome/footer, hreflang cluster, sitemap alternates and RTL/CJK checks.
-- New JSON ↔ YAML converter, YAML vs JSON guide and password-length guide (38 tools, 22 guides).
+- New JSON ↔ YAML converter, YAML vs JSON guide and password-length guide (38 tools, 26 guides).
 - Niche privacy tools: Organize PDF (rotate/reorder/delete), EXIF metadata viewer/remover, Favicon generator (ICO/PNG/manifest ZIP).
 
 ## In progress
@@ -54,10 +54,10 @@ Nothing from the implemented scope. The remaining audit backlog is listed below.
 | Cross-browser smoke | `npx playwright test tests/e2e/cross-browser.spec.ts` | 22 passed, 3 skipped (offline on non-Chromium) |
 | Accessibility | axe in Chromium suite + Lighthouse | 0 serious/critical; Lighthouse accessibility 100 on all five URLs |
 | Lighthouse | `npm run lighthouse` | PASS: home 99, tools 100, JSON 100, image compressor 100, guide 95; all thresholds met |
-| Static checks | `seo:lint`, `check:links`, `check:sitemap`, `check:host`, `check:ads` | PASS (95 pages, 91 indexable URLs) |
+| Static checks | `seo:lint`, `check:links`, `check:sitemap`, `check:host`, `check:ads` | PASS (99 pages, 95 indexable URLs) |
 | Type check | `npm run typecheck` | 0 errors |
 | Lint / format | `npm run lint`, `npm run format:check` | PASS |
-| Build | `npm run build` | 95 static pages (91 indexable) |
+| Build | `npm run build` | 99 static pages (95 indexable) |
 | Dependency audit | `npm audit --omit=dev` | 0 vulnerabilities |
 | Release gate | `npm run release:check` | fails only on missing `PUBLIC_CONTACT_EMAIL` (owner) |
 
