@@ -38,6 +38,8 @@ import JsonYamlTool from '../../tools/json-yaml/JsonYamlTool.astro';
 import OrganizePdfTool from '../../tools/pdf/OrganizePdfTool.astro';
 import ExifRemoverTool from '../../tools/exif/ExifRemoverTool.astro';
 import FaviconGeneratorTool from '../../tools/favicon/FaviconGeneratorTool.astro';
+import PdfToJpgTool from '../../tools/pdf-jpg/PdfToJpgTool.astro';
+import PdfToTextTool from '../../tools/pdf-text/PdfToTextTool.astro';
 
 export function getStaticPaths() {
   return PUBLISHED_TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -82,6 +84,8 @@ const WORKBENCHES: Record<ToolId, typeof JsonFormatterTool> = {
   'organize-pdf': OrganizePdfTool,
   'exif-remover': ExifRemoverTool,
   'favicon-generator': FaviconGeneratorTool,
+  'pdf-to-jpg': PdfToJpgTool,
+  'pdf-to-text': PdfToTextTool,
 };
 
 const Workbench = WORKBENCHES[tool.id];

@@ -363,3 +363,12 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 | Static checks | SEO, links, sitemap, host, ads passed |
 | Release gate | Only PUBLIC_CONTACT_EMAIL missing |
 
+
+## Sprint 6 — PDF to JPG and PDF to text (2026-12-08)
+
+- **Decision:** the next local-first gap after rotate/reorder was PDF rasterization and text extraction, where competitors usually upload the document or paywall the workflow.
+- **New tools:** PDF to JPG (96/150/300 DPI, JPG/PNG, page range, ZIP) and PDF to Text (selectable text layer, page markers, TXT). 38 tools total.
+- **New guides:** PDF to JPG without uploading; extracting PDF text and when OCR is needed. 22 guides total.
+- **Engine:** PDF.js 4.10.38 (Apache-2.0), worker bundled, pages rendered sequentially; no upload.
+- **Verification:** 253 unit tests, 341 Chromium E2E, 22 cross-browser passes / 3 skips, Lighthouse all five URLs 100/100/100/100, 94 pages / 90 indexable URLs.
+

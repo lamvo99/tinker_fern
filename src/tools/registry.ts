@@ -36,7 +36,9 @@ export type ToolId =
   | 'json-yaml'
   | 'organize-pdf'
   | 'exif-remover'
-  | 'favicon-generator';
+  | 'favicon-generator'
+  | 'pdf-to-jpg'
+  | 'pdf-to-text';
 
 export type OfflineSupport = 'verified' | 'partial' | 'not-guaranteed';
 
@@ -2228,6 +2230,122 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         'PNG-based ICO only (no BMP fallback).',
         'Non-square images are contained on a transparent square, not cropped.',
         'Maximum input is 10 MiB.',
+      ],
+    },
+  },
+  {
+    id: 'pdf-to-jpg',
+    slug: 'pdf-to-jpg',
+    name: 'PDF to JPG Converter',
+    shortDescription: 'Render PDF pages as JPG or PNG and download a ZIP.',
+    category: 'text-data',
+    keywords: ['pdf to jpg', 'pdf to png', 'convert pdf to image', 'pdf to jpeg', 'pdf page image'],
+    icon: 'image',
+    featured: false,
+    popularity: 37,
+    relatedToolIds: ['pdf-to-text', 'organize-pdf', 'split-pdf', 'jpg-to-pdf'],
+    relatedGuides: ['pdf-to-jpg-guide', 'organize-pdf-guide'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['PDF', 'Page range'],
+    outputTypes: ['JPG', 'PNG', 'ZIP'],
+    maxInputBytes: 104857600,
+    reviewedAt: '2026-12-08',
+    seo: {
+      title: 'PDF to JPG Converter',
+      description:
+        'Render PDF pages as JPG or PNG at 96, 150 or 300 DPI and download a ZIP. Runs entirely in your browser; no upload or account.',
+      intro:
+        'Turn each page of a PDF into an image for a slide, a preview or a print shop. Choose a page range, resolution and format; the pages render locally and are packaged in a ZIP.',
+      howItWorks: [
+        'Choose a PDF up to 100 MiB.',
+        'Enter a page range and choose 96, 150 or 300 DPI.',
+        'Render JPG or PNG pages and download the ZIP.',
+      ],
+      faq: [
+        {
+          question: 'Is the PDF uploaded?',
+          answer:
+            'No. PDF.js renders each page to a canvas in this tab. The PDF and the resulting images never leave your device.',
+        },
+        {
+          question: 'Which resolution should I pick?',
+          answer:
+            '96 DPI is fine for screen previews, 150 DPI for most documents, and 300 DPI for print. Higher DPI means much larger images and more memory.',
+        },
+        {
+          question: 'Can I convert only some pages?',
+          answer:
+            'Yes. Use the same range syntax as the other PDF tools: 1-3,5,8-10. The ZIP contains one image per selected page in that order.',
+        },
+        {
+          question: 'Why is the text blurry?',
+          answer:
+            'Rendered pages are images. At low DPI, small text loses detail. Increase the DPI or use PDF to Text when you need selectable text.',
+        },
+      ],
+      limitations: [
+        'Pages are rasterized; text is no longer selectable.',
+        '300 DPI can be slow and memory-heavy on large documents.',
+        'Password-protected PDFs are rejected.',
+      ],
+    },
+  },
+  {
+    id: 'pdf-to-text',
+    slug: 'pdf-to-text',
+    name: 'PDF to Text Extractor',
+    shortDescription: 'Extract selectable text from PDF pages locally.',
+    category: 'text-data',
+    keywords: ['pdf to text', 'extract text from pdf', 'pdf text converter', 'copy text from pdf', 'pdf to txt'],
+    icon: 'file-text',
+    featured: false,
+    popularity: 38,
+    relatedToolIds: ['pdf-to-jpg', 'organize-pdf', 'word-counter', 'text-toolkit'],
+    relatedGuides: ['pdf-to-text-guide', 'organize-pdf-guide'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['PDF', 'Page range'],
+    outputTypes: ['Plain text', 'TXT'],
+    maxInputBytes: 104857600,
+    reviewedAt: '2026-12-08',
+    seo: {
+      title: 'PDF to Text Extractor',
+      description:
+        'Extract selectable text from PDF pages and copy or download it as TXT. Page ranges, page markers and local processing; no upload.',
+      intro:
+        'Copy the text layer from a PDF without retyping it. Choose pages, extract the selectable text and download a plain text file; the document is parsed in your browser.',
+      howItWorks: [
+        'Choose a PDF up to 100 MiB.',
+        'Enter the pages and optionally add page markers.',
+        'Extract, review the text, then copy or download it.',
+      ],
+      faq: [
+        {
+          question: 'Does it work on scanned PDFs?',
+          answer:
+            'No. Scanned pages contain images, not a text layer. Use OCR in a dedicated tool first; this extractor reports when no selectable text is found.',
+        },
+        {
+          question: 'Why is the text order wrong in columns?',
+          answer:
+            'PDF text is stored as positioned glyphs, not reading-order paragraphs. Multi-column layouts can interleave. The extractor keeps the parser order and does not invent a layout.',
+        },
+        {
+          question: 'Is the PDF uploaded?',
+          answer: 'No. PDF.js reads the text layer in this tab. No file, filename or extracted text is transmitted.',
+        },
+        {
+          question: 'Can I extract only some pages?',
+          answer: 'Yes. Use ranges such as 1-3,5,8-10; page markers are optional.',
+        },
+      ],
+      limitations: [
+        'No OCR; scanned pages return little or no text.',
+        'Multi-column reading order may differ from the visual order.',
+        'Password-protected PDFs are rejected.',
       ],
     },
   },

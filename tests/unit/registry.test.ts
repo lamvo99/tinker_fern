@@ -44,12 +44,14 @@ const EXPECTED_IDS = [
   'organize-pdf',
   'exif-remover',
   'favicon-generator',
+  'pdf-to-jpg',
+  'pdf-to-text',
 ];
 
 describe('tool registry and documentation compliance', () => {
   it('contains the documented MVP tools plus the audit additions in registry order', () => {
     expect(TOOLS.map((tool) => tool.id)).toEqual(EXPECTED_IDS);
-    expect(PUBLISHED_TOOLS).toHaveLength(36);
+    expect(PUBLISHED_TOOLS).toHaveLength(38);
   });
 
   it('has complete, unique metadata for every tool', () => {
@@ -131,6 +133,8 @@ describe('tool registry and documentation compliance', () => {
       'organize-pdf': 'pdf.test.ts',
       'exif-remover': 'exif.test.ts',
       'favicon-generator': 'favicon.test.ts',
+      'pdf-to-jpg': 'pdf.test.ts',
+      'pdf-to-text': 'pdf-text.test.ts',
     };
     const e2eKeys: Record<string, string> = {
       'case-converter': 'text-presets.spec.ts',

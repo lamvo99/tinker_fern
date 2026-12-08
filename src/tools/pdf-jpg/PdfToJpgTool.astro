@@ -1,0 +1,70 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="pdf-to-jpg">
+  <ToolShell label="PDF to JPG" icon="image">
+    <label class="dropzone" for="pj-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title">Choose a PDF</span>
+      <span class="dropzone-hint">Up to 100 MiB · pages render locally · no upload</span>
+      <span class="btn btn-secondary btn-sm mt-2">Choose PDF</span>
+      <input id="pj-file" type="file" accept="application/pdf,.pdf" />
+    </label>
+
+    <div class="status" id="pj-status" role="status" aria-live="polite"></div>
+
+    <div class="panel panel--muted mt-4" id="pj-panel" hidden>
+      <div class="panel-title"><span class="label">Render settings</span><span class="badge" id="pj-meta"></span></div>
+      <div class="input-row">
+        <div class="field">
+          <label class="label" for="pj-range">Pages</label>
+          <input class="input" id="pj-range" type="text" value="1" spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label class="label" for="pj-dpi">Resolution</label>
+          <select class="select" id="pj-dpi">
+            <option value="96">96 DPI (screen)</option>
+            <option value="150" selected>150 DPI</option>
+            <option value="300">300 DPI (print, large)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="pj-format">Format</label>
+          <select class="select" id="pj-format">
+            <option value="jpeg" selected>JPG</option>
+            <option value="png">PNG</option>
+          </select>
+        </div>
+        <div class="field" id="pj-quality-field">
+          <label class="label" for="pj-quality"
+            >JPEG quality <span class="optional" id="pj-quality-value">88%</span></label
+          >
+          <input type="range" id="pj-quality" min="50" max="100" step="1" value="88" />
+        </div>
+      </div>
+      <p class="field-error" id="pj-error" role="alert"></p>
+      <div class="toolbar">
+        <button class="btn btn-primary" type="button" id="pj-run">
+          <Icon name="image" size={16} /> Render pages
+        </button>
+        <button class="btn btn-secondary" type="button" id="pj-download" disabled>
+          <Icon name="download" size={16} /> Download ZIP
+        </button>
+      </div>
+      <p class="hint mb-0" id="pj-pages"></p>
+    </div>
+
+    <div class="toolbar mt-4">
+      <button class="btn btn-ghost" type="button" id="pj-clear">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountPdfToJpg } from './main';
+  mountPdfToJpg();
+</script>

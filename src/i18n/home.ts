@@ -37,7 +37,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: 'Free Online Tools – No Upload, No Signup',
     metaDescription:
       'Free browser tools for PDF, images, JSON and everyday calculations. Everything runs locally; no upload, no signup, no account required.',
-    eyebrow: '36 tools · everything runs locally',
+    eyebrow: '38 tools · everything runs locally',
     h1: 'Free online tools that run in your browser.',
     lede: 'Compress, convert, merge and format without sending files to a server. Your files and text stay on your device.',
     searchPlaceholder: 'Search for a tool, e.g. compress image or format JSON',
@@ -51,7 +51,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: 'Popular tools',
     popularSubtitle: 'Start with the task you need. No account, no install.',
-    allTools: 'See all 36 tools',
+    allTools: 'See all 38 tools',
     popularTools: [
       { slug: 'image-compressor', label: 'Image Compressor' },
       { slug: 'merge-pdf', label: 'Merge PDF' },
@@ -108,7 +108,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: 'Herramientas online gratis y privadas',
     metaDescription:
       'Comprime imágenes, une o divide PDF, formatea JSON y calcula sin subir archivos. Herramientas gratis en tu navegador, sin cuenta ni instalación.',
-    eyebrow: '36 herramientas · todo se procesa en tu navegador',
+    eyebrow: '38 herramientas · todo se procesa en tu navegador',
     h1: 'Herramientas online gratis que no suben tus archivos.',
     lede: 'Comprime, convierte, une y da formato sin enviar nada a un servidor. Tus archivos y tu texto se quedan en tu dispositivo.',
     searchPlaceholder: 'Busca una herramienta: comprimir imagen, unir PDF, JSON…',
@@ -122,7 +122,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: 'Herramientas populares',
     popularSubtitle: 'Empieza por la tarea que necesitas. Sin cuenta y sin instalar nada.',
-    allTools: 'Ver las 36 herramientas',
+    allTools: 'Ver las 38 herramientas',
     popularTools: [
       { slug: 'image-compressor', label: 'Compresor de imágenes' },
       { slug: 'merge-pdf', label: 'Unir PDF' },
@@ -179,7 +179,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: 'Ferramentas online grátis e privadas',
     metaDescription:
       'Comprima imagens, junte ou divida PDFs, formate JSON e calcule sem enviar arquivos. Ferramentas grátis no navegador, sem conta e sem instalação.',
-    eyebrow: '36 ferramentas · tudo roda no seu navegador',
+    eyebrow: '38 ferramentas · tudo roda no seu navegador',
     h1: 'Ferramentas online grátis que não enviam seus arquivos.',
     lede: 'Comprima, converta, junte e formate sem mandar nada para um servidor. Seus arquivos e textos ficam no seu dispositivo.',
     searchPlaceholder: 'Busque uma ferramenta: comprimir imagem, juntar PDF, JSON…',
@@ -193,7 +193,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: 'Ferramentas populares',
     popularSubtitle: 'Comece pela tarefa que você precisa. Sem conta e sem instalar nada.',
-    allTools: 'Ver todas as 36 ferramentas',
+    allTools: 'Ver todas as 38 ferramentas',
     popularTools: [
       { slug: 'image-compressor', label: 'Compressor de imagens' },
       { slug: 'merge-pdf', label: 'Juntar PDF' },
@@ -250,7 +250,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: 'Outils en ligne gratuits et privés',
     metaDescription:
       'Compressez des images, fusionnez ou divisez des PDF, formatez du JSON et calculez sans téléverser vos fichiers. Gratuit, dans le navigateur, sans compte.',
-    eyebrow: '36 outils · tout s’exécute dans votre navigateur',
+    eyebrow: '38 outils · tout s’exécute dans votre navigateur',
     h1: 'Des outils en ligne gratuits qui ne téléversent pas vos fichiers.',
     lede: 'Compressez, convertissez, fusionnez et formatez sans envoyer de fichier à un serveur. Vos fichiers et vos textes restent sur votre appareil.',
     searchPlaceholder: 'Rechercher un outil : compresser une image, fusionner un PDF, JSON…',
@@ -264,7 +264,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: 'Outils populaires',
     popularSubtitle: 'Commencez par la tâche dont vous avez besoin. Sans compte ni installation.',
-    allTools: 'Voir les 36 outils',
+    allTools: 'Voir les 38 outils',
     popularTools: [
       { slug: 'image-compressor', label: 'Compresseur d’images' },
       { slug: 'merge-pdf', label: 'Fusionner un PDF' },
@@ -321,7 +321,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: 'Kostenlose Online-Tools ohne Upload',
     metaDescription:
       'Bilder komprimieren, PDFs zusammenfügen oder teilen, JSON formatieren und rechnen, ohne Dateien hochzuladen. Kostenlos im Browser, ohne Konto.',
-    eyebrow: '36 Tools · alles läuft in Ihrem Browser',
+    eyebrow: '38 Tools · alles läuft in Ihrem Browser',
     h1: 'Kostenlose Online-Tools, die Ihre Dateien nicht hochladen.',
     lede: 'Komprimieren, konvertieren, zusammenfügen und formatieren, ohne etwas an einen Server zu senden. Dateien und Texte bleiben auf Ihrem Gerät.',
     searchPlaceholder: 'Tool suchen, z. B. Bild komprimieren, PDF zusammenfügen, JSON …',
@@ -335,7 +335,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: 'Beliebte Tools',
     popularSubtitle: 'Starten Sie mit der Aufgabe, die Sie brauchen. Kein Konto, keine Installation.',
-    allTools: 'Alle 36 Tools ansehen',
+    allTools: 'Alle 38 Tools ansehen',
     popularTools: [
       { slug: 'image-compressor', label: 'Bildkomprimierung' },
       { slug: 'merge-pdf', label: 'PDF zusammenfügen' },
@@ -392,7 +392,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: 'Strumenti online gratuiti e privati',
     metaDescription:
       'Comprimi immagini, unisci o dividi PDF, formatta JSON e calcola senza caricare file. Strumenti gratuiti nel browser, senza account né installazione.',
-    eyebrow: '36 strumenti · tutto gira nel tuo browser',
+    eyebrow: '38 strumenti · tutto gira nel tuo browser',
     h1: 'Strumenti online gratuiti che non caricano i tuoi file.',
     lede: 'Comprimi, converti, unisci e formatta senza inviare nulla a un server. File e testi restano sul tuo dispositivo.',
     searchPlaceholder: 'Cerca uno strumento: comprimere un’immagine, unire PDF, JSON…',
@@ -406,7 +406,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: 'Strumenti popolari',
     popularSubtitle: 'Inizia dal compito che ti serve. Nessun account, nessuna installazione.',
-    allTools: 'Vedi tutti i 36 strumenti',
+    allTools: 'Vedi tutti i 38 strumenti',
     popularTools: [
       { slug: 'image-compressor', label: 'Compressore di immagini' },
       { slug: 'merge-pdf', label: 'Unisci PDF' },
@@ -463,7 +463,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: 'Бесплатные онлайн-инструменты без загрузки',
     metaDescription:
       'Сжимайте изображения, объединяйте и делите PDF, форматируйте JSON и считайте, не загружая файлы. Бесплатно в браузере, без аккаунта.',
-    eyebrow: '36 инструмента · всё работает в браузере',
+    eyebrow: '38 инструмента · всё работает в браузере',
     h1: 'Бесплатные онлайн-инструменты, которые не загружают ваши файлы.',
     lede: 'Сжимайте, конвертируйте, объединяйте и форматируйте, не отправляя файлы на сервер. Файлы и текст остаются на вашем устройстве.',
     searchPlaceholder: 'Найдите инструмент: сжать изображение, объединить PDF, JSON…',
@@ -477,7 +477,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: 'Популярные инструменты',
     popularSubtitle: 'Начните с нужной задачи. Без аккаунта и установки.',
-    allTools: 'Все 36 инструмента',
+    allTools: 'Все 38 инструмента',
     popularTools: [
       { slug: 'image-compressor', label: 'Сжатие изображений' },
       { slug: 'merge-pdf', label: 'Объединить PDF' },
@@ -534,7 +534,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: 'Alat online gratis tanpa unggah',
     metaDescription:
       'Kompres gambar, gabung atau pisah PDF, format JSON, dan hitung tanpa mengunggah file. Alat gratis di browser, tanpa akun atau instalasi.',
-    eyebrow: '36 alat · semua berjalan di browser Anda',
+    eyebrow: '38 alat · semua berjalan di browser Anda',
     h1: 'Alat online gratis yang tidak mengunggah file Anda.',
     lede: 'Kompres, konversi, gabung, dan format tanpa mengirim apa pun ke server. File dan teks tetap di perangkat Anda.',
     searchPlaceholder: 'Cari alat: kompres gambar, gabung PDF, format JSON…',
@@ -548,7 +548,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: 'Alat populer',
     popularSubtitle: 'Mulai dari tugas yang Anda butuhkan. Tanpa akun dan tanpa instalasi.',
-    allTools: 'Lihat semua 36 alat',
+    allTools: 'Lihat semua 38 alat',
     popularTools: [
       { slug: 'image-compressor', label: 'Kompresor gambar' },
       { slug: 'merge-pdf', label: 'Gabung PDF' },
@@ -605,7 +605,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: '無料のオンラインツール',
     metaDescription:
       '画像圧縮、PDFの結合・分割、JSON整形、計算をアップロードなしで実行。ブラウザ内で完結する無料ツールで、アカウントもインストールも不要です。',
-    eyebrow: '36個のツール · すべてブラウザ内で処理',
+    eyebrow: '38個のツール · すべてブラウザ内で処理',
     h1: 'ファイルをアップロードしない無料オンラインツール。',
     lede: 'サーバーに送らずに圧縮・変換・結合・整形ができます。ファイルとテキストは端末の中に残ります。',
     searchPlaceholder: 'ツールを検索：画像圧縮、PDF結合、JSON整形など',
@@ -619,7 +619,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: '人気のツール',
     popularSubtitle: '必要な作業から始められます。アカウントもインストールも不要です。',
-    allTools: '36個のツールをすべて見る',
+    allTools: '38個のツールをすべて見る',
     popularTools: [
       { slug: 'image-compressor', label: '画像圧縮' },
       { slug: 'merge-pdf', label: 'PDF結合' },
@@ -676,7 +676,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: '무료 온라인 도구',
     metaDescription:
       '이미지 압축, PDF 병합·분할, JSON 정리, 계산을 업로드 없이 실행하세요. 브라우저에서 바로 작동하는 무료 도구이며 계정과 설치가 필요 없습니다.',
-    eyebrow: '도구 36개 · 모두 브라우저에서 처리',
+    eyebrow: '도구 38개 · 모두 브라우저에서 처리',
     h1: '파일을 업로드하지 않는 무료 온라인 도구.',
     lede: '서버로 보내지 않고 압축, 변환, 병합, 정리를 할 수 있습니다. 파일과 텍스트는 기기에 남습니다.',
     searchPlaceholder: '도구 검색: 이미지 압축, PDF 병합, JSON 정리 등',
@@ -690,7 +690,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: '인기 도구',
     popularSubtitle: '필요한 작업부터 시작하세요. 계정도 설치도 필요 없습니다.',
-    allTools: '도구 36개 모두 보기',
+    allTools: '도구 38개 모두 보기',
     popularTools: [
       { slug: 'image-compressor', label: '이미지 압축' },
       { slug: 'merge-pdf', label: 'PDF 병합' },
@@ -747,7 +747,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: '免费在线工具，无需上传',
     metaDescription:
       '无需上传即可压缩图片、合并或拆分 PDF、格式化 JSON 并完成计算。浏览器内运行，免费、无需账号、无需安装。',
-    eyebrow: '36 个工具 · 全部在浏览器中运行',
+    eyebrow: '38 个工具 · 全部在浏览器中运行',
     h1: '不上传文件的免费在线工具。',
     lede: '无需把文件发送到服务器，即可压缩、转换、合并和格式化。文件和文本始终留在你的设备上。',
     searchPlaceholder: '搜索工具：压缩图片、合并 PDF、格式化 JSON……',
@@ -761,7 +761,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: '热门工具',
     popularSubtitle: '从你需要的任务开始。无需账号，无需安装。',
-    allTools: '查看全部 36 个工具',
+    allTools: '查看全部 38 个工具',
     popularTools: [
       { slug: 'image-compressor', label: '图片压缩' },
       { slug: 'merge-pdf', label: '合并 PDF' },
@@ -816,7 +816,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: 'أدوات مجانية عبر الإنترنت',
     metaDescription:
       'اضغط الصور، وادمج ملفات PDF أو قسّمها، ونسّق JSON، واحسب دون رفع أي ملف. أدوات مجانية تعمل داخل المتصفح بلا حساب أو تثبيت.',
-    eyebrow: '36 أداة · كل شيء يعمل داخل متصفحك',
+    eyebrow: '38 أداة · كل شيء يعمل داخل متصفحك',
     h1: 'أدوات مجانية لا ترفع ملفاتك إلى أي خادم.',
     lede: 'اضغط وحوّل وادمج ونسّق دون إرسال أي شيء إلى خادم. تبقى ملفاتك ونصوصك على جهازك.',
     searchPlaceholder: 'ابحث عن أداة: ضغط صورة، دمج PDF، تنسيق JSON…',
@@ -830,7 +830,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: 'الأدوات الشائعة',
     popularSubtitle: 'ابدأ بالمهمة التي تحتاجها. بلا حساب وبلا تثبيت.',
-    allTools: 'عرض جميع الأدوات الـ36',
+    allTools: 'عرض جميع الأدوات الـ38',
     popularTools: [
       { slug: 'image-compressor', label: 'ضاغط الصور' },
       { slug: 'merge-pdf', label: 'دمج PDF' },
@@ -885,7 +885,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     metaTitle: 'Công cụ trực tuyến miễn phí',
     metaDescription:
       'Nén ảnh, gộp hoặc tách PDF, định dạng JSON và tính toán mà không tải tệp lên. Công cụ miễn phí chạy trong trình duyệt, không cần tài khoản.',
-    eyebrow: '36 công cụ · mọi thứ chạy trong trình duyệt',
+    eyebrow: '38 công cụ · mọi thứ chạy trong trình duyệt',
     h1: 'Công cụ trực tuyến miễn phí không tải tệp của bạn lên.',
     lede: 'Nén, chuyển đổi, gộp và định dạng mà không gửi gì lên máy chủ. Tệp và văn bản vẫn ở trên thiết bị của bạn.',
     searchPlaceholder: 'Tìm công cụ: nén ảnh, gộp PDF, định dạng JSON…',
@@ -899,7 +899,7 @@ export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
     ],
     popularTitle: 'Công cụ phổ biến',
     popularSubtitle: 'Bắt đầu với việc bạn cần. Không cần tài khoản, không cần cài đặt.',
-    allTools: 'Xem tất cả 36 công cụ',
+    allTools: 'Xem tất cả 38 công cụ',
     popularTools: [
       { slug: 'image-compressor', label: 'Nén ảnh' },
       { slug: 'merge-pdf', label: 'Gộp PDF' },

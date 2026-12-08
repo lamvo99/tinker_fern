@@ -230,3 +230,10 @@ Final command results and counts are recorded in docs/audit-log.md and docs/IMPL
 
 - Final niche-tool verification: 90 pages / 86 indexable URLs, 250 unit tests, 329 Chromium tests (2 flaky retries), 22 cross-browser passes, Lighthouse thresholds passed.
 
+
+## 14. PDF conversion release (2026-12-08)
+
+- PDF to JPG (96/150/300 DPI, JPG/PNG, range, ZIP) and PDF to Text (selectable text, markers, TXT) added with PDF.js.
+- 38 tools, 22 guides, 94 pages / 90 indexable URLs.
+- Verification: 253 unit tests, 341 Chromium tests, 22 cross-browser passes / 3 skips, Lighthouse 100/100/100/100 on all five URLs.
+

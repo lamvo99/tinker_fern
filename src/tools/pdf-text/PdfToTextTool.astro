@@ -1,0 +1,61 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="pdf-to-text">
+  <ToolShell label="PDF to text" icon="file-text">
+    <label class="dropzone" for="pt-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title">Choose a PDF</span>
+      <span class="dropzone-hint">Extract selectable text locally · up to 100 MiB · no upload</span>
+      <span class="btn btn-secondary btn-sm mt-2">Choose PDF</span>
+      <input id="pt-file" type="file" accept="application/pdf,.pdf" />
+    </label>
+
+    <div class="status" id="pt-status" role="status" aria-live="polite"></div>
+
+    <div class="panel panel--muted mt-4" id="pt-panel" hidden>
+      <div class="panel-title"><span class="label">Text extraction</span><span class="badge" id="pt-meta"></span></div>
+      <div class="input-row">
+        <div class="field">
+          <label class="label" for="pt-range">Pages</label>
+          <input class="input" id="pt-range" type="text" value="1" spellcheck="false" autocomplete="off" />
+        </div>
+        <label class="checkbox-row" for="pt-markers">
+          <input type="checkbox" id="pt-markers" />
+          <span>Include page markers</span>
+        </label>
+      </div>
+      <p class="field-error" id="pt-error" role="alert"></p>
+      <div class="toolbar">
+        <button class="btn btn-primary" type="button" id="pt-run">
+          <Icon name="file-text" size={16} /> Extract text
+        </button>
+        <button class="btn btn-secondary" type="button" id="pt-copy" disabled>
+          <Icon name="copy" size={14} /> Copy
+        </button>
+        <button class="btn btn-secondary" type="button" id="pt-download" disabled>
+          <Icon name="download" size={14} /> .txt
+        </button>
+      </div>
+      <p class="hint mb-0" id="pt-pages"></p>
+    </div>
+
+    <div class="field mt-4" id="pt-output-field" hidden>
+      <label class="label" for="pt-output">Extracted text</label>
+      <textarea class="textarea" id="pt-output" rows="18" readonly></textarea>
+    </div>
+
+    <div class="toolbar mt-4">
+      <button class="btn btn-ghost" type="button" id="pt-clear">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountPdfToText } from './main';
+  mountPdfToText();
+</script>
