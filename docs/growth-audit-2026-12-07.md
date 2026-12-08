@@ -142,7 +142,7 @@ After deployment:
 
 ## 7. Deployment result (2026-12-07)
 
-Commit `f6f46e2` deployed successfully to Vercel. The live canonical, OG URL and sitemap now all use `https://www.tinkerfern.work`, matching the apex → www redirect. The live sitemap was resubmitted and reports **86 pages discovered**, Success, last read 2026-12-08. The live mobile PageSpeed run after deployment is **100 performance / 100 accessibility / 100 best practices / 100 SEO**.
+Commit `89a77da` deployed successfully to Vercel. The live canonical, OG URL and sitemap now all use `https://www.tinkerfern.work`, matching the apex → www redirect. The live sitemap was resubmitted and reports **90 pages discovered**, Success, last read 2026-12-08. The live mobile PageSpeed run after deployment is **100 performance / 100 accessibility / 100 best practices / 100 SEO**.
 
 ## 8. Internationalization and the next growth layer
 

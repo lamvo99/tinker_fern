@@ -80,12 +80,13 @@ Each guide should answer the searcher’s actual question, include limitations a
 
 ## 6. Implementation result (2026-12-08)
 
-Shipped in commit `f6f46e2`:
+Shipped in commit `89a77da`:
 
 - Organize PDF (rotate/reorder/delete), EXIF Metadata Viewer & Remover, Favicon Generator (ICO/PNG/manifest ZIP).
-- Guides: rotate/reorder/delete PDF pages, remove EXIF/GPS, favicon sizes.
-- 36 tools, 20 guides, 90 pages / 86 indexable URLs.
-- Verification: 250 unit tests, 329 Chromium E2E + 2 flaky retries, 22 cross-browser passes / 3 offline skips, Lighthouse thresholds passed, 0 production vulnerabilities.
+- PDF to JPG (96/150/300 DPI, JPG/PNG, range, ZIP) and PDF to Text (selectable text layer, markers, TXT).
+- Guides: rotate/reorder/delete PDF pages, remove EXIF/GPS, favicon sizes, PDF to JPG, PDF to text/OCR.
+- 38 tools, 22 guides, 94 pages / 90 indexable URLs.
+- Verification: 253 unit tests, 341 Chromium E2E, 22 cross-browser passes / 3 offline skips, Lighthouse 100/100/100/100 on all five URLs, 0 production vulnerabilities.
 
-Next decision point: use Search Console after 14 days to see whether `organize pdf`, `exif remover`, `favicon generator` and the localized pages earn impressions. If PDF demand is strongest, the next sprint should add PDF→JPG with PDF.js; if metadata demand is strongest, deepen EXIF editing/removal rather than adding more generic tools.
+Next decision point: use Search Console after 14 days to see whether `organize pdf`, `exif remover`, `favicon generator`, `pdf to jpg` and `pdf to text` earn impressions. OCR is the remaining local-first PDF gap, but it needs a WASM engine and a dedicated memory/quality sprint; do not add it until the PDF queries show demand.
 
