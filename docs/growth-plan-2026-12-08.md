@@ -80,12 +80,12 @@ Each guide should answer the searcher’s actual question, include limitations a
 
 ## 6. Implementation result (2026-12-08)
 
-Shipped in commits 93de0cf, 382888b and the follow-up niche-tool commit:
+Shipped in commit `f6f46e2`:
 
 - Organize PDF (rotate/reorder/delete), EXIF Metadata Viewer & Remover, Favicon Generator (ICO/PNG/manifest ZIP).
 - Guides: rotate/reorder/delete PDF pages, remove EXIF/GPS, favicon sizes.
 - 36 tools, 20 guides, 90 pages / 86 indexable URLs.
 - Verification: 250 unit tests, 329 Chromium E2E + 2 flaky retries, 22 cross-browser passes / 3 offline skips, Lighthouse thresholds passed, 0 production vulnerabilities.
 
-Next decision point: use Search Console after 14 days to see whether organize pdf, exif remover, avicon generator and the localized pages earn impressions. If PDF demand is strongest, the next sprint should add PDF?JPG with PDF.js; if metadata demand is strongest, deepen EXIF editing/removal rather than adding more generic tools.
+Next decision point: use Search Console after 14 days to see whether `organize pdf`, `exif remover`, `favicon generator` and the localized pages earn impressions. If PDF demand is strongest, the next sprint should add PDF→JPG with PDF.js; if metadata demand is strongest, deepen EXIF editing/removal rather than adding more generic tools.
 

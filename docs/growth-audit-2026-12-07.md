@@ -142,7 +142,7 @@ After deployment:
 
 ## 7. Deployment result (2026-12-07)
 
-Commit `93de0cf` deployed successfully to Vercel. The live canonical, OG URL and sitemap now all use `https://www.tinkerfern.work`, matching the apex → www redirect. The live sitemap was resubmitted and reports **80 pages discovered**, Success, last read 2026-12-08. The live mobile PageSpeed run after deployment is **100 performance / 100 accessibility / 100 best practices / 100 SEO**.
+Commit `f6f46e2` deployed successfully to Vercel. The live canonical, OG URL and sitemap now all use `https://www.tinkerfern.work`, matching the apex → www redirect. The live sitemap was resubmitted and reports **86 pages discovered**, Success, last read 2026-12-08. The live mobile PageSpeed run after deployment is **100 performance / 100 accessibility / 100 best practices / 100 SEO**.
 
 ## 8. Internationalization and the next growth layer
 
@@ -157,9 +157,9 @@ Implemented in this pass:
 - New JSON ? YAML converter (33 tools) and two new guides: YAML vs JSON, password length (17 guides).
 
 The tool workbenches and long-form guides remain English in this phase. Claiming otherwise would be inaccurate.
+
 
-
-## 9. Live update � 2026-12-08
+## 9. Live update — 2026-12-08
 
 - Clicks: **1** (first click on the JSON guide).
 - Impressions: **110** (up from 88).
@@ -167,4 +167,4 @@ The tool workbenches and long-form guides remain English in this phase. Claiming
 - Average position: **48.7** (up from 56.2).
 - Top queries: share percentage calculator, correct json format, color contrast, unix timestamp example, hex color palette generator, percent encoding javascript.
 - Interpretation: indexing and relevance are improving, but the site is still on page 5 on average. The niche tools and 12 localized homes are the next attempt to earn queries where large brands are not the default answer.
-
+
