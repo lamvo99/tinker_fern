@@ -4,10 +4,12 @@ import { SITE } from '../config/site';
 import { CATEGORIES } from '../data/categories';
 import { VERIFIED_APPS } from '../data/apps';
 import { PUBLISHED_TOOLS } from '../tools/registry';
+import { LOCALES, localizedPath } from '../i18n/config';
 
 interface SitemapEntry {
   path: string;
   lastmod: string;
+  alternates?: Array<{ hreflang: string; href: string }>;
 }
 
 function escapeXml(value: string): string {
@@ -16,8 +18,17 @@ function escapeXml(value: string): string {
 
 export const GET: APIRoute = async () => {
   const guides = (await getCollection('guides')).filter((guide) => !guide.data.draft);
+  const homeAlternates = [
+    ...LOCALES.map((locale) => ({ hreflang: locale.hreflang, href: `${SITE.url}${localizedPath(locale.code)}` })),
+    { hreflang: 'x-default', href: `${SITE.url}/` },
+  ];
   const entries: SitemapEntry[] = [
-    { path: '/', lastmod: SITE.contentReviewedAt },
+    { path: '/', lastmod: SITE.contentReviewedAt, alternates: homeAlternates },
+    ...LOCALES.filter((locale) => locale.code !== 'en').map((locale) => ({
+      path: `/${locale.path}`,
+      lastmod: SITE.contentReviewedAt,
+      alternates: homeAlternates,
+    })),
     { path: '/tools', lastmod: SITE.contentReviewedAt },
     { path: '/private-tools', lastmod: '2026-12-07' },
     ...CATEGORIES.map((category) => ({
@@ -68,12 +79,18 @@ export const GET: APIRoute = async () => {
       (entry) => `  <url>
     <loc>${escapeXml(`${SITE.url}${entry.path === '/' ? '/' : entry.path}`)}</loc>
     <lastmod>${entry.lastmod}</lastmod>
+${(entry.alternates ?? [])
+  .map(
+    (alternate) =>
+      `    <xhtml:link rel="alternate" hreflang="${escapeXml(alternate.hreflang)}" href="${escapeXml(alternate.href)}" />`,
+  )
+  .join('\n')}
   </url>`,
     )
     .join('\n');
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `;

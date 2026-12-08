@@ -211,3 +211,12 @@ Final command results and counts are recorded in docs/audit-log.md and docs/IMPL
 
 - Final verification: 69 pages / 65 indexable URLs, 233 unit tests, 270 Chromium tests, 22 cross-browser passes (3 offline skips), Lighthouse home 100/100/100/100.
 
+
+## 12. Internationalization release (2026-12-08)
+
+- 12 localized home pages: es, pt, fr, de, it, ru, id, ja, ko, zh, ar, vi, with RTL Arabic and CJK layouts.
+- Localized header/footer, language selector, hreflang cluster and sitemap alternates.
+- JSON ? YAML tool and two new guides; 33 tools and 17 guides total.
+- Verification: 242 unit tests, 314 Chromium tests, 22 cross-browser passes / 3 offline skips, Lighthouse passed.
+- Scope: tool workbenches and long-form guides remain English; native-speaker review is still an owner task.
+

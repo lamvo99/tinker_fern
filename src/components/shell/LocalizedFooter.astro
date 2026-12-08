@@ -1,0 +1,63 @@
+---
+import { SITE } from '../../config/site';
+import { LOCALES, localizedPath, type LocaleCode } from '../../i18n/config';
+import { getChrome } from '../../i18n/chrome';
+
+interface Props {
+  locale: Exclude<LocaleCode, 'en'>;
+}
+
+const { locale } = Astro.props;
+const chrome = getChrome(locale);
+const homePath = localizedPath(locale);
+const year = new Date().getFullYear();
+const localLabel: Record<Exclude<LocaleCode, 'en'>, string> = {
+  es: 'Procesamiento local',
+  pt: 'Processamento local',
+  fr: 'Traitement local',
+  de: 'Lokale Verarbeitung',
+  it: 'Elaborazione locale',
+  ru: 'Локальная обработка',
+  id: 'Pemrosesan lokal',
+  ja: 'ローカル処理',
+  ko: '로컬 처리',
+  zh: '本地处理',
+  ar: 'معالجة محلية',
+  vi: 'Xử lý cục bộ',
+};
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-localized">
+      <div>
+        <a class="brand" href={homePath} aria-label={`${SITE.name} home`}>
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/logo.svg" alt="" width="28" height="28" />
+          </span>
+          <span>{SITE.name}</span>
+        </a>
+        <p class="mt-4">{chrome.tagline}</p>
+        <span class="tag tag--local">{localLabel[locale]}</span>
+      </div>
+      <nav aria-label={chrome.tools}>
+        <h2>{chrome.tools}</h2>
+        <ul>
+          <li><a href="/tools">{chrome.allTools}</a></li>
+          <li><a href="/private-tools">{chrome.privateTools}</a></li>
+          <li><a href="/guides">{chrome.guides}</a></li>
+          <li><a href="/about">{chrome.about}</a></li>
+          <li><a href="/privacy">{chrome.privacy}</a></li>
+          <li><a href="/terms">{chrome.terms}</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="mb-0">© {year} {SITE.name}. {chrome.rights}</p>
+      <nav class="footer-languages" aria-label={chrome.language}>
+        {LOCALES.map((option) => <a href={localizedPath(option.code)}>{option.name}</a>)}
+      </nav>
+    </div>
+  </div>
+</footer>

@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { PUBLISHED_TOOLS } from '../../src/tools/registry';
+import { TRANSLATED_LOCALES } from '../../src/i18n/config';
 import { gotoRoute, primePage } from './helpers';
 
 const guideRoutes = readdirSync(join(process.cwd(), 'dist', 'guides'), { withFileTypes: true })
@@ -15,6 +16,7 @@ const routes = [
   '/category/image',
   '/guides',
   '/private-tools',
+  ...TRANSLATED_LOCALES.map((locale) => `/${locale.path}`),
   ...guideRoutes,
   '/apps',
   '/about',

@@ -4,6 +4,7 @@ import { VERIFIED_APPS } from '../../data/apps';
 import { getCollection } from 'astro:content';
 import { SITE } from '../../config/site';
 import { getPopularTools } from '../../tools/registry';
+import { LOCALES, localizedPath } from '../../i18n/config';
 
 const year = new Date().getFullYear();
 const popular = getPopularTools(5);
@@ -96,6 +97,9 @@ const guides = (await getCollection('guides'))
         <button type="button" data-clear-preferences>Clear local preferences</button>
       </span>
     </div>
+    <nav class="footer-languages" aria-label="Language">
+      {LOCALES.map((option) => <a href={localizedPath(option.code)}>{option.name}</a>)}
+    </nav>
   </div>
 </footer>
 

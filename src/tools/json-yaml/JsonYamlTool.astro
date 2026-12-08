@@ -1,0 +1,69 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="json-yaml">
+  <ToolShell label="JSON ↔ YAML" icon="braces">
+    <div class="tabs" role="group" aria-label="Conversion direction">
+      <button class="tab" type="button" data-yaml-mode="json-to-yaml" aria-pressed="true">JSON → YAML</button>
+      <button class="tab" type="button" data-yaml-mode="yaml-to-json" aria-pressed="false">YAML → JSON</button>
+    </div>
+
+    <div class="tool-grid-2 mt-4">
+      <div class="field mb-0">
+        <div class="panel-title">
+          <span class="label" id="jy-input-label">JSON input</span>
+          <span class="hint" id="jy-count">0 characters</span>
+        </div>
+        <textarea
+          class="textarea"
+          id="jy-input"
+          rows="16"
+          spellcheck="false"
+          placeholder='{"name":"TinkerFern","tools":32,"local":true}'></textarea>
+        <p class="field-error" id="jy-error" role="alert"></p>
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="jy-convert">
+            <Icon name="swap" size={16} /> Convert
+          </button>
+          <button class="btn btn-secondary" type="button" id="jy-swap">
+            <Icon name="swap" size={16} /> Swap
+          </button>
+          <label class="label" for="jy-indent" style="margin-left:auto"
+            >Indent
+            <select class="select" id="jy-indent" style="width:auto;min-height:34px">
+              <option value="2">2 spaces</option>
+              <option value="4">4 spaces</option>
+            </select>
+          </label>
+          <button class="btn btn-ghost btn-sm" type="button" id="jy-clear">
+            <Icon name="trash" size={14} /> Clear
+          </button>
+        </div>
+      </div>
+      <div class="field mb-0">
+        <div class="panel-title">
+          <span class="label" id="jy-output-label">YAML output</span>
+          <span class="inline">
+            <button class="btn btn-secondary btn-sm" type="button" id="jy-copy" disabled>
+              <Icon name="copy" size={14} /> Copy
+            </button>
+            <button class="btn btn-secondary btn-sm" type="button" id="jy-download" disabled>
+              <Icon name="download" size={14} /> Download
+            </button>
+          </span>
+        </div>
+        <textarea class="textarea" id="jy-output" rows="16" readonly aria-label="Conversion output"></textarea>
+        <div class="output-empty" id="jy-empty">Convert to see the result here.</div>
+      </div>
+    </div>
+
+    <div class="status" id="jy-status" role="status" aria-live="polite"></div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountJsonYaml } from './main';
+  mountJsonYaml();
+</script>

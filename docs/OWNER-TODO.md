@@ -13,6 +13,7 @@ These items cannot be completed truthfully by the engineering agent. They are re
 4. Real monitored contact email (`PUBLIC_CONTACT_EMAIL`).
 5. Legal operator name, address, jurisdiction; legal review of Privacy and Terms.
 6. Approved About/team wording (no invented credentials).
+7. Native-speaker review of the 12 localized home pages (`es`, `pt`, `fr`, `de`, `it`, `ru`, `id`, `ja`, `ko`, `zh`, `ar`, `vi`) before paid promotion. Automated completeness and layout checks pass, but tone and market vocabulary still need a human check.
 
 ## Apps (T4.1/T4.2)
 

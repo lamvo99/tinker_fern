@@ -2,7 +2,10 @@
 import '../styles/global.css';
 import Header from '../components/shell/Header.astro';
 import Footer from '../components/shell/Footer.astro';
+import LocalizedFooter from '../components/shell/LocalizedFooter.astro';
 import { SITE, STORAGE_KEYS } from '../config/site';
+import { localeByCode, type LocaleCode } from '../i18n/config';
+import { SHELL } from '../i18n/shell';
 
 interface Props {
   title: string;
@@ -17,6 +20,9 @@ interface Props {
   toolId?: string;
   ogImagePath?: string;
   ogImageAlt?: string;
+  locale?: LocaleCode;
+  /** hreflang alternates for a localized page cluster. */
+  alternates?: Array<{ hreflang: string; href: string }>;
 }
 
 const {
@@ -30,7 +36,12 @@ const {
   toolId,
   ogImagePath = '/og-default.png',
   ogImageAlt = `${SITE.name} — free browser tools that run locally`,
+  locale = 'en',
+  alternates = [],
 } = Astro.props;
+
+const localeInfo = localeByCode(locale);
+const shell = SHELL[locale];
 
 const pathname = Astro.url.pathname;
 const canonicalPathValue = canonicalPath ?? pathname;
@@ -47,18 +58,19 @@ const websiteSchema = {
   name: SITE.name,
   url: `${SITE.url}/`,
   description: SITE.description,
-  inLanguage: 'en',
+  inLanguage: localeInfo.htmlLang,
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={localeInfo.htmlLang} dir={localeInfo.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
     {noindex && <meta name="robots" content="noindex, follow" />}
     {!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
 
@@ -67,7 +79,7 @@ const websiteSchema = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={localeInfo.ogLocale} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -107,17 +119,17 @@ const websiteSchema = {
     {schema.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body class={bodyClass} data-tool-id={toolId}>
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <Header />
+    <a class="skip-link" href="#main">{shell.skip}</a>
+    <Header locale={locale} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    {locale === 'en' ? <Footer /> : <LocalizedFooter locale={locale} />}
 
     <div class="update-banner" data-update-banner hidden role="status" aria-live="polite">
-      <span>A new version of this site is ready.</span>
-      <button class="btn btn-sm btn-secondary" type="button" data-update-reload>Reload</button>
-      <button class="icon-btn" type="button" data-update-dismiss aria-label="Dismiss update notice">
+      <span>{shell.updateReady}</span>
+      <button class="btn btn-sm btn-secondary" type="button" data-update-reload>{shell.reload}</button>
+      <button class="icon-btn" type="button" data-update-dismiss aria-label={shell.dismiss}>
         <svg
           width="16"
           height="16"

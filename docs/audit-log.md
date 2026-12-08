@@ -330,3 +330,14 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 | Type check / lint / format | Passed |
 | Release gate | Only PUBLIC_CONTACT_EMAIL missing |
 
+
+## Sprint 4 — internationalization and next feature layer (2026-12-08)
+
+- **Localized homes:** 12 new languages — Spanish, Portuguese, French, German, Italian, Russian, Indonesian, Japanese, Korean, Simplified Chinese, Arabic (RTL), Vietnamese. Each has translated title/description/H1/benefits/privacy copy/FAQs, localized chrome and footer.
+- **SEO:** reciprocal hreflang cluster with x-default, localized canonical/OG locale, xhtml:link alternates in the sitemap, native-name language links on every page.
+- **New tool:** JSON ? YAML converter with validation, indentation control, swap and local processing (33 tools).
+- **New guides:** YAML vs JSON, and password length (17 guides).
+- **Checks:** unit tests assert dictionary completeness/metadata; Playwright checks every locale, language selector, RTL/CJK layout, unique titles/descriptions and axe.
+- **Scope limit:** tool workbenches and long-form guides remain English; this is documented in docs/I18N.md.
+- **Verification:** 242 unit tests, 314 Chromium E2E, 22 cross-browser passed / 3 skipped, Lighthouse thresholds passed, 84 pages / 80 indexable URLs.
+

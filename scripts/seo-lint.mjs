@@ -61,8 +61,11 @@ for (const file of files) {
   const description = descriptionRaw ? decodeEntities(descriptionRaw).trim() : '';
   if (!description) add('missing meta description');
   else {
-    if (description.length < 110 || description.length > 160) {
-      add(`description is ${description.length} chars (expected 110-160): "${description}"`);
+    const localeSegment = /^\/([a-z]{2})(?:\/|$)/.exec(route)?.[1];
+    const cjk = localeSegment === 'ja' || localeSegment === 'ko' || localeSegment === 'zh';
+    const minDescription = cjk ? 50 : 110;
+    if (description.length < minDescription || description.length > 160) {
+      add(`description is ${description.length} chars (expected ${minDescription}-160): "${description}"`);
     }
     if (descriptions.has(description)) add(`duplicate description with ${descriptions.get(description)}`);
     else descriptions.set(description, route);

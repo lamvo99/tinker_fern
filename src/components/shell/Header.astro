@@ -2,6 +2,31 @@
 import Icon from '../ui/Icon.astro';
 import { SITE } from '../../config/site';
 import { VERIFIED_APPS } from '../../data/apps';
+import { LOCALES, localizedPath, type LocaleCode } from '../../i18n/config';
+import { getChrome } from '../../i18n/chrome';
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = 'en' } = Astro.props;
+const chrome = getChrome(locale);
+const homePath = localizedPath(locale);
+const navLabels: Record<LocaleCode, string> = {
+  en: 'Primary',
+  es: 'Principal',
+  pt: 'Principal',
+  fr: 'Principale',
+  de: 'Hauptnavigation',
+  it: 'Principale',
+  ru: 'Основная',
+  id: 'Utama',
+  ja: 'メイン',
+  ko: '기본',
+  zh: '主导航',
+  ar: 'الرئيسية',
+  vi: 'Chính',
+};
 
 const path = Astro.url.pathname;
 const isActive = (href: string, match?: string): boolean => {
@@ -11,22 +36,22 @@ const isActive = (href: string, match?: string): boolean => {
 };
 
 const links = [
-  { href: '/tools', label: 'Tools' },
-  { href: '/tools#categories', label: 'Categories', match: '/category' },
-  { href: '/guides', label: 'Guides' },
+  { href: '/tools', label: chrome.tools },
+  { href: '/tools#categories', label: chrome.categories, match: '/category' },
+  { href: '/guides', label: chrome.guides },
   ...(VERIFIED_APPS.length > 0 ? [{ href: '/apps', label: 'Apps' }] : []),
-  { href: '/about', label: 'About' },
+  { href: '/about', label: chrome.about },
 ];
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+    <a class="brand" href={homePath} aria-label={`${SITE.name} home`}>
       <span class="brand-mark"><img src="/logo.svg" alt="" width="28" height="28" /></span>
       <span>{SITE.name}</span>
     </a>
 
-    <nav class="main-nav" aria-label="Primary">
+    <nav class="main-nav" aria-label={navLabels[locale]}>
       {
         links.map((link) => (
           <a class="nav-link" href={link.href} aria-current={isActive(link.href, link.match) ? 'page' : undefined}>
@@ -37,12 +62,24 @@ const links = [
     </nav>
 
     <div class="header-actions">
-      <a class="header-search" href="/search" aria-label="Search tools, guides and apps">
+      <label class="lang-select">
+        <span class="visually-hidden">{chrome.language}</span>
+        <select data-lang-select aria-label={chrome.language}>
+          {
+            LOCALES.map((option) => (
+              <option value={localizedPath(option.code)} selected={option.code === locale}>
+                {option.name}
+              </option>
+            ))
+          }
+        </select>
+      </label>
+      <a class="header-search" href="/search" aria-label={chrome.searchAria}>
         <Icon name="search" size={16} />
-        <span>Search</span>
+        <span>{chrome.search}</span>
         <kbd aria-hidden="true">/</kbd>
       </a>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label={chrome.theme}>
         <span data-icon="sun"><Icon name="sun" size={18} /></span>
         <span data-icon="moon" class="hidden"><Icon name="moon" size={18} /></span>
       </button>
@@ -50,7 +87,7 @@ const links = [
         class="icon-btn menu-toggle"
         type="button"
         data-menu-open
-        aria-label="Open menu"
+        aria-label={chrome.openMenu}
         aria-haspopup="dialog"
         aria-expanded="false"
       >
@@ -60,18 +97,18 @@ const links = [
   </div>
 </header>
 
-<dialog class="mobile-nav" data-mobile-nav aria-label="Site menu">
+<dialog class="mobile-nav" data-mobile-nav aria-label={navLabels[locale]}>
   <div class="mobile-nav-panel">
     <div class="mobile-nav-head">
-      <a class="brand" href="/">
+      <a class="brand" href={homePath}>
         <span class="brand-mark"><img src="/logo.svg" alt="" width="28" height="28" /></span>
         <span>{SITE.name}</span>
       </a>
-      <button class="icon-btn" type="button" data-menu-close aria-label="Close menu">
+      <button class="icon-btn" type="button" data-menu-close aria-label={chrome.closeMenu}>
         <Icon name="x" size={18} />
       </button>
     </div>
-    <nav aria-label="Mobile primary">
+    <nav aria-label={navLabels[locale]}>
       {
         links.map((link) => (
           <a class="nav-link" href={link.href} aria-current={isActive(link.href, link.match) ? 'page' : undefined}>
@@ -79,9 +116,21 @@ const links = [
           </a>
         ))
       }
-      <a class="nav-link" href="/search">Search</a>
+      <a class="nav-link" href="/search">{chrome.search}</a>
+      <label class="lang-select lang-select--mobile">
+        <span class="text-xs text-muted">{chrome.language}</span>
+        <select data-lang-select aria-label={chrome.language}>
+          {
+            LOCALES.map((option) => (
+              <option value={localizedPath(option.code)} selected={option.code === locale}>
+                {option.name}
+              </option>
+            ))
+          }
+        </select>
+      </label>
     </nav>
-    <p class="text-xs text-muted mt-6">Local-first tools. Your files and text stay in your browser.</p>
+    <p class="text-xs text-muted mt-6">{chrome.mobileNote}</p>
   </div>
 </dialog>
 
@@ -119,6 +168,12 @@ const links = [
     openButton?.setAttribute('aria-expanded', 'false');
     openButton?.focus();
     document.body.classList.remove('nav-open');
+  });
+
+  document.querySelectorAll<HTMLSelectElement>('[data-lang-select]').forEach((select) => {
+    select.addEventListener('change', () => {
+      window.location.href = select.value;
+    });
   });
 
   document.addEventListener('keydown', (event) => {

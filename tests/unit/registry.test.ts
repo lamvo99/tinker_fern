@@ -40,12 +40,13 @@ const EXPECTED_IDS = [
   'color-contrast-checker',
   'image-to-base64',
   'batch-image-compressor',
+  'json-yaml',
 ];
 
 describe('tool registry and documentation compliance', () => {
   it('contains the documented MVP tools plus the audit additions in registry order', () => {
     expect(TOOLS.map((tool) => tool.id)).toEqual(EXPECTED_IDS);
-    expect(PUBLISHED_TOOLS).toHaveLength(32);
+    expect(PUBLISHED_TOOLS).toHaveLength(33);
   });
 
   it('has complete, unique metadata for every tool', () => {
@@ -123,6 +124,7 @@ describe('tool registry and documentation compliance', () => {
       'color-contrast-checker': 'color-contrast.test.ts',
       'image-to-base64': 'image-base64.test.ts',
       'batch-image-compressor': 'image-batch.test.ts',
+      'json-yaml': 'json-yaml.test.ts',
     };
     const e2eKeys: Record<string, string> = {
       'case-converter': 'text-presets.spec.ts',

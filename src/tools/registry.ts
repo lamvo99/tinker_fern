@@ -32,7 +32,8 @@ export type ToolId =
   | 'split-pdf'
   | 'color-contrast-checker'
   | 'image-to-base64'
-  | 'batch-image-compressor';
+  | 'batch-image-compressor'
+  | 'json-yaml';
 
 export type OfflineSupport = 'verified' | 'partial' | 'not-guaranteed';
 
@@ -147,7 +148,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 2,
     relatedToolIds: ['case-converter', 'remove-duplicate-lines', 'sort-lines', 'remove-extra-spaces'],
-    relatedGuides: ['json-formatting-validation'],
+    relatedGuides: ['json-formatting-validation', 'yaml-vs-json'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -201,7 +202,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 3,
     relatedToolIds: ['text-toolkit', 'json-formatter', 'base64'],
-    relatedGuides: ['json-formatting-validation'],
+    relatedGuides: ['json-formatting-validation', 'yaml-vs-json'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -367,7 +368,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: true,
     popularity: 6,
     relatedToolIds: ['uuid-generator', 'base64', 'qr-generator'],
-    relatedGuides: ['naming-workflow', 'hash-functions-explained'],
+    relatedGuides: ['naming-workflow', 'hash-functions-explained', 'password-length'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -1111,7 +1112,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     featured: false,
     popularity: 19,
     relatedToolIds: ['password-generator', 'base64', 'uuid-generator', 'url-encoder-decoder'],
-    relatedGuides: ['hash-functions-explained'],
+    relatedGuides: ['hash-functions-explained', 'password-length'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
@@ -1979,6 +1980,65 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         'PNG is lossless; quality applies to JPEG and WebP only.',
         'No per-image target size or resize in the batch view.',
         'Animated images and SVG are rejected.',
+      ],
+    },
+  },
+  {
+    id: 'json-yaml',
+    slug: 'json-yaml',
+    name: 'JSON ↔ YAML Converter',
+    shortDescription: 'Convert JSON to YAML or YAML to JSON with validated syntax.',
+    category: 'text-data',
+    keywords: ['json to yaml', 'yaml to json', 'yaml converter', 'convert yaml', 'json yaml online'],
+    icon: 'braces',
+    featured: false,
+    popularity: 33,
+    relatedToolIds: ['json-formatter', 'json-to-csv', 'csv-to-json', 'base64'],
+    relatedGuides: ['json-formatting-validation', 'yaml-vs-json'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['JSON', 'YAML'],
+    outputTypes: ['YAML', 'JSON'],
+    maxInputBytes: 5242880,
+    reviewedAt: '2026-12-07',
+    seo: {
+      title: 'JSON ↔ YAML Converter',
+      description:
+        'Convert JSON to readable YAML or YAML back to JSON with syntax validation, indentation control and local processing. No upload required.',
+      intro:
+        'Translate configuration between JSON and YAML without a terminal. The converter validates both formats, preserves data types and shows a clear error when the document is malformed.',
+      howItWorks: [
+        'Choose JSON → YAML or YAML → JSON.',
+        'Paste the document and pick a two- or four-space indent.',
+        'Convert, review the output, then copy or download it.',
+      ],
+      faq: [
+        {
+          question: 'Is this a lossless conversion?',
+          answer:
+            'For ordinary JSON values, yes. YAML supports extra features such as anchors, tags and multiple documents; this tool keeps the data model and rejects multi-document streams instead of silently dropping parts.',
+        },
+        {
+          question: 'Why did my YAML fail to parse?',
+          answer:
+            'Indentation is significant. Tabs, misaligned list items and duplicate keys are common causes. The parser reports the first problem with a line and column where available.',
+        },
+        {
+          question: 'Are comments preserved?',
+          answer:
+            'Comments survive YAML-to-YAML editing, but a conversion to JSON drops them because JSON has no comment syntax. Convert to JSON only when comments are not needed.',
+        },
+        {
+          question: 'Is the document uploaded?',
+          answer:
+            'No. Parsing and serialization run in this tab. The YAML parser does not execute application code, and no text is sent to a server.',
+        },
+      ],
+      limitations: [
+        'One YAML document per conversion; multi-document streams are rejected.',
+        'JSON comments are not supported because JSON has no comment syntax.',
+        'Maximum input is 5 MiB.',
       ],
     },
   },

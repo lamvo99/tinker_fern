@@ -6,6 +6,7 @@ import { getPopularTools, PUBLISHED_TOOLS } from '../tools/registry';
 import { CATEGORIES } from '../data/categories';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config/site';
+import { LOCALES, localizedPath } from '../i18n/config';
 
 const popular = getPopularTools(12);
 const heroTools = [
@@ -28,6 +29,7 @@ const useCases = [
       { label: 'Hash generator', slug: 'hash-generator' },
       { label: 'JSON to CSV', slug: 'json-to-csv' },
       { label: 'CSV to JSON', slug: 'csv-to-json' },
+      { label: 'JSON to YAML', slug: 'json-yaml' },
       { label: 'Image to Base64', slug: 'image-to-base64' },
     ],
   },
@@ -90,12 +92,19 @@ const organizationSchema = {
   url: `${SITE.url}/`,
   logo: `${SITE.url}/logo.svg`,
 };
+
+const alternates = [
+  ...LOCALES.map((entry) => ({ hreflang: entry.hreflang, href: `${SITE.url}${localizedPath(entry.code)}` })),
+  { hreflang: 'x-default', href: `${SITE.url}/` },
+];
 ---
 
 <BaseLayout
   title="Free Online Tools – No Upload, No Signup"
   description="Free online tools for PDF, images, JSON, text and calculations. No upload, no signup; everything runs locally in your browser."
   schema={[websiteSchema, organizationSchema]}
+  locale="en"
+  alternates={alternates}
 >
   <section class="hero">
     <div class="container hero-inner">

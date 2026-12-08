@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { SITE } from '../../config/site';
+import { HOME_COPY } from '../../i18n/home';
+import { LOCALES, TRANSLATED_LOCALES, localizedPath, type LocaleCode } from '../../i18n/config';
+import { PUBLISHED_TOOLS } from '../../tools/registry';
+
+export function getStaticPaths() {
+  return TRANSLATED_LOCALES.map((locale) => ({
+    params: { lang: locale.path },
+    props: { locale: locale.code as LocaleCode },
+  }));
+}
+
+const { locale } = Astro.props;
+const copy = HOME_COPY[locale];
+const canonicalPath = localizedPath(locale);
+const alternates = [
+  ...LOCALES.map((entry) => ({ hreflang: entry.hreflang, href: `${SITE.url}${localizedPath(entry.code)}` })),
+  { hreflang: 'x-default', href: `${SITE.url}/` },
+];
+
+const tools = new Map(PUBLISHED_TOOLS.map((tool) => [tool.slug, tool]));
+const openLabel: Record<LocaleCode, string> = {
+  en: 'Open tool',
+  es: 'Abrir herramienta',
+  pt: 'Abrir ferramenta',
+  fr: 'Ouvrir l’outil',
+  de: 'Tool öffnen',
+  it: 'Apri strumento',
+  ru: 'Открыть инструмент',
+  id: 'Buka alat',
+  ja: 'ツールを開く',
+  ko: '도구 열기',
+  zh: '打开工具',
+  ar: 'فتح الأداة',
+  vi: 'Mở công cụ',
+};
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: copy.h1,
+    description: copy.metaDescription,
+    url: `${SITE.url}${canonicalPath}`,
+    inLanguage: locale,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: copy.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  canonicalPath={canonicalPath}
+  locale={locale}
+  alternates={alternates}
+  schema={schema}
+  ogImageAlt={copy.lede}
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="tag tag--primary"><Icon name="lock" size={12} /> {copy.eyebrow}</span>
+      <h1 class="hero-title mt-4">{copy.h1}</h1>
+      <p class="hero-sub">{copy.lede}</p>
+
+      <form class="hero-search" action="/search" method="get" role="search">
+        <Icon name="search" size={20} />
+        <label class="visually-hidden" for="localized-search">{copy.searchButton}</label>
+        <input
+          id="localized-search"
+          type="search"
+          name="q"
+          placeholder={copy.searchPlaceholder}
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button class="btn btn-primary" type="submit">{copy.searchButton}</button>
+      </form>
+
+      <div class="hero-popular">
+        <span>{copy.quickLabel}:</span>
+        {
+          copy.quickLinks.map((link) => (
+            <a class="chip-link" href={`/tools/${link.slug}`}>
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container section--tight" aria-labelledby="localized-popular">
+    <div class="section-head">
+      <div>
+        <h2 id="localized-popular">{copy.popularTitle}</h2>
+        <p>{copy.popularSubtitle}</p>
+      </div>
+      <a class="section-link" href="/tools">{copy.allTools} →</a>
+    </div>
+    <div class="tool-grid tool-grid--3">
+      {
+        copy.popularTools.map((link) => (
+          <a class="tool-card" href={`/tools/${link.slug}`}>
+            <span class="tool-card-icon" aria-hidden="true">
+              <Icon name={tools.get(link.slug)?.icon ?? 'grid'} size={22} />
+            </span>
+            <h3 class="tool-card-title">{link.label}</h3>
+            <p class="tool-card-desc">{openLabel[locale]} →</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section--tight" aria-labelledby="localized-benefits">
+    <div class="tool-grid tool-grid--3">
+      {
+        copy.benefits.map((item) => (
+          <div class="panel">
+            <div class="inline">
+              <>
+                <Icon name="check" size={16} />
+                <strong>{item.title}</strong>
+              </>
+            </div>
+            <p class="text-sm text-muted mt-2 mb-0">{item.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section--tight">
+    <div class="article-layout">
+      <article class="prose">
+        <h2>{copy.privacyTitle}</h2>
+        <p>{copy.privacyP1}</p>
+        <p>{copy.privacyP2}</p>
+        <p><a href="/private-tools">{copy.privacyLink}</a></p>
+
+        <h2>{copy.faqTitle}</h2>
+        <div class="faq-list">
+          {
+            copy.faqs.map((item) => (
+              <details class="faq">
+                <summary>{item.q}</summary>
+                <p class="faq-answer">{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+
+        <h2>{copy.ctaTitle}</h2>
+        <p>{copy.ctaText}</p>
+        <p>
+          <a class="btn btn-primary" href="/tools">{copy.ctaTools}</a>
+          <a class="btn btn-secondary" href="/private-tools">{copy.ctaPrivate}</a>
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

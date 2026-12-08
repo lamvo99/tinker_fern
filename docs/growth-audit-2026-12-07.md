@@ -143,3 +143,18 @@ After deployment:
 ## 7. Deployment result (2026-12-07)
 
 Commit `1a889f1` deployed successfully to Vercel. The live canonical, OG URL and sitemap now all use `https://www.tinkerfern.work`, matching the apex → www redirect. The live sitemap was resubmitted and reports **65 pages discovered**, Success, last read 2026-12-07. The live mobile PageSpeed run after deployment is **100 performance / 100 accessibility / 100 best practices / 100 SEO**.
+
+## 8. Internationalization and the next growth layer
+
+Competitor observation: iLovePDF and Smallpdf publish localized tool hubs and UI in 20+ languages; Adobe and TinyWow also localize their acquisition pages. JSONFormatter.org and most developer-tool sites are English-only, which leaves localized developer queries under-served. Localized pages are therefore both a traffic channel and a differentiation opportunity for privacy-first tools.
+
+Implemented in this pass:
+
+- Fully localized home pages for Spanish, Portuguese, French, German, Italian, Russian, Indonesian, Japanese, Korean, Simplified Chinese, Arabic (RTL) and Vietnamese.
+- Translated header, footer, skip link, language selector and update notice, plus localized title/description/H1/benefits/privacy section/FAQs.
+- Reciprocal hreflang cluster with x-default, localized canonical and OG locale, RTL/CJK layout checks.
+- Language selector in the header and mobile menu, native-name links in the footer, docs/I18N.md scope and quality notes.
+- New JSON ? YAML converter (33 tools) and two new guides: YAML vs JSON, password length (17 guides).
+
+The tool workbenches and long-form guides remain English in this phase. Claiming otherwise would be inaccurate.
+
