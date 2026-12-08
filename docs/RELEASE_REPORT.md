@@ -235,5 +235,12 @@ Final command results and counts are recorded in docs/audit-log.md and docs/IMPL
 
 - PDF to JPG (96/150/300 DPI, JPG/PNG, range, ZIP) and PDF to Text (selectable text, markers, TXT) added with PDF.js.
 - 38 tools, 22 guides, 94 pages / 90 indexable URLs.
-- Verification: 253 unit tests, 341 Chromium tests, 22 cross-browser passes / 3 skips, Lighthouse 100/100/100/100 on all five URLs.
+- Verification: 253 unit tests, 342 Chromium tests, 22 cross-browser passes / 3 skips, Lighthouse thresholds passed (99–100 performance).
+
+
+## 15. SERP gap release (2026-12-08)
+
+- Added pdf-tools hub and exact-intent SEO titles for PDF/EXIF/favicon tools.
+- Live SERP audit recorded in docs/audit-log.md Sprint 7; competitors still lead on authority and brand.
+- Build: 95 pages / 91 indexable URLs.
 

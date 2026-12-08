@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-08T08:05:03.745Z",
+  "measuredAt": "2026-12-08T09:29:46.829Z",
   "environment": {
     "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
     "formFactor": "mobile",
@@ -16,7 +16,7 @@
     {
       "route": "/",
       "scores": {
-        "performance": 100,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -52,7 +52,7 @@
     {
       "route": "/guides/json-formatting-validation",
       "scores": {
-        "performance": 100,
+        "performance": 95,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100

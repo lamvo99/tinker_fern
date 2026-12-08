@@ -9,6 +9,7 @@ const routes = [
   ...CATEGORIES.map((category) => `/category/${category.slug}`),
   '/guides',
   '/private-tools',
+  '/pdf-tools',
   '/ar',
   '/ja',
   '/guides/image-formats-explained',

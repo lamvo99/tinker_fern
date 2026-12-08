@@ -16,6 +16,7 @@ const routes = [
   '/category/image',
   '/guides',
   '/private-tools',
+  '/pdf-tools',
   ...TRANSLATED_LOCALES.map((locale) => `/${locale.path}`),
   ...guideRoutes,
   '/apps',

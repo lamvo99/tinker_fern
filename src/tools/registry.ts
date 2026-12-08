@@ -105,8 +105,8 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     offlineSupport: 'verified',
     inputTypes: ['JSON text'],
     outputTypes: ['Formatted JSON', 'Minified JSON', 'Validation result'],
-    maxInputBytes: 1024 * 1024,
-    reviewedAt: '2026-12-02',
+    maxInputBytes: 10 * 1024 * 1024,
+    reviewedAt: '2026-12-08',
     seo: {
       title: 'JSON Formatter & Validator',
       description:
@@ -769,7 +769,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     maxInputBytes: 20971520,
     reviewedAt: '2026-12-03',
     seo: {
-      title: 'Image Compressor - JPG, PNG, WebP',
+      title: 'Image Compressor – JPG, PNG, WebP',
       description:
         'Compress JPG, PNG and WebP images in your browser with a quality slider or a target file size. Compare before and after; files never leave your device.',
       intro:
@@ -1702,7 +1702,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     maxInputBytes: 104857600,
     reviewedAt: '2026-12-03',
     seo: {
-      title: 'Merge PDF Files',
+      title: 'Merge PDF Files – Free & Local',
       description:
         'Merge up to 20 PDFs into one file in the order you choose. Password-protected and corrupt files are rejected clearly. Processing stays local.',
       intro:
@@ -1765,7 +1765,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     maxInputBytes: 104857600,
     reviewedAt: '2026-12-07',
     seo: {
-      title: 'Split PDF & Extract Pages',
+      title: 'Split PDF – Extract Pages Free',
       description:
         'Extract selected pages or ranges from a PDF and download a new file. Page order is preserved; encrypted or corrupt PDFs are rejected locally.',
       intro:
@@ -2077,7 +2077,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     maxInputBytes: 104857600,
     reviewedAt: '2026-12-08',
     seo: {
-      title: 'Organize PDF Pages',
+      title: 'Organize PDF – Rotate, Reorder, Delete',
       description:
         'Rotate, reorder or delete pages from a PDF and download a new file. Works locally in your browser; encrypted and corrupt PDFs are rejected.',
       intro:
@@ -2136,7 +2136,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     maxInputBytes: 20971520,
     reviewedAt: '2026-12-08',
     seo: {
-      title: 'EXIF Metadata Viewer & Remover',
+      title: 'Remove EXIF Metadata from Photos',
       description:
         'View camera, GPS and timestamp metadata and download a clean copy with EXIF removed. Runs in your browser; the photo is never uploaded.',
       intro:
@@ -2195,7 +2195,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     maxInputBytes: 10485760,
     reviewedAt: '2026-12-08',
     seo: {
-      title: 'Favicon Generator (ICO & PNG)',
+      title: 'Favicon Generator – ICO & PNG',
       description:
         'Turn a logo into favicon.ico, 16–512 px PNGs, a manifest and ready-to-paste HTML. Everything is generated locally; no upload or account.',
       intro:
@@ -2253,7 +2253,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     maxInputBytes: 104857600,
     reviewedAt: '2026-12-08',
     seo: {
-      title: 'PDF to JPG Converter',
+      title: 'PDF to JPG Converter – Free & No Upload',
       description:
         'Render PDF pages as JPG or PNG at 96, 150 or 300 DPI and download a ZIP. Runs entirely in your browser; no upload or account.',
       intro:
@@ -2312,7 +2312,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     maxInputBytes: 104857600,
     reviewedAt: '2026-12-08',
     seo: {
-      title: 'PDF to Text Extractor',
+      title: 'PDF to Text Converter – Free & Local',
       description:
         'Extract selectable text from PDF pages and copy or download it as TXT. Page ranges, page markers and local processing; no upload.',
       intro:

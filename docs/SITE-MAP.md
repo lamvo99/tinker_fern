@@ -35,7 +35,7 @@ Verified: 2026-12-03
 | Manifest/icons | `public/manifest.webmanifest`, `public/icons/` |
 | Security headers | `public/_headers` |
 
-## Routes in the build (94 HTML files)
+## Routes in the build (95 HTML files)
 
 | Type | Routes |
 | --- | --- |
@@ -45,6 +45,7 @@ Verified: 2026-12-03
 | Categories (7) | `/category/image`, `/category/text-data`, `/category/generators`, `/category/calculators`, `/category/design`, `/category/developer`, `/category/security` |
 | Guides | `/guides` + 22 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained`, `base64-explained`, `uuid-v4-vs-v7`, `split-merge-pdf-guide`, `yaml-vs-json`, `password-length`, `organize-pdf-guide`, `remove-exif-metadata`, `favicon-guide`, `pdf-to-jpg-guide`, `pdf-to-text-guide` |
 | Private hub | `/private-tools` (local-processing explainer and tool directory) |
+| PDF hub | `/pdf-tools` (six local PDF tools, comparison table and FAQ) |
 | Localized homes | `/es`, `/pt`, `/fr`, `/de`, `/it`, `/ru`, `/id`, `/ja`, `/ko`, `/zh`, `/ar`, `/vi` |
 | Target presets | `/tools/image-compressor/100kb`, `/200kb`, `/500kb` |
 | Apps | `/apps` (no published detail pages while unverified) |
@@ -53,7 +54,7 @@ Verified: 2026-12-03
 | Machine | `/robots.txt`, `/sitemap.xml` (registry-generated), `/rss.xml` (guide feed), `/og/*.png` (build-generated) |
 | Private | `/search`, `/offline`, `/apps` (while no verified app), `/404.html` |
 
-`find dist -name '*.html' | wc -l` = 94, matching the table above. The sitemap contains 90 indexable URLs (94 minus 4 noindex pages).
+`find dist -name '*.html' | wc -l` = 95, matching the table above. The sitemap contains 91 indexable URLs (95 minus 4 noindex pages).
 
 ## Live baseline observed 2026-12-02
 

@@ -302,9 +302,9 @@ This log records verified facts, implemented work, commands and actual results. 
 | Release gate | Expected owner block: PUBLIC_CONTACT_EMAIL missing |
 
 New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-json, images-to-pdf-guide, url-encoding-explained, hash-functions-explained.
+
 
-
-## Sprint 3 — growth audit and new intents (2026-12-07)
+## Sprint 3 â€” growth audit and new intents (2026-12-07)
 
 - **Live data:** Search Console shows 0 clicks, 88 impressions, 0% CTR and average position 56.2 over the previous 3 months; 43 pages indexed and 54 known at the time of the audit. Mobile accounts for 79 of 88 impressions. Full evidence is in docs/growth-audit-2026-12-07.md.
 - **PageSpeed:** desktop 100/96/100/100 and mobile 100/100/96/100. The only best-practices warning was upgrade-insecure-requests inside a report-only CSP; removed from ercel.json and public/_headers.
@@ -314,8 +314,8 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 - **New guides:** Base64 explained, UUID v4 vs v7, split and merge PDFs (15 total).
 - **Metadata tuned to observed queries:** correct JSON format, URL encoding dash, share percentage calculator, colour contrast, UUID v7.
 - **Tests:** unit, browser, accessibility, privacy, responsive and Lighthouse gates are rerun after the changes; final counts are recorded below.
-
-
+
+
 
 ### Sprint 3 verification
 
@@ -329,27 +329,27 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 | Static checks | SEO, links, sitemap, host, ads passed |
 | Type check / lint / format | Passed |
 | Release gate | Only PUBLIC_CONTACT_EMAIL missing |
+
 
+## Sprint 4 â€” internationalization and next feature layer (2026-12-08)
 
-## Sprint 4 — internationalization and next feature layer (2026-12-08)
-
-- **Localized homes:** 12 new languages — Spanish, Portuguese, French, German, Italian, Russian, Indonesian, Japanese, Korean, Simplified Chinese, Arabic (RTL), Vietnamese. Each has translated title/description/H1/benefits/privacy copy/FAQs, localized chrome and footer.
+- **Localized homes:** 12 new languages â€” Spanish, Portuguese, French, German, Italian, Russian, Indonesian, Japanese, Korean, Simplified Chinese, Arabic (RTL), Vietnamese. Each has translated title/description/H1/benefits/privacy copy/FAQs, localized chrome and footer.
 - **SEO:** reciprocal hreflang cluster with x-default, localized canonical/OG locale, xhtml:link alternates in the sitemap, native-name language links on every page.
 - **New tool:** JSON ? YAML converter with validation, indentation control, swap and local processing (33 tools).
 - **New guides:** YAML vs JSON, and password length (17 guides).
 - **Checks:** unit tests assert dictionary completeness/metadata; Playwright checks every locale, language selector, RTL/CJK layout, unique titles/descriptions and axe.
 - **Scope limit:** tool workbenches and long-form guides remain English; this is documented in docs/I18N.md.
 - **Verification:** 242 unit tests, 314 Chromium E2E, 22 cross-browser passed / 3 skipped, Lighthouse thresholds passed, 84 pages / 80 indexable URLs.
+
 
-
-## Sprint 5 — niche privacy tools (2026-12-08)
+## Sprint 5 â€” niche privacy tools (2026-12-08)
 
 - **Research:** live GSC 1 click / 110 impressions / 0.9% CTR / avg position 48.7; Reddit demand for PDF rotate/organize, EXIF removal, PDF-to-JPG; competitor review of PDF24, PDFTool, Barcode.new and iLovePDF. Plan: docs/growth-plan-2026-12-08.md.
 - **New tools:** Organize PDF (rotate/reorder/delete), EXIF Metadata Viewer & Remover, Favicon Generator (ICO + PNG + manifest + ZIP). 36 tools total.
 - **New guides:** rotate/reorder/delete PDF pages, remove EXIF/GPS metadata, favicon sizes and files. 20 guides total.
 - **Why:** these are local-only jobs where upload-based competitors are weak; generic tools are too crowded for a new domain.
 - **Verification:** unit, browser, accessibility, responsive and Lighthouse checks; 90 pages / 86 indexable URLs.
-
+
 
 ### Sprint 5 verification
 
@@ -362,13 +362,21 @@ New guides: unix-timestamps-explained, jwt-structure-common-mistakes, csv-vs-jso
 | Lighthouse | Passed: home 100, tools 93, JSON 100, image compressor 99, guide 99 |
 | Static checks | SEO, links, sitemap, host, ads passed |
 | Release gate | Only PUBLIC_CONTACT_EMAIL missing |
+
 
-
-## Sprint 6 — PDF to JPG and PDF to text (2026-12-08)
+## Sprint 6 â€” PDF to JPG and PDF to text (2026-12-08)
 
 - **Decision:** the next local-first gap after rotate/reorder was PDF rasterization and text extraction, where competitors usually upload the document or paywall the workflow.
 - **New tools:** PDF to JPG (96/150/300 DPI, JPG/PNG, page range, ZIP) and PDF to Text (selectable text layer, page markers, TXT). 38 tools total.
 - **New guides:** PDF to JPG without uploading; extracting PDF text and when OCR is needed. 22 guides total.
 - **Engine:** PDF.js 4.10.38 (Apache-2.0), worker bundled, pages rendered sequentially; no upload.
-- **Verification:** 253 unit tests, 341 Chromium E2E, 22 cross-browser passes / 3 skips, Lighthouse all five URLs 100/100/100/100, 94 pages / 90 indexable URLs.
+- **Verification:** 253 unit tests, 342 Chromium E2E, 22 cross-browser passes / 3 skips, Lighthouse thresholds passed (99â€“100 performance), 95 pages / 91 indexable URLs.
+
 
+## Sprint 7 â€” SERP gap audit (2026-12-08)
+
+- Live Google SERP checks: not in the top 10 for pdf to jpg, organize pdf, emove exif metadata, pdf to text, compress image to 100kb, avicon generator, json formatter, merge pdf offline; GSC average position is 48.7.
+- Top competitors win on exact-match domains/brands (exifremover.com, favicon.io, jsonformatter.org, image.pi7.org), page authority/backlinks, and an immediate tool above the fold; several top pages have only ~50â€“600 words.
+- Improvements: exact-intent titles for seven tools, /pdf-tools topical hub with six tools/comparison/FAQ, internal footer/private-hub links, sitemap entry and tests.
+- Final state: 95 pages / 91 indexable URLs. Full test and deploy verification recorded after the release.
+

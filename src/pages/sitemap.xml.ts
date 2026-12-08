@@ -30,6 +30,7 @@ export const GET: APIRoute = async () => {
       alternates: homeAlternates,
     })),
     { path: '/tools', lastmod: SITE.contentReviewedAt },
+    { path: '/pdf-tools', lastmod: '2026-12-08' },
     { path: '/private-tools', lastmod: '2026-12-07' },
     ...CATEGORIES.map((category) => ({
       path: `/category/${category.slug}`,

@@ -50,14 +50,14 @@ Nothing from the implemented scope. The remaining audit backlog is listed below.
 | Suite | Command | Result |
 | --- | --- | --- |
 | Unit | `npm run test:unit` | 253 passed / 34 files |
-| Chromium E2E | `npx playwright test --project=chromium` | 341 passed (localized, tools, privacy, axe) |
+| Chromium E2E | `npx playwright test --project=chromium` | 342 passed (localized, tools, privacy, axe) |
 | Cross-browser smoke | `npx playwright test tests/e2e/cross-browser.spec.ts` | 22 passed, 3 skipped (offline on non-Chromium) |
 | Accessibility | axe in Chromium suite + Lighthouse | 0 serious/critical; Lighthouse accessibility 100 on all five URLs |
-| Lighthouse | `npm run lighthouse` | PASS: all five URLs 100/100/100/100 |
-| Static checks | `seo:lint`, `check:links`, `check:sitemap`, `check:host`, `check:ads` | PASS (94 pages, 90 indexable URLs) |
+| Lighthouse | `npm run lighthouse` | PASS: home 99, tools 100, JSON 100, image compressor 100, guide 95; all thresholds met |
+| Static checks | `seo:lint`, `check:links`, `check:sitemap`, `check:host`, `check:ads` | PASS (95 pages, 91 indexable URLs) |
 | Type check | `npm run typecheck` | 0 errors |
 | Lint / format | `npm run lint`, `npm run format:check` | PASS |
-| Build | `npm run build` | 94 static pages (90 indexable) |
+| Build | `npm run build` | 95 static pages (91 indexable) |
 | Dependency audit | `npm audit --omit=dev` | 0 vulnerabilities |
 | Release gate | `npm run release:check` | fails only on missing `PUBLIC_CONTACT_EMAIL` (owner) |
 

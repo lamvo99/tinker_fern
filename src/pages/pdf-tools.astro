@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import ToolCard from '../components/ui/ToolCard.astro';
+import Icon from '../components/ui/Icon.astro';
+import { PUBLISHED_TOOLS } from '../tools/registry';
+import { SITE } from '../config/site';
+
+const title = 'Free PDF Tools – No Upload, No Signup';
+const description =
+  'Merge, split, organise, convert PDF pages to JPG or extract text without uploading the document. Free browser PDF tools with no account.';
+
+const pdfToolIds = ['merge-pdf', 'split-pdf', 'organize-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'pdf-to-text'];
+const tools = pdfToolIds
+  .map((id) => PUBLISHED_TOOLS.find((tool) => tool.id === id))
+  .filter((tool) => tool !== undefined);
+
+const faqs = [
+  {
+    question: 'Are my PDF files uploaded?',
+    answer:
+      'No. Every tool on this page reads the file with browser APIs. PDF operations use pdf-lib and PDF.js in the tab; there is no upload endpoint for the document or its pages.',
+  },
+  {
+    question: 'Which PDF jobs are supported?',
+    answer:
+      'Merge, split or extract a page range, rotate/reorder/delete pages, build a PDF from images, render pages to JPG/PNG, and extract selectable text. OCR is not included because it needs a separate recognition engine.',
+  },
+  {
+    question: 'Can I use these tools offline?',
+    answer:
+      'After the page and its scripts are cached, the tools can work offline. The first visit needs a connection to load the page and the PDF engine.',
+  },
+  {
+    question: 'Why do some pages become images or lose text?',
+    answer:
+      'PDF to JPG rasterises a page, so its text is no longer selectable. PDF to Text reads only an existing text layer; a scanned page needs OCR, which is deliberately not faked here.',
+  },
+  {
+    question: 'Is there a file-size limit?',
+    answer:
+      'Most PDF tools accept up to 100 MiB. Rendering at 300 DPI can use a lot of memory, so choose the page range you actually need. Password-protected files are rejected rather than modified.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: `${SITE.url}/pdf-tools`,
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'PDF tools', item: `${SITE.url}/pdf-tools` },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/pdf-tools" schema={schema}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'PDF tools' }]} />
+
+    <header class="page-head">
+      <div class="eyebrow"><Icon name="lock" size={14} /> Local PDF workflow</div>
+      <h1>Free PDF tools that never upload your files</h1>
+      <p class="lede">
+        Merge a contract, remove a blank page, rotate a sideways scan, turn pages into images or copy the text layer —
+        without sending the PDF to a server.
+      </p>
+      <p class="hint">
+        <a href="/tools">All tools</a> · <a href="/private-tools">How local processing works</a>
+      </p>
+    </header>
+
+    <div class="tool-grid tool-grid--3">
+      {tools.map((tool) => <ToolCard tool={tool} compact />)}
+    </div>
+
+    <div class="article-layout mt-8">
+      <article class="prose">
+        <h2>Why use a local PDF tool?</h2>
+        <p>
+          Most online PDF services upload the document to a server, process it there and return a download. That is
+          convenient, but it means a copy of a contract, invoice or ID document exists outside your device. This page
+          takes the other route: the browser reads the file, runs the PDF engine in the tab and creates a local Blob.
+        </p>
+        <p>
+          You can verify it with the Network panel. Clear the request list, run a merge or page rotation, and look at
+          the requests. The page may load its own scripts, but your PDF content and filename do not appear in an upload
+          request. After the page is cached, the operation can also run offline.
+        </p>
+
+        <h2>Choose the right PDF tool</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Task</th><th scope="col">Tool</th><th scope="col">Output</th></tr>
+          </thead>
+          <tbody>
+            <tr
+              ><td>Combine files in a chosen order</td><td><a href="/tools/merge-pdf">Merge PDF</a></td><td
+                >One merged PDF</td
+              ></tr
+            >
+            <tr
+              ><td>Keep only selected pages</td><td><a href="/tools/split-pdf">Split PDF</a></td><td
+                >New PDF with the range</td
+              ></tr
+            >
+            <tr
+              ><td>Rotate, move or delete pages</td><td><a href="/tools/organize-pdf">Organize PDF</a></td><td
+                >Reorganised PDF</td
+              ></tr
+            >
+            <tr
+              ><td>Turn images into pages</td><td><a href="/tools/jpg-to-pdf">JPG to PDF</a></td><td>PDF from images</td
+              ></tr
+            >
+            <tr
+              ><td>Turn pages into images</td><td><a href="/tools/pdf-to-jpg">PDF to JPG</a></td><td>JPG/PNG ZIP</td
+              ></tr
+            >
+            <tr
+              ><td>Copy the selectable text layer</td><td><a href="/tools/pdf-to-text">PDF to Text</a></td><td>TXT</td
+              ></tr
+            >
+          </tbody>
+        </table>
+
+        <h2>What a local PDF tool cannot do</h2>
+        <p>
+          Local processing is not magic. A scanned PDF contains pictures of words, so text extraction finds nothing
+          until OCR runs. Removing a password requires the password; the tools reject encrypted files instead of
+          guessing. Editing the page layout, repairing a damaged file or applying a true digital signature are separate
+          jobs and are not claimed here.
+        </p>
+        <p>
+          Page copying also drops some document-level features. Forms, bookmarks, attachments, tags and signatures may
+          not survive a merge or reorder. For a signed contract, keep the original and ask the sender for a corrected
+          copy instead of modifying it.
+        </p>
+
+        <h2>How to verify the result</h2>
+        <ol>
+          <li>Keep the original file untouched.</li>
+          <li>Check the output’s page count and first/last page.</li>
+          <li>Open the ZIP or PDF in a second viewer if the result matters.</li>
+          <li>Check orientation after rotation and order after a reorder.</li>
+          <li>For text, compare a few paragraphs with the source; columns can interleave.</li>
+        </ol>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          {
+            faqs.map((item) => (
+              <details class="faq">
+                <summary>{item.question}</summary>
+                <p class="faq-answer">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

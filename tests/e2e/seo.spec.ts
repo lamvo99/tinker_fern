@@ -29,6 +29,7 @@ function decodeHtml(value: string): string {
 const coreRoutes = [
   '/',
   '/tools',
+  '/pdf-tools',
   '/category/image',
   '/guides',
   '/private-tools',
