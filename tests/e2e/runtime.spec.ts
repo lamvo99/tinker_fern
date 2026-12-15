@@ -10,6 +10,7 @@ const routes = [
   '/guides',
   '/private-tools',
   '/pdf-tools',
+  '/namerly-privacy-policy',
   '/ar',
   '/ja',
   '/guides/image-formats-explained',

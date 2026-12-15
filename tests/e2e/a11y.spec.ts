@@ -17,6 +17,7 @@ const routes = [
   '/guides',
   '/private-tools',
   '/pdf-tools',
+  '/namerly-privacy-policy',
   ...TRANSLATED_LOCALES.map((locale) => `/${locale.path}`),
   ...guideRoutes,
   '/apps',

@@ -34,6 +34,7 @@ const coreRoutes = [
   '/guides',
   '/private-tools',
   '/apps',
+  '/namerly-privacy-policy',
   '/about',
   '/privacy',
   '/terms',
