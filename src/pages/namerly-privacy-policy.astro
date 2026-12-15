@@ -68,17 +68,17 @@ const schema = [
     <div class="article-layout">
       <div class="prose">
         <div class="notice">
-          <strong>At a glance.</strong> Namerly processes files and folders on your Windows device. It does not require an
-          account, has no cloud sync and includes no analytics, telemetry, advertising or third-party crash-reporting SDK.
-          File names, paths, contents, EXIF metadata and usage data are not sent to the publisher. Namerly Pro purchases and
-          license checks are handled by Microsoft Store.
+          <strong>At a glance.</strong> Namerly processes files and scans selected folders on your Windows device. It does
+          not require an account, has no cloud sync and includes no analytics, telemetry, advertising or third-party crash-reporting
+          SDK. Namerly does not transmit file names, paths, contents, EXIF metadata or usage data to the publisher. Namerly
+          Pro purchases and license checks are handled by Microsoft Store.
         </div>
 
         <h2 id="introduction">Introduction</h2>
         <p>
-          Namerly is a local-first batch file renamer for Windows, distributed through Microsoft Store under the
-          publisher name XingZhuang. This policy applies to the Namerly Windows application, including its free edition
-          and the optional Namerly Pro in-app purchase.
+          Namerly is a local-first batch file renamer for Windows. Its Microsoft Store package uses the publisher name
+          XingZhuang. This policy applies to the Namerly Windows application, including its free edition and the
+          optional Namerly Pro in-app purchase.
         </p>
         <p>
           This page is hosted on the TinkerFern website. The <a href="/privacy">TinkerFern website privacy policy</a>
@@ -87,9 +87,8 @@ const schema = [
 
         <h2 id="information-collected">Information Collected</h2>
         <p>
-          Namerly has no account system, no server component and no publisher-operated backend for app data. We do not
-          collect personal information from you on a server, and Namerly does not send your files or app data to the
-          publisher.
+          Namerly has no account system and no server component, and it does not connect to a publisher-operated backend
+          or other server for app data. Namerly does not send your files or app data to the publisher.
         </p>
         <p>
           The information involved when you use Namerly falls into three categories. The table separates data that stays
@@ -101,7 +100,7 @@ const schema = [
               <tr>
                 <th scope="col">Data</th>
                 <th scope="col">Where it is processed</th>
-                <th scope="col">Sent to the publisher?</th>
+                <th scope="col">Transmitted to publisher by Namerly?</th>
               </tr>
             </thead>
             <tbody>
@@ -113,8 +112,8 @@ const schema = [
               <tr>
                 <td>File contents</td>
                 <td
-                  >Read locally only when needed to produce previews or extract image metadata; not stored in the app
-                  database</td
+                  >For supported images, up to the first 8 MiB is read locally to extract metadata for previews and
+                  rename tokens; not stored in the app database</td
                 >
                 <td>No</td>
               </tr>
@@ -131,7 +130,7 @@ const schema = [
               <tr>
                 <td>Store product and license results</td>
                 <td>Requested from Microsoft Store through Windows Store APIs and cached locally</td>
-                <td>No; handled by Microsoft Store</td>
+                <td>No (requests go to Microsoft Store)</td>
               </tr>
               <tr>
                 <td>Payment details and Microsoft account credentials</td>
@@ -155,8 +154,9 @@ const schema = [
         <h2 id="files-and-folders">File and Folder Access</h2>
         <p>
           Namerly accesses only the files and folders you explicitly add, using the Windows file picker, drag and drop,
-          or a folder selection you confirm. From those items it reads file names, folder paths, and the file attributes
-          needed to build previews, detect conflicts and perform safe renames.
+          or a folder selection you confirm. Folders are scanned to locate files inside them; Namerly renames files only
+          and does not rename folders. From the selected items it reads file names, folder paths, and the file
+          attributes needed to build previews, detect conflicts and perform safe renames.
         </p>
         <ul>
           <li>
@@ -164,12 +164,12 @@ const schema = [
             dimensions and EXIF metadata for previews and metadata-based rename tokens. The read is read-only.
           </li>
           <li>
-            Adding a folder scans the files in that folder. Recursive folder scanning is a Pro feature and only runs
-            when you enable it.
+            Adding a folder scans the files in that folder; links and reparse points are skipped for safety. Recursive
+            scanning of subfolders is a Pro feature and only runs when you enable it.
           </li>
           <li>
-            Renaming changes file or folder names only after you review the preview and confirm Apply. Namerly does not
-            overwrite existing files and does not alter file contents.
+            Renaming changes files only, and only after you review the preview and confirm Apply. Namerly does not
+            rename folders, links or reparse points, does not overwrite existing files and does not alter file contents.
           </li>
           <li>
             Choosing Open, Reveal in Explorer or Copy path delegates to Windows or your default application. Those
@@ -177,6 +177,7 @@ const schema = [
           </li>
           <li>
             Export actions (such as CSV reports, preset files or diagnostics) write only to the destination you choose.
+            CSV reports include the original and new names and paths for that batch.
           </li>
         </ul>
 
@@ -206,30 +207,35 @@ const schema = [
         </p>
         <ul>
           <li>
-            <strong>Settings:</strong> appearance, preview delay, numbering defaults, window position and size, feature toggles,
-            diagnostics preference and optional history retention. Settings do not contain file names or paths.
+            <strong>Settings:</strong> appearance, preview delay, numbering defaults, window position and size, feature toggles
+            and diagnostics preference. Settings do not contain file names or paths.
           </li>
           <li>
             <strong>Presets:</strong> names, descriptions, tags, folders, rules and optional notes you create.
           </li>
           <li>
             <strong>Rename history and journal:</strong> an SQLite database containing batch records and source, temporary
-            and target paths and names, rule snapshots, statuses and error codes. This record is required for undo, recovery
-            and CSV reports, and it can contain personal information if your file names or paths do.
+            and target paths and names, rule snapshots, file-state snapshots (such as size, timestamps and file identity),
+            statuses, error codes and error messages. This record is required for undo, recovery and CSV reports, and it can
+            contain personal information if your file names or paths do. CSV reports you export include the original and new
+            names and paths.
           </li>
           <li>
             <strong>Advisory Store license cache:</strong> the product Store ID, ownership flag, expiration and check time,
-            provenance and error state. The cache is advisory; ownership is re-checked with Microsoft Store.
+            provenance and error state. The SQLite cache is advisory only and is not used to grant Pro access; ownership is
+            checked with Microsoft Store.
           </li>
           <li>
             <strong>Diagnostic log:</strong> a local log rotated at about 2 MB with one previous file kept. Routine log entries
-            contain event codes, batch or entry identifiers and error codes; full file paths are redacted by default. If you
-            enable &ldquo;Include more detail in local diagnostics&rdquo;, additional diagnostic detail may be written locally.
-            File contents are not written to logs. Logs stay on your PC unless you explicitly export them.
+            contain event codes, batch or entry identifiers, error codes and limited details such as counts or error types;
+            path-like values in logged details are redacted by default. If you enable &ldquo;Include more detail in local
+            diagnostics&rdquo;, that redaction is turned off for logged detail values and additional detail may be written
+            locally. File contents are not written to logs. Logs stay on your PC unless you explicitly export them.
           </li>
           <li>
             <strong>Recovery backup:</strong> if the local database cannot be opened, Namerly preserves a copy with a
-            <code>.corrupt-&lt;timestamp&gt;.bak</code> suffix before creating a fresh database.
+            <code>.corrupt-&lt;timestamp&gt;.bak</code> suffix (for example
+            <code>namerly.db.corrupt-&lt;timestamp&gt;.bak</code>) and sidecar copies before creating a fresh database.
           </li>
         </ul>
         <p>
@@ -239,16 +245,18 @@ const schema = [
           Keep your device and account secure, and review any diagnostics file before sharing it with support.
         </p>
         <p>
-          <strong>Retention.</strong> The free edition keeps the last 10 completed successful batches plus any unresolved
-          recovery batches. Namerly Pro keeps local history by default unless you configure a retention period. Unresolved
-          recovery batches are retained until resolved so that files are not lost.
+          <strong>Retention.</strong> The free edition keeps the last 10 resolved batches (such as committed, failed, cancelled
+          or rolled-back batches, excluding batches that still require recovery), plus any unresolved recovery batches. Namerly
+          Pro does not apply that 10-batch limit. Unresolved recovery batches are retained until resolved so that files are
+          not lost.
         </p>
         <p>
-          <strong>Deletion.</strong> In Settings you can use &ldquo;Clear completed history&rdquo; to remove completed records,
-          or &ldquo;Delete local history and presets&rdquo; to remove completed history, presets and the cached Store license
-          while keeping settings. These actions never delete your files. You can also open the local data folder and remove
-          it manually. Uninstalling Namerly removes the Windows package, but Windows may leave your user-profile data behind;
-          use the in-app delete actions before uninstalling if you want a clean removal.
+          <strong>Deletion.</strong> In Settings you can use &ldquo;Clear completed history&rdquo; to remove resolved batch
+          records, or &ldquo;Delete local history and presets&rdquo; to remove resolved history records, presets and the cached
+          Store license while keeping settings. Records that still require recovery are kept. These actions never delete your
+          files. You can also open the local data folder from Settings and remove it manually. Uninstalling Namerly removes
+          the Windows package, but Windows may leave your user-profile data behind; use the in-app delete actions before uninstalling
+          if you want a clean removal.
         </p>
 
         <h2 id="microsoft-store-and-purchases">Microsoft Store and In-App Purchases</h2>
@@ -273,17 +281,17 @@ const schema = [
           >.
         </p>
         <p>
-          License checks may run at startup, when the app resumes, after a purchase, or when you choose Restore/Refresh.
-          If the Store is temporarily unavailable or the device is offline, Namerly may rely on a cached license result
-          reported by Windows Store APIs, and refreshes it when the Store becomes available. The local SQLite cache is
-          advisory and is not by itself sufficient to grant verified Pro access.
+          License checks may run at startup, when the app resumes, after a purchase, when you choose Restore, and when
+          Windows reports a Store license change. If the Store is temporarily unavailable or the device is offline,
+          Namerly may rely on a cached license result reported by Windows Store APIs. The local SQLite cache is advisory
+          only and is not used to grant Pro access.
         </p>
 
         <h2 id="third-party-services">Third-Party Services</h2>
         <p>
-          The only third-party service integrated with Namerly is Microsoft Store for distribution, purchases and
-          license validation. Namerly does not integrate third-party analytics, advertising, crash-reporting, cloud
-          storage or AI services.
+          The only third-party service integrated with Namerly is Microsoft Store for Store distribution, in-app
+          purchase and license validation. Namerly does not integrate third-party analytics, advertising,
+          crash-reporting, cloud storage or AI services.
         </p>
         <ul>
           <li>
@@ -307,8 +315,8 @@ const schema = [
         <p>
           Namerly is a general-purpose file-renaming utility intended for a general audience and is not directed to
           children. It has no account system, social features or online profile, and we do not knowingly collect
-          personal information from children. Microsoft Store purchases must be made through the Microsoft account
-          holder in accordance with Microsoft&rsquo;s terms.
+          personal information from children. Microsoft Store purchases are processed through Microsoft Store under
+          Microsoft&rsquo;s terms.
         </p>
         <p>
           If you believe a child has provided personal information to us through support, please contact us using the
@@ -329,8 +337,8 @@ const schema = [
 
         <h2 id="contact">Contact Information</h2>
         <p>
-          For privacy questions about Namerly, or to request information about this policy, use the
-          <a href="/contact">TinkerFern contact page</a>.
+          For privacy questions about Namerly, or to request information about this policy, see the
+          <a href="/contact">TinkerFern contact page</a> for the available contact options.
           {
             contactEmail && (
               <>

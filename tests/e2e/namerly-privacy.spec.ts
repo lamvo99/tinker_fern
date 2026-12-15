@@ -38,12 +38,20 @@ test.describe('Namerly privacy policy', () => {
     const bodyText = await page.locator('main').innerText();
     expect(bodyText).toContain('Effective date: December 15, 2026');
     expect(bodyText).toContain('Last updated: December 15, 2026');
+    expect(bodyText).toContain('Microsoft Store package uses the publisher name XingZhuang');
     expect(bodyText).toContain('Microsoft Store');
     expect(bodyText).toContain('payment card details');
+    expect(bodyText).toContain('does not rename folders');
+    expect(bodyText).toContain('last 10 resolved batches');
+    expect(bodyText).toContain('not used to grant Pro access');
+    expect(bodyText).not.toContain('optional history retention');
+    expect(bodyText).not.toContain('Restore/Refresh');
     expect(bodyText).not.toMatch(/TODO|PLACEHOLDER|your-monitored-inbox|example\.com|PUBLIC_CONTACT_EMAIL/i);
     expect(bodyText).not.toContain('not configured');
 
     await expect(page.locator('main a[href="/contact"]').first()).toBeVisible();
+    const microsoftLinks = page.locator('main a[href="https://privacy.microsoft.com/privacystatement"]');
+    expect(await microsoftLinks.count()).toBeGreaterThanOrEqual(2);
   });
 
   test('is linked from the privacy page, apps page and footer', async ({ page }) => {
@@ -60,11 +68,15 @@ test.describe('Namerly privacy policy', () => {
   test('does not overflow on mobile, tablet or desktop', async ({ page }) => {
     for (const viewport of [
       { width: 320, height: 640 },
+      { width: 390, height: 844 },
       { width: 768, height: 1024 },
       { width: 1366, height: 768 },
+      { width: 1920, height: 1080 },
     ]) {
       await page.setViewportSize(viewport);
       await gotoRoute(page, '/namerly-privacy-policy');
+      await expect(page.locator('h1')).toBeVisible();
+      await expect(page.locator('main .table-wrap')).toBeVisible();
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
