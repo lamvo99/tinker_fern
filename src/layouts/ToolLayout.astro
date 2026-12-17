@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
 import Icon from '../components/ui/Icon.astro';
 import ToolCard from '../components/ui/ToolCard.astro';
+import AdSlot from '../components/ads/AdSlot.astro';
 import { getCategory } from '../data/categories';
 import { getRelatedTools, type ToolDefinition } from '../tools/registry';
 import { getCollection } from 'astro:content';
@@ -193,6 +194,8 @@ const faqSchema = {
         </ul>
       </aside>
     </div>
+
+    <AdSlot placement="tool-after-content" kind="tool" toolId={tool.id} />
 
     <section class="section" aria-labelledby="related-tools">
       <div class="section-head">

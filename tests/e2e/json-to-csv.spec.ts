@@ -30,4 +30,17 @@ test.describe('JSON to CSV', () => {
     await page.click('#jc-run');
     await expect(page.locator('#jc-status')).toContainText('Invalid JSON');
   });
+
+  test('supports direction tabs and one-click swap', async ({ page }) => {
+    await page.fill('#jc-input', '[{"name":"An","role":"designer"}]');
+    await page.click('#jc-run');
+    await expect(page.locator('#jc-output')).toHaveText('name,role\nAn,designer');
+    await page.click('#jc-swap');
+    await page.click('[data-jc-mode="csv-to-json"]');
+    await expect(page.locator('#jc-input-label')).toHaveText('CSV input');
+    await page.fill('#jc-input', 'name,role\nAn,designer');
+    await page.click('#jc-run');
+    await expect(page.locator('#jc-csv-options')).toBeVisible();
+    await expect(page.locator('#jc-output')).toContainText('"name": "An"');
+  });
 });

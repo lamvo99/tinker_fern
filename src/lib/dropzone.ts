@@ -4,16 +4,24 @@ export interface DropzoneOptions {
   zone: HTMLElement;
   input: HTMLInputElement;
   onFile: (file: File) => void;
+  /** Optional multi-file handler. Used when the input/drop contains more than one file. */
+  onFiles?: (files: File[]) => void;
   onReject?: (message: string) => void;
   multiple?: boolean;
 }
 
-export function setupDropzone({ zone, input, onFile, onReject }: DropzoneOptions): void {
+export function setupDropzone({ zone, input, onFile, onFiles, onReject }: DropzoneOptions): void {
   let dragDepth = 0;
 
+  const deliver = (list: FileList | File[] | null | undefined): void => {
+    const files = Array.from(list ?? []);
+    if (files.length === 0) return;
+    if (files.length > 1 && onFiles) onFiles(files);
+    else onFile(files[0] as File);
+  };
+
   input.addEventListener('change', () => {
-    const file = input.files?.[0];
-    if (file) onFile(file);
+    deliver(input.files);
   });
 
   zone.addEventListener('dragenter', (event) => {
@@ -37,12 +45,12 @@ export function setupDropzone({ zone, input, onFile, onReject }: DropzoneOptions
     event.preventDefault();
     dragDepth = 0;
     zone.classList.remove('is-dragover');
-    const file = event.dataTransfer?.files?.[0];
-    if (!file) {
+    const files = event.dataTransfer?.files;
+    if (!files || files.length === 0) {
       onReject?.('No file was detected in that drop.');
       return;
     }
-    onFile(file);
+    deliver(files);
   });
 
   // Paste an image from the clipboard unless the user is editing a field.

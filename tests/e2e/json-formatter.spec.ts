@@ -72,4 +72,27 @@ test.describe('JSON Formatter & Validator', () => {
     await page.press('#json-input', 'Control+Enter');
     await expect(page.locator('#json-status')).toContainText('Formatted');
   });
+
+  test('generates TypeScript types, diffs JSON structurally and fixes single quotes', async ({ page }) => {
+    await page.fill('#json-input', '{"name":"Ana","age":3,"tags":["a"]}');
+    await page.click('#json-types');
+    await expect(page.locator('#json-output')).toContainText('export interface Root');
+    await expect(page.locator('#json-output')).toContainText('age: number;');
+    const downloadPromise = page.waitForEvent('download');
+    await page.click('#json-download');
+    expect((await downloadPromise).suggestedFilename()).toBe('types.ts');
+
+    await page.locator('#json-compare summary').click();
+    await page.fill('#json-compare-input', '{"name":"Ana","age":4,"tags":["a","b"]}');
+    await page.click('#json-compare-run');
+    await expect(page.locator('#json-diff-output')).toContainText('~ $.age: 3 → 4');
+    await expect(page.locator('#json-diff-output')).toContainText('+ $.tags[1] = "b"');
+    await expect(page.locator('#json-status')).toContainText('2 structural differences');
+
+    await page.fill('#json-input', "{'a':1,}");
+    await page.click('#json-format');
+    await expect(page.locator('#json-suggest-note')).toContainText('single-quoted');
+    await page.click('#json-suggest');
+    await expect(page.locator('#json-input')).toHaveValue('{"a":1}');
+  });
 });

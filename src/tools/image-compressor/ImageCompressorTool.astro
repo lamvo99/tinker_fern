@@ -17,12 +17,12 @@ const { target } = Astro.props;
       <span class="dropzone-title" data-dropzone-title>Drop an image here</span>
       <span class="dropzone-hint" data-dropzone-hint>JPG, PNG or WebP · up to 20 MiB</span>
       <span class="btn btn-secondary btn-sm mt-2">Choose image</span>
-      <input id="ic-file" type="file" accept="image/jpeg,image/png,image/webp" />
+      <input id="ic-file" type="file" accept="image/jpeg,image/png,image/webp" multiple />
     </label>
 
     <div class="status" id="ic-status" role="status" aria-live="polite"></div>
 
-    <div class="preview-grid mt-4">
+    <div class="preview-grid mt-4" id="ic-preview-grid">
       <figure class="preview">
         <div class="preview-header"><span>Original</span><span id="ic-original-meta" class="mono"></span></div>
         <div class="preview-canvas">
@@ -47,6 +47,55 @@ const { target } = Astro.props;
             <option value="png">PNG</option>
             <option value="webp">WebP</option>
           </select>
+        </div>
+        <div class="field">
+          <label class="checkbox-row" for="ic-resize">
+            <input type="checkbox" id="ic-resize" /> Resize before convert &amp; compress
+          </label>
+        </div>
+        <div class="field" id="ic-resize-fields" hidden>
+          <div class="input-row">
+            <div class="field mb-0">
+              <label class="label" for="ic-width">Width (px)</label>
+              <input
+                class="input"
+                id="ic-width"
+                type="number"
+                min="1"
+                max="8192"
+                step="1"
+                value="1280"
+                inputmode="numeric"
+              />
+            </div>
+            <div class="field mb-0">
+              <label class="label" for="ic-height">Height (px)</label>
+              <input
+                class="input"
+                id="ic-height"
+                type="number"
+                min="1"
+                max="8192"
+                step="1"
+                value="720"
+                inputmode="numeric"
+              />
+            </div>
+          </div>
+          <label class="checkbox-row" for="ic-lock">
+            <input type="checkbox" id="ic-lock" checked /> Lock aspect ratio (source ratio)
+          </label>
+          <div class="field mb-0">
+            <label class="label" for="ic-fit">Resize fit</label>
+            <select class="select" id="ic-fit">
+              <option value="contain" selected>Contain (fit inside box)</option>
+              <option value="cover">Cover (crop overflow)</option>
+            </select>
+          </div>
+          <p class="hint">
+            Resize is applied first, then format conversion, compression and EXIF stripping. Max 8192 px / 40 MP.
+          </p>
+          <p class="field-error" id="ic-resize-error" role="alert"></p>
         </div>
         <div class="field">
           <label class="label" for="ic-mode">Compression mode</label>
@@ -110,6 +159,21 @@ const { target } = Astro.props;
       </div>
     </div>
 
+    <div class="panel panel--muted mt-4" id="ic-batch-panel" hidden>
+      <div class="panel-title">
+        <span class="label">Batch pipeline results</span>
+        <span class="badge" id="ic-batch-meta"></span>
+      </div>
+      <ul class="batch-list" id="ic-batch-list"></ul>
+      <button class="btn btn-secondary btn-block mt-3" type="button" id="ic-batch-download" disabled>
+        <Icon name="download" size={16} /> Download all (ZIP)
+      </button>
+    </div>
+
+    <p class="hint mt-4 mb-0" id="ic-pipeline-order">
+      Pipeline order: Resize → Format convert → Compress → Strip EXIF/GPS (always applied by canvas re-encoding).
+    </p>
+
     <p class="hint mt-4 mb-0">
       Target-size guides:
       <a href="/tools/image-compressor/100kb">compress to 100 KB</a>,
@@ -123,3 +187,33 @@ const { target } = Astro.props;
   import { mountImageCompressor } from './main';
   mountImageCompressor();
 </script>
+
+<style>
+  .batch-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  :global(.image-batch-row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    font-size: var(--text-xs);
+  }
+  :global(.image-batch-name) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  :global(.image-batch-size) {
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+</style>

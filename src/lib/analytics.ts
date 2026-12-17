@@ -10,6 +10,7 @@ const ALLOWED_EVENTS = new Set([
   'tool_view',
   'tool_start',
   'tool_success',
+  'tool_completed',
   'tool_error',
   'result_copy',
   'result_download',
@@ -141,7 +142,7 @@ export function trackToolStatus(kind: 'success' | 'error' | 'info' | 'warning' |
   if (!tool) return;
   if (lastStatus === kind) return;
   lastStatus = kind;
-  track(kind === 'success' ? 'tool_success' : 'tool_error', {
+  track(kind === 'success' ? 'tool_completed' : 'tool_error', {
     tool,
     ...(kind === 'error' ? { error_code: 'tool_error' } : {}),
   });

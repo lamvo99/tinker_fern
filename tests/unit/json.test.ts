@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   JSON_LIMITS,
   byteLength,
+  diffJsonValues,
   formatJson,
+  jsonToTypeScript,
   locateError,
   minifyJson,
   sizeWarning,
@@ -103,5 +105,41 @@ describe('json formatter', () => {
     const result = locateError('{\n  "a": 1,\n}', new SyntaxError('Unexpected token } in JSON at position 12'));
     expect(result.line).toBe(3);
     expect(result.column).toBe(1);
+  });
+
+  it('auto-fixes single-quoted strings with a clear note', () => {
+    const fix = suggestJsonFix("{'name':'Ana','nested':{'ok':true}}");
+    expect(fix).not.toBeNull();
+    expect(fix?.notes.join(' ')).toContain('single-quoted');
+    expect(JSON.parse(fix?.fixed ?? '')).toEqual({ name: 'Ana', nested: { ok: true } });
+  });
+
+  it('generates TypeScript interfaces and types from JSON', () => {
+    const result = jsonToTypeScript('{"name":"Ana","age":3,"active":true,"tags":["a"],"meta":{"score":1.5}}');
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.output).toContain('export interface Root {');
+    expect(result.output).toContain('name: string;');
+    expect(result.output).toContain('age: number;');
+    expect(result.output).toContain('tags: Array<string>;');
+    expect(result.output).toContain('score: number;');
+    const arrayResult = jsonToTypeScript('[1,2]', 'Numbers');
+    expect(arrayResult.ok && arrayResult.output).toContain('export type Numbers = Array<number>;');
+  });
+
+  it('reports structural JSON differences by path', () => {
+    const result = diffJsonValues('{"a":1,"b":[1,2],"c":true}', '{"a":2,"b":[1,3,4],"d":"x"}');
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.output).toContain('~ $.a: 1 → 2');
+    expect(result.output).toContain('~ $.b[1]: 2 → 3');
+    expect(result.output).toContain('+ $.b[2] = 4');
+    expect(result.output).toContain('- $.c = true');
+    expect(result.output).toContain('+ $.d = "x"');
+    expect(diffJsonValues('{"a":1}', '{"a":1}').ok).toBe(true);
+    if (diffJsonValues('{"a":1}', '{"a":1}').ok) {
+      expect((diffJsonValues('{"a":1}', '{"a":1}') as { output: string }).output).toContain('No structural');
+    }
+    expect(diffJsonValues('{bad', '{}').ok).toBe(false);
   });
 });

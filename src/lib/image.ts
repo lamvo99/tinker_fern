@@ -110,3 +110,40 @@ export function extensionForFormat(format: 'jpeg' | 'png' | 'webp' | 'avif'): st
 export function mimeForFormat(format: 'jpeg' | 'png' | 'webp' | 'avif'): string {
   return `image/${format}`;
 }
+
+export interface PipelineResizeOptions {
+  width: number;
+  height: number;
+  fit: 'contain' | 'cover';
+}
+
+/** Resolves the canvas plan for the multi-step image pipeline. Null resize keeps source pixels. */
+export function planPipelineCanvas(
+  sourceWidth: number,
+  sourceHeight: number,
+  resize: PipelineResizeOptions | null,
+): Result<ResizePlan> {
+  if (!resize) {
+    if (!Number.isFinite(sourceWidth) || !Number.isFinite(sourceHeight) || sourceWidth < 1 || sourceHeight < 1) {
+      return { ok: false, error: 'The source image has invalid dimensions.' };
+    }
+    return {
+      ok: true,
+      value: {
+        canvasWidth: sourceWidth,
+        canvasHeight: sourceHeight,
+        drawWidth: sourceWidth,
+        drawHeight: sourceHeight,
+        offsetX: 0,
+        offsetY: 0,
+      },
+    };
+  }
+  return planResize({
+    sourceWidth,
+    sourceHeight,
+    targetWidth: resize.width,
+    targetHeight: resize.height,
+    fit: resize.fit,
+  });
+}

@@ -14,6 +14,9 @@ const env = ((import.meta as ImportMeta & { env?: Record<string, string | undefi
  * live site redirected to www, so the source of truth is this constant.
  */
 const rawUrl = 'https://www.tinkerfern.work';
+const contactEmailRaw = (env.PUBLIC_CONTACT_EMAIL ?? '').trim();
+const contactEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contactEmailRaw) ? contactEmailRaw : '';
+const legalName = (env.PUBLIC_LEGAL_ENTITY ?? '').trim();
 
 export const SITE = {
   name: 'TinkerFern',
@@ -25,9 +28,12 @@ export const SITE = {
   locale: 'en',
   /** Date the static pages were last editorially reviewed (ISO 8601). */
   contentReviewedAt: '2026-12-07',
-  /** Brand operator shown on the site; legal entity details remain owner-supplied. */
+  /** Public operator/brand name; override with PUBLIC_STUDIO_NAME when needed. */
   studioName: env.PUBLIC_STUDIO_NAME || 'TinkerFern',
-  contactEmail: env.PUBLIC_CONTACT_EMAIL || 'TODO: contact email',
+  /** Optional legal entity name. Leave empty until the owner supplies the real legal identity. */
+  legalName,
+  /** Validated public support/privacy email. Empty means the contact page explains the fallback. */
+  contactEmail,
   themeColor: '#3157D5',
   backgroundColor: '#F7F8FA',
 } as const;

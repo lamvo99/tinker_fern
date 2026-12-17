@@ -72,4 +72,41 @@ test.describe('QR Code Generator', () => {
     await expect(page.locator('#qr-status')).toContainText('too similar');
     await expect(page.locator('#qr-preview')).toBeHidden();
   });
+
+  test('supports contact/WhatsApp payloads, local QR decoding and CSV batch ZIP', async ({ page }) => {
+    await page.click('[data-qr-mode="whatsapp"]');
+    await page.fill('#qr-whatsapp-phone', '+84 912 345 678');
+    await page.fill('#qr-whatsapp-message', 'hello');
+    await page.click('#qr-generate');
+    await expect(page.locator('#qr-preview')).toBeVisible();
+    await expect(page.locator('#qr-status')).toContainText('QR code generated');
+
+    const pngPromise = page.waitForEvent('download');
+    await page.click('#qr-download-png');
+    const pngDownload = await pngPromise;
+    const pngPath = await pngDownload.path();
+    if (pngPath) {
+      const { readFileSync } = await import('node:fs');
+      const { PNG } = await import('pngjs');
+      const pngBytes = readFileSync(pngPath);
+      const image = PNG.sync.read(pngBytes);
+      const jsQR = (await import('jsqr')).default;
+      const decoded = jsQR(new Uint8ClampedArray(image.data), image.width, image.height);
+      expect(decoded?.data).toBe('https://wa.me/84912345678?text=hello');
+      await page.setInputFiles('#qr-decode-file', {
+        name: 'qr-download.png',
+        mimeType: 'image/png',
+        buffer: pngBytes,
+      });
+      await expect(page.locator('#qr-decode-result')).toContainText('https://wa.me/84912345678?text=hello');
+    }
+
+    await page.locator('#qr-batch-panel summary').click();
+    await page.fill('#qr-batch-input', 'first,https://example.com/a\nsecond,https://example.com/b');
+    const zipPromise = page.waitForEvent('download');
+    await page.click('#qr-batch-run');
+    const zip = await zipPromise;
+    expect(zip.suggestedFilename()).toBe('qr-batch.zip');
+    await expect(page.locator('#qr-batch-status')).toContainText('Created ZIP with 2 PNG codes');
+  });
 });

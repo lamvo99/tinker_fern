@@ -31,9 +31,32 @@ import Icon from '../../components/ui/Icon.astro';
     </div>
 
     <p class="hint mt-4" id="diff-hint">
-      Each side is limited to 500 KiB. Comparison is line-based; CRLF and LF are normalized. Large inputs run in a
-      background worker.
+      Each side is limited to 500 KiB. Choose line, word or character comparison, optionally ignore whitespace, and
+      switch between unified and side-by-side views. CRLF and LF are normalized. Large inputs run in a background
+      worker.
     </p>
+
+    <div class="toolbar">
+      <label class="label" for="diff-granularity">
+        Compare
+        <select class="select" id="diff-granularity" style="width:auto;min-height:34px">
+          <option value="lines" selected>Lines</option>
+          <option value="words">Words</option>
+          <option value="chars">Characters</option>
+        </select>
+      </label>
+      <label class="checkbox-row" for="diff-ignore-whitespace">
+        <input type="checkbox" id="diff-ignore-whitespace" /> Ignore whitespace
+      </label>
+      <div role="group" aria-label="Diff view">
+        <button class="btn btn-secondary btn-sm" type="button" id="diff-view-unified" aria-pressed="true">
+          Unified
+        </button>
+        <button class="btn btn-secondary btn-sm" type="button" id="diff-view-split" aria-pressed="false">
+          Side by side
+        </button>
+      </div>
+    </div>
 
     <div class="toolbar">
       <button class="btn btn-primary" type="button" id="diff-compare">

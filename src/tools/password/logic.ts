@@ -104,3 +104,184 @@ export function strengthLabel(bits: number): { label: string; tone: 'weak' | 'fa
   if (bits < 100) return { label: 'Strong', tone: 'strong' };
   return { label: 'Very strong', tone: 'very-strong' };
 }
+
+export const PASSPHRASE_WORDS = [
+  'amber',
+  'anchor',
+  'apple',
+  'arrow',
+  'atlas',
+  'baker',
+  'beach',
+  'berry',
+  'birch',
+  'bloom',
+  'breeze',
+  'brook',
+  'cabin',
+  'cactus',
+  'canyon',
+  'cargo',
+  'cedar',
+  'chalk',
+  'cherry',
+  'cinder',
+  'clover',
+  'coral',
+  'cosmos',
+  'crater',
+  'daisy',
+  'dawn',
+  'delta',
+  'denim',
+  'drift',
+  'dune',
+  'eagle',
+  'ember',
+  'fern',
+  'field',
+  'fjord',
+  'flint',
+  'forest',
+  'frost',
+  'galaxy',
+  'garden',
+  'garnet',
+  'geyser',
+  'glade',
+  'globe',
+  'granite',
+  'grape',
+  'grove',
+  'harbor',
+  'hazel',
+  'heath',
+  'honey',
+  'horizon',
+  'island',
+  'ivory',
+  'jade',
+  'jasper',
+  'juniper',
+  'kelp',
+  'kernel',
+  'lagoon',
+  'lantern',
+  'larch',
+  'laurel',
+  'lava',
+  'lemon',
+  'linen',
+  'lotus',
+  'lumen',
+  'maple',
+  'marble',
+  'meadow',
+  'mesa',
+  'mint',
+  'mist',
+  'moss',
+  'nectar',
+  'nickel',
+  'north',
+  'oasis',
+  'ocean',
+  'olive',
+  'onyx',
+  'opal',
+  'orbit',
+  'orchard',
+  'otter',
+  'pebble',
+  'pepper',
+  'petal',
+  'pilot',
+  'pine',
+  'plume',
+  'pond',
+  'poppy',
+  'prairie',
+  'prism',
+  'quartz',
+  'quiet',
+  'raven',
+  'reef',
+  'ridge',
+  'river',
+  'robin',
+  'saffron',
+  'sage',
+  'sand',
+  'satin',
+  'shadow',
+  'shell',
+  'sierra',
+  'silver',
+  'sky',
+  'slate',
+  'snow',
+  'solar',
+  'spruce',
+  'star',
+  'stone',
+  'storm',
+  'summit',
+  'sunset',
+  'talon',
+  'thistle',
+  'tide',
+  'timber',
+  'topaz',
+  'trail',
+  'tulip',
+  'tundra',
+  'valley',
+  'velvet',
+  'violet',
+  'willow',
+  'wind',
+  'winter',
+  'wren',
+  'zenith',
+  'zephyr',
+] as const;
+
+export interface PassphraseOptions {
+  words: number;
+  separator: string;
+  capitalize: boolean;
+  addNumber: boolean;
+}
+
+export const DEFAULT_PASSPHRASE_OPTIONS: PassphraseOptions = {
+  words: 10,
+  separator: '-',
+  capitalize: false,
+  addNumber: false,
+};
+
+export function validatePassphraseOptions(options: PassphraseOptions): string | null {
+  if (!Number.isInteger(options.words)) return 'Word count must be a whole number.';
+  if (options.words < 4) return 'Use at least 4 words.';
+  if (options.words > 20) return 'Use no more than 20 words.';
+  if (options.separator.length > 2) return 'Separator can be at most 2 characters.';
+  return null;
+}
+
+export function generatePassphrase(options: PassphraseOptions, randomInt: RandomInt = cryptoRandomInt): string {
+  const error = validatePassphraseOptions(options);
+  if (error) throw new Error(error);
+  const words: string[] = [];
+  for (let index = 0; index < options.words; index += 1) {
+    const word = PASSPHRASE_WORDS[randomInt(PASSPHRASE_WORDS.length)] ?? PASSPHRASE_WORDS[0];
+    words.push(options.capitalize ? `${word[0]?.toUpperCase() ?? ''}${word.slice(1)}` : word);
+  }
+  if (options.addNumber) words.push(String(randomInt(10)));
+  return words.join(options.separator);
+}
+
+export function passphraseEntropyBits(options: PassphraseOptions): number {
+  const words = Math.round(options.words * Math.log2(PASSPHRASE_WORDS.length));
+  const digit = options.addNumber ? Math.log2(10) : 0;
+  return Math.round(words + digit);
+}

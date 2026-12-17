@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import { SITE } from '../../config/site';
 import { getPopularTools } from '../../tools/registry';
 import { LOCALES, localizedPath } from '../../i18n/config';
+import { ADS_ENABLED, ANALYTICS_ENABLED } from '../../config/monetization';
 
 const year = new Date().getFullYear();
 const popular = getPopularTools(5);
@@ -122,12 +123,19 @@ const guides = (await getCollection('guides'))
     </button>
   </div>
   <p class="text-sm text-muted">
-    This build loads no advertising scripts and no analytics vendor. If analytics is enabled by the owner, it sends only
-    allowlisted event names and tool IDs, never your text, files or generated output.
+    Analytics and advertising are controlled by build configuration. When analytics is enabled, only allowlisted event
+    names and tool IDs are sent — never your text, files or generated output. Ad slots, when enabled, are limited to
+    guides and non-sensitive tools and never appear on security, token or private-file tools.
   </p>
   <dl class="settings-list">
-    <div><dt>Analytics</dt><dd>Disabled in this build</dd></div>
-    <div><dt>Advertising</dt><dd>Disabled in this build</dd></div>
+    <div>
+      <dt>Analytics</dt><dd>{ANALYTICS_ENABLED ? 'Enabled — allowlisted events only' : 'Disabled in this build'}</dd>
+    </div>
+    <div>
+      <dt>Advertising</dt><dd>
+        {ADS_ENABLED ? 'Enabled — non-sensitive tools and guides only' : 'Disabled in this build'}
+      </dd>
+    </div>
     <div><dt>Local storage</dt><dd>Theme, favorite tool IDs, recent tool IDs</dd></div>
   </dl>
   <div class="toolbar">

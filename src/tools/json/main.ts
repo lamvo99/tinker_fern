@@ -1,7 +1,79 @@
-import { formatJson, minifyJson, validateJson, sizeWarning, suggestJsonFix, type IndentOption } from './logic';
+import {
+  diffJsonValues,
+  formatJson,
+  jsonToTypeScript,
+  minifyJson,
+  sizeWarning,
+  suggestJsonFix,
+  validateJson,
+  type IndentOption,
+  type JsonErrorLocation,
+  type JsonResult,
+} from './logic';
 import { copyTextToClipboard, downloadText } from '../../lib/download';
 import { getPreference, setPreference } from '../../lib/prefs';
 import { formatBytes, required, setFieldError, setStatus, showToast, el } from '../../lib/tool-ui';
+
+type OutputKind = 'json' | 'types';
+
+let jsonWorker: Worker | null = null;
+let workerRequestId = 0;
+
+function getJsonWorker(): Worker | null {
+  if (jsonWorker) return jsonWorker;
+  try {
+    jsonWorker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+    return jsonWorker;
+  } catch {
+    return null;
+  }
+}
+
+function runJsonWorker(
+  action: 'format' | 'minify' | 'validate',
+  text: string,
+  indent: IndentOption,
+  sortKeys: boolean,
+): Promise<JsonResult> {
+  const worker = getJsonWorker();
+  if (!worker) return Promise.resolve(formatJson(text, indent, sortKeys));
+  workerRequestId += 1;
+  const id = workerRequestId;
+  return new Promise((resolve) => {
+    const timeout = window.setTimeout(() => {
+      worker.removeEventListener('message', listener);
+      resolve({
+        ok: false,
+        error: {
+          message: 'Processing took too long in the background worker. Try a smaller input.',
+          line: null,
+          column: null,
+          position: null,
+        },
+      });
+    }, 20_000);
+    const listener = (event: MessageEvent<{ id: number; ok: boolean; result?: JsonResult; error?: string }>) => {
+      if (event.data.id !== id) return;
+      window.clearTimeout(timeout);
+      worker.removeEventListener('message', listener);
+      if (event.data.ok && event.data.result) {
+        resolve(event.data.result);
+      } else {
+        resolve({
+          ok: false,
+          error: {
+            message: event.data.error ?? 'JSON processing failed.',
+            line: null,
+            column: null,
+            position: null,
+          },
+        });
+      }
+    };
+    worker.addEventListener('message', listener);
+    worker.postMessage({ id, action, text, indent, sortKeys });
+  });
+}
 
 export function mountJsonFormatter(): void {
   const root = document.querySelector<HTMLElement>('[data-tool="json-formatter"]');
@@ -24,12 +96,16 @@ export function mountJsonFormatter(): void {
   const suggestNote = required<HTMLElement>('#json-suggest-note', root);
   const treeToggle = required<HTMLButtonElement>('#json-tree-toggle', root);
   const tree = required<HTMLElement>('#json-tree', root);
+  const typesButton = required<HTMLButtonElement>('#json-types', root);
+  const compareInput = required<HTMLTextAreaElement>('#json-compare-input', root);
+  const compareRun = required<HTMLButtonElement>('#json-compare-run', root);
+  const diffOutput = required<HTMLElement>('#json-diff-output', root);
 
   let lastErrorPosition: number | null = null;
   let treeVisible = false;
   let currentValue: unknown = null;
-
   let currentOutput = '';
+  let outputKind: OutputKind = 'json';
 
   indent.value = getPreference('json-formatter', 'indent', indent.value);
   indent.addEventListener('change', () => setPreference('json-formatter', 'indent', indent.value));
@@ -98,7 +174,29 @@ export function mountJsonFormatter(): void {
     }
   };
 
-  const renderResult = (kind: 'format' | 'minify' | 'validate'): void => {
+  const showError = (error: JsonErrorLocation, message = 'Invalid JSON.'): void => {
+    currentOutput = '';
+    currentValue = null;
+    output.textContent = '';
+    output.hidden = true;
+    tree.hidden = true;
+    treeVisible = false;
+    treeToggle.disabled = true;
+    empty.hidden = false;
+    copyButton.disabled = true;
+    downloadButton.disabled = true;
+    input.setAttribute('aria-invalid', 'true');
+    lastErrorPosition = error.position;
+    jumpButton.hidden = lastErrorPosition === null;
+    const fix = suggestJsonFix(input.value);
+    suggestButton.hidden = fix === null;
+    suggestNote.textContent = fix ? fix.notes.join(' ') : '';
+    const location = error.line !== null && error.column !== null ? `Line ${error.line}, column ${error.column}: ` : '';
+    setFieldError(input, errorText, `${message} ${location}${error.message}`);
+    setStatus(status, `${message} ${location}${error.message}`, 'error');
+  };
+
+  const renderResult = async (kind: 'format' | 'minify' | 'validate'): Promise<void> => {
     const text = input.value;
     if (!text.trim()) {
       setFieldError(input, errorText, 'Enter JSON before running this action.');
@@ -109,36 +207,18 @@ export function mountJsonFormatter(): void {
 
     const indentOption = indent.value as IndentOption;
     const shouldSort = sortKeys.checked;
-    const result =
-      kind === 'format'
-        ? formatJson(text, indentOption, shouldSort)
-        : kind === 'minify'
-          ? minifyJson(text, shouldSort)
-          : validateJson(text);
+    const bytes = new TextEncoder().encode(text).length;
+    const result: JsonResult =
+      bytes > 256 * 1024 && typeof Worker !== 'undefined'
+        ? await runJsonWorker(kind, text, indentOption, shouldSort)
+        : kind === 'format'
+          ? formatJson(text, indentOption, shouldSort)
+          : kind === 'minify'
+            ? minifyJson(text, shouldSort)
+            : validateJson(text);
 
     if (!result.ok) {
-      currentOutput = '';
-      currentValue = null;
-      output.textContent = '';
-      output.hidden = true;
-      tree.hidden = true;
-      treeVisible = false;
-      treeToggle.disabled = true;
-      empty.hidden = false;
-      copyButton.disabled = true;
-      downloadButton.disabled = true;
-      input.setAttribute('aria-invalid', 'true');
-      lastErrorPosition = result.error.position;
-      jumpButton.hidden = lastErrorPosition === null;
-      const fix = suggestJsonFix(text);
-      suggestButton.hidden = fix === null;
-      suggestNote.textContent = fix ? fix.notes.join(' ') : '';
-      const location =
-        result.error.line !== null && result.error.column !== null
-          ? `Line ${result.error.line}, column ${result.error.column}: `
-          : '';
-      setFieldError(input, errorText, `Invalid JSON. ${location}${result.error.message}`);
-      setStatus(status, `Invalid JSON. ${location}${result.error.message}`, 'error');
+      showError(result.error);
       return;
     }
 
@@ -148,8 +228,9 @@ export function mountJsonFormatter(): void {
     suggestNote.textContent = '';
     setFieldError(input, errorText, '');
     input.setAttribute('aria-invalid', 'false');
-    currentOutput = kind === 'validate' ? result.output : result.output;
+    currentOutput = result.output;
     currentValue = JSON.parse(text);
+    outputKind = 'json';
     output.textContent = currentOutput;
     output.hidden = treeVisible;
     empty.hidden = true;
@@ -173,9 +254,64 @@ export function mountJsonFormatter(): void {
     }
   };
 
-  required<HTMLButtonElement>('#json-format', root).addEventListener('click', () => renderResult('format'));
-  required<HTMLButtonElement>('#json-minify', root).addEventListener('click', () => renderResult('minify'));
-  required<HTMLButtonElement>('#json-validate', root).addEventListener('click', () => renderResult('validate'));
+  const renderTypes = (): void => {
+    const text = input.value;
+    if (!text.trim()) {
+      setStatus(status, 'Enter JSON before generating TypeScript types.', 'error');
+      input.focus();
+      return;
+    }
+    const result = jsonToTypeScript(text);
+    if (!result.ok) {
+      showError({ message: result.error, line: null, column: null, position: null });
+      return;
+    }
+    lastErrorPosition = null;
+    jumpButton.hidden = true;
+    suggestButton.hidden = true;
+    suggestNote.textContent = '';
+    setFieldError(input, errorText, '');
+    input.setAttribute('aria-invalid', 'false');
+    currentOutput = result.output;
+    outputKind = 'types';
+    currentValue = JSON.parse(text);
+    output.textContent = currentOutput;
+    output.hidden = treeVisible;
+    empty.hidden = true;
+    treeToggle.disabled = false;
+    copyButton.disabled = false;
+    downloadButton.disabled = false;
+    if (treeVisible) renderTree(currentValue);
+    setStatus(status, 'Generated TypeScript types from valid JSON.', 'success');
+  };
+
+  required<HTMLButtonElement>('#json-format', root).addEventListener('click', () => void renderResult('format'));
+  required<HTMLButtonElement>('#json-minify', root).addEventListener('click', () => void renderResult('minify'));
+  required<HTMLButtonElement>('#json-validate', root).addEventListener('click', () => void renderResult('validate'));
+  typesButton.addEventListener('click', renderTypes);
+
+  compareRun.addEventListener('click', () => {
+    if (!input.value.trim() || !compareInput.value.trim()) {
+      setStatus(status, 'Enter JSON in both fields to compare them.', 'error');
+      diffOutput.hidden = true;
+      return;
+    }
+    const result = diffJsonValues(input.value, compareInput.value);
+    if (!result.ok) {
+      diffOutput.hidden = true;
+      setStatus(status, result.error, 'error');
+      return;
+    }
+    diffOutput.textContent = result.output;
+    diffOutput.hidden = false;
+    setStatus(
+      status,
+      result.changes.length === 0
+        ? 'No structural differences between the two JSON documents.'
+        : `Found ${result.changes.length} structural difference${result.changes.length === 1 ? '' : 's'}.`,
+      result.changes.length === 0 ? 'info' : 'success',
+    );
+  });
 
   jumpButton.addEventListener('click', () => {
     if (lastErrorPosition === null) return;
@@ -192,7 +328,7 @@ export function mountJsonFormatter(): void {
     input.value = fix.fixed;
     updateCounter();
     setStatus(status, `Applied suggested fix: ${fix.notes.join(' ')}`, 'info');
-    renderResult('format');
+    void renderResult('format');
   });
 
   treeToggle.addEventListener('click', () => {
@@ -211,25 +347,31 @@ export function mountJsonFormatter(): void {
   input.addEventListener('keydown', (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
       event.preventDefault();
-      renderResult('format');
+      void renderResult('format');
     }
   });
 
   copyButton.addEventListener('click', async () => {
     if (!currentOutput) return;
     const ok = await copyTextToClipboard(currentOutput);
-    if (ok) showToast('JSON copied to clipboard');
+    if (ok) showToast(outputKind === 'types' ? 'TypeScript types copied' : 'JSON copied to clipboard');
     else setStatus(status, 'Copy failed. Select the output and copy it manually.', 'error');
   });
 
   downloadButton.addEventListener('click', () => {
     if (!currentOutput) return;
-    downloadText('formatted.json', currentOutput, 'application/json');
-    setStatus(status, 'Download started: formatted.json', 'success');
+    if (outputKind === 'types') {
+      downloadText('types.ts', currentOutput, 'text/plain');
+      setStatus(status, 'Download started: types.ts', 'success');
+    } else {
+      downloadText('formatted.json', currentOutput, 'application/json');
+      setStatus(status, 'Download started: formatted.json', 'success');
+    }
   });
 
   clearButton.addEventListener('click', () => {
     input.value = '';
+    compareInput.value = '';
     output.textContent = '';
     output.hidden = true;
     tree.hidden = true;
@@ -242,6 +384,9 @@ export function mountJsonFormatter(): void {
     suggestButton.hidden = true;
     suggestNote.textContent = '';
     currentOutput = '';
+    outputKind = 'json';
+    diffOutput.textContent = '';
+    diffOutput.hidden = true;
     empty.hidden = false;
     copyButton.disabled = true;
     downloadButton.disabled = true;
@@ -265,7 +410,7 @@ export function mountJsonFormatter(): void {
     updateCounter();
     setStatus(status, `Loaded ${file.name} · ${formatBytes(file.size)}.`, 'info');
     fileInput.value = '';
-    renderResult('format');
+    await renderResult('format');
   });
 
   updateCounter();

@@ -2,7 +2,7 @@
 import QRCode from 'qrcode';
 import { contrastRatio, normalizeHex } from '../../lib/color';
 
-export type QrMode = 'url' | 'text' | 'wifi';
+export type QrMode = 'url' | 'text' | 'wifi' | 'vcard' | 'email' | 'sms' | 'whatsapp';
 export type WifiSecurity = 'WPA' | 'WEP' | 'nopass';
 export type QrEc = 'L' | 'M' | 'Q' | 'H';
 
@@ -11,6 +11,29 @@ export interface WifiFields {
   password: string;
   security: WifiSecurity;
   hidden: boolean;
+}
+
+export interface VCardFields {
+  name: string;
+  phone: string;
+  email: string;
+  organization: string;
+}
+
+export interface EmailFields {
+  to: string;
+  subject: string;
+  body: string;
+}
+
+export interface SmsFields {
+  phone: string;
+  message: string;
+}
+
+export interface WhatsAppFields {
+  phone: string;
+  message: string;
 }
 
 export interface QrMatrix {
@@ -52,13 +75,93 @@ export function validateUrl(value: string): QrResult<string> {
   }
 }
 
+function escapeVCard(value: string): string {
+  return value
+    .replace(/([\\;,])/g, '\\$1')
+    .replace(/\r?\n/g, '\\n')
+    .trim();
+}
+
+export function buildVCardPayload(fields: VCardFields): QrResult<string> {
+  const name = escapeVCard(fields.name);
+  if (!name) return { ok: false, error: 'Enter a name for the contact card.' };
+  const lines = ['BEGIN:VCARD', 'VERSION:3.0', `FN:${name}`, `N:${name};;;;`];
+  const phone = fields.phone.trim();
+  const email = fields.email.trim();
+  const organization = escapeVCard(fields.organization);
+  if (phone) lines.push(`TEL;TYPE=CELL:${escapeVCard(phone)}`);
+  if (email) {
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      return { ok: false, error: 'Enter a valid contact email address.' };
+    }
+    lines.push(`EMAIL:${escapeVCard(email)}`);
+  }
+  if (organization) lines.push(`ORG:${organization}`);
+  lines.push('END:VCARD');
+  return { ok: true, value: lines.join('\n') };
+}
+
+export function buildEmailPayload(fields: EmailFields): QrResult<string> {
+  const to = fields.to.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) {
+    return { ok: false, error: 'Enter a valid recipient email address.' };
+  }
+  const params: string[] = [];
+  if (fields.subject.trim()) params.push(`subject=${encodeURIComponent(fields.subject.trim())}`);
+  if (fields.body.trim()) params.push(`body=${encodeURIComponent(fields.body.trim())}`);
+  return { ok: true, value: `mailto:${to}${params.length ? `?${params.join('&')}` : ''}` };
+}
+
+export function buildSmsPayload(fields: SmsFields): QrResult<string> {
+  const phone = fields.phone.trim();
+  if (!/^\+?[0-9][0-9 ()-]{4,}$/.test(phone)) {
+    return { ok: false, error: 'Enter a valid phone number for the SMS.' };
+  }
+  return { ok: true, value: `SMSTO:${phone}:${fields.message.replace(/\r?\n/g, ' ').trim()}` };
+}
+
+export function buildWhatsAppPayload(fields: WhatsAppFields): QrResult<string> {
+  const digits = fields.phone.replace(/\D/g, '');
+  if (digits.length < 6 || digits.length > 15) {
+    return { ok: false, error: 'Enter a phone number with 6–15 digits, including the country code.' };
+  }
+  const message = fields.message.trim();
+  return {
+    ok: true,
+    value: `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ''}`,
+  };
+}
+
 export function buildQrPayload(
   mode: QrMode,
-  input: { url?: string; text?: string; wifi?: WifiFields },
+  input: {
+    url?: string;
+    text?: string;
+    wifi?: WifiFields;
+    vcard?: VCardFields;
+    email?: EmailFields;
+    sms?: SmsFields;
+    whatsapp?: WhatsAppFields;
+  },
 ): QrResult<string> {
   if (mode === 'url') return validateUrl(input.url ?? '');
   if (mode === 'wifi')
     return buildWifiPayload(input.wifi ?? { ssid: '', password: '', security: 'WPA', hidden: false });
+  if (mode === 'vcard' || mode === 'email' || mode === 'sms' || mode === 'whatsapp') {
+    const result =
+      mode === 'vcard'
+        ? buildVCardPayload(input.vcard ?? { name: '', phone: '', email: '', organization: '' })
+        : mode === 'email'
+          ? buildEmailPayload(input.email ?? { to: '', subject: '', body: '' })
+          : mode === 'sms'
+            ? buildSmsPayload(input.sms ?? { phone: '', message: '' })
+            : buildWhatsAppPayload(input.whatsapp ?? { phone: '', message: '' });
+    if (!result.ok) return result;
+    if (result.value.length > 2000) {
+      return { ok: false, error: 'This payload is too long for a reliable QR code. Keep it under 2,000 characters.' };
+    }
+    return result;
+  }
   const text = (input.text ?? '').trim();
   if (!text) return { ok: false, error: 'Enter the text to encode.' };
   if (text.length > 2000)

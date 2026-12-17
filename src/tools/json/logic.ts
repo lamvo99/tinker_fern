@@ -45,7 +45,56 @@ export interface SuggestedFix {
   notes: string[];
 }
 
-/** Conservative fixes for the two most common JSON mistakes. */
+function convertSingleQuotedStrings(text: string): { text: string; changed: boolean } {
+  let output = '';
+  let changed = false;
+  let inDouble = false;
+  let inSingle = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index] as string;
+    const next = text[index + 1];
+    if (inDouble) {
+      output += char;
+      if (char === '\\' && next !== undefined) {
+        output += next;
+        index += 1;
+      } else if (char === '"') {
+        inDouble = false;
+      }
+      continue;
+    }
+    if (inSingle) {
+      if (char === '\\' && next !== undefined) {
+        if (next === "'") output += "'";
+        else output += `\\${next}`;
+        index += 1;
+      } else if (char === "'") {
+        output += '"';
+        inSingle = false;
+      } else if (char === '"') {
+        output += '\\"';
+      } else if (char === '\n' || char === '\r') {
+        output += '\\n';
+      } else {
+        output += char;
+      }
+      continue;
+    }
+    if (char === '"') {
+      inDouble = true;
+      output += char;
+    } else if (char === "'") {
+      inSingle = true;
+      changed = true;
+      output += '"';
+    } else {
+      output += char;
+    }
+  }
+  return { text: output, changed };
+}
+
+/** Conservative fixes for common JSON mistakes: comments, trailing commas and single-quoted strings. */
 export function suggestJsonFix(text: string): SuggestedFix | null {
   let fixed = text;
   const notes: string[] = [];
@@ -60,6 +109,11 @@ export function suggestJsonFix(text: string): SuggestedFix | null {
   if (withoutTrailing !== fixed) {
     fixed = withoutTrailing;
     notes.push('Removed trailing commas before a closing brace or bracket.');
+  }
+  const singleQuoted = convertSingleQuotedStrings(fixed);
+  if (singleQuoted.changed) {
+    fixed = singleQuoted.text;
+    notes.push('Converted single-quoted strings to double quotes.');
   }
   if (notes.length === 0) return null;
   return { fixed, notes };
@@ -169,3 +223,135 @@ export function sizeWarning(text: string): string | null {
 }
 
 export const JSON_LIMITS = { maxBytes: MAX_BYTES, warnBytes: WARN_BYTES } as const;
+
+export interface JsonTypeResult {
+  ok: true;
+  output: string;
+}
+export type JsonTypeOutcome = JsonTypeResult | { ok: false; error: string };
+
+function tsKey(key: string): string {
+  return /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(key) ? key : JSON.stringify(key);
+}
+
+function tsType(value: unknown, indent: number): string {
+  if (value === null) return 'null';
+  if (typeof value === 'string') return 'string';
+  if (typeof value === 'number') return 'number';
+  if (typeof value === 'boolean') return 'boolean';
+  if (Array.isArray(value)) {
+    if (value.length === 0) return 'unknown[]';
+    const types = Array.from(new Set(value.map((item) => tsType(item, indent))));
+    const union = types.length === 1 ? (types[0] as string) : types.join(' | ');
+    return `Array<${union}>`;
+  }
+  if (typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>);
+    if (entries.length === 0) return '{}';
+    const pad = '  '.repeat(indent + 1);
+    const close = '  '.repeat(indent);
+    const lines = entries.map(([key, child]) => `${pad}${tsKey(key)}: ${tsType(child, indent + 1)};`);
+    return `{\n${lines.join('\n')}\n${close}}`;
+  }
+  return 'unknown';
+}
+
+/** Generates TypeScript interfaces/types from valid JSON input without changing values. */
+export function jsonToTypeScript(text: string, rootName = 'Root'): JsonTypeOutcome {
+  const validated = validateJson(text);
+  if (!validated.ok) return { ok: false, error: validated.error.message };
+  const safeName = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(rootName) ? rootName : 'Root';
+  try {
+    const value: unknown = JSON.parse(text);
+    const body = tsType(value, 0);
+    if (body.startsWith('{')) return { ok: true, output: `export interface ${safeName} ${body}\n` };
+    return { ok: true, output: `export type ${safeName} = ${body};\n` };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : 'Invalid JSON.' };
+  }
+}
+
+export interface JsonDiffChange {
+  path: string;
+  kind: 'added' | 'removed' | 'changed';
+  oldValue?: string;
+  newValue?: string;
+}
+
+export type JsonDiffOutcome = { ok: true; changes: JsonDiffChange[]; output: string } | { ok: false; error: string };
+
+function formatValue(value: unknown): string {
+  return JSON.stringify(value);
+}
+
+function collectJsonDiff(oldValue: unknown, newValue: unknown, path: string, changes: JsonDiffChange[]): void {
+  if (oldValue === newValue) return;
+  const oldIsArray = Array.isArray(oldValue);
+  const newIsArray = Array.isArray(newValue);
+  if (oldIsArray && newIsArray) {
+    const max = Math.max(oldValue.length, newValue.length);
+    for (let index = 0; index < max; index += 1) {
+      const childPath = `${path}[${index}]`;
+      if (index >= oldValue.length) {
+        changes.push({ path: childPath, kind: 'added', newValue: formatValue(newValue[index]) });
+      } else if (index >= newValue.length) {
+        changes.push({ path: childPath, kind: 'removed', oldValue: formatValue(oldValue[index]) });
+      } else {
+        collectJsonDiff(oldValue[index], newValue[index], childPath, changes);
+      }
+    }
+    return;
+  }
+  const oldIsObject = oldValue !== null && typeof oldValue === 'object';
+  const newIsObject = newValue !== null && typeof newValue === 'object';
+  if (oldIsObject && newIsObject) {
+    const oldRecord = oldValue as Record<string, unknown>;
+    const newRecord = newValue as Record<string, unknown>;
+    const keys = Array.from(new Set([...Object.keys(oldRecord), ...Object.keys(newRecord)])).sort();
+    for (const key of keys) {
+      const childPath = `${path}.${key}`;
+      if (!Object.prototype.hasOwnProperty.call(oldRecord, key)) {
+        changes.push({ path: childPath, kind: 'added', newValue: formatValue(newRecord[key]) });
+      } else if (!Object.prototype.hasOwnProperty.call(newRecord, key)) {
+        changes.push({ path: childPath, kind: 'removed', oldValue: formatValue(oldRecord[key]) });
+      } else {
+        collectJsonDiff(oldRecord[key], newRecord[key], childPath, changes);
+      }
+    }
+    return;
+  }
+  changes.push({
+    path,
+    kind: 'changed',
+    oldValue: formatValue(oldValue),
+    newValue: formatValue(newValue),
+  });
+}
+
+/** Structural JSON diff that reports changed paths instead of text formatting noise. */
+export function diffJsonValues(oldText: string, newText: string): JsonDiffOutcome {
+  let oldValue: unknown;
+  let newValue: unknown;
+  try {
+    oldValue = JSON.parse(oldText);
+  } catch (error) {
+    return { ok: false, error: `Original JSON error: ${error instanceof Error ? error.message : 'invalid JSON'}` };
+  }
+  try {
+    newValue = JSON.parse(newText);
+  } catch (error) {
+    return { ok: false, error: `Comparison JSON error: ${error instanceof Error ? error.message : 'invalid JSON'}` };
+  }
+  const changes: JsonDiffChange[] = [];
+  collectJsonDiff(oldValue, newValue, '$', changes);
+  const lines = changes.map((change) => {
+    if (change.kind === 'added') return `+ ${change.path} = ${change.newValue ?? ''}`;
+    if (change.kind === 'removed') return `- ${change.path} = ${change.oldValue ?? ''}`;
+    return `~ ${change.path}: ${change.oldValue ?? ''} → ${change.newValue ?? ''}`;
+  });
+  return {
+    ok: true,
+    changes,
+    output: changes.length === 0 ? 'No structural differences.' : lines.join('\n'),
+  };
+}

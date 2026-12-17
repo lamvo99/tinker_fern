@@ -1,11 +1,40 @@
-import { decodeImageFile, formatBytes, releaseImage, required, setStatus, type ImageFileInfo } from '../../lib/tool-ui';
+import { zipSync } from 'fflate';
+import {
+  decodeImageFile,
+  formatBytes,
+  releaseImage,
+  required,
+  setFieldError,
+  setStatus,
+  type ImageFileInfo,
+} from '../../lib/tool-ui';
 import { drawToCanvas, encodeCanvas, setPreviewImage } from '../../lib/image-canvas';
-import { compareSizes, extensionForFormat, mimeForFormat } from '../../lib/image';
+import {
+  MAX_EDGE,
+  compareSizes,
+  extensionForFormat,
+  linkedHeight,
+  linkedWidth,
+  mimeForFormat,
+  parseDimension,
+  planPipelineCanvas,
+  type PipelineResizeOptions,
+} from '../../lib/image';
+import { savingsPercent, totalBytes, uniqueOutputName } from '../image-batch/logic';
 import { downloadBlob } from '../../lib/download';
 import { setupDropzone, setDropzoneFile, resetDropzone } from '../../lib/dropzone';
 import { getPreference, setPreference } from '../../lib/prefs';
 
 type OutputFormat = 'jpeg' | 'png' | 'webp';
+
+interface BatchItem {
+  file: File;
+  result?: { name: string; blob: Blob };
+  error?: string;
+}
+
+const MAX_BATCH_FILES = 20;
+const MAX_BATCH_TOTAL = 150 * 1024 * 1024;
 
 export function mountImageCompressor(): void {
   const root = document.querySelector<HTMLElement>('[data-tool="image-compressor"]');
@@ -14,6 +43,7 @@ export function mountImageCompressor(): void {
   const zone = required<HTMLElement>('#ic-zone', root);
   const fileInput = required<HTMLInputElement>('#ic-file', root);
   const status = required<HTMLElement>('#ic-status', root);
+  const previewGrid = required<HTMLElement>('#ic-preview-grid', root);
   const originalPreview = required<HTMLImageElement>('#ic-original-preview', root);
   const originalEmpty = required<HTMLElement>('#ic-original-empty', root);
   const originalMeta = required<HTMLElement>('#ic-original-meta', root);
@@ -27,6 +57,13 @@ export function mountImageCompressor(): void {
   const formatSelect = required<HTMLSelectElement>('#ic-format', root);
   const backgroundField = required<HTMLElement>('#ic-bg-field', root);
   const backgroundInput = required<HTMLInputElement>('#ic-bg', root);
+  const resizeCheck = required<HTMLInputElement>('#ic-resize', root);
+  const resizeFields = required<HTMLElement>('#ic-resize-fields', root);
+  const widthInput = required<HTMLInputElement>('#ic-width', root);
+  const heightInput = required<HTMLInputElement>('#ic-height', root);
+  const lockCheckbox = required<HTMLInputElement>('#ic-lock', root);
+  const fitSelect = required<HTMLSelectElement>('#ic-fit', root);
+  const resizeError = required<HTMLElement>('#ic-resize-error', root);
   const runButton = required<HTMLButtonElement>('#ic-run', root);
   const clearButton = required<HTMLButtonElement>('#ic-clear', root);
   const outputPanel = required<HTMLElement>('#ic-output-panel', root);
@@ -35,20 +72,29 @@ export function mountImageCompressor(): void {
   const savings = required<HTMLElement>('#ic-savings', root);
   const warning = required<HTMLElement>('#ic-warning', root);
   const downloadButton = required<HTMLButtonElement>('#ic-download', root);
+  const batchPanel = required<HTMLElement>('#ic-batch-panel', root);
+  const batchList = required<HTMLElement>('#ic-batch-list', root);
+  const batchMeta = required<HTMLElement>('#ic-batch-meta', root);
+  const batchDownload = required<HTMLButtonElement>('#ic-batch-download', root);
 
   let info: ImageFileInfo | null = null;
   let originalUrl: string | null = null;
-
-  qualityInput.value = getPreference('image-compressor', 'quality', qualityInput.value);
-  formatSelect.value = getPreference('image-compressor', 'format', formatSelect.value);
-  qualityInput.addEventListener('change', () => setPreference('image-compressor', 'quality', qualityInput.value));
-  formatSelect.addEventListener('change', () => setPreference('image-compressor', 'format', formatSelect.value));
   let outputUrl: string | null = null;
   let outputBlob: Blob | null = null;
   let outputExtension = 'jpg';
   let outputBaseName = 'image';
   let running = false;
   let pending = false;
+  let batchItems: BatchItem[] = [];
+  let formatUserChanged = false;
+
+  qualityInput.value = getPreference('image-compressor', 'quality', qualityInput.value);
+  formatSelect.value = getPreference('image-compressor', 'format', formatSelect.value);
+  qualityInput.addEventListener('change', () => setPreference('image-compressor', 'quality', qualityInput.value));
+  formatSelect.addEventListener('change', () => {
+    formatUserChanged = true;
+    setPreference('image-compressor', 'format', formatSelect.value);
+  });
 
   const revoke = (url: string | null): null => {
     if (url) URL.revokeObjectURL(url);
@@ -63,6 +109,14 @@ export function mountImageCompressor(): void {
     downloadButton.disabled = true;
     warning.hidden = true;
     savings.textContent = '';
+  };
+
+  const resetBatch = (): void => {
+    batchItems = [];
+    batchList.textContent = '';
+    batchMeta.textContent = '';
+    batchDownload.disabled = true;
+    batchPanel.hidden = true;
   };
 
   const updateFormatUi = (): void => {
@@ -80,6 +134,7 @@ export function mountImageCompressor(): void {
       ? 'Lower quality reduces size and detail.'
       : 'PNG is lossless in the browser canvas encoder; the quality slider does not apply.';
     backgroundField.hidden = format !== 'jpeg';
+    resizeFields.hidden = !resizeCheck.checked;
     if (modeSelect.value !== 'target') qualityValue.textContent = `${qualityInput.value}%`;
     else if (!targetMode) qualityValue.textContent = 'n/a';
   };
@@ -110,12 +165,178 @@ export function mountImageCompressor(): void {
     return { blob: fallback, quality: 10, missed: true };
   };
 
+  const readResize = (): { ok: true; value: PipelineResizeOptions | null } | { ok: false } => {
+    if (!resizeCheck.checked) {
+      setFieldError(widthInput, resizeError, '');
+      setFieldError(heightInput, resizeError, '');
+      return { ok: true, value: null };
+    }
+    const width = parseDimension(widthInput.value, 'Width');
+    if (!width.ok) {
+      setFieldError(widthInput, resizeError, width.error);
+      setStatus(status, width.error, 'error');
+      return { ok: false };
+    }
+    const height = parseDimension(heightInput.value, 'Height');
+    if (!height.ok) {
+      setFieldError(heightInput, resizeError, height.error);
+      setStatus(status, height.error, 'error');
+      return { ok: false };
+    }
+    setFieldError(widthInput, resizeError, '');
+    setFieldError(heightInput, resizeError, '');
+    return {
+      ok: true,
+      value: { width: width.value, height: height.value, fit: fitSelect.value === 'cover' ? 'cover' : 'contain' },
+    };
+  };
+
+  const renderBatch = (): void => {
+    batchList.textContent = '';
+    if (batchItems.length === 0) {
+      batchPanel.hidden = true;
+      batchMeta.textContent = '';
+      batchDownload.disabled = true;
+      return;
+    }
+    batchPanel.hidden = false;
+    const results = batchItems.filter((item) => item.result);
+    const totals = totalBytes(
+      results.map((item) => ({
+        name: item.file.name,
+        originalBytes: item.file.size,
+        outputBytes: item.result?.blob.size ?? 0,
+      })),
+    );
+    batchMeta.textContent =
+      results.length === batchItems.length && results.length > 0
+        ? `${results.length} file${results.length === 1 ? '' : 's'} · ${savingsPercent(totals.original, totals.output).toFixed(1)}% smaller`
+        : `${batchItems.length} file${batchItems.length === 1 ? '' : 's'} · ${formatBytes(
+            batchItems.reduce((sum, item) => sum + item.file.size, 0),
+          )}`;
+
+    for (const item of batchItems) {
+      const row = document.createElement('li');
+      row.className = 'image-batch-row';
+      const name = document.createElement('span');
+      name.className = 'image-batch-name';
+      name.textContent = item.file.name;
+      const size = document.createElement('span');
+      size.className = 'image-batch-size';
+      if (item.result) {
+        size.textContent = `${formatBytes(item.file.size)} → ${formatBytes(item.result.blob.size)} (${savingsPercent(
+          item.file.size,
+          item.result.blob.size,
+        ).toFixed(0)}%)`;
+        const save = document.createElement('button');
+        save.type = 'button';
+        save.className = 'btn btn-ghost btn-sm';
+        save.textContent = 'Save';
+        save.setAttribute('aria-label', `Download ${item.result.name}`);
+        save.addEventListener('click', () => {
+          if (item.result) downloadBlob(item.result.name, item.result.blob);
+        });
+        row.append(name, size, save);
+      } else {
+        size.textContent = item.error ?? formatBytes(item.file.size);
+        row.append(name, size, document.createElement('span'));
+      }
+      batchList.append(row);
+    }
+    batchDownload.disabled = results.length === 0;
+  };
+
+  const processBatch = async (): Promise<void> => {
+    if (batchItems.length === 0) return;
+    if (running) {
+      pending = true;
+      return;
+    }
+    const resize = readResize();
+    if (!resize.ok) return;
+    running = true;
+    runButton.disabled = true;
+    runButton.setAttribute('aria-busy', 'true');
+    try {
+      const format = formatSelect.value as OutputFormat;
+      const mime = mimeForFormat(format);
+      const targetMode = modeSelect.value === 'target' && format !== 'png';
+      const targetKb = Math.min(20000, Math.max(5, Number(targetInput.value) || 200));
+      const quality = Number(qualityInput.value) / 100;
+      const background = format === 'jpeg' ? backgroundInput.value : null;
+      const used = new Set<string>();
+      for (const item of batchItems) {
+        item.result = undefined;
+        item.error = undefined;
+      }
+      let failures = 0;
+      for (const [index, item] of batchItems.entries()) {
+        setStatus(status, `Processing ${item.file.name} (${index + 1} of ${batchItems.length})…`, 'info');
+        let decoded: ImageFileInfo | null = null;
+        try {
+          decoded = await decodeImageFile(item.file);
+          const plan = planPipelineCanvas(decoded.width, decoded.height, resize.value);
+          if (!plan.ok) throw new Error(plan.error);
+          const canvas = drawToCanvas(decoded.source, { ...plan.value, background });
+          let blob: Blob;
+          if (targetMode) {
+            const result = await compressToTarget(canvas, mime, targetKb * 1024);
+            blob = result.blob;
+          } else {
+            blob = await encodeCanvas(canvas, mime, format === 'png' ? undefined : quality);
+          }
+          const name = uniqueOutputName(item.file.name, extensionForFormat(format), used);
+          item.result = { name, blob };
+        } catch (error) {
+          failures += 1;
+          item.error = error instanceof Error ? error.message : 'Processing failed.';
+        } finally {
+          releaseImage(decoded);
+        }
+        renderBatch();
+      }
+      const results = batchItems.filter((item) => item.result);
+      const totals = totalBytes(
+        results.map((item) => ({
+          name: item.file.name,
+          originalBytes: item.file.size,
+          outputBytes: item.result?.blob.size ?? 0,
+        })),
+      );
+      const percent = savingsPercent(totals.original, totals.output).toFixed(1);
+      if (failures === 0) {
+        setStatus(status, `Processed ${results.length} images; ${percent}% smaller in total.`, 'success');
+      } else if (results.length > 0) {
+        setStatus(
+          status,
+          `Processed ${results.length} of ${batchItems.length} images (${percent}% smaller). ${failures} file${
+            failures === 1 ? '' : 's'
+          } failed.`,
+          'warning',
+        );
+      } else {
+        setStatus(status, 'No images could be processed. Check that the files are JPG, PNG or WebP.', 'error');
+      }
+      renderBatch();
+    } finally {
+      runButton.disabled = false;
+      runButton.removeAttribute('aria-busy');
+      running = false;
+      if (pending) {
+        pending = false;
+        if (batchItems.length > 0) void processBatch();
+      }
+    }
+  };
+
   const compress = async (): Promise<void> => {
     if (!info) return;
     if (running) {
       pending = true;
       return;
     }
+    const resize = readResize();
+    if (!resize.ok) return;
     running = true;
     const format = formatSelect.value as OutputFormat;
     const mime = mimeForFormat(format);
@@ -128,15 +349,12 @@ export function mountImageCompressor(): void {
     setStatus(status, targetMode ? 'Searching for the best quality under the target…' : 'Compressing locally…', 'info');
 
     try {
-      const canvas = drawToCanvas(info.source, {
-        canvasWidth: info.width,
-        canvasHeight: info.height,
-        drawWidth: info.width,
-        drawHeight: info.height,
-        offsetX: 0,
-        offsetY: 0,
-        background,
-      });
+      const plan = planPipelineCanvas(info.width, info.height, resize.value);
+      if (!plan.ok) {
+        setStatus(status, plan.error, 'error');
+        return;
+      }
+      const canvas = drawToCanvas(info.source, { ...plan.value, background });
       let blob: Blob;
       let usedQuality = Number(qualityInput.value);
       let missedTarget = false;
@@ -157,7 +375,7 @@ export function mountImageCompressor(): void {
 
       const comparison = compareSizes(info.file.size, blob.size);
       const percent = Math.abs(comparison.savedPercent).toFixed(1);
-      outputMeta.textContent = `${format.toUpperCase()} · ${blob.type || 'unknown MIME'} · ${formatBytes(blob.size)}`;
+      outputMeta.textContent = `${plan.value.canvasWidth}×${plan.value.canvasHeight} · ${format.toUpperCase()} · ${blob.type || 'unknown MIME'} · ${formatBytes(blob.size)}`;
       savings.textContent = comparison.isLarger
         ? `Output is ${formatBytes(Math.abs(comparison.savedBytes))} larger (${percent}% increase).`
         : `Saved ${formatBytes(comparison.savedBytes)} (${percent}% smaller).`;
@@ -196,8 +414,49 @@ export function mountImageCompressor(): void {
     }
   };
 
-  const loadFile = async (file: File): Promise<void> => {
+  const populateResize = (width: number, height: number): void => {
+    const safeWidth = Math.min(MAX_EDGE, Math.max(1, width));
+    widthInput.value = String(safeWidth);
+    heightInput.value = String(Math.min(MAX_EDGE, linkedHeight(width, height, safeWidth)));
+  };
+
+  const loadBatch = async (files: File[]): Promise<void> => {
+    if (files.length > MAX_BATCH_FILES) {
+      setStatus(
+        status,
+        `Maximum ${MAX_BATCH_FILES} images per batch. The first ${MAX_BATCH_FILES} were kept.`,
+        'error',
+      );
+    }
+    const selected = files.slice(0, MAX_BATCH_FILES);
+    const total = selected.reduce((sum, file) => sum + file.size, 0);
+    if (total > MAX_BATCH_TOTAL) {
+      setStatus(status, 'The batch exceeds the 150 MiB total limit.', 'error');
+      return;
+    }
+    releaseImage(info);
+    info = null;
+    originalUrl = revoke(originalUrl);
+    setPreviewImage(originalPreview, null);
     resetOutput();
+    resetBatch();
+    batchItems = selected.map((file) => ({ file }));
+    previewGrid.hidden = true;
+    batchPanel.hidden = false;
+    setDropzoneFile(
+      zone,
+      `${selected.length} images selected`,
+      'Use the pipeline settings below, then download individual files or a ZIP.',
+    );
+    renderBatch();
+    await processBatch();
+  };
+
+  const loadFile = async (file: File): Promise<void> => {
+    resetBatch();
+    previewGrid.hidden = false;
+    resetOutput();
+    formatUserChanged = false;
     setStatus(status, 'Reading file…', 'info');
     try {
       const decoded = await decodeImageFile(file);
@@ -208,14 +467,15 @@ export function mountImageCompressor(): void {
       setPreviewImage(originalPreview, originalUrl);
       originalEmpty.hidden = true;
       originalMeta.textContent = `${file.name} · ${decoded.width}×${decoded.height} · ${formatBytes(file.size)} · ${decoded.type}`;
-      setDropzoneFile(zone, file.name, 'Drop a different image to replace it, or use the picker.');
+      setDropzoneFile(zone, file.name, 'Drop a different image to replace it, or add several for batch processing.');
+      populateResize(decoded.width, decoded.height);
 
       const defaultFormat: OutputFormat =
         decoded.type === 'image/png' ? 'png' : decoded.type === 'image/webp' ? 'webp' : 'jpeg';
       const option = Array.from(formatSelect.options).find((entry) => entry.value === defaultFormat);
-      formatSelect.value = option && !option.disabled ? defaultFormat : 'jpeg';
+      if (!formatUserChanged) formatSelect.value = option && !option.disabled ? defaultFormat : 'jpeg';
       updateFormatUi();
-      setStatus(status, 'Image loaded. Adjust quality or format, then compress.', 'info');
+      setStatus(status, 'Image loaded. Choose pipeline options, then compress.', 'info');
       await compress();
     } catch (error) {
       info = null;
@@ -224,19 +484,54 @@ export function mountImageCompressor(): void {
       originalEmpty.hidden = false;
       originalMeta.textContent = '';
       setStatus(status, error instanceof Error ? error.message : 'That file could not be loaded.', 'error');
-      resetDropzone(zone, 'Drop an image here', 'JPG, PNG or WebP · up to 20 MiB');
+      resetDropzone(zone, 'Drop an image here', 'JPG, PNG or WebP · up to 20 MiB each · add multiple for batch');
       fileInput.value = '';
     }
   };
 
-  setupDropzone({ zone, input: fileInput, onFile: (file) => void loadFile(file) });
-  runButton.addEventListener('click', () => void compress());
+  const handleFiles = (files: File[]): void => {
+    if (files.length === 0) return;
+    if (files.length > 1) void loadBatch(files);
+    else void loadFile(files[0] as File);
+  };
+
+  const rerunPipeline = (): void => {
+    if (batchItems.length > 0) void processBatch();
+    else if (info) void compress();
+  };
+
+  const syncFromWidth = (): void => {
+    if (!lockCheckbox.checked) return;
+    const width = Number(widthInput.value);
+    if (Number.isInteger(width) && width > 0) {
+      if (info) heightInput.value = String(Math.min(MAX_EDGE, linkedHeight(info.width, info.height, width)));
+      else if (Number.isInteger(width)) heightInput.value = String(Math.max(1, Math.round((width * 9) / 16)));
+    }
+  };
+
+  const syncFromHeight = (): void => {
+    if (!lockCheckbox.checked) return;
+    const height = Number(heightInput.value);
+    if (Number.isInteger(height) && height > 0) {
+      if (info) widthInput.value = String(Math.min(MAX_EDGE, linkedWidth(info.width, info.height, height)));
+      else if (Number.isInteger(height)) widthInput.value = String(Math.max(1, Math.round((height * 16) / 9)));
+    }
+  };
+
+  setupDropzone({
+    zone,
+    input: fileInput,
+    onFile: (file) => handleFiles([file]),
+    onFiles: (files) => handleFiles(files),
+    multiple: true,
+  });
+  runButton.addEventListener('click', rerunPipeline);
 
   qualityInput.addEventListener('input', () => {
     qualityValue.textContent = `${qualityInput.value}%`;
     qualityInput.setAttribute('aria-valuetext', `${qualityInput.value} percent`);
   });
-  qualityInput.addEventListener('change', () => void compress());
+  qualityInput.addEventListener('change', rerunPipeline);
   modeSelect.addEventListener('change', () => {
     updateFormatUi();
   });
@@ -246,15 +541,42 @@ export function mountImageCompressor(): void {
       targetInput.value = button.dataset.targetPreset ?? targetInput.value;
       modeSelect.value = 'target';
       updateFormatUi();
-      if (info) void compress();
+      rerunPipeline();
     });
   }
   formatSelect.addEventListener('change', () => {
     updateFormatUi();
-    if (info) void compress();
+    rerunPipeline();
   });
   backgroundInput.addEventListener('change', () => {
-    if (info && formatSelect.value === 'jpeg') void compress();
+    if (formatSelect.value === 'jpeg') rerunPipeline();
+  });
+  resizeCheck.addEventListener('change', () => {
+    updateFormatUi();
+    rerunPipeline();
+  });
+  widthInput.addEventListener('input', syncFromWidth);
+  heightInput.addEventListener('input', syncFromHeight);
+  lockCheckbox.addEventListener('change', () => {
+    if (lockCheckbox.checked) syncFromWidth();
+  });
+  fitSelect.addEventListener('change', rerunPipeline);
+
+  batchDownload.addEventListener('click', () => {
+    const results = batchItems.filter((item) => item.result);
+    if (results.length === 0) return;
+    void (async () => {
+      const archive: Record<string, Uint8Array> = {};
+      for (const item of results) {
+        if (item.result) archive[item.result.name] = new Uint8Array(await item.result.blob.arrayBuffer());
+      }
+      const zipped = zipSync(archive, { level: 6 });
+      downloadBlob(
+        `tinkerfern-pipeline-${results.length}.zip`,
+        new Blob([new Uint8Array(zipped)], { type: 'application/zip' }),
+      );
+      setStatus(status, `ZIP created with ${results.length} images.`, 'success');
+    })();
   });
 
   clearButton.addEventListener('click', () => {
@@ -262,11 +584,16 @@ export function mountImageCompressor(): void {
     info = null;
     originalUrl = revoke(originalUrl);
     resetOutput();
+    resetBatch();
+    previewGrid.hidden = false;
     fileInput.value = '';
     setPreviewImage(originalPreview, null);
     originalEmpty.hidden = false;
     originalMeta.textContent = '';
-    resetDropzone(zone, 'Drop an image here', 'JPG, PNG or WebP · up to 20 MiB');
+    resizeCheck.checked = false;
+    formatUserChanged = false;
+    updateFormatUi();
+    resetDropzone(zone, 'Drop an image here', 'JPG, PNG or WebP · up to 20 MiB each · add multiple for batch');
     qualityInput.value = '80';
     qualityValue.textContent = '80%';
     setStatus(status, 'Cleared. Image data was released from this tab.', 'info');

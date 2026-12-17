@@ -69,14 +69,34 @@ const description =
 
         <h2 id="contact">Corrections and feedback</h2>
         <p>
-          Found a bug or an inaccurate explanation? Use the <a href="/contact">contact page</a> for the current feedback route.
-          Reports about incorrect results are treated as quality defects, not as feature requests.
+          Found a bug or an inaccurate explanation? Use the <a href="/contact">contact page</a> to send a report with the
+          feedback template. Reports about incorrect results are treated as quality defects, not as feature requests.
         </p>
 
-        <div class="notice">
-          <strong>Operator information.</strong> TinkerFern is the public brand name. The legal operator identity and a monitored
-          contact address must be supplied by the site owner before public release; they are not invented on this page. See
-          the <a href="/contact">contact page</a> for the current status.
+        <h2 id="operator">Operator</h2>
+        <p>
+          {SITE.name} is an independent browser-tools project. Operator and contact details are kept current here and on the
+          <a href="/contact">contact page</a>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th scope="row">Public brand</th><td>{SITE.studioName}</td></tr>
+              <tr><th scope="row">Legal entity</th><td>{SITE.legalName || 'Not published'}</td></tr>
+              <tr>
+                <th scope="row">Privacy and support contact</th>
+                <td>
+                  {
+                    SITE.contactEmail ? (
+                      <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+                    ) : (
+                      <a href="/contact">Contact page</a>
+                    )
+                  }
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
       <aside class="article-aside" aria-label="On this page">
@@ -86,6 +106,7 @@ const description =
           <li><a href="#principles">Product principles</a></li>
           <li><a href="#quality">How tools are reviewed</a></li>
           <li><a href="#contact">Corrections and feedback</a></li>
+          <li><a href="#operator">Operator</a></li>
         </ul>
       </aside>
     </div>

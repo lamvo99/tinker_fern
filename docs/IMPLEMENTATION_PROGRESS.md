@@ -1,10 +1,38 @@
 # Implementation progress
 
-Last updated: 2026-12-07
+Last updated: 2026-12-17
 
 ## Current phase
 
 Phase 9 complete; audit Sprint 1 and Sprint 2 implemented. Release candidate verified. Public launch is blocked only by owner-supplied values and legal/manual review recorded in `docs/RELEASE_REPORT.md`.
+
+## Audit/hardening and upgrade batch — 2026-12-17
+
+- **Trust/SEO:** fixed stale 38-tool placeholders to 39; cleaned `/about`, `/contact`, `/privacy`, `/terms`, footer and `/private-tools` operator/privacy copy; added optional `PUBLIC_LEGAL_ENTITY`/`PUBLIC_STUDIO_NAME` and validated `PUBLIC_CONTACT_EMAIL`; no legal identity or contact email invented; privacy/terms dates updated to 2026-12-17.
+- **Monetization policy:** added `src/config/monetization.ts` and `src/components/ads/AdSlot.astro`. Ads are off by default; when enabled they are limited to guides plus an explicit non-sensitive tool allowlist and never appear on Password Generator, JWT Decoder, Hash Generator, token/security tools or private-file inspectors. Analytics remains allowlisted/sanitised, respects DNT/GPC, emits `tool_completed`, and never sends inputs, files, filenames or outputs.
+- **Shared engines/pipelines:** Text Toolkit deterministic multi-step pipeline (`src/lib/text-engine.ts`); Image Compressor merged Resize→Format→Compress→Strip EXIF pipeline plus multi-file batch/ZIP (`src/lib/image.ts`, `src/lib/dropzone.ts`); shared data converter core (`src/lib/data-converter.ts`) with bidirectional JSON↔CSV/JSON↔YAML; new 39th tool `/tools/pdf-workspace` built on `assembleWorkspacePdf` (`src/lib/pdf.ts`).
+- **Selected upgrades:** Password Generator passphrase mode (138-word list, word count/separator/capitalize/digit options, entropy/strength validation); Text Diff lines/words/chars, ignore-whitespace, unified/side-by-side and worker options; JSON Formatter single-quote autofix, TypeScript type generation, structural diff and worker path >256 KiB; QR Generator vCard/mailto/SMS/WhatsApp payloads, optional center logo with Q/H enforcement, local jsQR image decode (file/paste), CSV batch→ZIP and runtime `jsqr` dependency notice.
+- **Research only:** Phase 4 specs and licensing notes written in `docs/PHASE4-RESEARCH-2026-12-17.md` (Apple Icon Composer, Android adaptive/monochrome icons, Tesseract.js/PDF.js OCR, libheif LGPL-3.0 HEIC, pdf-lib redaction limits, qpdf). No Phase 4 tool pages or codecs were added.
+- **URL/localization decisions:** no redirects or mass deletions during the Core Update window. `/tools/batch-image-compressor` remains live and points to the merged Image Compressor; all 13 home locales remain live with existing reciprocal hreflang cluster and `x-default`; 2–3 language consolidation and Phase 4 tools are deferred.
+- **Docs:** updated `docs/SITE-MAP.md`, `THIRD_PARTY_NOTICES.md`, `docs/MASTER-UPGRADE-REPORT-2026-12-17.md`, `docs/PHASE4-RESEARCH-2026-12-17.md`, `docs/audit-log.md`, `docs/OWNER-TODO.md`, `docs/I18N.md`.
+
+### Batch verification (2026-12-17)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Type check | `npm run typecheck` | Pass — 268 files, 0 errors, 0 warnings, 2 existing hints (`scripts/lighthouse.mjs`, `src/lib/download.ts`) |
+| Lint | `npm run lint` | Pass |
+| Format (changed/new files) | `prettier --check` on changed/new files | Pass after formatting `THIRD_PARTY_NOTICES.md` and `package.json`; full-repo `format:check` remains subject to pre-existing untracked `QA_TEST_REPORT.md` |
+| Unit | `npx vitest run tests/unit` | Pass — 36 files / 273 tests (transient word-counter timing failure under unrelated CPU load passed on rerun) |
+| Build | `npm run build` | Pass — 101 pages (97 indexable URLs) |
+| Static checks | `seo:lint`, `check:links`, `check:sitemap`, `check:host`, `check:ads` | Pass — 101 pages/HTML files; 97 indexable URLs; host `www.tinkerfern.work`; ads disabled |
+| Chromium E2E (affected) | text-toolkit, image-compressor, pdf-workspace, qr-generator | Pass — 22 passed (2.0m) |
+| Chromium E2E (remaining changes) | json-formatter, json-to-csv, json-yaml, text-diff, password-generator, batch-image-compressor, navigation | Pass — 34 passed (2.1m) |
+| Accessibility (axe) | targeted key routes + upgraded/new tools | Pass — 8 routes + 10 tool pages, 0 serious/critical violations |
+| Responsive | mobile-320 core routes + all 39 tool workbenches | Pass — 2/2 |
+| Privacy/network isolation | `privacy.spec.ts` targeted (`pdf-workspace`, same-origin, storage) | Pass — 3/3 |
+| Local route verification | fetch final `dist/` via `serve-dist.mjs` | Pass — 11 routes HTTP 200, no external scripts/ads/analytics by default, corrupted-literal scan clean |
+| Full Chromium suite | `npx playwright test --project=chromium` | Not run in full in this batch; targeted coverage above used because of environment CPU contention. Prior baseline full run passed before this batch. |
 
 ## Completed
 

@@ -1,4 +1,4 @@
-import { jsonToYaml, yamlToJson, type JsonYamlMode } from '../../lib/json-yaml';
+import { convertJsonYamlMode, type JsonYamlMode } from '../../lib/data-converter';
 import { copyTextToClipboard, downloadText } from '../../lib/download';
 import { required, setFieldError, setStatus, showToast } from '../../lib/tool-ui';
 
@@ -39,8 +39,8 @@ export function mountJsonYaml(): void {
     outputLabel.textContent = next === 'json-to-yaml' ? 'YAML output' : 'JSON output';
     input.placeholder =
       next === 'json-to-yaml'
-        ? '{"name":"TinkerFern","tools":32,"local":true}'
-        : 'name: TinkerFern\ntools: 32\nlocal: true';
+        ? '{"name":"TinkerFern","tools":39,"local":true}'
+        : 'name: TinkerFern\ntools: 39\nlocal: true';
     output.value = '';
     empty.hidden = false;
     currentOutput = '';
@@ -61,7 +61,7 @@ export function mountJsonYaml(): void {
       return;
     }
     const indent = Number(indentSelect.value);
-    const result = mode === 'json-to-yaml' ? jsonToYaml(input.value, indent) : yamlToJson(input.value, indent);
+    const result = convertJsonYamlMode(mode, input.value, indent);
     if (!result.ok) {
       currentOutput = '';
       output.value = '';

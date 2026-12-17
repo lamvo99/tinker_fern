@@ -205,3 +205,56 @@ export async function organizePdf(
     return { ok: false, error: 'That file is corrupt or is not a PDF.' };
   }
 }
+
+export interface WorkspacePageRef {
+  /** Index into the workspace document list. */
+  docIndex: number;
+  /** Zero-based page index inside that document. */
+  pageIndex: number;
+  /** Clockwise rotation added to the copied page in degrees (0, 90, 180 or 270). */
+  rotation: number;
+}
+
+/**
+ * Assembles pages from one or more PDFs into a new document. This is the shared
+ * engine behind merge + reorder/rotate/delete + split-selection in the PDF Workspace.
+ */
+export async function assembleWorkspacePdf(
+  documents: ArrayBuffer[],
+  pages: WorkspacePageRef[],
+): Promise<{ ok: true; data: Uint8Array; pages: number } | { ok: false; error: string }> {
+  if (documents.length === 0) return { ok: false, error: 'Add at least one PDF.' };
+  if (pages.length === 0) return { ok: false, error: 'Keep or select at least one page.' };
+  try {
+    const sources: PDFDocument[] = [];
+    for (const buffer of documents) {
+      try {
+        sources.push(await PDFDocument.load(buffer, { ignoreEncryption: false }));
+      } catch (error) {
+        const message = error instanceof Error ? error.message : '';
+        if (/encrypt|password/i.test(message)) {
+          return { ok: false, error: 'Password-protected PDFs are not supported.' };
+        }
+        return { ok: false, error: 'One of the files is corrupt or is not a PDF.' };
+      }
+    }
+    const output = await PDFDocument.create();
+    for (const pageRef of pages) {
+      const source = sources[pageRef.docIndex];
+      if (!source) return { ok: false, error: 'A page refers to a missing PDF.' };
+      const pageCount = source.getPageCount();
+      if (pageRef.pageIndex < 0 || pageRef.pageIndex >= pageCount) {
+        return { ok: false, error: 'A page operation points outside its PDF.' };
+      }
+      const [copied] = await output.copyPages(source, [pageRef.pageIndex]);
+      if (!copied) return { ok: false, error: 'A page could not be copied.' };
+      const current = copied.getRotation().angle;
+      const next = (((current + pageRef.rotation) % 360) + 360) % 360;
+      copied.setRotation(degrees(next));
+      output.addPage(copied);
+    }
+    return { ok: true, data: await output.save(), pages: pages.length };
+  } catch {
+    return { ok: false, error: 'The PDF workspace could not be assembled.' };
+  }
+}

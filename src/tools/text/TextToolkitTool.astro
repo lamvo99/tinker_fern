@@ -69,6 +69,47 @@ import Icon from '../../components/ui/Icon.astro';
       </div>
     </div>
 
+    <div class="panel panel--muted mt-6" id="text-pipeline">
+      <div class="panel-title">
+        <span class="label">Multi-step pipeline</span>
+        <span class="hint">Clean whitespace → Deduplicate lines → Sort → Transform case</span>
+      </div>
+      <div class="tool-grid-2 mt-4">
+        <div class="stack" style="gap:var(--space-2)">
+          <label class="checkbox-row" for="pipe-clean">
+            <input type="checkbox" id="pipe-clean" checked /> Clean whitespace (trim, collapse spaces, remove blank lines)
+          </label>
+          <label class="checkbox-row" for="pipe-dedupe">
+            <input type="checkbox" id="pipe-dedupe" checked /> Deduplicate lines (keep first occurrence)
+          </label>
+        </div>
+        <div class="input-row">
+          <div class="field mb-0" style="flex:1 1 150px">
+            <label class="label" for="pipe-sort">Sort step</label>
+            <select class="select" id="pipe-sort">
+              <option value="none">Do not sort</option>
+              <option value="codepoint" selected>Sort by code point</option>
+              <option value="locale">Sort (English locale)</option>
+            </select>
+          </div>
+          <div class="field mb-0" style="flex:1 1 150px">
+            <label class="label" for="pipe-case">Case step</label>
+            <select class="select" id="pipe-case">
+              <option value="none" selected>No case change</option>
+              <option value="upper">UPPERCASE</option>
+              <option value="lower">lowercase</option>
+              <option value="title">Title Case</option>
+              <option value="sentence">Sentence case</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary" type="button" id="text-pipeline-run"> Run pipeline </button>
+        <span class="hint">Steps always run in the fixed order shown above. Preview appears on the right.</span>
+      </div>
+    </div>
+
     <div class="mt-6">
       <h3 class="text-sm text-muted">Case</h3>
       <div class="toolbar" style="margin-top:var(--space-2)">

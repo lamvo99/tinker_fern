@@ -48,4 +48,23 @@ test.describe('Text Toolkit', () => {
     await expect(page.locator('#text-input')).toHaveValue('ABC');
     await expect(page.locator('#text-output')).toHaveValue('');
   });
+
+  test('runs the multi-step pipeline with step toggles and preview', async ({ page }) => {
+    await page.fill('#text-input', '  beta   x \n\n beta   x\nAlpha   y  ');
+    await page.selectOption('#pipe-case', 'upper');
+    await page.click('#text-pipeline-run');
+    await expect(page.locator('#text-output')).toHaveValue('ALPHA Y\nBETA X');
+    await expect(page.locator('#text-status')).toContainText('Pipeline applied: Clean whitespace');
+
+    await page.selectOption('#pipe-case', 'none');
+    await expect(page.locator('#text-output')).toHaveValue('Alpha y\nbeta x');
+    await page.selectOption('#pipe-sort', 'none');
+    await page.uncheck('#pipe-dedupe');
+    await page.uncheck('#pipe-clean');
+    await page.click('#text-pipeline-run');
+    await expect(page.locator('#text-status')).toContainText('Enable at least one pipeline step');
+    await expect(page.locator('#text-output')).toHaveValue('beta x\nbeta x\nAlpha y');
+    await page.selectOption('#pipe-case', 'upper');
+    await expect(page.locator('#text-output')).toHaveValue('  BETA   X \n\n BETA   X\nALPHA   Y  ');
+  });
 });

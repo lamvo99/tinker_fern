@@ -1,0 +1,87 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="pdf-workspace">
+  <ToolShell label="PDF workspace" icon="layers">
+    <label class="dropzone" for="ws-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title">Add PDFs to the workspace</span>
+      <span class="dropzone-hint">Up to 20 PDFs · 100 MiB each · 150 MiB total · nothing is uploaded</span>
+      <span class="btn btn-secondary btn-sm mt-2">Choose PDFs</span>
+      <input id="ws-file" type="file" accept="application/pdf,.pdf" multiple />
+    </label>
+
+    <div class="status" id="ws-status" role="status" aria-live="polite"></div>
+    <p class="status status--boxed status--warning" id="ws-warning" hidden></p>
+
+    <div class="panel panel--muted mt-4" id="ws-panel" hidden>
+      <div class="panel-title">
+        <span class="label">Workspace pages</span>
+        <span class="badge" id="ws-meta"></span>
+      </div>
+      <p class="hint" id="ws-hint">
+        Merge files by adding them, then reorder, rotate, delete or select pages for extraction. The new PDF is built
+        locally; large workspaces use more memory.
+      </p>
+      <div class="output-empty" id="ws-empty">Add PDFs to see their pages here.</div>
+      <ol class="pdf-page-list" id="ws-list"></ol>
+      <div class="toolbar mt-4">
+        <button class="btn btn-primary" type="button" id="ws-build">
+          <Icon name="file-text" size={16} /> Build merged PDF
+        </button>
+        <button class="btn btn-secondary" type="button" id="ws-build-selected"> Build selected pages </button>
+        <button class="btn btn-secondary" type="button" id="ws-rotate-all">Rotate all</button>
+        <button class="btn btn-secondary" type="button" id="ws-download" disabled>
+          <Icon name="download" size={16} /> Download all
+        </button>
+        <button class="btn btn-secondary" type="button" id="ws-selected-download" disabled>
+          <Icon name="download" size={16} /> Download selected
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar mt-4">
+      <button class="btn btn-ghost" type="button" id="ws-clear">
+        <Icon name="trash" size={16} /> Clear workspace
+      </button>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountPdfWorkspace } from './workspace-main';
+  mountPdfWorkspace();
+</script>
+
+<style>
+  .pdf-page-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    max-height: 420px;
+    overflow-y: auto;
+  }
+  :global(.pdf-workspace-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+  }
+  :global(.pdf-workspace-row .pdf-workspace-name) {
+    min-width: 9rem;
+    flex: 1 1 12rem;
+    overflow-wrap: anywhere;
+  }
+  :global(.pdf-workspace-row .inline) {
+    margin-left: auto;
+  }
+</style>

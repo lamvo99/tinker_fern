@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   applyOperation,
+  applyTextPipeline,
   collapseSpaces,
   countText,
   dedupeLines,
@@ -87,5 +88,40 @@ describe('text toolkit', () => {
     ] as const) {
       expect(typeof applyOperation('Hello world', operation)).toBe('string');
     }
+  });
+
+  it('runs the multi-step pipeline in deterministic order', () => {
+    const result = applyTextPipeline('  beta   x \n\n beta   x\nAlpha   y  ', {
+      cleanWhitespace: true,
+      deduplicate: true,
+      sort: 'codepoint',
+      caseTransform: 'upper',
+    });
+    expect(result.steps).toEqual([
+      'Clean whitespace',
+      'Deduplicate lines',
+      'Sort lines (code point)',
+      'Transform case: upper',
+    ]);
+    expect(result.output).toBe('ALPHA Y\nBETA X');
+  });
+
+  it('skips disabled pipeline steps and reports them', () => {
+    const result = applyTextPipeline('b\na\nb', {
+      cleanWhitespace: false,
+      deduplicate: true,
+      sort: 'none',
+      caseTransform: 'none',
+    });
+    expect(result.steps).toEqual(['Deduplicate lines']);
+    expect(result.output).toBe('b\na');
+    const unchanged = applyTextPipeline('b\na', {
+      cleanWhitespace: false,
+      deduplicate: false,
+      sort: 'none',
+      caseTransform: 'none',
+    });
+    expect(unchanged.steps).toEqual([]);
+    expect(unchanged.output).toBe('b\na');
   });
 });

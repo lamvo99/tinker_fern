@@ -21,9 +21,10 @@ These items cannot be completed truthfully by the engineering agent. They are re
 
 ## Measurement / monetisation
 
-8. Choose analytics vendor and endpoint (T2.1). Options: Plausible, Umami, Cloudflare Web Analytics. No vendor is configured by default.
-9. Decide whether ads will be enabled (T3.x). If yes: AdSense/ad-network publisher ID, CMP choice, consent regions, ads.txt lines.
-10. Approve privacy copy for the analytics/ads configuration actually chosen.
+8. Choose analytics vendor and endpoint (T2.1). Options: Plausible, Umami, Cloudflare Web Analytics. No vendor is configured by default. If enabling, set `PUBLIC_ANALYTICS_ENABLED=true` and `PUBLIC_ANALYTICS_ENDPOINT`; events are allowlisted tool lifecycle events with tool IDs only (never input, files, filenames or output), and DNT/GPC are respected.
+9. Decide whether ads will be enabled (T3.x). If yes: AdSense/ad-network publisher ID, CMP choice, consent regions, ads.txt lines. Code requires `ADS_ENABLED=true` and `PUBLIC_ADS_CLIENT`; slots are allowlisted to guides plus non-sensitive calculator and colour tools only and never appear on security, token or private-file tools. Default builds render no ads and load no ad script.
+10. Approve privacy copy for the analytics/ads configuration actually chosen. The current `/privacy`, `/about`, `/contact` and footer copy is truthful for the default off state and switches text when the build flags are enabled, but legal review is still required.
+11. Supply `PUBLIC_LEGAL_ENTITY` and `PUBLIC_STUDIO_NAME` for the About operator table (optional slots; no entity is invented).
 
 ## Backlog research and licenses
 

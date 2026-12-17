@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { gotoRoute, isPng, uploadImage } from './helpers';
+import { gotoRoute, isPng, makeImageBuffer, uploadImage } from './helpers';
 
 test.describe('Image Compressor', () => {
   test.beforeEach(async ({ page }) => {
@@ -91,6 +91,7 @@ test.describe('Image Compressor', () => {
 
   test('offers JPEG output with an explicit background', async ({ page }) => {
     await uploadImage(page, '#ic-file', { width: 200, height: 120, mime: 'image/png', transparent: true });
+    await expect(page.locator('#ic-original-meta')).toContainText('200×120');
     await page.selectOption('#ic-format', 'jpeg');
     await expect(page.locator('#ic-bg-field')).toBeVisible();
     await expect(page.locator('#ic-output-meta')).toContainText('image/jpeg');
@@ -107,5 +108,44 @@ test.describe('Image Compressor', () => {
     await expect(page.locator('#ic-output-panel')).toBeHidden();
     await expect(page.locator('#ic-download')).toBeDisabled();
     await expect(page.locator('#ic-original-meta')).toHaveText('');
+  });
+
+  test('runs the resize/format/compress/strip-EXIF pipeline in one session', async ({ page }) => {
+    await uploadImage(page, '#ic-file', { width: 640, height: 480, mime: 'image/png' });
+    await expect(page.locator('#ic-output-meta')).toContainText('640×480');
+    await page.check('#ic-resize');
+    await expect(page.locator('#ic-resize-fields')).toBeVisible();
+    await page.fill('#ic-width', '320');
+    await page.selectOption('#ic-format', 'jpeg');
+    await expect(page.locator('#ic-output-meta')).toContainText('image/jpeg');
+    await page.selectOption('#ic-mode', 'target');
+    await page.fill('#ic-target', '60');
+    await page.click('#ic-run');
+    await expect(page.locator('#ic-output-meta')).toContainText('320×240');
+    await expect(page.locator('#ic-output-meta')).toContainText('image/jpeg');
+    const meta = (await page.locator('#ic-output-meta').textContent()) ?? '';
+    expect(Number(/([\d.]+) KB/.exec(meta)?.[1] ?? '0')).toBeLessThanOrEqual(65);
+  });
+
+  test('processes multiple images in the merged pipeline and downloads a ZIP', async ({ page }) => {
+    const files = await Promise.all([
+      makeImageBuffer(page, { width: 160, height: 120, mime: 'image/png' }),
+      makeImageBuffer(page, { width: 120, height: 160, mime: 'image/jpeg' }),
+    ]);
+    await page.setInputFiles('#ic-file', files);
+    await expect(page.locator('#ic-batch-panel')).toBeVisible();
+    await expect(page.locator('.image-batch-row')).toHaveCount(2);
+    await expect(page.locator('#ic-batch-meta')).toContainText('2 files');
+    await expect(page.locator('#ic-status')).toContainText('Processed 2 images', { timeout: 20000 });
+    const downloadPromise = page.waitForEvent('download');
+    await page.click('#ic-batch-download');
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('tinkerfern-pipeline-2.zip');
+    const path = await download.path();
+    if (path) {
+      const { unzipSync } = await import('fflate');
+      const { readFileSync } = await import('node:fs');
+      expect(Object.keys(unzipSync(readFileSync(path)))).toHaveLength(2);
+    }
   });
 });

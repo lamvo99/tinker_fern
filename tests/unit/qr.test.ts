@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildEmailPayload,
   buildQrPayload,
   buildQrSvg,
+  buildSmsPayload,
+  buildVCardPayload,
+  buildWhatsAppPayload,
   buildWifiPayload,
   checkContrast,
   escapeWifiValue,
@@ -80,5 +84,32 @@ describe('qr generator', () => {
     expect(checkContrast('#000000', '#FFFFFF').ratio).toBeCloseTo(21, 5);
     expect(checkContrast('#777777', '#888888').ok).toBe(false);
     expect(checkContrast('not-a-color', '#fff').ok).toBe(false);
+  });
+
+  it('builds contact, email, SMS and WhatsApp payloads', () => {
+    const vcard = buildVCardPayload({
+      name: 'An Nguyen',
+      phone: '+84 912',
+      email: 'an@example.com',
+      organization: 'TinkerFern',
+    });
+    expect(vcard.ok).toBe(true);
+    if (vcard.ok) {
+      expect(vcard.value).toContain('BEGIN:VCARD');
+      expect(vcard.value).toContain('FN:An Nguyen');
+      expect(vcard.value).toContain('EMAIL:an@example.com');
+      expect(vcard.value).toContain('ORG:TinkerFern');
+    }
+    expect(buildVCardPayload({ name: '', phone: '', email: '', organization: '' }).ok).toBe(false);
+    const email = buildEmailPayload({ to: 'a@b.co', subject: 'Hi there', body: 'Line 1' });
+    expect(email).toEqual({ ok: true, value: 'mailto:a@b.co?subject=Hi%20there&body=Line%201' });
+    expect(buildEmailPayload({ to: 'bad', subject: '', body: '' }).ok).toBe(false);
+    const sms = buildSmsPayload({ phone: '+84 912', message: 'hello' });
+    expect(sms).toEqual({ ok: true, value: 'SMSTO:+84 912:hello' });
+    expect(buildSmsPayload({ phone: 'x', message: 'hello' }).ok).toBe(false);
+    const wa = buildWhatsAppPayload({ phone: '+84 912 345 678', message: 'hi there' });
+    expect(wa).toEqual({ ok: true, value: 'https://wa.me/84912345678?text=hi%20there' });
+    expect(buildWhatsAppPayload({ phone: '123', message: 'x' }).ok).toBe(false);
+    expect(buildQrPayload('whatsapp', { whatsapp: { phone: '+84912345678', message: '' } }).ok).toBe(true);
   });
 });

@@ -1,4 +1,12 @@
-import { computeDiff, diffSummary, normalizeLabel, type DiffResult, type DiffRow } from './logic';
+import {
+  computeDiff,
+  diffSummary,
+  normalizeLabel,
+  type DiffGranularity,
+  type DiffOptions,
+  type DiffResult,
+  type DiffRow,
+} from './logic';
 import { copyTextToClipboard, downloadText } from '../../lib/download';
 import { required, setStatus, showToast } from '../../lib/tool-ui';
 
@@ -50,8 +58,14 @@ export function mountTextDiff(): void {
   const view = required<HTMLElement>('#diff-view', root);
   const empty = required<HTMLElement>('#diff-empty', root);
   const legend = required<HTMLElement>('#diff-legend', root);
+  const granularitySelect = required<HTMLSelectElement>('#diff-granularity', root);
+  const ignoreWhitespace = required<HTMLInputElement>('#diff-ignore-whitespace', root);
+  const unifiedButton = required<HTMLButtonElement>('#diff-view-unified', root);
+  const splitButton = required<HTMLButtonElement>('#diff-view-split', root);
 
   let lastUnified = '';
+  let lastResult: DiffResult | null = null;
+  let viewMode: 'unified' | 'split' = 'unified';
 
   const setBusy = (busy: boolean): void => {
     compareButton.disabled = busy;
@@ -60,41 +74,107 @@ export function mountTextDiff(): void {
     swapButton.disabled = busy;
   };
 
-  const renderRows = (rows: DiffRow[]): void => {
+  const makeLine = (row: DiffRow, granularity: DiffGranularity): HTMLElement => {
+    const line = document.createElement('div');
+    line.className = `diff-line diff-line--${row.type}`;
+
+    const number = document.createElement('span');
+    number.className = 'diff-line-num';
+    number.textContent = String(row.type === 'add' ? (row.newLine ?? '') : (row.oldLine ?? ''));
+    number.setAttribute('aria-hidden', 'true');
+
+    const marker = document.createElement('span');
+    marker.className = 'diff-marker';
+    marker.setAttribute('aria-hidden', 'true');
+    marker.textContent = row.type === 'add' ? '+' : row.type === 'remove' ? '−' : ' ';
+
+    const text = document.createElement('span');
+    if (row.type === 'add') {
+      const label = document.createElement('span');
+      label.className = 'visually-hidden';
+      label.textContent = granularity === 'lines' ? 'Added line: ' : 'Added: ';
+      text.append(label);
+    } else if (row.type === 'remove') {
+      const label = document.createElement('span');
+      label.className = 'visually-hidden';
+      label.textContent = granularity === 'lines' ? 'Removed line: ' : 'Removed: ';
+      text.append(label);
+    }
+    text.append(document.createTextNode(row.text || ' '));
+    line.append(number, marker, text);
+    return line;
+  };
+
+  const renderUnified = (rows: DiffRow[], granularity: DiffGranularity): void => {
+    view.className = 'diff-view mt-4';
     view.textContent = '';
     const fragment = document.createDocumentFragment();
-    for (const row of rows) {
-      const line = document.createElement('div');
-      line.className = `diff-line diff-line--${row.type}`;
+    for (const row of rows) fragment.append(makeLine(row, granularity));
+    view.append(fragment);
+  };
 
-      const number = document.createElement('span');
-      number.className = 'diff-line-num';
-      number.textContent = String(row.type === 'add' ? row.newLine : (row.oldLine ?? ''));
-      number.setAttribute('aria-hidden', 'true');
+  const makeSplitCell = (row: DiffRow | null, side: 'old' | 'new'): HTMLElement => {
+    const cell = document.createElement('div');
+    cell.className = `diff-split-cell diff-line diff-line--${row?.type ?? 'empty'}`;
+    if (!row) return cell;
+    const marker = document.createElement('span');
+    marker.className = 'diff-marker';
+    marker.setAttribute('aria-hidden', 'true');
+    marker.textContent = row.type === 'add' ? '+' : row.type === 'remove' ? '−' : ' ';
+    const text = document.createElement('span');
+    if (row.type === 'add' && side === 'new') {
+      const label = document.createElement('span');
+      label.className = 'visually-hidden';
+      label.textContent = 'Added: ';
+      text.append(label);
+    } else if (row.type === 'remove' && side === 'old') {
+      const label = document.createElement('span');
+      label.className = 'visually-hidden';
+      label.textContent = 'Removed: ';
+      text.append(label);
+    }
+    text.append(document.createTextNode(row.text || ' '));
+    cell.append(marker, text);
+    return cell;
+  };
 
-      const marker = document.createElement('span');
-      marker.className = 'diff-marker';
-      marker.setAttribute('aria-hidden', 'true');
-      marker.textContent = row.type === 'add' ? '+' : row.type === 'remove' ? '−' : ' ';
-
-      const text = document.createElement('span');
-      if (row.type === 'add') {
-        const label = document.createElement('span');
-        label.className = 'visually-hidden';
-        label.textContent = 'Added line: ';
-        text.append(label);
-      } else if (row.type === 'remove') {
-        const label = document.createElement('span');
-        label.className = 'visually-hidden';
-        label.textContent = 'Removed line: ';
-        text.append(label);
+  const renderSplit = (rows: DiffRow[]): void => {
+    view.className = 'diff-view diff-view--split mt-4';
+    view.textContent = '';
+    const fragment = document.createDocumentFragment();
+    let index = 0;
+    while (index < rows.length) {
+      const row = rows[index] as DiffRow;
+      if (row.type === 'equal') {
+        const line = document.createElement('div');
+        line.className = 'diff-split-row';
+        line.append(makeSplitCell(row, 'old'), makeSplitCell(row, 'new'));
+        fragment.append(line);
+        index += 1;
+        continue;
       }
-      text.append(document.createTextNode(row.text || ' '));
-
-      line.append(number, marker, text);
-      fragment.append(line);
+      const removed: DiffRow[] = [];
+      const added: DiffRow[] = [];
+      while (index < rows.length && (rows[index] as DiffRow).type !== 'equal') {
+        const next = rows[index] as DiffRow;
+        if (next.type === 'remove') removed.push(next);
+        else added.push(next);
+        index += 1;
+      }
+      const count = Math.max(removed.length, added.length);
+      for (let pair = 0; pair < count; pair += 1) {
+        const line = document.createElement('div');
+        line.className = 'diff-split-row';
+        line.append(makeSplitCell(removed[pair] ?? null, 'old'), makeSplitCell(added[pair] ?? null, 'new'));
+        fragment.append(line);
+      }
     }
     view.append(fragment);
+  };
+
+  const renderRows = (rows: DiffRow[], granularity: DiffGranularity): void => {
+    if (viewMode === 'split') renderSplit(rows);
+    else renderUnified(rows, granularity);
     view.hidden = rows.length === 0;
     legend.hidden = rows.length === 0;
     empty.hidden = rows.length > 0;
@@ -104,6 +184,7 @@ export function mountTextDiff(): void {
     setBusy(false);
     if ('error' in result) {
       lastUnified = '';
+      lastResult = null;
       copyButton.disabled = true;
       downloadButton.disabled = true;
       view.hidden = true;
@@ -114,13 +195,14 @@ export function mountTextDiff(): void {
     }
 
     lastUnified = result.unified;
-    renderRows(result.rows);
+    lastResult = result;
+    renderRows(result.rows, result.granularity);
     copyButton.disabled = result.rows.length === 0;
     downloadButton.disabled = result.rows.length === 0;
     const notes = normalizeLabel(result);
     setStatus(
       status,
-      `${diffSummary(result.stats)}${notes.length ? ` ${notes.join(' ')}` : ''}`,
+      `${diffSummary(result.stats, result.granularity)}${notes.length ? ` ${notes.join(' ')}` : ''}`,
       result.stats.added || result.stats.removed ? 'success' : 'info',
     );
   };
@@ -134,6 +216,10 @@ export function mountTextDiff(): void {
 
     setBusy(true);
     setStatus(status, 'Comparing texts…', 'info');
+    const options: DiffOptions = {
+      granularity: granularitySelect.value as DiffGranularity,
+      ignoreWhitespace: ignoreWhitespace.checked,
+    };
     const combined = new TextEncoder().encode(oldInput.value).length + new TextEncoder().encode(newInput.value).length;
 
     if (combined > 40_000) {
@@ -153,7 +239,7 @@ export function mountTextDiff(): void {
             window.clearTimeout(timeout);
             resolve(value);
           };
-          activeWorker.postMessage({ id: current, oldText: oldInput.value, newText: newInput.value });
+          activeWorker.postMessage({ id: current, oldText: oldInput.value, newText: newInput.value, options });
         });
         finish(result);
         return;
@@ -165,13 +251,22 @@ export function mountTextDiff(): void {
     }
 
     try {
-      finish(computeDiff(oldInput.value, newInput.value));
+      finish(computeDiff(oldInput.value, newInput.value, options));
     } catch {
       finish({ error: 'The comparison failed unexpectedly. Try smaller inputs.' });
     }
   };
 
+  const setViewMode = (next: 'unified' | 'split'): void => {
+    viewMode = next;
+    unifiedButton.setAttribute('aria-pressed', String(next === 'unified'));
+    splitButton.setAttribute('aria-pressed', String(next === 'split'));
+    if (lastResult) renderRows(lastResult.rows, lastResult.granularity);
+  };
+
   compareButton.addEventListener('click', () => void compare());
+  unifiedButton.addEventListener('click', () => setViewMode('unified'));
+  splitButton.addEventListener('click', () => setViewMode('split'));
 
   cancelButton.addEventListener('click', () => {
     worker?.terminate();
@@ -186,6 +281,7 @@ export function mountTextDiff(): void {
     oldInput.value = newInput.value;
     newInput.value = oldValue;
     lastUnified = '';
+    lastResult = null;
     view.textContent = '';
     view.hidden = true;
     legend.hidden = true;
@@ -199,6 +295,7 @@ export function mountTextDiff(): void {
     oldInput.value = '';
     newInput.value = '';
     lastUnified = '';
+    lastResult = null;
     view.textContent = '';
     view.hidden = true;
     legend.hidden = true;
@@ -230,6 +327,7 @@ export function mountTextDiff(): void {
         empty.hidden = false;
         copyButton.disabled = true;
         downloadButton.disabled = true;
+        lastResult = null;
       }
     });
   }

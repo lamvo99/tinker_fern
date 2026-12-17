@@ -1,4 +1,12 @@
-import { applyOperation, countText, hasWindowsNewlines, type TextOperation } from './logic';
+import {
+  applyOperation,
+  applyTextPipeline,
+  countText,
+  hasWindowsNewlines,
+  type PipelineCaseMode,
+  type PipelineSortMode,
+  type TextOperation,
+} from './logic';
 import { copyTextToClipboard, downloadText } from '../../lib/download';
 import { required, setStatus, showToast } from '../../lib/tool-ui';
 
@@ -14,6 +22,11 @@ export function mountTextToolkit(): void {
   const downloadButton = required<HTMLButtonElement>('#text-download', root);
   const useButton = required<HTMLButtonElement>('#text-use-result', root);
   const clearButton = required<HTMLButtonElement>('#text-clear', root);
+  const pipelineClean = required<HTMLInputElement>('#pipe-clean', root);
+  const pipelineDedupe = required<HTMLInputElement>('#pipe-dedupe', root);
+  const pipelineSort = required<HTMLSelectElement>('#pipe-sort', root);
+  const pipelineCase = required<HTMLSelectElement>('#pipe-case', root);
+  const pipelineRun = required<HTMLButtonElement>('#text-pipeline-run', root);
 
   const countFields: Record<string, HTMLElement> = {
     characters: required<HTMLElement>('#count-characters', root),
@@ -53,6 +66,37 @@ export function mountTextToolkit(): void {
       const label = button.textContent?.trim() ?? 'Operation';
       const note = hasWindowsNewlines(input.value) ? ' Line endings normalized to LF.' : '';
       setOutput(result, `${label} applied.${note} Review the preview, then copy or download.`);
+    });
+  }
+
+  const runPipeline = (): void => {
+    if (!input.value.trim()) {
+      setOutput('', 'Enter some text first.');
+      setStatus(status, 'Enter some text before running the pipeline.', 'error');
+      input.focus();
+      return;
+    }
+    const result = applyTextPipeline(input.value, {
+      cleanWhitespace: pipelineClean.checked,
+      deduplicate: pipelineDedupe.checked,
+      sort: pipelineSort.value as PipelineSortMode,
+      caseTransform: pipelineCase.value as PipelineCaseMode,
+    });
+    if (result.steps.length === 0) {
+      setStatus(status, 'Enable at least one pipeline step before running.', 'error');
+      return;
+    }
+    const note = hasWindowsNewlines(input.value) ? ' Line endings normalized to LF.' : '';
+    setOutput(
+      result.output,
+      `Pipeline applied: ${result.steps.join(' → ')}.${note} Review the preview, then copy or download.`,
+    );
+  };
+
+  pipelineRun.addEventListener('click', runPipeline);
+  for (const control of [pipelineClean, pipelineDedupe, pipelineSort, pipelineCase]) {
+    control.addEventListener('change', () => {
+      if (!output.hidden && input.value.trim()) runPipeline();
     });
   }
 

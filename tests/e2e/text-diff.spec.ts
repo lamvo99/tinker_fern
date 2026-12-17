@@ -51,4 +51,17 @@ test.describe('Text Diff Checker', () => {
     await page.click('#diff-compare');
     await expect(page.locator('#diff-status')).toContainText('normalized to LF');
   });
+
+  test('supports word/character modes, ignoring whitespace and side-by-side view', async ({ page }) => {
+    await page.fill('#diff-old', '  hello   world ');
+    await page.fill('#diff-new', 'hello brave world');
+    await page.check('#diff-ignore-whitespace');
+    await page.selectOption('#diff-granularity', 'words');
+    await page.click('#diff-compare');
+    await expect(page.locator('#diff-status')).toContainText('word change');
+    await page.click('#diff-view-split');
+    await expect(page.locator('#diff-view')).toHaveClass(/diff-view--split/);
+    await expect(page.locator('.diff-split-row')).not.toHaveCount(0);
+    await expect(page.locator('#diff-view')).toContainText('brave');
+  });
 });

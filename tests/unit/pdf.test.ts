@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import {
+  assembleWorkspacePdf,
   computeImagePlacement,
   countPdfPages,
   extractPdfPages,
@@ -122,5 +123,37 @@ describe('pdf utilities', () => {
     const source = await samplePdf(1);
     const result = await organizePdf(source, []);
     expect(result.ok).toBe(false);
+  });
+
+  it('assembles pages from multiple PDFs with reorder, rotation and selection', async () => {
+    const first = await samplePdf(2);
+    const second = await samplePdf(3);
+    const result = await assembleWorkspacePdf(
+      [first, second],
+      [
+        { docIndex: 1, pageIndex: 2, rotation: 90 },
+        { docIndex: 0, pageIndex: 0, rotation: 0 },
+      ],
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.pages).toBe(2);
+    const buffer = result.data.buffer.slice(
+      result.data.byteOffset,
+      result.data.byteOffset + result.data.byteLength,
+    ) as ArrayBuffer;
+    const pdf = await PDFDocument.load(buffer);
+    expect(pdf.getPageCount()).toBe(2);
+    expect(pdf.getPage(0).getWidth()).toBe(302);
+    expect(pdf.getPage(0).getRotation().angle).toBe(90);
+    expect(pdf.getPage(1).getWidth()).toBe(300);
+  });
+
+  it('rejects empty workspace pages and invalid document indexes', async () => {
+    const source = await samplePdf(1);
+    expect((await assembleWorkspacePdf([source], [])).ok).toBe(false);
+    expect((await assembleWorkspacePdf([], [{ docIndex: 0, pageIndex: 0, rotation: 0 }])).ok).toBe(false);
+    expect((await assembleWorkspacePdf([source], [{ docIndex: 2, pageIndex: 0, rotation: 0 }])).ok).toBe(false);
+    expect((await assembleWorkspacePdf([source], [{ docIndex: 0, pageIndex: 5, rotation: 0 }])).ok).toBe(false);
   });
 });

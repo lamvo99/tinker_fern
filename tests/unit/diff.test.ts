@@ -79,4 +79,29 @@ describe('text diff', () => {
       expect(remove?.newLine).toBeNull();
     }
   });
+
+  it('diffs words and characters with clear summaries', () => {
+    const words = computeDiff('hello world', 'hello brave world', { granularity: 'words' });
+    expect('rows' in words).toBe(true);
+    if ('rows' in words) {
+      expect(words.rows.some((row) => row.type === 'add' && row.text.includes('brave'))).toBe(true);
+      expect(diffSummary(words.stats, 'words')).toContain('word change');
+    }
+    const chars = computeDiff('cat', 'cut', { granularity: 'chars' });
+    expect('rows' in chars).toBe(true);
+    if ('rows' in chars) {
+      expect(chars.rows.some((row) => row.type === 'remove' && row.text === 'a')).toBe(true);
+      expect(chars.rows.some((row) => row.type === 'add' && row.text === 'u')).toBe(true);
+    }
+  });
+
+  it('can ignore whitespace differences', () => {
+    const result = computeDiff('  a   b  \n c', 'a b\nc', { ignoreWhitespace: true });
+    expect('rows' in result).toBe(true);
+    if ('rows' in result) {
+      expect(result.stats.added + result.stats.removed).toBe(0);
+      expect(result.ignoredWhitespace).toBe(true);
+      expect(normalizeLabel(result).join(' ')).toContain('Whitespace');
+    }
+  });
 });

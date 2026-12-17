@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
 import { STORAGE_KEYS } from '../config/site';
+import { ADS_ENABLED, ANALYTICS_ENABLED } from '../config/monetization';
 
 const title = 'Privacy Policy — Local Processing, No Uploads';
 const description =
   'How this site handles data: tools process input locally in your browser, localStorage stores only preferences, and no analytics vendor receives your content.';
-const updated = 'December 1, 2026';
+const updated = 'December 17, 2026';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -16,8 +17,8 @@ const updated = 'December 1, 2026';
       <div class="eyebrow">Privacy</div>
       <h1>Privacy policy</h1>
       <p class="lede">
-        This policy describes what the site actually does. If the implementation changes, this page must be updated
-        before release.
+        This policy describes what the site actually does, including which optional analytics and ad features are
+        enabled in the current build.
       </p>
       <p class="text-xs text-muted mt-4 mb-0">Last updated: {updated}</p>
     </header>
@@ -29,8 +30,20 @@ const updated = 'December 1, 2026';
           <li>Tool input is processed in your browser and is not uploaded to a server.</li>
           <li>There is no account system, no database, and no server-side file processing.</li>
           <li>Preferences are stored locally and can be cleared at any time.</li>
-          <li>No analytics vendor is configured in this build.</li>
-          <li>No advertising, tracking pixels or third-party scripts are loaded.</li>
+          <li>
+            {
+              ANALYTICS_ENABLED
+                ? 'Privacy-friendly analytics are enabled with allowlisted events and tool IDs only.'
+                : 'No analytics vendor is configured in this build.'
+            }
+          </li>
+          <li>
+            {
+              ADS_ENABLED
+                ? 'Ad slots are limited to guides and non-sensitive tools; sensitive tools never show ads.'
+                : 'No advertising, tracking pixels or third-party scripts are loaded.'
+            }
+          </li>
         </ul>
 
         <h2 id="processing">How tool processing works</h2>
@@ -76,16 +89,20 @@ const updated = 'December 1, 2026';
 
         <h2 id="cookies">Cookies, analytics and ads</h2>
         <p>
-          This build sets no tracking cookies, loads no advertising script and has no analytics vendor configured. An
-          owner may optionally enable the built-in privacy wrapper with a self-hosted or privacy-focused analytics
-          endpoint; when enabled it sends only allowlisted event names and tool identifiers (for example
-          <code>tool_success</code> with a tool id) and never sends text, files, filenames, URLs, generated secrets or outputs.
-          It respects Do Not Track and Global Privacy Control.
+          This build sets no tracking cookies and loads no third-party analytics script. The built-in privacy wrapper is
+          {ANALYTICS_ENABLED ? 'enabled for this build' : 'disabled by default and not configured in this build'}. When
+          enabled, it sends only allowlisted event names and tool identifiers (for example
+          <code>tool_completed</code> with a tool id) to the configured privacy-friendly endpoint and never sends text, files,
+          filenames, URLs, generated secrets or outputs. It respects Do Not Track and Global Privacy Control.
         </p>
         <p>
-          If advertising is enabled later, this page and the footer settings must be updated before the first ad script
-          is loaded, including the ad partners, cookie categories and consent requirements for the visitor's region. No
-          ad network is enabled in this build.
+          {
+            ADS_ENABLED
+              ? 'Advertising is enabled only on guides and an explicit allowlist of non-sensitive calculator and colour tools.'
+              : 'No ad network is enabled in this build.'
+          } Ad slots are never placed on Password Generator, JWT Decoder, Hash Generator, file inspectors or other security/token
+          tools. If an ad provider is enabled, the provider details and consent requirements for the visitor's region must
+          be published here before any ad script runs.
         </p>
 
         <h2 id="files">Files and metadata</h2>
@@ -133,8 +150,8 @@ const updated = 'December 1, 2026';
         </p>
 
         <p class="text-sm text-muted">
-          This policy is a plain-language description of the current implementation. It is not legal advice; the site
-          owner must confirm it meets the requirements of the jurisdictions they operate in.
+          This policy is a plain-language description of the current implementation. It is not legal advice; the
+          operator should confirm it meets the requirements of the jurisdictions where the site is available.
         </p>
       </div>
       <aside class="article-aside" aria-label="On this page">

@@ -61,4 +61,24 @@ test.describe('Password Generator', () => {
     expect(stored).not.toContain(value);
     expect(page.url()).not.toContain(value);
   });
+
+  test('switches to passphrase mode with word count, separator and digit options', async ({ page }) => {
+    await page.click('[data-pw-mode="passphrase"]');
+    await expect(page.locator('#pw-passphrase-fields')).toBeVisible();
+    await expect(page.locator('#pw-password-fields')).toBeHidden();
+    await page.fill('#pw-words-number', '6');
+    await page.selectOption('#pw-separator', '_');
+    await page.check('#pw-capitalize');
+    await page.check('#pw-add-number');
+    await page.click('#pw-generate');
+    const value = await page.locator('#pw-output').inputValue();
+    const parts = value.split('_');
+    expect(parts).toHaveLength(7);
+    expect(parts[0]).toMatch(/^[A-Z]/);
+    expect(parts[5]).toMatch(/^[A-Z]/);
+    expect(parts[6]).toMatch(/^\d$/);
+    await expect(page.locator('#pw-entropy')).toContainText('bits');
+    await page.click('[data-pw-mode="password"]');
+    await expect(page.locator('#pw-password-fields')).toBeVisible();
+  });
 });

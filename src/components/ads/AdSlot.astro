@@ -1,0 +1,20 @@
+---
+import { ADS_CLIENT, ADS_ENABLED, canPlaceAd, type AdPlacementKind } from '../../config/monetization';
+
+interface Props {
+  placement: string;
+  kind: AdPlacementKind;
+  toolId?: string;
+}
+
+const { placement, kind, toolId } = Astro.props;
+const allowed = canPlaceAd({ kind, toolId, adsEnabled: ADS_ENABLED, client: ADS_CLIENT });
+---
+
+{
+  allowed && (
+    <aside class="ad-slot" data-ad-slot={placement} data-ad-client={ADS_CLIENT} aria-label="Advertisement">
+      <span class="hint">Advertisement</span>
+    </aside>
+  )
+}

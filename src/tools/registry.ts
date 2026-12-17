@@ -38,7 +38,8 @@ export type ToolId =
   | 'exif-remover'
   | 'favicon-generator'
   | 'pdf-to-jpg'
-  | 'pdf-to-text';
+  | 'pdf-to-text'
+  | 'pdf-workspace';
 
 export type OfflineSupport = 'verified' | 'partial' | 'not-guaranteed';
 
@@ -2348,6 +2349,65 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         'No OCR; scanned pages return little or no text.',
         'Multi-column reading order may differ from the visual order.',
         'Password-protected PDFs are rejected.',
+      ],
+    },
+  },
+  {
+    id: 'pdf-workspace',
+    slug: 'pdf-workspace',
+    name: 'PDF Workspace',
+    shortDescription: 'Merge, split, reorder, rotate and delete pages in one local session.',
+    category: 'text-data',
+    keywords: ['pdf workspace', 'merge and split pdf', 'reorder pdf pages', 'rotate pdf pages', 'local pdf editor'],
+    icon: 'layers',
+    featured: false,
+    popularity: 34,
+    relatedToolIds: ['merge-pdf', 'split-pdf', 'organize-pdf', 'pdf-to-jpg'],
+    relatedGuides: ['split-merge-pdf-guide', 'organize-pdf-guide'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['PDFs (up to 20)', 'Page actions'],
+    outputTypes: ['Merged PDF', 'Selected-pages PDF'],
+    maxInputBytes: 104857600,
+    reviewedAt: '2026-12-17',
+    seo: {
+      title: 'PDF Workspace — Merge, Split & Organize',
+      description:
+        'Merge PDFs and reorder, rotate, delete or extract selected pages in one local session. Nothing is uploaded; encrypted files are rejected.',
+      intro:
+        'Combine several PDFs, then arrange, rotate, remove or extract pages without bouncing between separate tools. Every operation runs in this browser tab.',
+      howItWorks: [
+        'Add up to 20 PDFs; their pages appear in one ordered workspace list.',
+        'Move, rotate, delete or untick pages to keep them out of the selected export.',
+        'Build a merged PDF or a PDF from selected pages, then download the result.',
+      ],
+      faq: [
+        {
+          question: 'Are my PDFs uploaded to a server?',
+          answer:
+            'No. pdf-lib copies the chosen pages in this tab and creates a new Blob download. No file, filename or page content is transmitted.',
+        },
+        {
+          question: 'Can I merge, reorder, rotate, delete and split in one session?',
+          answer:
+            'Yes. Add multiple PDFs to merge them, reorder or rotate pages, delete pages you do not want, or untick pages and use Build selected pages to extract only those.',
+        },
+        {
+          question: 'What are the workspace limits?',
+          answer:
+            'Up to 20 PDFs, 100 MiB per file and 150 MiB total are accepted. Encrypted PDFs are rejected. Very large page counts use more memory; close other tabs if processing is slow.',
+        },
+        {
+          question: 'Does this preserve forms, bookmarks and signatures?',
+          answer:
+            'Page copying keeps page content and rotation but may drop document-level features such as forms, bookmarks, attachments, tags and digital signatures. Keep the original for signed documents.',
+        },
+      ],
+      limitations: [
+        'Up to 20 PDFs, 100 MiB per file and 150 MiB total.',
+        'Encrypted or password-protected PDFs are rejected.',
+        'Copying pages can drop interactive forms, bookmarks and digital signatures.',
       ],
     },
   },

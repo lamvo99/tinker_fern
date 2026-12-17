@@ -8,6 +8,7 @@ import {
   linkedWidth,
   mimeForFormat,
   parseDimension,
+  planPipelineCanvas,
   planResize,
 } from '../../src/lib/image';
 
@@ -98,5 +99,24 @@ describe('image math', () => {
     expect(extensionForFormat('jpeg')).toBe('jpg');
     expect(extensionForFormat('webp')).toBe('webp');
     expect(extensionForFormat('avif')).toBe('avif');
+  });
+
+  it('keeps source pixels when pipeline resize is disabled and resizes when enabled', () => {
+    const original = planPipelineCanvas(640, 480, null);
+    expect(original.ok).toBe(true);
+    if (original.ok) {
+      expect(original.value.canvasWidth).toBe(640);
+      expect(original.value.canvasHeight).toBe(480);
+      expect(original.value.drawWidth).toBe(640);
+    }
+    const resized = planPipelineCanvas(640, 480, { width: 320, height: 320, fit: 'contain' });
+    expect(resized.ok).toBe(true);
+    if (resized.ok) {
+      expect(resized.value.canvasWidth).toBe(320);
+      expect(resized.value.canvasHeight).toBe(320);
+      expect(resized.value.drawWidth).toBe(320);
+      expect(resized.value.drawHeight).toBe(240);
+      expect(resized.value.offsetY).toBe(40);
+    }
   });
 });
