@@ -73,6 +73,7 @@ _Filled from the final builds/runs below; see `docs/audit-log.md` and `docs/IMPL
 | Responsive | 320px overflow / tool workbenches | Pass — 2/2 (32.2s); core routes + all 39 tool workbenches at 320px |
 | Privacy/network isolation | targeted `privacy.spec.ts` | Pass — 3/3 (22.4s): `pdf-workspace` transmission check, same-origin requests, no secrets in storage |
 | Local route/build verification | `serve-dist.mjs` fetch check against final `dist/` | Pass — 11 key routes HTTP 200, 0 external scripts, no ad/analytics markers by default, corrupted-literal scan clean |
+| Live deployment verification | `https://www.tinkerfern.work` after push `4fca893` | Pass — `/tools/pdf-workspace`, `/about`, `/contact`, `/privacy`, `/terms`, `/tools`, `/tools/qr-generator` return 200 with updated titles/content; sitemap 97 URLs includes `/tools/pdf-workspace`; 390px and 1440px checks on 11 key routes show 0px horizontal overflow; no ad/analytics markers by default |
 | Full Chromium suite | `npx playwright test --project=chromium` | Not run in full in this batch; targeted affected specs + axe/responsive/privacy suites were run instead due environment CPU contention. Prior full Chromium baseline passed before this batch. |
 
 ### Notes on test failures resolved during this batch

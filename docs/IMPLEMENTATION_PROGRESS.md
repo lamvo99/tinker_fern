@@ -32,6 +32,7 @@ Phase 9 complete; audit Sprint 1 and Sprint 2 implemented. Release candidate ver
 | Responsive | mobile-320 core routes + all 39 tool workbenches | Pass — 2/2 |
 | Privacy/network isolation | `privacy.spec.ts` targeted (`pdf-workspace`, same-origin, storage) | Pass — 3/3 |
 | Local route verification | fetch final `dist/` via `serve-dist.mjs` | Pass — 11 routes HTTP 200, no external scripts/ads/analytics by default, corrupted-literal scan clean |
+| Live deployment | post-push check of `https://www.tinkerfern.work` | Pass — key routes 200 with updated content; sitemap 97 URLs; 390px/1440px key routes 0px overflow; default build loads no ad/analytics markers |
 | Full Chromium suite | `npx playwright test --project=chromium` | Not run in full in this batch; targeted coverage above used because of environment CPU contention. Prior baseline full run passed before this batch. |
 
 ## Completed
