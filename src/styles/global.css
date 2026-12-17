@@ -855,14 +855,19 @@ body.nav-open {
 
 .category-card strong {
   display: block;
+  color: var(--color-text);
   font-size: var(--text-sm);
   font-weight: 650;
 }
 
-.category-card span {
+.category-card > span:not(.tool-card-icon) {
   display: block;
   color: var(--color-text-muted);
   font-size: var(--text-xs);
+}
+
+.category-card > span:not(.tool-card-icon) > span {
+  display: block;
 }
 
 /* ---------- Forms ---------- */

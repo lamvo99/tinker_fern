@@ -39,6 +39,37 @@ test.describe('Navigation and internal links', () => {
     }
   });
 
+  test('category cards keep centered icons and distinct text hierarchy', async ({ page }) => {
+    for (const route of ['/', '/tools']) {
+      await gotoRoute(page, route);
+      const card = page.locator('.category-card').first();
+      await expect(card).toBeVisible();
+      const styles = await card.evaluate((element) => {
+        const icon = element.querySelector<HTMLElement>('.tool-card-icon');
+        const svg = icon?.querySelector('svg');
+        const title = element.querySelector<HTMLElement>('strong');
+        const desc = element.querySelector<HTMLElement>('strong + span');
+        if (!icon || !svg || !title || !desc) return null;
+        const iconRect = icon.getBoundingClientRect();
+        const svgRect = svg.getBoundingClientRect();
+        return {
+          iconDisplay: getComputedStyle(icon).display,
+          iconColor: getComputedStyle(icon).color,
+          titleColor: getComputedStyle(title).color,
+          descColor: getComputedStyle(desc).color,
+          offsetX: Math.abs(iconRect.x + iconRect.width / 2 - (svgRect.x + svgRect.width / 2)),
+          offsetY: Math.abs(iconRect.y + iconRect.height / 2 - (svgRect.y + svgRect.height / 2)),
+        };
+      });
+      expect(styles, `category card on ${route}`).not.toBeNull();
+      expect(styles?.iconDisplay).toBe('grid');
+      expect(styles?.offsetX).toBeLessThanOrEqual(1);
+      expect(styles?.offsetY).toBeLessThanOrEqual(1);
+      expect(styles?.titleColor).not.toBe(styles?.descColor);
+      expect(styles?.iconColor).not.toBe(styles?.descColor);
+    }
+  });
+
   test('404 page provides recovery', async ({ page }) => {
     const response = await page.goto('/definitely-not-a-page');
     expect(response?.status()).toBe(404);
