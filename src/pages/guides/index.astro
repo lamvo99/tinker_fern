@@ -7,11 +7,11 @@ import { getCollection } from 'astro:content';
 const guides = (await getCollection('guides'))
   .filter((guide) => !guide.data.draft)
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
-const categories = ['all', 'images', 'data', 'design', 'workflow'] as const;
+const categories = ['all', 'images', 'data', 'design', 'workflow', 'software'] as const;
 
 const title = 'Guides — Practical Digital Task Explainers';
 const description =
-  'Original guides on image formats, compression, JSON, CSV, PDFs, timestamps, JWTs, URL encoding, hashing, QR codes and design. Each links to a local tool.';
+  'Practical guides on images, JSON, CSV, PDFs, timestamps, hashing, QR codes, design and Namerly Windows file-renaming workflows.';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -21,8 +21,8 @@ const description =
       <div class="eyebrow">Guides</div>
       <h1>Practical guides</h1>
       <p class="lede">
-        Short explanations that help you make better decisions about files, data and design — each paired with a tool
-        that does the work locally.
+        Short explanations that help you make better decisions about files, data, design and software workflows — each
+        paired with a local tool or an app walkthrough.
       </p>
       <p class="hint"><a href="/rss.xml">Subscribe to new guides via RSS</a></p>
     </header>

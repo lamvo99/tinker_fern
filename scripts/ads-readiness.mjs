@@ -43,7 +43,7 @@ Automated, verifiable checks only. This is not a guarantee of ad-network approva
 | --- | --- | --- |
 | Live tool pages | ${tools} | ≥ 30 before applying (currently ${tools < 30 ? 'NOT MET' : 'met'}) |
 | Guides | ${guides} | ≥ 15 before applying (currently ${guides < 15 ? 'NOT MET' : 'met'}) |
-| Noindex pages | ${noindex} | Expected: search, offline, 404, apps while empty |
+| Noindex pages | ${noindex} | Expected: search, offline, 404 (plus apps only while no verified app exists) |
 | About word count | ${about} | Real identity required (owner) |
 | Contact word count | ${contact} | Working channel required (owner) |
 | Analytics vendor | none configured | Owner decision |

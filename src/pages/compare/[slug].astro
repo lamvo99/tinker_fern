@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Icon from '../../components/ui/Icon.astro';
+import NamerlyCallout from '../../components/apps/NamerlyCallout.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../config/site';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('compare')).filter((entry) => !entry.data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((heading) => heading.depth === 2);
+const reviewedLabel = entry.data.reviewed
+  ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
+      new Date(`${entry.data.reviewed}T00:00:00Z`),
+    )
+  : null;
+const title = entry.data.seoTitle ?? entry.data.title;
+const pageUrl = `${SITE.url}/compare/${entry.id}`;
+
+const softwareGuides = (await getCollection('guides'))
+  .filter((guide) => !guide.data.draft && guide.data.category === 'software')
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  .slice(0, 3);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: entry.data.title,
+    description: entry.data.description,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    image: `${SITE.url}/og/compare-${entry.id}.png`,
+    datePublished: entry.data.reviewed ? `${entry.data.reviewed}T00:00:00Z` : undefined,
+    dateModified: entry.data.reviewed ? `${entry.data.reviewed}T00:00:00Z` : undefined,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+    about: {
+      '@type': 'SoftwareApplication',
+      name: 'Namerly',
+      url: `${SITE.url}/apps/namerly`,
+    },
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE.url}/guides` },
+      { '@type': 'ListItem', position: 3, name: entry.data.title, item: pageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={entry.data.description}
+  canonicalPath={`/compare/${entry.id}`}
+  ogType="article"
+  schema={schema}
+  ogImagePath={`/og/compare-${entry.id}.png`}
+  ogImageAlt={`${entry.data.title} — TinkerFern comparison`}
+>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Guides', href: '/guides' }, { label: entry.data.title }]} />
+
+    <header class="page-head">
+      <div class="eyebrow"><Icon name="layers" size={14} /> Software comparison</div>
+      <h1>{entry.data.title}</h1>
+      <p class="lede">{entry.data.description}</p>
+      <p class="text-xs text-muted mt-4 mb-0">
+        {reviewedLabel ? `Facts checked ${reviewedLabel}` : 'Not yet reviewed'} · {SITE.name} editorial
+      </p>
+    </header>
+
+    <div class="article-layout">
+      <article class="prose">
+        <Content />
+      </article>
+
+      {
+        toc.length > 2 && (
+          <aside class="article-aside" aria-label="Table of contents">
+            <h2>On this page</h2>
+            <ul class="toc">
+              {toc.map((heading) => (
+                <li>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+
+    <div class="mt-8">
+      <NamerlyCallout />
+    </div>
+
+    {
+      softwareGuides.length > 0 && (
+        <section class="section" aria-labelledby="compare-more-guides">
+          <div class="section-head">
+            <div>
+              <h2 id="compare-more-guides">More Namerly guides</h2>
+              <p>Practical walkthroughs for safe Windows batch renaming.</p>
+            </div>
+            <a class="section-link" href="/guides">
+              All guides →
+            </a>
+          </div>
+          <div class="tool-grid tool-grid--3">
+            {softwareGuides.map((guide) => (
+              <a class="tool-card" href={`/guides/${guide.id}`}>
+                <span class="tool-card-icon" aria-hidden="true">
+                  <Icon name="book" size={22} />
+                </span>
+                <h3 class="tool-card-title">{guide.data.title}</h3>
+                <p class="tool-card-desc">{guide.data.description}</p>
+                <div class="tool-card-meta">
+                  <span class="tag">software</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <p class="mt-8"><a href="/guides">← All guides</a> · <a href="/apps/namerly">Namerly product page</a></p>
+  </div>
+</BaseLayout>

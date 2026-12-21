@@ -1,10 +1,20 @@
 # Implementation progress
 
-Last updated: 2026-12-17
+Last updated: 2026-12-21
 
 ## Current phase
 
 Phase 9 complete; audit Sprint 1 and Sprint 2 implemented. Release candidate verified. Public launch is blocked only by owner-supplied values and legal/manual review recorded in `docs/RELEASE_REPORT.md`.
+
+## Namerly content cluster — 2026-12-21
+
+- **Product page:** verified `Namerly` in `src/data/apps.ts` and rebuilt `/apps/namerly` with hero screenshots/CTAs, verified feature groups, workflow, real UI gallery, safety/privacy, exact Free vs Pro table, limitations, download and 12 FAQs. `/apps` is now indexable and linked from header/footer; homepage has a Namerly spotlight; search and `/namerly-privacy-policy` link to the product content.
+- **Guides (6 new, category `software`, reviewed 2026-12-21):** `namerly-getting-started`, `how-to-rename-multiple-files-in-windows`, `how-to-rename-files-with-sequential-numbers`, `how-to-rename-photo-files-in-bulk`, `how-to-avoid-file-renaming-conflicts`, `namerly-free-vs-pro`.
+- **Comparison:** new `/compare/namerly-vs-other-batch-file-renamers` article (Namerly vs Bulk Rename Utility, Advanced Renamer, PowerRename), based on official sites/docs checked 2026-12-21, with sources, pricing caveats, fair “best fit” notes and no fabricated ratings.
+- **Assets:** `public/namerly/namerly-icon.png` and four real Namerly release screenshots in 800w/1600w WebP sizes with alt text and responsive `srcset`/dimensions.
+- **SEO/structured data:** unique titles/descriptions/canonicals/OG; SoftwareApplication + FAQPage + BreadcrumbList on `/apps/namerly`; Article + BreadcrumbList on guides/compare; new OG images for app, six guides and compare; sitemap now includes `/apps`, `/apps/namerly`, six guides and compare.
+- **Validation:** `typecheck` pass (273 files, 0 errors/0 warnings, 2 existing hints); `lint` pass; `seo:lint` pass (109 pages); `check:links` pass (109 HTML files, inbound minimum); `check:sitemap` pass (106 URLs); `check:host` pass; `check:ads` pass; build 109 pages/106 indexable; Chromium tests: `namerly.spec` 7 passed, `guides`/`namerly-privacy`/`namerly` 13 passed, `seo`/`guides`/`navigation`/`search`/`namerly-privacy` 25 passed, `runtime`+`responsive` 14 passed, targeted axe 11 passed; unit full run 277/278 with only the existing word-counter wall-clock timing assertion failing under host CPU load, and isolated `word-counter` + `namerly` + `registry` tests 26/26 passed.
+- **Scope note:** no CMS/backend/database/auth; no invented ratings, reviews, testimonials, download stats or unsupported features. Owner input still needed to confirm the live Store price ($4.99 supplied for this build), version/package availability and Store association; source docs still mention an older target price of $14.99. The prompt’s `tinkerfern.space` domain is not configured in this repo/DNS; content is published on the existing canonical `www.tinkerfern.work` site.
 
 ## Audit/hardening and upgrade batch — 2026-12-17
 
@@ -94,7 +104,7 @@ Nothing from the implemented scope. The remaining audit backlog is listed below.
 
 - Live host still redirects apex → www while canonical is apex; owner must flip Vercel primary domain or choose www and rebuild (`docs/HOSTING.md`).
 - A monitored contact address and legal operator identity are still owner-supplied; release remains blocked until provided.
-- App detail pages are not published because Pixora/Namerly metadata and download links are unverified.
+- Namerly is now published at `/apps/namerly` with six guides and a comparison article; Pixora still has no verified app metadata or download links.
 - QR scanning is verified structurally and by automated jsQR decode, not by a physical phone scan.
 - Manual screen-reader testing (NVDA/VoiceOver) is pending.
 - Firefox/WebKit offline reload is skipped due to Playwright/browser limitations; Chromium offline is verified.

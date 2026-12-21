@@ -18,6 +18,10 @@ function escapeXml(value: string): string {
 
 export const GET: APIRoute = async () => {
   const guides = (await getCollection('guides')).filter((guide) => !guide.data.draft);
+  const comparisons = (await getCollection('compare')).filter((entry) => !entry.data.draft);
+  const latestAppVerified = VERIFIED_APPS.map((app) => app.verifiedAt ?? SITE.contentReviewedAt)
+    .sort()
+    .at(-1);
   const homeAlternates = [
     ...LOCALES.map((locale) => ({ hreflang: locale.hreflang, href: `${SITE.url}${localizedPath(locale.code)}` })),
     { hreflang: 'x-default', href: `${SITE.url}/` },
@@ -57,14 +61,21 @@ export const GET: APIRoute = async () => {
       path: `/guides/${guide.id}`,
       lastmod: guide.data.reviewed ?? SITE.contentReviewedAt,
     })),
+    ...comparisons.map((entry) => ({
+      path: `/compare/${entry.id}`,
+      lastmod: entry.data.reviewed ?? SITE.contentReviewedAt,
+    })),
     { path: '/about', lastmod: SITE.contentReviewedAt },
     { path: '/contact', lastmod: SITE.contentReviewedAt },
     { path: '/privacy', lastmod: SITE.contentReviewedAt },
     { path: '/terms', lastmod: SITE.contentReviewedAt },
     ...(VERIFIED_APPS.length > 0
       ? [
-          { path: '/apps', lastmod: SITE.contentReviewedAt },
-          ...VERIFIED_APPS.map((app) => ({ path: `/apps/${app.slug}`, lastmod: SITE.contentReviewedAt })),
+          { path: '/apps', lastmod: latestAppVerified ?? SITE.contentReviewedAt },
+          ...VERIFIED_APPS.map((app) => ({
+            path: `/apps/${app.slug}`,
+            lastmod: app.verifiedAt ?? SITE.contentReviewedAt,
+          })),
         ]
       : []),
   ];

@@ -34,6 +34,9 @@ const coreRoutes = [
   '/guides',
   '/private-tools',
   '/apps',
+  '/apps/namerly',
+  '/guides/namerly-getting-started',
+  '/compare/namerly-vs-other-batch-file-renamers',
   '/namerly-privacy-policy',
   '/about',
   '/privacy',
@@ -120,10 +123,13 @@ test.describe('Static SEO', () => {
     expect(sitemap).toContain('/tools</loc>');
     expect(sitemap).toContain('/guides</loc>');
     expect(sitemap).toContain('/privacy</loc>');
+    expect(sitemap).toContain('/apps</loc>');
+    expect(sitemap).toContain('/apps/namerly</loc>');
+    expect(sitemap).toContain('/guides/namerly-getting-started</loc>');
+    expect(sitemap).toContain('/compare/namerly-vs-other-batch-file-renamers</loc>');
     expect(sitemap).not.toContain('/search');
     expect(sitemap).not.toContain('/offline');
     expect(sitemap).not.toContain('/404');
-    expect(sitemap).not.toContain('/apps');
   });
 
   test('robots.txt references the sitemap and relies on noindex for private pages', () => {
@@ -152,11 +158,17 @@ test.describe('Static SEO', () => {
       expect(images.has(image ?? '')).toBe(false);
       images.set(image ?? '', tool.slug);
     }
-    for (const route of ['/category/image', '/guides/json-formatting-validation']) {
+    for (const route of ['/category/image', '/guides/json-formatting-validation', '/apps/namerly']) {
       const image = attr(htmlFor(route), /<meta property="og:image" content="([^"]+)"/);
       expect(image).toContain('/og/');
       expect(existsSync(join(DIST, new URL(image ?? '/og-default.png').pathname.slice(1)))).toBe(true);
     }
+    const compareImage = attr(
+      htmlFor('/compare/namerly-vs-other-batch-file-renamers'),
+      /<meta property="og:image" content="([^"]+)"/,
+    );
+    expect(compareImage).toContain('/og/compare-namerly-vs-other-batch-file-renamers.png');
+    expect(existsSync(join(DIST, 'og', 'compare-namerly-vs-other-batch-file-renamers.png'))).toBe(true);
   });
 
   test('favicon, logo, manifest and social image exist in the build', () => {

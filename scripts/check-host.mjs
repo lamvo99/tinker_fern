@@ -2,7 +2,7 @@
  * Fails when the built output references a host other than the canonical
  * SITE_URL host, or when robots/sitemap disagree with it.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { canonicalOrigin } from './lib/site.mjs';
 
@@ -41,8 +41,15 @@ if (robots.includes('Disallow: /search')) errors.push('do not Disallow /search; 
 if (!/name="robots"[^>]*noindex/i.test(readFileSync(join(DIST, 'search', 'index.html'), 'utf8'))) {
   errors.push('/search must be noindex');
 }
-if (!/name="robots"[^>]*noindex/i.test(readFileSync(join(DIST, 'apps', 'index.html'), 'utf8'))) {
+const appDetailDirs = readdirSync(join(DIST, 'apps'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && existsSync(join(DIST, 'apps', entry.name, 'index.html')))
+  .map((entry) => entry.name);
+const appsIndexNoindex = /name="robots"[^>]*noindex/i.test(readFileSync(join(DIST, 'apps', 'index.html'), 'utf8'));
+if (appDetailDirs.length === 0 && !appsIndexNoindex) {
   errors.push('/apps must be noindex while no app is verified');
+}
+if (appDetailDirs.length > 0 && appsIndexNoindex) {
+  errors.push('/apps must be indexable when verified app pages exist');
 }
 
 const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');

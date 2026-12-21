@@ -1,0 +1,74 @@
+---
+import Icon from '../ui/Icon.astro';
+import { NAMERLY_GETTING_STARTED_PATH, NAMERLY_PRODUCT_PATH, NAMERLY_STORE_URL } from '../../data/namerly';
+---
+
+<aside class="namerly-callout panel panel--muted" aria-label="Namerly for Windows">
+  <div class="namerly-callout-media">
+    <img
+      src="/namerly/01-simple-batch-renaming-800.webp"
+      srcset="/namerly/01-simple-batch-renaming-800.webp 800w, /namerly/01-simple-batch-renaming-1600.webp 1600w"
+      sizes="(max-width: 767px) 100vw, 420px"
+      width="800"
+      height="450"
+      loading="lazy"
+      decoding="async"
+      alt="Namerly Rename workspace showing a live preview with 9 files ready and 3 unchanged before applying."
+    />
+  </div>
+  <div class="namerly-callout-copy">
+    <span class="tag tag--primary"><Icon name="grid" size={12} /> Windows desktop app</span>
+    <h2>Namerly: safe batch file renaming for Windows</h2>
+    <p>
+      Preview every filename before applying, detect conflicts before execution, and undo completed batches when the
+      files still match the recorded state. Free download from Microsoft Store; Pro is US$4.99 one-time.
+    </p>
+    <div class="namerly-callout-actions">
+      <a class="btn btn-primary" href={NAMERLY_PRODUCT_PATH}>Explore Namerly <Icon name="arrow-right" size={16} /></a>
+      <a class="btn btn-secondary" href={NAMERLY_GETTING_STARTED_PATH}>Getting started</a>
+      <a class="btn btn-ghost" href={NAMERLY_STORE_URL} target="_blank" rel="noopener noreferrer">
+        Microsoft Store <Icon name="external-link" size={14} />
+      </a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .namerly-callout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .namerly-callout-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+  }
+
+  .namerly-callout-copy h2 {
+    margin-top: var(--space-3);
+    font-size: var(--text-xl);
+  }
+
+  .namerly-callout-copy p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .namerly-callout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  @media (max-width: 767px) {
+    .namerly-callout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

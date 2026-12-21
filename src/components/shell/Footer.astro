@@ -79,9 +79,17 @@ const guides = (await getCollection('guides'))
           <li><a href="/guides">Guides</a></li>
           {
             VERIFIED_APPS.length > 0 && (
-              <li>
-                <a href="/apps">Apps</a>
-              </li>
+              <>
+                <li>
+                  <a href="/apps">Apps</a>
+                </li>
+                <li>
+                  <a href="/apps/namerly">Namerly for Windows</a>
+                </li>
+                <li>
+                  <a href="/compare/namerly-vs-other-batch-file-renamers">Namerly vs alternatives</a>
+                </li>
+              </>
             )
           }
           <li><a href="/about">About</a></li>

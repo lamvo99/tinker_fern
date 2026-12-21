@@ -3,12 +3,16 @@ import AxeBuilder from '@axe-core/playwright';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { PUBLISHED_TOOLS } from '../../src/tools/registry';
+import { VERIFIED_APPS } from '../../src/data/apps';
 import { TRANSLATED_LOCALES } from '../../src/i18n/config';
 import { gotoRoute, primePage } from './helpers';
 
 const guideRoutes = readdirSync(join(process.cwd(), 'dist', 'guides'), { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => `/guides/${entry.name}`);
+const compareRoutes = readdirSync(join(process.cwd(), 'dist', 'compare'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => `/compare/${entry.name}`);
 
 const routes = [
   '/',
@@ -20,6 +24,8 @@ const routes = [
   '/namerly-privacy-policy',
   ...TRANSLATED_LOCALES.map((locale) => `/${locale.path}`),
   ...guideRoutes,
+  ...compareRoutes,
+  ...VERIFIED_APPS.map((app) => `/apps/${app.slug}`),
   '/apps',
   '/about',
   '/privacy',

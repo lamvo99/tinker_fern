@@ -17,7 +17,7 @@ These items cannot be completed truthfully by the engineering agent. They are re
 
 ## Apps (T4.1/T4.2)
 
-7. For each of Pixora/Namerly: slug, name, tagline, description, platforms, official store/download URL, version, price/free tier, data handling, 3–6 screenshots with alt text, icon, feature list, related web tools. Mark `verified` only after checking every field.
+7. **Namerly product data:** the Namerly listing and product page are now verified against the Namerly source/documentation, real screenshots and Microsoft Store link on 2026-12-21. Owner should still confirm the live Store price (website uses the owner-supplied US$4.99; older internal Namerly docs mention a US$14.99 target), current version, Store association/publication state and any regional availability differences. For **Pixora**, still supply slug, name, tagline, description, platforms, official store/download URL, version, price/free tier, data handling, 3–6 screenshots with alt text, icon, feature list and related web tools. Mark `verified` only after checking every field.
 
 ## Measurement / monetisation
 

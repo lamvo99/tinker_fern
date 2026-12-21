@@ -25,6 +25,9 @@ const coreRoutes = [
   '/ar',
   '/ja',
   '/apps',
+  '/apps/namerly',
+  '/guides/namerly-getting-started',
+  '/compare/namerly-vs-other-batch-file-renamers',
   '/privacy',
 ];
 
@@ -62,8 +65,16 @@ test.describe('Responsive layout', () => {
 
   test('guides with tables and code blocks do not overflow at 320px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    for (const slug of ['unix-timestamps-explained', 'url-encoding-explained', 'images-to-pdf-guide']) {
-      await gotoRoute(page, `/guides/${slug}`);
+    for (const slug of [
+      'unix-timestamps-explained',
+      'url-encoding-explained',
+      'images-to-pdf-guide',
+      'namerly-getting-started',
+      'namerly-free-vs-pro',
+      'namerly-vs-other-batch-file-renamers',
+    ]) {
+      const route = slug.startsWith('namerly-vs-') ? `/compare/${slug}` : `/guides/${slug}`;
+      await gotoRoute(page, route);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );

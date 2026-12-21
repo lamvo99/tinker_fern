@@ -3,7 +3,7 @@
 export interface OgTemplate {
   title: string;
   subtitle: string;
-  kind: 'Tool' | 'Category' | 'Guide';
+  kind: 'Tool' | 'Category' | 'Guide' | 'App' | 'Compare';
 }
 
 function escapeXml(value: string): string {
@@ -66,6 +66,6 @@ export function ogSvg({ title, subtitle, kind }: OgTemplate): string {
   ${titleMarkup}
   ${subtitleMarkup}
   <rect x="84" y="582" width="1032" height="2" fill="#303B4B"/>
-  <text x="84" y="616" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#A8B2C1">tinkerfern.work · tools that run in your browser</text>
+  <text x="84" y="616" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#A8B2C1">tinkerfern.work · practical tools and software guides</text>
 </svg>`;
 }

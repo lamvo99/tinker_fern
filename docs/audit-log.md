@@ -413,6 +413,14 @@ emove exif metadata, pdf to text, compress image to 100kb, avicon generator, js
 - Build: 99 pages / 95 indexable URLs and 71 generated OG images.
 - Verification: 253 unit tests, guides and SEO 12 passed, a11y on the four new guides passed, responsive 10 passed, Lighthouse thresholds passed, 0 production vulnerabilities.
 
+## Namerly product content cluster (2026-12-21)
+
+- **Product page:** verified Namerly in `src/data/apps.ts`; rebuilt `/apps/namerly` with hero, four real Namerly screenshots (800w/1600w WebP), verified features, workflow, safety/privacy, exact Free vs Pro table, limitations, Store download CTA and 12 FAQs. `/apps` is now indexable; header/footer/homepage/search/privacy policy link to the product page.
+- **Supporting content:** six new guides in `src/content/guides/` (category `software`, `relatedApps: ['namerly']`, reviewed 2026-12-21): getting started, rename multiple files in Windows, sequential numbering, photo bulk rename, avoiding conflicts, Free vs Pro. New `/compare/namerly-vs-other-batch-file-renamers` compares Namerly with Bulk Rename Utility, Advanced Renamer and PowerRename using official sources checked 2026-12-21.
+- **Architecture:** reused Astro content collections/pages; no CMS, backend, database or auth added. Added `compare` content collection, `relatedApps` guide field, Namerly callout component, app/product/compare OG images, sitemap entries and updated `/apps` indexability check.
+- **Validation:** typecheck 273 files/0 errors/0 warnings/2 existing hints; lint pass; `seo:lint` 109 pages; `check:links` 109 HTML files; `check:sitemap` 106 URLs; `check:host`/`check:ads` pass; build 109 pages/106 indexable. Playwright: `namerly.spec` 7 passed; `guides`+`namerly-privacy`+`namerly` 13 passed; `seo`+`guides`+`navigation`+`search`+`namerly-privacy` 25 passed; `runtime`+`responsive` 14 passed; targeted axe 11 passed. Unit: 37 files / 278 tests; full run had 277/278 passing with only the existing word-counter 300 ms wall-clock assertion failing under host CPU load, and isolated rerun of `word-counter` + `namerly` + `registry` passed 26/26.
+- **Notes:** website uses owner-supplied US$4.99 one-time Pro price; older Namerly internal docs mention target US$14.99 and need owner reconciliation. The requested `tinkerfern.space` domain is NXDOMAIN and absent from the repo; work was deployed on existing canonical `www.tinkerfern.work`.
+
 ## Batch 10 — audit, shared engines and upgrades (2026-12-17)
 
 - **Trust/SEO:** fixed stale 38-tool placeholders to 39 in JSON formatter/JSON↔YAML/localized homes; cleaned `/about`, `/contact`, `/privacy`, `/terms`, footer, `/private-tools` currency/operator/privacy/ads/analytics copy with dates updated to 2026-12-17; added `PUBLIC_LEGAL_ENTITY`/`PUBLIC_STUDIO_NAME` optional slots and validated conditional `PUBLIC_CONTACT_EMAIL` (no invented identity or email).

@@ -4,45 +4,827 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { VERIFIED_APPS } from '../../data/apps';
 import { SITE } from '../../config/site';
+import {
+  NAMERLY_AUDIENCES,
+  NAMERLY_ARTICLES,
+  NAMERLY_FAQS,
+  NAMERLY_FEATURE_GROUPS,
+  NAMERLY_FREE_PRO_ROWS,
+  NAMERLY_GETTING_STARTED_PATH,
+  NAMERLY_LIMITATIONS,
+  NAMERLY_PRIVACY_PATH,
+  NAMERLY_PRODUCT_PATH,
+  NAMERLY_SAFETY_POINTS,
+  NAMERLY_SCREENSHOTS,
+  NAMERLY_STORE_URL,
+  NAMERLY_WORKFLOW_STEPS,
+} from '../../data/namerly';
 
 export function getStaticPaths() {
   return VERIFIED_APPS.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 
 const { app } = Astro.props;
-const title = `${app.name} — ${app.tagline}`;
+const isNamerly = app.slug === 'namerly';
+const title = isNamerly ? 'Namerly — Safe Batch File Renamer for Windows' : `${app.name} — ${app.tagline}`;
+const description = app.description ?? app.tagline;
+
+const productUrl = `${SITE.url}${NAMERLY_PRODUCT_PATH}`;
+const schema = isNamerly
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: app.name,
+        description,
+        applicationCategory: 'UtilitiesApplication',
+        applicationSubCategory: 'File Renamer',
+        operatingSystem: 'Windows 10 (version 1809 or later), Windows 11',
+        softwareVersion: app.version,
+        url: productUrl,
+        downloadUrl: NAMERLY_STORE_URL,
+        installUrl: NAMERLY_STORE_URL,
+        screenshot: NAMERLY_SCREENSHOTS.map((shot) => `${SITE.url}${shot.basePath}-1600.webp`),
+        featureList: [
+          ...NAMERLY_FEATURE_GROUPS.map((group) => group.title),
+          'Local-first processing without an account or cloud upload',
+        ],
+        publisher: {
+          '@type': 'Organization',
+          name: 'XingZhuang',
+        },
+        offers: [
+          {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+            description: 'Free edition from Microsoft Store',
+            url: NAMERLY_STORE_URL,
+          },
+          {
+            '@type': 'Offer',
+            price: '4.99',
+            priceCurrency: 'USD',
+            description: 'Namerly Pro one-time lifetime in-app purchase via Microsoft Store',
+            url: NAMERLY_STORE_URL,
+          },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: NAMERLY_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE.url}/apps` },
+          { '@type': 'ListItem', position: 3, name: app.name, item: productUrl },
+        ],
+      },
+    ]
+  : [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE.url}/apps` },
+          { '@type': 'ListItem', position: 3, name: app.name, item: `${SITE.url}/apps/${app.slug}` },
+        ],
+      },
+    ];
 ---
 
-<BaseLayout title={title} description={app.tagline} canonicalPath={`/apps/${app.slug}`}>
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={`/apps/${app.slug}`}
+  schema={schema}
+  ogImagePath={`/og/app-${app.slug}.png`}
+  ogImageAlt={`${app.name} — ${app.tagline}`}
+>
   <div class="container">
     <Breadcrumbs items={[{ label: 'Apps', href: '/apps' }, { label: app.name }]} />
-    <header class="page-head">
-      <div class="eyebrow"><Icon name="smartphone" size={14} /> App</div>
-      <h1>{app.name}</h1>
-      <p class="lede">{app.tagline}</p>
-      <a
-        class="btn btn-primary mt-4"
-        href={Object.values(app.downloads ?? {})[0] ?? '#'}
-        rel="noopener noreferrer nofollow"
-        target="_blank"
-      >
-        Download
-        <Icon name="external-link" size={16} />
-      </a>
-    </header>
 
-    <div class="article-layout">
-      <div class="prose">
-        <h2>What it does</h2>
-        <ul>{(app.features ?? []).map((feature) => <li>{feature}</li>)}</ul>
-        <h2>Platform and requirements</h2>
-        <p>{app.platforms.join(', ')}. {app.requirements}</p>
-        <h2>Privacy model</h2>
-        <p>{app.privacySummary}</p>
-        <p class="text-sm text-muted">
-          Download links point to the official store or product site. {SITE.name} does not host installers.
-        </p>
-      </div>
-    </div>
+    {
+      isNamerly ? (
+        <>
+          <header class="product-hero">
+            <div class="product-hero-copy">
+              <div class="eyebrow">
+                <Icon name="grid" size={14} /> Windows desktop application
+              </div>
+              <div class="product-title-row">
+                <img class="product-icon" src={app.icon} width="64" height="64" alt="Namerly app icon" />
+                <h1>Namerly — safe batch file renaming for Windows</h1>
+              </div>
+              <p class="lede">
+                Rename multiple files with a live preview, conflict detection, transactional execution and verified undo
+                — without uploading your files or creating an account.
+              </p>
+              <p class="product-support">
+                Namerly is a local-first Windows desktop app available from Microsoft Store. The Free edition covers the
+                complete safe rename workflow; Namerly Pro is a one-time US$4.99 lifetime purchase.
+              </p>
+              <div class="product-cta">
+                <a class="btn btn-primary btn-lg" href={NAMERLY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                  <Icon name="download" size={18} /> Download Namerly
+                  <Icon name="external-link" size={14} />
+                </a>
+                <a class="btn btn-secondary" href={NAMERLY_GETTING_STARTED_PATH}>
+                  <Icon name="book" size={16} /> Getting started guide
+                </a>
+              </div>
+              <ul class="product-facts" aria-label="Namerly at a glance">
+                <li>
+                  <Icon name="check" size={14} /> Windows 10 (1809+) &amp; Windows 11, 64-bit
+                </li>
+                <li>
+                  <Icon name="check" size={14} /> Free edition · Pro US$4.99 one-time
+                </li>
+                <li>
+                  <Icon name="check" size={14} /> No account · local processing
+                </li>
+                <li>
+                  <Icon name="check" size={14} /> Version {app.version} · Microsoft Store
+                </li>
+              </ul>
+            </div>
+            <div class="product-hero-media">
+              <figure>
+                <img
+                  src="/namerly/02-preview-before-rename-1600.webp"
+                  srcset="/namerly/02-preview-before-rename-800.webp 800w, /namerly/02-preview-before-rename-1600.webp 1600w"
+                  sizes="(max-width: 899px) 100vw, 560px"
+                  width="1600"
+                  height="900"
+                  loading="eager"
+                  decoding="async"
+                  alt="Namerly preview showing two PDF files marked Conflict because both would be renamed to the same target name, with Apply rename disabled."
+                />
+                <figcaption>
+                  Conflict preview: Namerly flags duplicate target names before execution and disables Apply while
+                  selected rows contain a conflict.
+                </figcaption>
+              </figure>
+            </div>
+          </header>
+
+          <div class="article-layout product-layout">
+            <article class="prose product-main">
+              <section aria-labelledby="overview">
+                <h2 id="overview">What Namerly is</h2>
+                <p>
+                  Namerly is a Windows desktop application for safely renaming multiple files in batches. It is built
+                  for people who receive inconsistent names from camera exports, downloaded documents, invoices, scans
+                  or project assets and want a repeatable way to clean them up without losing track of what changed.
+                </p>
+                <p>
+                  Unlike a quick search-and-replace box, Namerly treats a rename as a planned operation. You stack rules
+                  in an explicit order, inspect every proposed filename, review conflicts and warnings, and only then
+                  apply the validated plan. Completed batches are recorded in local history so you can verify results
+                  and undo the operation when the files still match the recorded state.
+                </p>
+                <h3 id="who-it-is-for">Who Namerly is for</h3>
+                <ul>
+                  {NAMERLY_AUDIENCES.map((audience) => (
+                    <li>{audience}</li>
+                  ))}
+                </ul>
+                <p>
+                  If you only rename a single file occasionally, Windows File Explorer is probably enough. Namerly is
+                  more useful when a batch has a naming convention to follow, when a mistake would affect many files, or
+                  when you want a preview and undo trail before committing changes.
+                </p>
+              </section>
+
+              <section aria-labelledby="features">
+                <h2 id="features">Core features</h2>
+                <p>
+                  Everything below is implemented in the released Windows app. Features marked Pro can be previewed in
+                  the Free edition; applying a batch that depends on Pro rules or limits requires Namerly Pro.
+                </p>
+                <div class="product-feature-grid">
+                  {NAMERLY_FEATURE_GROUPS.map((group) => (
+                    <section class="product-feature">
+                      <div class="product-feature-head">
+                        <h3>{group.title}</h3>
+                        <span class:list={['tag', group.badge === 'Pro' ? 'tag--primary' : 'tag--local']}>
+                          {group.badge}
+                        </span>
+                      </div>
+                      <p>{group.description}</p>
+                      <ul>
+                        {group.points.map((point) => (
+                          <li>{point}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              </section>
+
+              <section aria-labelledby="how-it-works">
+                <h2 id="how-it-works">How Namerly works</h2>
+                <p>
+                  The workflow follows the real app controls: select files, configure rules, review the preview, resolve
+                  warnings, apply the validated plan and review history.
+                </p>
+                <ol class="product-steps">
+                  {NAMERLY_WORKFLOW_STEPS.map((step) => (
+                    <li>
+                      <h3>{step.title}</h3>
+                      <p>{step.description}</p>
+                    </li>
+                  ))}
+                </ol>
+                <p>
+                  You can also start from an empty workspace with the built-in quick starts — Number files, Clean
+                  spaces, Lowercase names or Add prefix — then edit the resulting rule stack.
+                </p>
+              </section>
+
+              <section aria-labelledby="screenshots">
+                <h2 id="screenshots">Inside the app</h2>
+                <p>
+                  These are real screenshots of the Namerly Windows release build. They show the workspace, preview,
+                  conflict handling, rule editor and local history without marketing mockups.
+                </p>
+                <div class="product-gallery">
+                  {NAMERLY_SCREENSHOTS.map((shot, index) => (
+                    <figure>
+                      <img
+                        src={`${shot.basePath}-1600.webp`}
+                        srcset={`${shot.basePath}-800.webp 800w, ${shot.basePath}-1600.webp 1600w`}
+                        sizes="(max-width: 899px) 100vw, 640px"
+                        width="1600"
+                        height="900"
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        alt={shot.alt}
+                      />
+                      <figcaption>
+                        <strong>{shot.title}.</strong> {shot.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+                <p class="product-note">
+                  Screenshots were captured from the real local release build. Because that build was not
+                  Store-associated, its header correctly reports “Store unavailable”; Microsoft Store availability and
+                  purchase state are determined by the Store listing on your PC.
+                </p>
+              </section>
+
+              <section aria-labelledby="safety">
+                <h2 id="safety">Safety and privacy</h2>
+                <div class="product-safety-grid">
+                  {NAMERLY_SAFETY_POINTS.map((item) => (
+                    <section class="product-safety-item">
+                      <h3>
+                        <Icon name="shield" size={16} /> {item.title}
+                      </h3>
+                      <p>{item.description}</p>
+                    </section>
+                  ))}
+                </div>
+                <p>
+                  Read the <a href={NAMERLY_PRIVACY_PATH}>Namerly privacy policy</a> for the full data-handling
+                  description, including local history, metadata reads and Microsoft Store purchase handling. TinkerFern
+                  does not host installers; the official download is the{' '}
+                  <a href={NAMERLY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                    Microsoft Store listing
+                  </a>
+                  .
+                </p>
+              </section>
+
+              <section aria-labelledby="free-vs-pro">
+                <h2 id="free-vs-pro">Namerly Free vs Pro</h2>
+                <p>
+                  Namerly Free is a complete safe rename workflow, not a time-limited demo. Namerly Pro adds capacity,
+                  advanced rules, reusable workflows and a duplicate analyzer. The current Pro price is{' '}
+                  <strong>US$4.99 one-time lifetime</strong> through Microsoft Store; Microsoft Store shows the
+                  localized price and currency for your market, and taxes may apply. Pro is not a subscription.
+                </p>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Namerly Free and Pro feature comparison">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Capability</th>
+                        <th scope="col">Free</th>
+                        <th scope="col">Pro</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {NAMERLY_FREE_PRO_ROWS.map((row) => (
+                        <tr>
+                          <th scope="row">{row.feature}</th>
+                          <td>{row.free}</td>
+                          <td>{row.pro}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p class="product-note">
+                  Need the longer explanation? Read <a href="/guides/namerly-free-vs-pro">Namerly Free vs Pro</a>.
+                </p>
+              </section>
+
+              <section aria-labelledby="limitations">
+                <h2 id="limitations">What Namerly does not do</h2>
+                <p>
+                  Clear boundaries matter as much as feature lists. Namerly is a focused file renamer, not a file
+                  manager or a cloud automation service.
+                </p>
+                <ul>
+                  {NAMERLY_LIMITATIONS.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section aria-labelledby="download">
+                <h2 id="download">Download Namerly</h2>
+                <div class="product-download panel panel--muted">
+                  <img src={app.icon} width="56" height="56" alt="Namerly app icon" loading="lazy" />
+                  <div>
+                    <h3>Get Namerly from Microsoft Store</h3>
+                    <p>
+                      Download the Free edition and buy Namerly Pro as a one-time in-app purchase. Microsoft Store
+                      handles installation, updates, payment and license entitlement.
+                    </p>
+                    <div class="product-cta">
+                      <a class="btn btn-primary" href={NAMERLY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                        Get it from Microsoft Store <Icon name="external-link" size={14} />
+                      </a>
+                      <a class="btn btn-secondary" href={NAMERLY_GETTING_STARTED_PATH}>
+                        Read the setup guide
+                      </a>
+                    </div>
+                    <p class="product-note">
+                      Windows 10 version 1809 or later, or Windows 11, 64-bit. Namerly has no account system; Store
+                      purchases are processed by Microsoft Store under Microsoft’s terms.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section aria-labelledby="guides">
+                <h2 id="guides">Namerly guides and comparison</h2>
+                <p>Go deeper with practical walkthroughs, safety advice and an honest look at alternatives.</p>
+                <div class="product-resource-grid">
+                  {NAMERLY_ARTICLES.map((article) => (
+                    <a class="product-resource" href={article.href}>
+                      <span class="tag">{article.label}</span>
+                      <strong>{article.title}</strong>
+                      <span>{article.description}</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+
+              <section aria-labelledby="faq">
+                <h2 id="faq">Frequently asked questions</h2>
+                <div class="faq-list">
+                  {NAMERLY_FAQS.map((item, index) => (
+                    <details class="faq" open={index === 0}>
+                      <summary>{item.question}</summary>
+                      <p class="faq-answer">{item.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            </article>
+
+            <aside class="article-aside" aria-label="On this page">
+              <h2>On this page</h2>
+              <ul class="toc">
+                <li>
+                  <a href="#overview">What Namerly is</a>
+                </li>
+                <li>
+                  <a href="#features">Core features</a>
+                </li>
+                <li>
+                  <a href="#how-it-works">How it works</a>
+                </li>
+                <li>
+                  <a href="#screenshots">Inside the app</a>
+                </li>
+                <li>
+                  <a href="#safety">Safety and privacy</a>
+                </li>
+                <li>
+                  <a href="#free-vs-pro">Free vs Pro</a>
+                </li>
+                <li>
+                  <a href="#limitations">Limitations</a>
+                </li>
+                <li>
+                  <a href="#download">Download</a>
+                </li>
+                <li>
+                  <a href="#guides">Guides and comparison</a>
+                </li>
+                <li>
+                  <a href="#faq">FAQ</a>
+                </li>
+              </ul>
+              <div class="product-aside-cta">
+                <strong>Free on Microsoft Store</strong>
+                <p>Pro is US$4.99 one-time lifetime. No subscription.</p>
+                <a
+                  class="btn btn-primary btn-sm btn-block"
+                  href={NAMERLY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get Namerly <Icon name="external-link" size={13} />
+                </a>
+                <p class="text-xs text-muted mt-3 mb-0">
+                  <a href="/apps">All apps</a> · <a href={NAMERLY_PRIVACY_PATH}>Privacy policy</a>
+                </p>
+              </div>
+            </aside>
+          </div>
+        </>
+      ) : (
+        <div class="article-layout">
+          <div class="prose">
+            <header class="page-head">
+              <div class="eyebrow">
+                <Icon name="grid" size={14} /> App
+              </div>
+              <h1>{app.name}</h1>
+              <p class="lede">{app.tagline}</p>
+            </header>
+            <h2>What it does</h2>
+            <ul>
+              {(app.features ?? []).map((feature) => (
+                <li>{feature}</li>
+              ))}
+            </ul>
+            <h2>Platform and requirements</h2>
+            <p>
+              {app.platforms.join(', ')}. {app.requirements}
+            </p>
+            <h2>Privacy model</h2>
+            <p>{app.privacySummary}</p>
+            <p class="text-sm text-muted">
+              Download links point to the official store or product site. {SITE.name} does not host installers.
+            </p>
+          </div>
+        </div>
+      )
+    }
   </div>
 </BaseLayout>
+
+<style>
+  .product-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: var(--space-10);
+    align-items: center;
+    padding-block: var(--space-4) var(--space-8);
+  }
+
+  .product-title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .product-title-row h1 {
+    margin: 0;
+    font-size: clamp(2rem, 3.4vw, 2.85rem);
+  }
+
+  .product-icon {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .product-hero-copy .lede {
+    margin-top: var(--space-4);
+    font-size: 1.12rem;
+    color: var(--color-text-muted);
+  }
+
+  .product-support {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .product-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .product-facts {
+    list-style: none;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .product-facts li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .product-facts svg {
+    color: var(--color-success);
+    flex: 0 0 auto;
+  }
+
+  .product-hero-media figure {
+    margin: 0;
+  }
+
+  .product-hero-media img,
+  .product-gallery img,
+  .product-download img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .product-hero-media img {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-lifted);
+    background: var(--color-surface);
+  }
+
+  .product-hero-media figcaption,
+  .product-gallery figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .product-layout {
+    margin-top: var(--space-4);
+  }
+
+  .product-main {
+    max-width: none;
+    min-width: 0;
+  }
+
+  .product-main > section + section {
+    margin-top: var(--space-12);
+  }
+
+  .product-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .product-feature {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .product-feature-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .product-feature h3 {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  .product-feature p {
+    margin: var(--space-3) 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .product-feature ul {
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: var(--text-sm);
+  }
+
+  .product-feature li {
+    margin-bottom: var(--space-1);
+  }
+
+  .product-steps {
+    display: grid;
+    gap: var(--space-3);
+    padding-left: 1.4em;
+    margin-top: var(--space-4);
+  }
+
+  .product-steps li {
+    padding-left: var(--space-2);
+    margin-bottom: 0;
+  }
+
+  .product-steps h3 {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-base);
+  }
+
+  .product-steps p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .product-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+
+  .product-gallery figure {
+    margin: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .product-gallery img {
+    border-radius: var(--radius-input);
+    border: 1px solid var(--color-border);
+  }
+
+  .product-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .product-safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+
+  .product-safety-item {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    background: var(--color-surface);
+  }
+
+  .product-safety-item h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-base);
+  }
+
+  .product-safety-item h3 svg {
+    color: var(--color-primary);
+    flex: 0 0 auto;
+  }
+
+  .product-safety-item p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .product-main table th[scope='row'] {
+    background: transparent;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .product-download {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .product-download img {
+    flex: 0 0 auto;
+    border-radius: 14px;
+    border: 1px solid var(--color-border);
+  }
+
+  .product-download h3 {
+    margin-top: 0;
+  }
+
+  .product-download .product-cta {
+    margin-top: var(--space-3);
+  }
+
+  .product-resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .product-resource {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    text-decoration: none;
+    box-shadow: var(--shadow-card);
+  }
+
+  .product-resource strong {
+    color: var(--color-text);
+    font-size: var(--text-sm);
+  }
+
+  .product-resource > span:last-child {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .product-resource:hover strong {
+    color: var(--color-primary);
+  }
+
+  .product-aside-cta {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .product-aside-cta strong {
+    display: block;
+    font-size: var(--text-sm);
+  }
+
+  .product-aside-cta p {
+    margin: var(--space-1) 0 var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 899px) {
+    .product-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+
+  @media (max-width: 479px) {
+    .product-title-row {
+      align-items: flex-start;
+    }
+
+    .product-icon {
+      width: 52px;
+      height: 52px;
+    }
+
+    .product-download {
+      flex-direction: column;
+    }
+  }
+</style>

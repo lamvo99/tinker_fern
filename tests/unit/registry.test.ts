@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CATEGORIES } from '../../src/data/categories';
-import { APPS, VERIFIED_APPS } from '../../src/data/apps';
+import { APPS, VERIFIED_APPS, validateAppEntry } from '../../src/data/apps';
 import { PUBLISHED_TOOLS, TOOLS, getToolsByCategory } from '../../src/tools/registry';
 
 const ROOT = join(process.cwd());
@@ -153,25 +153,31 @@ describe('tool registry and documentation compliance', () => {
     }
   });
 
-  it('has complete guide content with valid related tools', () => {
+  it('has complete guide content with valid related tools or apps', () => {
     const guideDir = join(ROOT, 'src', 'content', 'guides');
     const files = readdirSync(guideDir).filter((file) => file.endsWith('.md'));
     expect(files.length).toBeGreaterThanOrEqual(6);
     const ids = new Set<string>(TOOLS.map((tool) => tool.id));
+    const appIds = new Set<string>(APPS.map((app) => app.id));
+    const parseList = (value: string | undefined): string[] =>
+      (value ?? '')
+        .split(',')
+        .map((item) => item.trim().replace(/^['"]|['"]$/g, ''))
+        .filter(Boolean);
     for (const file of files) {
       const content = readFileSync(join(guideDir, file), 'utf8');
       expect(content).toMatch(/^---/);
       expect(content).toMatch(/title: '.+'/);
       expect(content).toMatch(/description: '.+'/);
       expect(content).toMatch(/reviewed: '\d{4}-\d{2}-\d{2}'/);
-      const relatedLine = /relatedTools: \[(.+)\]/.exec(content);
-      expect(relatedLine).not.toBeNull();
-      const related = (relatedLine?.[1] ?? '')
-        .split(',')
-        .map((value) => value.trim().replace(/^'|'$/g, ''))
-        .filter(Boolean);
-      expect(related.length).toBeGreaterThan(0);
-      for (const id of related) expect(ids.has(id)).toBe(true);
+      const relatedToolsLine = /^relatedTools: \[(.*)\]$/m.exec(content);
+      const relatedAppsLine = /^relatedApps: \[(.*)\]$/m.exec(content);
+      expect(relatedToolsLine, `${file} relatedTools`).not.toBeNull();
+      const relatedTools = parseList(relatedToolsLine?.[1]);
+      const relatedApps = parseList(relatedAppsLine?.[1]);
+      expect(relatedTools.length + relatedApps.length, `${file} related target`).toBeGreaterThan(0);
+      for (const id of relatedTools) expect(ids.has(id), `${file} unknown tool ${id}`).toBe(true);
+      for (const id of relatedApps) expect(appIds.has(id), `${file} unknown app ${id}`).toBe(true);
       expect(content.split(/\s+/).length).toBeGreaterThan(300);
     }
 
@@ -182,13 +188,16 @@ describe('tool registry and documentation compliance', () => {
     }
   });
 
-  it('does not publish unverified app claims', () => {
-    expect(VERIFIED_APPS).toHaveLength(0);
+  it('publishes only verified app claims and keeps pending apps unpublished', () => {
+    expect(VERIFIED_APPS).toHaveLength(1);
+    expect(VERIFIED_APPS[0]?.slug).toBe('namerly');
     for (const app of APPS) {
       if (app.status === 'verified') {
+        expect(validateAppEntry(app)).toEqual([]);
         expect(Object.values(app.downloads ?? {}).every((url) => /^https:\/\//.test(url ?? ''))).toBe(true);
         expect(app.platforms.length).toBeGreaterThan(0);
         expect((app.features ?? []).length).toBeGreaterThan(0);
+        expect(app.description?.length ?? 0).toBeGreaterThanOrEqual(80);
       } else {
         expect(app.tagline).toBe('Pending verification');
       }

@@ -1,6 +1,6 @@
 # Site map — TinkerFern.work
 
-Verified: 2026-12-17
+Verified: 2026-12-21
 
 ## Stack and commands
 
@@ -26,7 +26,9 @@ Verified: 2026-12-17
 | Monetization policy | `src/config/monetization.ts`, `src/components/ads/AdSlot.astro` |
 | Categories | `src/data/categories.ts` |
 | Guides (markdown) | `src/content/guides/` + `src/content.config.ts` |
-| Apps | `src/data/apps.ts` |
+| Compare (markdown) | `src/content/compare/` + `src/pages/compare/[slug].astro` |
+| Apps + Namerly content | `src/data/apps.ts`, `src/data/namerly.ts`, `src/pages/apps/` |
+| Namerly assets | `public/namerly/` (real screenshots + icon, WebP responsive sizes) |
 | Site name/URL/storage keys | `src/config/site.ts` |
 | Shared head/metadata | `src/layouts/BaseLayout.astro` |
 | Tool page layout | `src/layouts/ToolLayout.astro` |
@@ -37,7 +39,7 @@ Verified: 2026-12-17
 | Manifest/icons | `public/manifest.webmanifest`, `public/icons/` |
 | Security headers | `public/_headers` |
 
-## Routes in the build (101 HTML files)
+## Routes in the build (109 HTML files)
 
 | Type | Routes |
 | --- | --- |
@@ -45,24 +47,32 @@ Verified: 2026-12-17
 | Tools | `/tools` |
 | Tools (39) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/word-counter`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/image-resizer`, `/tools/image-converter`, `/tools/url-encoder-decoder`, `/tools/unix-timestamp-converter`, `/tools/hash-generator`, `/tools/jwt-decoder`, `/tools/json-to-csv`, `/tools/csv-to-json`, `/tools/case-converter`, `/tools/remove-duplicate-lines`, `/tools/sort-lines`, `/tools/remove-extra-spaces`, `/tools/jpg-to-pdf`, `/tools/merge-pdf`, `/tools/split-pdf`, `/tools/color-contrast-checker`, `/tools/image-to-base64`, `/tools/batch-image-compressor`, `/tools/json-yaml`, `/tools/organize-pdf`, `/tools/exif-remover`, `/tools/favicon-generator`, `/tools/pdf-to-jpg`, `/tools/pdf-to-text`, `/tools/pdf-workspace` |
 | Categories (7) | `/category/image`, `/category/text-data`, `/category/generators`, `/category/calculators`, `/category/design`, `/category/developer`, `/category/security` |
-| Guides | `/guides` + 26 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained`, `base64-explained`, `uuid-v4-vs-v7`, `split-merge-pdf-guide`, `yaml-vs-json`, `password-length`, `organize-pdf-guide`, `remove-exif-metadata`, `favicon-guide`, `pdf-to-jpg-guide`, `pdf-to-text-guide`, `share-percentage-calculator`, `compress-image-to-100kb`, `remove-exif-iphone-android`, `pdf-to-jpg-300-dpi` |
+| Guides | `/guides` + 32 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained`, `base64-explained`, `uuid-v4-vs-v7`, `split-merge-pdf-guide`, `yaml-vs-json`, `password-length`, `organize-pdf-guide`, `remove-exif-metadata`, `favicon-guide`, `pdf-to-jpg-guide`, `pdf-to-text-guide`, `share-percentage-calculator`, `compress-image-to-100kb`, `remove-exif-iphone-android`, `pdf-to-jpg-300-dpi`, plus Namerly guides: `namerly-getting-started`, `how-to-rename-multiple-files-in-windows`, `how-to-rename-files-with-sequential-numbers`, `how-to-rename-photo-files-in-bulk`, `how-to-avoid-file-renaming-conflicts`, `namerly-free-vs-pro` |
+| Compare | `/compare/namerly-vs-other-batch-file-renamers` (Namerly vs Bulk Rename Utility, Advanced Renamer and PowerRename with official sources) |
 | Private hub | `/private-tools` (local-processing explainer and tool directory) |
 | PDF hub | `/pdf-tools` (seven local PDF tools, comparison table and FAQ) |
 | Localized homes | `/es`, `/pt`, `/fr`, `/de`, `/it`, `/ru`, `/id`, `/ja`, `/ko`, `/zh`, `/ar`, `/vi` |
 | Target presets | `/tools/image-compressor/100kb`, `/200kb`, `/500kb` |
-| Apps | `/apps` (no published detail pages while unverified) |
+| Apps | `/apps` (indexable directory, 1 verified) + `/apps/namerly` (Namerly Windows batch file renamer product page) |
 | Site | `/about`, `/contact`, `/privacy`, `/terms` |
 | Utility | `/search` (noindex), `/offline` (noindex), `/404.html` (noindex, real 404 status) |
-| Machine | `/robots.txt`, `/sitemap.xml` (registry-generated), `/rss.xml` (guide feed), `/og/*.png` (build-generated) |
-| Private | `/search`, `/offline`, `/apps` (while no verified app), `/404.html` |
+| Machine | `/robots.txt`, `/sitemap.xml` (registry/content-generated), `/rss.xml` (guide feed), `/og/*.png` (build-generated) |
+| Private | `/search`, `/offline`, `/404.html` |
 
-`find dist -name '*.html' | wc -l` = 101, matching the table above. The sitemap contains 97 indexable URLs (101 minus 4 noindex pages).
+`find dist -name '*.html' | wc -l` = 109, matching the table above. The sitemap contains 106 indexable URLs (109 minus 3 noindex pages).
 
 ## Batch 2026-12-17 decisions
 
 - **URL stability:** all existing tool URLs are preserved during the Core Update window; no redirects or mass deletions were made. `/tools/batch-image-compressor` remains live and points to the merged Image Compressor pipeline; `/tools/pdf-workspace` was added as a 39th tool instead of redirecting merge/split/organize URLs.
 - **Localization:** the 13 home locales (English plus 12 localized homes) remain live. The requested 2–3 language consolidation is deferred until after the Core Update window because it would require mass removals/redirects; the existing hreflang cluster is reciprocal, self-referencing and includes `x-default`.
 - **Phase 4 tools:** not implemented in this batch; spec and licence research is recorded in `docs/PHASE4-RESEARCH-2026-12-17.md`.
+
+## Namerly content batch 2026-12-21
+
+- **Namerly product page:** `/apps/namerly` replaced the pending-verification entry; `/apps` is now indexable (one verified app) and sitemap includes `/apps`, `/apps/namerly`, six new guides and the comparison page.
+- **Content:** six Namerly guides (`/guides/namerly-getting-started`, `how-to-rename-multiple-files-in-windows`, `how-to-rename-files-with-sequential-numbers`, `how-to-rename-photo-files-in-bulk`, `how-to-avoid-file-renaming-conflicts`, `namerly-free-vs-pro`) and `/compare/namerly-vs-other-batch-file-renamers`.
+- **Assets:** `public/namerly/` contains the app icon and four real Namerly release screenshots in responsive WebP sizes.
+- **Domain note:** the task text referenced `https://tinkerfern.space`, but that host does not resolve (NXDOMAIN) and no such project/domain setting exists in this repository. The existing site is canonical `https://www.tinkerfern.work`; all new routes use that established host and deployment workflow.
 
 ## Live baseline observed 2026-12-02
 

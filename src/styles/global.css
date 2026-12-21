@@ -1731,6 +1731,10 @@ td code {
   margin-bottom: var(--space-4);
 }
 
+.table-wrap table {
+  display: table;
+}
+
 .prose img {
   border-radius: var(--radius-input);
 }
@@ -2312,10 +2316,4 @@ details.faq .faq-answer {
   .guide-pager-link--next {
     text-align: left;
   }
-}
-
-.prose table {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
 }

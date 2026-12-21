@@ -1,8 +1,10 @@
 /**
- * App catalog. No production entry is verified yet; all unverified fields stay
- * empty and no detail page is generated. Add verified data only.
+ * App catalog. Only entries whose claims, screenshots and official download
+ * links have been verified are published; unverified entries stay pending
+ * with empty fields so no detail page is generated.
  */
 import type { AppPlatform } from '../lib/app-cta';
+import { NAMERLY_LAST_VERIFIED, NAMERLY_SCREENSHOTS, NAMERLY_STORE_URL } from './namerly';
 
 export interface AppScreenshot {
   src: string;
@@ -44,9 +46,36 @@ export const APPS: AppEntry[] = [
     id: 'namerly',
     slug: 'namerly',
     name: 'Namerly',
-    tagline: 'Pending verification',
-    platforms: [],
-    status: 'pending-verification',
+    tagline: 'Safe batch file renaming for Windows',
+    description:
+      'Namerly is a local-first Windows batch file renamer with live preview, conflict detection, transactional undo and recovery. Free download; Pro US$4.99.',
+    platforms: ['windows'],
+    requirements: 'Windows 10 version 1809 or later, or Windows 11, 64-bit.',
+    privacySummary:
+      'Files, names and metadata are processed locally on your Windows device. Namerly has no account system, no cloud upload for renaming and no analytics or advertising SDK.',
+    version: '1.0.1',
+    price: 'Free edition; Namerly Pro is US$4.99 one-time lifetime via Microsoft Store',
+    dataHandling:
+      'Local Windows processing with local SQLite history; Microsoft Store APIs handle Pro product, purchase and license checks.',
+    downloads: {
+      windows: NAMERLY_STORE_URL,
+    },
+    screenshots: NAMERLY_SCREENSHOTS.map((shot) => ({
+      src: `${shot.basePath}-1600.webp`,
+      alt: shot.alt,
+    })),
+    icon: '/namerly/namerly-icon.png',
+    features: [
+      'Live preview of original and proposed filenames before anything is written',
+      'Duplicate-target, existing-file, invalid-name and reserved-name detection',
+      'Transactional two-phase renaming with a durable local journal',
+      'Local history, verified undo and startup recovery for interrupted batches',
+      'Free rules: prefix, suffix, literal replace, remove, insert, numbering and case conversion',
+      'Pro rules and workflows: regex, metadata/EXIF tokens, recursive folders and advanced filters',
+    ],
+    relatedTools: [],
+    status: 'verified',
+    verifiedAt: NAMERLY_LAST_VERIFIED,
   },
 ];
 

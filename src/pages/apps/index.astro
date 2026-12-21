@@ -6,39 +6,52 @@ import { APPS, VERIFIED_APPS } from '../../data/apps';
 import { SITE } from '../../config/site';
 
 const title = `Apps — Desktop and Mobile Tools from ${SITE.name}`;
-const description = `The ${SITE.name} app directory lists desktop and mobile products only after their features, platform requirements and official download links are verified.`;
+const description = `Verified desktop and mobile apps from TinkerFern, including Namerly: a local-first Windows batch file renamer with preview, conflict detection and undo.`;
 const pending = APPS.filter((app) => app.status === 'pending-verification');
 const hasVerifiedApps = VERIFIED_APPS.length > 0;
+const appsTitle = 'Apps for deeper workflows';
 ---
 
 <BaseLayout title={title} description={description} noindex={!hasVerifiedApps}>
   <div class="container">
     <Breadcrumbs items={[{ label: 'Apps' }]} />
     <header class="page-head">
-      <div class="eyebrow">Apps</div>
-      <h1>Apps for deeper workflows</h1>
+      <div class="eyebrow"><Icon name="grid" size={14} /> Software directory</div>
+      <h1>{appsTitle}</h1>
       <p class="lede">
         Browser tools are the right fit for quick, one-off tasks. For recurring batch work, a desktop or mobile app can
-        be better. Listings are published only after every claim and download link is verified.
+        be better. Listings are published only after every claim, screenshot and download link is verified.
       </p>
     </header>
 
     {
-      VERIFIED_APPS.length > 0 ? (
-        <div class="tool-grid tool-grid--3">
-          {VERIFIED_APPS.map((app) => (
-            <a class="tool-card" href={`/apps/${app.slug}`}>
-              <span class="tool-card-icon" aria-hidden="true">
-                <Icon name="smartphone" size={22} />
-              </span>
-              <h2 class="tool-card-title">{app.name}</h2>
-              <p class="tool-card-desc">{app.tagline}</p>
-              <div class="tool-card-meta">
-                <span class="tag">{app.platforms.join(' · ')}</span>
-              </div>
-            </a>
-          ))}
-        </div>
+      hasVerifiedApps ? (
+        <>
+          <div class="tool-grid tool-grid--3">
+            {VERIFIED_APPS.map((app) => (
+              <a class="tool-card" href={`/apps/${app.slug}`}>
+                <span class="tool-card-icon" aria-hidden="true">
+                  {app.icon ? (
+                    <img src={app.icon} width="28" height="28" alt="" style="border-radius:6px" />
+                  ) : (
+                    <Icon name="grid" size={22} />
+                  )}
+                </span>
+                <h2 class="tool-card-title">{app.name}</h2>
+                <p class="tool-card-desc">{app.tagline}</p>
+                <div class="tool-card-meta">
+                  <span class="tag tag--local">{app.platforms.join(' · ')}</span>
+                  {app.verifiedAt && <span class="tag">Verified {app.verifiedAt}</span>}
+                </div>
+              </a>
+            ))}
+          </div>
+          <p class="text-sm text-muted mt-4">
+            {pending.length > 0
+              ? `${pending.length} more app ${pending.length === 1 ? 'listing is' : 'listings are'} still in verification and will appear once claims and download links are confirmed.`
+              : 'More listings will appear once their claims and download links are verified.'}
+          </p>
+        </>
       ) : (
         <div class="panel" style="max-width:760px">
           <div class="inline">
@@ -67,7 +80,9 @@ const hasVerifiedApps = VERIFIED_APPS.length > 0;
     <section class="section" aria-labelledby="apps-principles">
       <div class="prose">
         <h2 id="apps-principles">How listings are reviewed</h2>
-        <p>Before an app appears on this site, the following are checked:</p>
+        <p>
+          Before an app appears on this site, the following are checked against the real product and official sources:
+        </p>
         <ul>
           <li>Official product name, description and current platform support.</li>
           <li>Requirements and limitations, including free and paid tiers if any.</li>
@@ -77,10 +92,12 @@ const hasVerifiedApps = VERIFIED_APPS.length > 0;
         </ul>
         <p>
           Web tools stay free and usable without an app. A listing is a recommendation for a different workflow, not a
-          requirement.
+          requirement. For Namerly, see the <a href="/apps/namerly">product page</a>, the
+          <a href="/guides/namerly-getting-started">getting started guide</a> and the
+          <a href="/namerly-privacy-policy">Namerly privacy policy</a>.
         </p>
         <p class="text-sm text-muted">
-          Last directory review: December 2026. Verified listings: {VERIFIED_APPS.length}.
+          Last directory review: December 21, 2026. Verified listings: {VERIFIED_APPS.length}.
         </p>
       </div>
     </section>

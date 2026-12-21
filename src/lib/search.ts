@@ -4,7 +4,7 @@ import type { CategoryId } from '../data/categories';
 
 export interface SearchEntry {
   id: string;
-  type: 'tool' | 'guide' | 'category' | 'page';
+  type: 'tool' | 'guide' | 'category' | 'page' | 'app' | 'compare';
   title: string;
   description: string;
   url: string;
