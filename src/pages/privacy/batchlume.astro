@@ -1,0 +1,491 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../config/site';
+
+const title = 'Batchlume Privacy Policy';
+const description =
+  'How Batchlume processes images locally on Windows, stores app data, uses Microsoft Store for Pro licensing, and avoids analytics or file uploads.';
+const effectiveDate = 'December 21, 2026';
+const effectiveIso = '2026-12-21';
+
+const contactEmailRaw = SITE.contactEmail.trim();
+const contactEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contactEmailRaw) ? contactEmailRaw : null;
+
+const policyPath = '/privacy/batchlume';
+const policyUrl = `${SITE.url}${policyPath}`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: policyUrl,
+    inLanguage: 'en',
+    datePublished: effectiveIso,
+    dateModified: effectiveIso,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: `${SITE.url}/`,
+    },
+    about: {
+      '@type': 'SoftwareApplication',
+      name: 'Batchlume — Batch Image Studio',
+      softwareVersion: '1.1.0',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Windows 10, Windows 11',
+      publisher: {
+        '@type': 'Organization',
+        name: 'XingZhuang',
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Privacy', item: `${SITE.url}/privacy` },
+      { '@type': 'ListItem', position: 3, name: 'Batchlume Privacy Policy', item: policyUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={policyPath}
+  schema={schema}
+  ogImageAlt="Batchlume Privacy Policy — local image processing, local data and Microsoft Store licensing"
+>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Privacy', href: '/privacy' }, { label: 'Batchlume Privacy Policy' }]} />
+
+    <header class="page-head">
+      <div class="eyebrow">Batchlume · Privacy</div>
+      <h1>Batchlume Privacy Policy</h1>
+      <p class="lede">
+        This policy explains how Batchlume — Batch Image Studio, a local-first Windows desktop application, handles
+        images, local app data, diagnostics and Microsoft Store licensing. It describes the image-processing behavior
+        implemented in Batchlume 1.1.0 for Windows 10 and Windows 11.
+      </p>
+      <p class="text-xs text-muted mt-4 mb-0">
+        Effective date: {effectiveDate} · Last updated: {effectiveDate} · Applies to Batchlume 1.1.0 (build 2), Windows x64
+      </p>
+    </header>
+
+    <div class="article-layout">
+      <div class="prose">
+        <h2 id="introduction">1. Introduction and Scope</h2>
+        <div class="notice">
+          <strong>At a glance.</strong> Batchlume processes images locally on your Windows PC. It has no publisher-operated
+          backend, no account system and no cloud image processing. It does not upload your images or other file content.
+          Batchlume stores settings, presets, batch history, Watch Folder rules, logs and a small Microsoft Store licence
+          verification cache on your device. Optional Batchlume Pro purchases are handled by Microsoft Store under Microsoft&rsquo;s
+          terms and privacy statement.
+        </div>
+        <p>
+          This Privacy Policy applies to the Batchlume Windows desktop application, its <code>batchlume-cli.exe</code>
+          command-line launcher and Watch Folder automation, including the Free edition and the optional Batchlume Pro Lifetime
+          add-on. It does not apply to the TinkerFern website as a whole; visits to this website are covered by the <a
+            href="/privacy">TinkerFern website privacy policy</a
+          >.
+        </p>
+        <p>
+          Batchlume is published under the name <strong>XingZhuang</strong>. TinkerFern is the website where this policy
+          is hosted. In this policy, &ldquo;Batchlume,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo; and &ldquo;our&rdquo;
+          refer to the Batchlume application and its publisher, XingZhuang.
+        </p>
+
+        <h2 id="identification">2. Developer and Application Identification</h2>
+        <div
+          class="table-wrap"
+          tabindex="0"
+          role="region"
+          aria-label="Batchlume application and publisher identification"
+        >
+          <table>
+            <tbody>
+              <tr><th scope="row">Application</th><td>Batchlume — Batch Image Studio</td></tr>
+              <tr><th scope="row">Version covered</th><td>1.1.0 (build 2), Windows x64</td></tr>
+              <tr>
+                <th scope="row">Supported platforms</th><td>Windows 10 and Windows 11, 64-bit desktop</td>
+              </tr>
+              <tr><th scope="row">Publisher identity</th><td>XingZhuang</td></tr>
+              <tr>
+                <th scope="row">Microsoft Store package identity</th>
+                <td><code>XingZhuang.Batchlume</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Microsoft Store app ID</th>
+                <td><code>9N7DW44S6H13</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Optional Pro add-on product ID</th>
+                <td><code>Batchlume.Pro.Lifetime</code> (Batchlume Pro Lifetime, Durable Add-on)</td>
+              </tr>
+              <tr><th scope="row">Website</th><td>TinkerFern — <a href="/">tinkerfern.work</a></td></tr>
+              <tr><th scope="row">Privacy summary in app</th><td>Settings → Privacy and local data</td></tr>
+              <tr><th scope="row">Effective date</th><td>{effectiveDate}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="information">3. Information Batchlume Processes</h2>
+        <p>
+          Batchlume does not operate a server, does not require an account and does not collect personal information for
+          the publisher. The application processes the following information locally on your device:
+        </p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Information processed by Batchlume">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Data</th>
+                <th scope="col">How it is processed</th>
+                <th scope="col">Transmitted to publisher?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Selected images and file contents</td>
+                <td>
+                  Opened read-only from files or folders you choose and processed in memory on your PC. Outputs are
+                  written only to the destination you select. Image pixels are not stored in the app database or
+                  diagnostic logs.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Basic image properties</td>
+                <td>
+                  Dimensions, format, orientation, transparency and file size are read locally (using Windows Imaging
+                  Component and the built-in Dart image engine) for thumbnails, previews, validation and naming.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Workflows, presets and settings</td>
+                <td>
+                  Resize, crop, padding, format, compression, watermark, filename and output settings, plus presets and
+                  app preferences, are stored locally. Workflow JSON files contain processing settings only and are
+                  imported/exported only to files you choose.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Batch history</td>
+                <td>
+                  Local SQLite records contain batch timestamps, workflow name and settings, destination folder, total,
+                  succeeded, skipped and failed counts, input/output byte totals, and per-file source path, file name,
+                  status, output path, output bytes and error message. File names and paths can contain personal
+                  information if you choose files that do.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Watch Folder rules</td>
+                <td>
+                  When you use Pro Watch Folder automation, local SQLite stores the rule name, source and output
+                  directories, workflow snapshot, collision policy, timing/retry settings, enabled/start-on-launch
+                  flags, processed/failed/skipped counts, last activity time, last error and last output path.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Licence verification cache</td>
+                <td>
+                  A local setting records whether Batchlume Pro was last verified with Microsoft Store and the
+                  verification timestamp. Store product details such as local price are read from Microsoft Store for
+                  display during the session and are not payment details.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Local diagnostic logs</td>
+                <td>
+                  Bounded, rotated local log files contain technical app events, timestamps, counts, workflow/rule names
+                  and error details. Some failure messages can include file names, output paths, exception text or stack
+                  traces, but never image pixel data.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Payment and billing information</td>
+                <td>
+                  Any Batchlume Pro purchase is processed by Microsoft Store. Batchlume does not receive or store
+                  payment card details, bank details, billing addresses or Microsoft account passwords.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Analytics, telemetry, advertising identifiers and crash reports</td>
+                <td>Not collected by Batchlume, and no such SDK is included in the application.</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Some data stored locally — especially source and output paths, file names, Watch Folder directories and
+          written presets or workflow names — may be personal information in your jurisdiction. Batchlume keeps that
+          data on your device unless you choose to export or share it.
+        </p>
+
+        <h2 id="local-processing">4. Local Image Processing and File Storage</h2>
+        <p>
+          Batchlume is designed as a local-first Windows application. Image decoding, resizing, cropping, padding,
+          compositing, watermark rendering and encoding run on your device in local Dart isolates using the bundled
+          <code>package:image</code> engine. Windows Imaging Component provides local thumbnails and basic metadata, and Flutter&rsquo;s
+          text engine rasterises text watermarks. The GUI, Watch Folder automation and CLI reuse the same local export pipeline.
+        </p>
+        <ul>
+          <li>
+            <strong>Source files are never modified.</strong> Batchlume opens source images read-only and writes outputs to
+            the destination folder you choose. A queued source image path is never overwritten, even when an overwrite collision
+            policy is selected for other destination files.
+          </li>
+          <li>
+            <strong>Outputs use local temporary files.</strong> The export pipeline writes a temporary
+            <code>.batchlume-*</code> file in the destination folder, verifies the written result, then renames it into place.
+            Temporary files are removed on handled failure or cancellation; a hard crash could leave a temporary file in the
+            destination folder.
+          </li>
+          <li>
+            <strong>No image content in the database.</strong> Batchlume&rsquo;s local database stores paths, names, settings,
+            statuses and counts; it does not store image pixels or full image file contents. Exported images remain in the
+            output folder you choose.
+          </li>
+          <li>
+            <strong>Local app data location.</strong> Batchlume keeps its local SQLite database, logs and migration marker
+            under <code>%APPDATA%\Batchlume\Batchlume</code> (the database keeps the internal filename
+            <code>pixora.db</code> for compatibility). If <code>%APPDATA%</code> is unavailable, it falls back to the Windows
+            app-support directory. Logs are kept in the <code>logs</code> subfolder.
+          </li>
+          <li>
+            <strong>Legacy migration.</strong> On first launch, older local data from <code
+              >%APPDATA%\Pixora\Pixora</code
+            >
+            and <code>%APPDATA%\com.pixora\pixora</code> is copied (never moved or deleted) into the Batchlume folder. Differing
+            files that would collide with existing data are preserved under <code>legacy-conflicts\</code>; a small
+            migration marker records completion.
+          </li>
+          <li>
+            <strong>User-exported files.</strong> Workflow JSON files (bounded to 1 MB on import), CSV batch reports and exported
+            images are written only where you choose. CSV reports include file names, paths, statuses, byte counts and error
+            messages; review them before sharing.
+          </li>
+        </ul>
+
+        <h2 id="uploads">5. Uploads and External Servers</h2>
+        <p>
+          Batchlume does not upload your images or other file content to TinkerFern, to XingZhuang or to any other
+          external server. There is no Batchlume backend, cloud database, cloud image-processing service or account
+          system. Free processing, local Watch Folder automation and CLI processing do not require a network connection.
+        </p>
+        <p>
+          The only feature that contacts an external service is the Windows Store bridge used for optional Batchlume Pro
+          product and licence checks and purchases, as described below. TinkerFern hosts this policy page and the
+          TinkerFern website&rsquo;s own <a href="/privacy">privacy policy</a> governs visits to the website; it does not
+          receive images or other files from the Batchlume application.
+        </p>
+
+        <h2 id="microsoft-store">6. Microsoft Store Purchases and Licensing</h2>
+        <p>
+          Batchlume is free to use, and offers an optional one-time <strong>Batchlume Pro Lifetime</strong> Durable Add-on
+          (product ID <code>Batchlume.Pro.Lifetime</code>). Microsoft Store handles the transaction when the add-on is
+          available for your account and market, and displays the applicable localized price and currency. Batchlume
+          does not hard-code a price, operate a subscription and does not receive or store your payment card details,
+          bank details, billing address or Microsoft account password.
+        </p>
+        <p>
+          When you check licence status, select an upgrade or purchase, or recheck entitlement, Batchlume calls
+          <code>Windows.Services.Store</code> APIs through its native Windows bridge. Those calls request associated Add-on
+          product details (such as Store ID, title and localized price), the user&rsquo;s Add-on collection to check ownership,
+          and — if you choose to purchase — the Microsoft Store purchase dialog with the Store-generated product ID. Batchlume
+          does not use an invalid or fabricated Store ID. After a purchase call, it re-queries the Store collection to confirm
+          ownership; a purchase that has not appeared yet remains pending verification rather than unlocking Pro immediately.
+        </p>
+        <p>
+          Batchlume caches only the local verification flag and timestamp of a verified Pro entitlement. If Microsoft
+          Store is temporarily unavailable or you are offline, a previously Store-verified Pro entitlement can continue
+          to use Pro features for up to <strong>30 days</strong> from that verification; after that window, Batchlume requires
+          a successful Store check again. Free features continue to work when the Store is unavailable.
+        </p>
+        <p>
+          Microsoft may independently collect and process transaction, account, device and diagnostic information as
+          part of operating Microsoft Store. That processing is governed by
+          <a href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer"
+            >Microsoft&rsquo;s Privacy Statement</a
+          >.
+        </p>
+
+        <h2 id="third-parties">7. Third-Party Services and Dependencies</h2>
+        <p>
+          Batchlume is built with Flutter and Dart and bundles open-source libraries for local functionality, including
+          <code>package:image</code> for image processing, <code>sqlite3</code> for the local database, and supporting packages
+          for file selection, drag and drop, paths, SVG rendering, cryptography and UI. The complete list is available in
+          the app under <strong>Settings → Open-source licences</strong>. These libraries run locally and do not receive
+          your image files or app data.
+        </p>
+        <ul>
+          <li>
+            <strong>Windows system components:</strong> Windows Imaging Component (thumbnails and basic metadata), Windows
+            file pickers, drag and drop, Windows Explorer and your default application when you choose to open a folder are
+            local operating-system features; Windows and any default application apply their own terms.
+          </li>
+          <li>
+            <strong>Microsoft Store:</strong> the only third-party network service used by Batchlume is Microsoft Store via
+            <code>Windows.Services.Store</code>, for optional Pro product queries, purchase and licence verification.
+            Microsoft&rsquo;s handling is governed by Microsoft&rsquo;s Privacy Statement.
+          </li>
+          <li>
+            <strong>TinkerFern:</strong> the website hosting this policy. Website visits are covered by the
+            <a href="/privacy">TinkerFern privacy policy</a>.
+          </li>
+        </ul>
+        <p>
+          Batchlume does not integrate third-party analytics, advertising, crash-reporting, cloud storage, account or AI
+          service SDKs.
+        </p>
+
+        <h2 id="diagnostics">8. Diagnostics, Crash Reports and Analytics</h2>
+        <p>
+          Batchlume does not include analytics, telemetry, advertising identifiers or third-party crash-reporting SDKs.
+          It does not automatically send logs, crash reports or usage events to the publisher. Windows and Microsoft
+          Store may independently create or process system diagnostic data under Microsoft&rsquo;s Privacy Statement.
+        </p>
+        <p>
+          Batchlume does maintain <strong>local diagnostic logs</strong> to help troubleshoot the app. They are stored in
+          the <code>logs</code> subfolder of the local app-data directory and rotate by size: each file is capped near 2 MiB,
+          with up to three rotated files alongside the current log. Log entries contain technical messages, timestamps, counts,
+          workflow/rule names and error details; logs can include file names, output paths, exception text and stack traces
+          in error entries, but do not include image pixel data. You can open the logs folder from Settings. Logs stay on
+          your PC and are not uploaded automatically; if you choose to share a log with support, review it first. Log rotation
+          removes older entries by size, and logs remain until rotated or deleted.
+        </p>
+        <p>
+          If you export a CSV report from History or the processing result, Batchlume writes the report only to the
+          local file you choose. The report contains batch details, file names, source/output paths, statuses, byte
+          counts and error messages; it is not transmitted by Batchlume.
+        </p>
+
+        <h2 id="retention">9. Data Retention and Deletion</h2>
+        <p>
+          Batchlume stores local data until it is rotated, removed in the app, or deleted from your Windows profile:
+        </p>
+        <ul>
+          <li>
+            <strong>Batch history:</strong> the Free edition keeps the latest 20 batch records in local SQLite; Batchlume
+            Pro keeps up to 500. Use <strong>Clear history</strong> in History to remove all batch and per-file history records.
+            Clearing history never deletes source images, exported images or other files.
+          </li>
+          <li>
+            <strong>Presets and settings:</strong> your saved custom presets and settings remain until you delete the preset
+            in Presets, change the setting or remove local app data.
+          </li>
+          <li>
+            <strong>Watch Folder rules and licence cache:</strong> saved Watch Folder rules and the licence verification flag/timestamp
+            remain until you delete the rule or remove local app data.
+          </li>
+          <li>
+            <strong>Logs:</strong> local logs are rotated by size and are not automatically uploaded; they remain on disk
+            until overwritten by rotation or removed with local app data.
+          </li>
+          <li>
+            <strong>Full local reset:</strong> to remove all Batchlume local app data, close Batchlume and delete
+            <code>%APPDATA%\Batchlume\Batchlume</code> (or the fallback app-support folder shown in Settings). Uninstalling
+            Batchlume does not delete your source images or exported images, and Windows may leave the
+            <code>%APPDATA%\Batchlume\Batchlume</code> folder behind; delete it manually if you want a clean removal.
+          </li>
+        </ul>
+        <p>
+          Batchlume has no account to delete. If you need to delete exported files, work with them in File Explorer like
+          any other local files; Batchlume does not keep a remote copy.
+        </p>
+
+        <h2 id="childrens-privacy">10. Children&rsquo;s Privacy</h2>
+        <p>
+          Batchlume is a general-purpose image utility intended for a general audience and is not directed to children.
+          It has no account system, social features or online profile, and Batchlume does not knowingly collect personal
+          information from children. If you believe a child has provided personal information to us through support,
+          contact us using the options below so we can address it. Microsoft Store purchases are processed through
+          Microsoft Store under Microsoft&rsquo;s terms.
+        </p>
+
+        <h2 id="security">11. Security</h2>
+        <p>
+          Batchlume processes images locally and uses read-only source access, destination validation and temporary-file
+          verification before finalising outputs. Local app data is stored in your Windows user profile and relies on
+          Windows account and file-system access controls; Batchlume does not add its own encryption to its SQLite
+          database or log files. Anyone who can access your Windows account or profile files may be able to read local
+          history, presets, Watch Folder rules or logs.
+        </p>
+        <p>
+          Keep your Windows account and device secure, and review logs, CSV reports and workflow JSON files before
+          sharing them because they can contain file names or folder paths. No method of storage or transmission is
+          completely secure, and no application can guarantee absolute security. Local licence caching is a convenience
+          for verified Store entitlements and is not a cryptographic anti-tamper system.
+        </p>
+
+        <h2 id="changes">12. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy to reflect changes to Batchlume, Microsoft Store requirements or applicable
+          law. The revised policy will be published on this page with a new effective and last-updated date. Material
+          changes will be reflected here before or when they take effect. Batchlume has no account system or mailing
+          list, so we do not send individual policy-change notifications; we encourage you to review this page
+          periodically.
+        </p>
+        <p>
+          If you do not agree with an updated policy, you can stop using Batchlume, delete local app data as described
+          above, and uninstall the application.
+        </p>
+
+        <h2 id="contact">13. Contact Information</h2>
+        <p>
+          For privacy questions about Batchlume, or to request information about this policy, use the
+          <a href="/contact">TinkerFern contact page</a> for the available contact options.
+          {
+            contactEmail && (
+              <>
+                {' '}
+                You can also email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+              </>
+            )
+          }
+        </p>
+        <p>
+          Batchlume is published under the name <strong>XingZhuang</strong> and this policy is hosted by TinkerFern. Batchlume
+          does not maintain user accounts, and most app data remains on your device; local app data can be removed using the
+          steps in Section 9.
+        </p>
+        <p class="text-sm text-muted">
+          This policy describes the Batchlume 1.1.0 implementation as of the effective date. It is not legal advice; the
+          publisher should confirm that it satisfies the requirements of the jurisdictions and Microsoft Store markets
+          where Batchlume is distributed.
+        </p>
+      </div>
+
+      <aside class="article-aside" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul class="toc">
+          <li><a href="#introduction">Introduction and Scope</a></li>
+          <li><a href="#identification">Developer and Application Identification</a></li>
+          <li><a href="#information">Information Batchlume Processes</a></li>
+          <li><a href="#local-processing">Local Image Processing and File Storage</a></li>
+          <li><a href="#uploads">Uploads and External Servers</a></li>
+          <li><a href="#microsoft-store">Microsoft Store Purchases and Licensing</a></li>
+          <li><a href="#third-parties">Third-Party Services and Dependencies</a></li>
+          <li><a href="#diagnostics">Diagnostics, Crash Reports and Analytics</a></li>
+          <li><a href="#retention">Data Retention and Deletion</a></li>
+          <li><a href="#childrens-privacy">Children&rsquo;s Privacy</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#changes">Changes to This Privacy Policy</a></li>
+          <li><a href="#contact">Contact Information</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

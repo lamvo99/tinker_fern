@@ -38,6 +38,7 @@ const coreRoutes = [
   '/guides/namerly-getting-started',
   '/compare/namerly-vs-other-batch-file-renamers',
   '/namerly-privacy-policy',
+  '/privacy/batchlume',
   '/about',
   '/privacy',
   '/terms',
@@ -127,6 +128,7 @@ test.describe('Static SEO', () => {
     expect(sitemap).toContain('/apps/namerly</loc>');
     expect(sitemap).toContain('/guides/namerly-getting-started</loc>');
     expect(sitemap).toContain('/compare/namerly-vs-other-batch-file-renamers</loc>');
+    expect(sitemap).toContain('/privacy/batchlume</loc>');
     expect(sitemap).not.toContain('/search');
     expect(sitemap).not.toContain('/offline');
     expect(sitemap).not.toContain('/404');

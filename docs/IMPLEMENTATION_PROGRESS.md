@@ -6,6 +6,14 @@ Last updated: 2026-12-21
 
 Phase 9 complete; audit Sprint 1 and Sprint 2 implemented. Release candidate verified. Public launch is blocked only by owner-supplied values and legal/manual review recorded in `docs/RELEASE_REPORT.md`.
 
+## Batchlume privacy policy — 2026-12-21
+
+- **Public policy:** added `/privacy/batchlume` (`src/pages/privacy/batchlume.astro`) with 13 required sections, TOC, effective date December 21, 2026, app/publisher identification and WebPage + BreadcrumbList + SoftwareApplication JSON-LD.
+- **Verified implementation findings:** Batchlume 1.1.0 local processing uses Dart `package:image` isolates, WIC thumbnails/basic metadata and Flutter text-engine watermark rasterization; source files are read-only, outputs are local temp-verified files; local SQLite at `%APPDATA%\Batchlume\Batchlume\pixora.db` stores settings/presets/history (Free 20 / Pro 500 records)/Watch Folder rules/cache, no image pixels; local 2 MiB-rotated logs may include file names/paths/errors but not pixels and are not auto-uploaded; Watch Folder/CLI reuse local pipeline; network is limited to `Windows.Services.Store` for optional `Batchlume.Pro.Lifetime` (30-day verified offline cache); no analytics/telemetry/ads/crash SDK or upload backend.
+- **Integration:** linked from `/privacy` and footer; added to sitemap; `tests/e2e/batchlume-privacy.spec.ts` covers metadata, all 13 sections, TOC links, structured data, internal links and responsive 320–1920px.
+- **Validation:** typecheck pass (275 files, 0 errors/0 warnings, 2 existing hints); lint pass; build 110 pages/107 indexable URLs; `seo:lint` 110 pages; `check:links` 110 files; `check:sitemap` 107 URLs; `check:host`/`check:ads` pass; `batchlume-privacy.spec` 5/5 passed; targeted axe `/privacy` and `/privacy/batchlume` 2/2 passed; `seo.spec` passed.
+- **Unresolved:** no verified privacy contact email (`PUBLIC_CONTACT_EMAIL` unset; page links to `/contact`); canonical stays `https://www.tinkerfern.work/privacy/batchlume` because site-wide canonical/Vercel redirect is www; request specified apex `https://tinkerfern.work/privacy/batchlume` which returns 308 to www. Batchlume Store add-on publication/association, trusted signing/WACK and support/contact URL remain owner/Partner Center blockers.
+
 ## Namerly content cluster — 2026-12-21
 
 - **Product page:** verified `Namerly` in `src/data/apps.ts` and rebuilt `/apps/namerly` with hero screenshots/CTAs, verified feature groups, workflow, real UI gallery, safety/privacy, exact Free vs Pro table, limitations, download and 12 FAQs. `/apps` is now indexable and linked from header/footer; homepage has a Namerly spotlight; search and `/namerly-privacy-policy` link to the product content.

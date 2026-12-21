@@ -39,7 +39,7 @@ Verified: 2026-12-21
 | Manifest/icons | `public/manifest.webmanifest`, `public/icons/` |
 | Security headers | `public/_headers` |
 
-## Routes in the build (109 HTML files)
+## Routes in the build (110 HTML files)
 
 | Type | Routes |
 | --- | --- |
@@ -54,18 +54,26 @@ Verified: 2026-12-21
 | Localized homes | `/es`, `/pt`, `/fr`, `/de`, `/it`, `/ru`, `/id`, `/ja`, `/ko`, `/zh`, `/ar`, `/vi` |
 | Target presets | `/tools/image-compressor/100kb`, `/200kb`, `/500kb` |
 | Apps | `/apps` (indexable directory, 1 verified) + `/apps/namerly` (Namerly Windows batch file renamer product page) |
-| Site | `/about`, `/contact`, `/privacy`, `/terms` |
+| Site | `/about`, `/contact`, `/privacy`, `/privacy/batchlume` (Batchlume Privacy Policy), `/namerly-privacy-policy`, `/terms` |
 | Utility | `/search` (noindex), `/offline` (noindex), `/404.html` (noindex, real 404 status) |
 | Machine | `/robots.txt`, `/sitemap.xml` (registry/content-generated), `/rss.xml` (guide feed), `/og/*.png` (build-generated) |
 | Private | `/search`, `/offline`, `/404.html` |
 
-`find dist -name '*.html' | wc -l` = 109, matching the table above. The sitemap contains 106 indexable URLs (109 minus 3 noindex pages).
+`find dist -name '*.html' | wc -l` = 110, matching the table above. The sitemap contains 107 indexable URLs (110 minus 3 noindex pages).
 
 ## Batch 2026-12-17 decisions
 
 - **URL stability:** all existing tool URLs are preserved during the Core Update window; no redirects or mass deletions were made. `/tools/batch-image-compressor` remains live and points to the merged Image Compressor pipeline; `/tools/pdf-workspace` was added as a 39th tool instead of redirecting merge/split/organize URLs.
 - **Localization:** the 13 home locales (English plus 12 localized homes) remain live. The requested 2–3 language consolidation is deferred until after the Core Update window because it would require mass removals/redirects; the existing hreflang cluster is reciprocal, self-referencing and includes `x-default`.
 - **Phase 4 tools:** not implemented in this batch; spec and licence research is recorded in `docs/PHASE4-RESEARCH-2026-12-17.md`.
+
+## Batchlume privacy policy — 2026-12-21
+
+- **New route:** `/privacy/batchlume` — public, indexable Batchlume Privacy Policy effective December 21, 2026 (110 HTML pages / 107 indexable URLs).
+- **Policy scope:** Batchlume 1.1.0 Windows x64 app, `batchlume-cli.exe` and Watch Folder; local image processing, local SQLite/logs, no image uploads/backend, Microsoft Store licensing, dependencies, diagnostics, retention/deletion, children, security, changes and contact.
+- **Privacy facts verified:** `F:\Application\pixora` source/docs; local Dart `package:image` isolates, WIC metadata/thumbnails, source read-only, atomic export temp files, local SQLite `%APPDATA%\Batchlume\Batchlume\pixora.db`, bounded local logs (can contain file names/paths/errors, no pixels), Store bridge only (`Batchlume.Pro.Lifetime`, `XingZhuang.Batchlume`), 30-day offline licence cache.
+- **Integration:** linked from `/privacy` and footer; sitemap entry added; canonical remains site-wide `https://www.tinkerfern.work/privacy/batchlume` (apex 308 redirects to www).
+- **Unresolved:** `PUBLIC_CONTACT_EMAIL` not set, so no privacy email is invented; page links to `/contact`. Partner Center submission still needs owner Store association/add-on publication/trusted signing/WACK/listing support contact URL per Batchlume `docs/RELEASE_BLOCKERS.md`.
 
 ## Namerly content batch 2026-12-21
 

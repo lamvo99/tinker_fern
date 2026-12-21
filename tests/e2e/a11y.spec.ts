@@ -22,6 +22,7 @@ const routes = [
   '/private-tools',
   '/pdf-tools',
   '/namerly-privacy-policy',
+  '/privacy/batchlume',
   ...TRANSLATED_LOCALES.map((locale) => `/${locale.path}`),
   ...guideRoutes,
   ...compareRoutes,

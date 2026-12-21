@@ -28,6 +28,7 @@ const coreRoutes = [
   '/apps/namerly',
   '/guides/namerly-getting-started',
   '/compare/namerly-vs-other-batch-file-renamers',
+  '/privacy/batchlume',
   '/privacy',
 ];
 

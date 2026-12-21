@@ -37,6 +37,7 @@ export const GET: APIRoute = async () => {
     { path: '/pdf-tools', lastmod: '2026-12-08' },
     { path: '/private-tools', lastmod: '2026-12-07' },
     { path: '/namerly-privacy-policy', lastmod: '2026-12-15' },
+    { path: '/privacy/batchlume', lastmod: '2026-12-21' },
     ...CATEGORIES.map((category) => ({
       path: `/category/${category.slug}`,
       lastmod:

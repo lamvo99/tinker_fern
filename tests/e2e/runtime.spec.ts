@@ -17,6 +17,7 @@ const routes = [
   '/guides/color-contrast-basics',
   '/guides/namerly-getting-started',
   '/compare/namerly-vs-other-batch-file-renamers',
+  '/privacy/batchlume',
   '/apps',
   '/apps/namerly',
   '/about',

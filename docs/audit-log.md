@@ -413,6 +413,12 @@ emove exif metadata, pdf to text, compress image to 100kb, avicon generator, js
 - Build: 99 pages / 95 indexable URLs and 71 generated OG images.
 - Verification: 253 unit tests, guides and SEO 12 passed, a11y on the four new guides passed, responsive 10 passed, Lighthouse thresholds passed, 0 production vulnerabilities.
 
+## Batchlume privacy policy (2026-12-21)
+
+- Added public `/privacy/batchlume` page with 13 policy sections, table of contents, effective date, application/publisher identification, responsive layout and JSON-LD.
+- Verified against `F:\Application\pixora` source and docs: no backend/upload, local `package:image` isolates, WIC thumbnails/metadata, local SQLite (`pixora.db`) and bounded logs, Watch Folder/CLI local processing, Microsoft Store-only network bridge (`Batchlume.Pro.Lifetime`), 30-day local verified licence cache, no analytics/telemetry/crash SDK. Policy discloses that local logs can include file names/paths/error details and that logs do not auto-upload.
+- Validation: typecheck pass (275 files, 0 errors/hints warnings 2 existing), lint pass, build 110 pages, `seo:lint` pass, links 110 HTML files, sitemap 107 URLs including `/privacy/batchlume`, host/ads pass; `batchlume-privacy.spec` 5/5 pass; targeted axe `/privacy` + `/privacy/batchlume` 2/2 pass; `seo.spec` pass. Privacy email (`PUBLIC_CONTACT_EMAIL`) remains unset and no address was invented. Canonical host remains `www.tinkerfern.work` because apex 308-redirects live; page route works at apex via redirect.
+
 ## Namerly product content cluster (2026-12-21)
 
 - **Product page:** verified Namerly in `src/data/apps.ts`; rebuilt `/apps/namerly` with hero, four real Namerly screenshots (800w/1600w WebP), verified features, workflow, safety/privacy, exact Free vs Pro table, limitations, Store download CTA and 12 FAQs. `/apps` is now indexable; header/footer/homepage/search/privacy policy link to the product page.
