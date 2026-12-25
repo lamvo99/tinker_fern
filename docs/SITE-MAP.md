@@ -90,6 +90,7 @@ Verified: 2026-12-21
 - **Architecture:** reused Astro guides collection (no Next.js/Sanity; no CMS); added optional guide `keywords`/`subject` schema fields for JSON-LD and search, article figure/CTA/responsive-table CSS, and inbound links from two image-compression guides.
 - **Pricing/status:** live US Store add-on record on 2026-12-25 shows Batchlume Pro Lifetime at US$14.49 one-time (not the older proposed US$14.99); Store app listing is free with release date 2026-12-24. Originals preserved in `F:\Application\pixora`; web derivatives are in `public/batchlume/` (28 files, 841,905 bytes).
 - **Deliverables:** `docs/marketing/BATCHLUME_LAUNCH_ARTICLE_REPORT.md`, `docs/marketing/BATCHLUME_SCREENSHOT_MANIFEST.md`, `docs/marketing/BATCHLUME_PRODUCT_FACT_CHECK.md`.
+- **Live verification:** commit `87805f6`; `https://www.tinkerfern.work/guides/introducing-batchlume-batch-image-studio` returns 200, apex returns 308 to www, OG image 200, sitemap 108 URLs includes the article, all 7 images load, 2 exact Store CTAs open a new tab and the live popup lands on the exact URL, 0 console errors and 0 overflow at 1440/768/390 px.
 
 ## Live baseline observed 2026-12-02
 

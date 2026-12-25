@@ -158,14 +158,16 @@ No existing site URL, tool, privacy page, Namerly content or publishing architec
 | Visual article QA | Scripted Playwright at 1440, 768, 390 px | Pass — 7/7 images loaded, 0 console errors, 0 overflow, matrix table 0 internal overflow, CTA href/target correct |
 | Full Playwright suite | Not rerun in full for this batch | Targeted suites covering the change and related routes passed; prior baseline remains. |
 
-### 10.2 Deployment and live verification
+### 10.2 Deployment and live verification (completed 25 December 2026)
 
-**Status:** pending push/deploy at the time this report was first written; final live result is recorded below after commit/push to `main` and public verification.
-
-- Commit: **TBD**
-- Push to `main`: **TBD**
-- Live URL `https://www.tinkerfern.work/guides/introducing-batchlume-batch-image-studio`: **TBD**
-- Apex `https://tinkerfern.work/guides/introducing-batchlume-batch-image-studio`: **TBD**
-- Live metadata/OG/JSON-LD/images/CTA/overflow/console check: **TBD**
-
-> Publication is not claimed until the live URL actually returns the article and the CTA/live checks pass.
+- **Commit:** `87805f6` — `feat(content): publish Batchlume launch article`
+- **Push:** `main` pushed to origin (`c90d6db..87805f6`); Vercel production deployment completed.
+- **Live URL:** `https://www.tinkerfern.work/guides/introducing-batchlume-batch-image-studio` — **HTTP 200**, content length 52,449 bytes, Vercel cache HIT.
+- **Apex URL:** `https://tinkerfern.work/guides/introducing-batchlume-batch-image-studio` — **HTTP 308** redirect to the canonical `www` URL.
+- **Live metadata:** `<title>Introducing Batchlume for Windows | TinkerFern</title>`; description 144 chars; canonical `https://www.tinkerfern.work/guides/introducing-batchlume-batch-image-studio`; robots `index, follow, max-image-preview:large`; OG image `https://www.tinkerfern.work/og/guide-introducing-batchlume-batch-image-studio.png` (HTTP 200, `image/png`, 75,057 bytes).
+- **Live JSON-LD:** Article present with headline "Introducing Batchlume: A Practical Batch Image Studio for Windows", all 7 keywords and `about.name: Batchlume`.
+- **Live assets:** 7 article `<img>` tags with 7 non-empty alts and 7 `<figure class="article-figure">` blocks; 2 responsive tables. Sampled derivatives returned 200 with correct content types (`01-dashboard-1584.avif` 30,024 bytes `image/avif`; `01-dashboard-792.webp` 22,580 bytes `image/webp`; `10-cli-792.avif` 17,071 bytes `image/avif`). Live Playwright loaded all 7 AVIF `currentSrc` images at 1440, 768 and 390 px.
+- **Live sitemap:** 108 URLs; new article present with `<lastmod>2026-12-25</lastmod>`.
+- **Live CTA:** exactly 2 occurrences of exact href `https://apps.microsoft.com/detail/9n7dw44s6h13?hl=vi-VN&gl=VN`, both `target="_blank"` and `rel="noopener noreferrer"`. Real click opened a new tab at that exact URL; the live popup title was `Batchlume - Tải xuống và Cài đặt miễn phí trên Windows | Microsoft Store`.
+- **Live layout/runtime:** Playwright against production at desktop 1440, tablet 768 and mobile 390 px returned 0 console errors, 0 page errors, 0 failed requests, 0 px page overflow, 0 px comparison-table overflow, 7/7 images loaded; TOC is static at 768/390 px (not sticky over content). `How Does Batchlume Compare With Other Image Tools?` heading present.
+- **Publication status:** article is **live and publicly verified** as of 25 December 2026. No claim of Store purchase completion or Store editorial approval is made; only the live listing/add-on record and public page were verified.
