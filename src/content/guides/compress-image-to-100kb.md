@@ -64,3 +64,5 @@ JPEG quality is not a percentage of visual fidelity; it is an encoder setting. A
 4. Keep the original; do not repeatedly re-save the compressed copy.
 
 The [image compressor](/tools/image-compressor/100kb) has a 100 KB target mode that narrows the quality range automatically and reports when the target cannot be reached. Use the [image resizer](/tools/image-resizer) first when dimensions are the real problem, and the [batch compressor](/tools/batch-image-compressor) when several files need the same limit.
+
+If you need the same resize, format and quality decisions applied to a whole folder of product photos on Windows, the [Batchlume launch walkthrough](/guides/introducing-batchlume-batch-image-studio) shows a real batch workflow with reusable presets, previews and multi-output exports.

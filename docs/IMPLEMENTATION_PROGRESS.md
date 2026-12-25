@@ -1,10 +1,15 @@
 # Implementation progress
 
-Last updated: 2026-12-21
+Last updated: 2026-12-25
 
-## Current phase
+## Batchlume launch article — 2026-12-25
 
-Phase 9 complete; audit Sprint 1 and Sprint 2 implemented. Release candidate verified. Public launch is blocked only by owner-supplied values and legal/manual review recorded in `docs/RELEASE_REPORT.md`.
+- **Public article:** `/guides/introducing-batchlume-batch-image-studio` ("Introducing Batchlume: A Practical Batch Image Studio for Windows") in `src/content/guides/introducing-batchlume-batch-image-studio.md`; 1,617 words of body prose, seven genuine Batchlume 1.1.0 screenshots, Free/Pro table and official-source comparison section "How Does Batchlume Compare With Other Image Tools?".
+- **Architecture:** reused Astro guides collection and `/guides/[slug]` route. No Next.js/Sanity/CMS exists; no duplicate blog system was added. Optional guide `keywords`/`subject` fields added for Article JSON-LD and local search; responsive figure/CTA/table styles and static mobile TOC added; inbound links added from two image-compression guides.
+- **Pricing/Store:** live Microsoft Store listing (US, 2026-12-25) is free with release date 2026-12-24; Storefront add-on record lists "Batchlume Pro Lifetime" (durable, one-time, no subscription) at US$14.49 in the US market. Article publishes US$14.49 with date/market and localization note (not the older proposed US$14.99). Exact required Store CTA appears twice with `target="_blank" rel="noopener noreferrer"`.
+- **Assets/docs:** 28 AVIF/WebP derivatives in `public/batchlume/` (841,905 bytes) from preserved originals in `F:\Application\pixora`; marketing deliverables in `docs/marketing/BATCHLUME_LAUNCH_ARTICLE_REPORT.md`, `BATCHLUME_SCREENSHOT_MANIFEST.md`, `BATCHLUME_PRODUCT_FACT_CHECK.md`.
+- **Local validation:** typecheck 276 files/0 errors/0 warnings/2 existing hints; lint pass; Prettier changed-file check pass; unit 37 files/278 tests; clean build 111 pages/108 indexable URLs; `seo:lint` 111 pages; `check:links` 111 HTML files; `check:sitemap` 108 URLs; host/ads pass; Playwright launch+guides+SEO 17/17; responsive 6/6 (320/390/768/1366/1920 + guide tables 320); targeted axe article 1/1; runtime health 1/1; custom 1440/768/390 visual/console check clean.
+- **Live verification:** pending push/deploy at the time of this entry; recorded in `BATCHLUME_LAUNCH_ARTICLE_REPORT.md` section 10.2 after public verification.
 
 ## Batchlume privacy policy — 2026-12-21
 

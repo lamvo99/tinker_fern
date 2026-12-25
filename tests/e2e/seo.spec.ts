@@ -39,6 +39,7 @@ const coreRoutes = [
   '/compare/namerly-vs-other-batch-file-renamers',
   '/namerly-privacy-policy',
   '/privacy/batchlume',
+  '/guides/introducing-batchlume-batch-image-studio',
   '/about',
   '/privacy',
   '/terms',
@@ -129,6 +130,7 @@ test.describe('Static SEO', () => {
     expect(sitemap).toContain('/guides/namerly-getting-started</loc>');
     expect(sitemap).toContain('/compare/namerly-vs-other-batch-file-renamers</loc>');
     expect(sitemap).toContain('/privacy/batchlume</loc>');
+    expect(sitemap).toContain('/guides/introducing-batchlume-batch-image-studio</loc>');
     expect(sitemap).not.toContain('/search');
     expect(sitemap).not.toContain('/offline');
     expect(sitemap).not.toContain('/404');
@@ -160,7 +162,12 @@ test.describe('Static SEO', () => {
       expect(images.has(image ?? '')).toBe(false);
       images.set(image ?? '', tool.slug);
     }
-    for (const route of ['/category/image', '/guides/json-formatting-validation', '/apps/namerly']) {
+    for (const route of [
+      '/category/image',
+      '/guides/json-formatting-validation',
+      '/guides/introducing-batchlume-batch-image-studio',
+      '/apps/namerly',
+    ]) {
       const image = attr(htmlFor(route), /<meta property="og:image" content="([^"]+)"/);
       expect(image).toContain('/og/');
       expect(existsSync(join(DIST, new URL(image ?? '/og-default.png').pathname.slice(1)))).toBe(true);

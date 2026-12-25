@@ -37,7 +37,7 @@ const entries: SearchEntry[] = [
     title: guide.data.title,
     description: guide.data.description,
     url: `/guides/${guide.id}`,
-    keywords: [guide.data.category, 'guide', 'article'],
+    keywords: [guide.data.category, 'guide', 'article', ...(guide.data.keywords ?? [])],
     category: 'Guide',
   })),
   ...comparisons.map((entry) => ({

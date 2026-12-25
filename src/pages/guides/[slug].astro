@@ -45,6 +45,15 @@ const reviewedLabel = guide.data.reviewed
   : null;
 
 const title = guide.data.seoTitle ?? guide.data.title;
+const subject = guide.data.subject
+  ? {
+      '@type': 'SoftwareApplication',
+      name: guide.data.subject.name,
+      url: guide.data.subject.url,
+    }
+  : guide.data.relatedApps.includes('namerly')
+    ? { '@type': 'SoftwareApplication', name: 'Namerly', url: `${SITE.url}/apps/namerly` }
+    : null;
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -58,9 +67,8 @@ const schema = [
     dateModified: guide.data.reviewed ? `${guide.data.reviewed}T00:00:00Z` : undefined,
     author: { '@type': 'Organization', name: SITE.name },
     publisher: { '@type': 'Organization', name: SITE.name },
-    ...(guide.data.relatedApps.includes('namerly')
-      ? { about: { '@type': 'SoftwareApplication', name: 'Namerly', url: `${SITE.url}/apps/namerly` } }
-      : {}),
+    keywords: guide.data.keywords?.length ? guide.data.keywords.join(', ') : undefined,
+    ...(subject ? { about: subject } : {}),
     inLanguage: 'en',
   },
   {

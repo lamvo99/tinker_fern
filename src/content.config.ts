@@ -16,6 +16,10 @@ const guides = defineCollection({
     relatedTools: z.array(z.string()).default([]),
     /** Verified app IDs whose product page should be shown with this guide. */
     relatedApps: z.array(z.string()).default([]),
+    /** Primary/secondary search terms exposed in structured data and site search. */
+    keywords: z.array(z.string().min(2)).max(12).optional(),
+    /** Software profiled by a launch or review article, used in Article JSON-LD. */
+    subject: z.object({ name: z.string().min(2), url: z.string().url() }).optional(),
     order: z.number().int().nonnegative().optional(),
   }),
 });

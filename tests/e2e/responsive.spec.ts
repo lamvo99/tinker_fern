@@ -27,6 +27,7 @@ const coreRoutes = [
   '/apps',
   '/apps/namerly',
   '/guides/namerly-getting-started',
+  '/guides/introducing-batchlume-batch-image-studio',
   '/compare/namerly-vs-other-batch-file-renamers',
   '/privacy/batchlume',
   '/privacy',
@@ -73,6 +74,7 @@ test.describe('Responsive layout', () => {
       'namerly-getting-started',
       'namerly-free-vs-pro',
       'namerly-vs-other-batch-file-renamers',
+      'introducing-batchlume-batch-image-studio',
     ]) {
       const route = slug.startsWith('namerly-vs-') ? `/compare/${slug}` : `/guides/${slug}`;
       await gotoRoute(page, route);

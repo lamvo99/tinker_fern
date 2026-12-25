@@ -29,6 +29,7 @@ Verified: 2026-12-21
 | Compare (markdown) | `src/content/compare/` + `src/pages/compare/[slug].astro` |
 | Apps + Namerly content | `src/data/apps.ts`, `src/data/namerly.ts`, `src/pages/apps/` |
 | Namerly assets | `public/namerly/` (real screenshots + icon, WebP responsive sizes) |
+| Batchlume launch article | `src/content/guides/introducing-batchlume-batch-image-studio.md` + `public/batchlume/` (AVIF/WebP responsive copies); originals stay in Batchlume source repo |
 | Site name/URL/storage keys | `src/config/site.ts` |
 | Shared head/metadata | `src/layouts/BaseLayout.astro` |
 | Tool page layout | `src/layouts/ToolLayout.astro` |
@@ -39,7 +40,7 @@ Verified: 2026-12-21
 | Manifest/icons | `public/manifest.webmanifest`, `public/icons/` |
 | Security headers | `public/_headers` |
 
-## Routes in the build (110 HTML files)
+## Routes in the build (111 HTML files)
 
 | Type | Routes |
 | --- | --- |
@@ -47,7 +48,7 @@ Verified: 2026-12-21
 | Tools | `/tools` |
 | Tools (39) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/word-counter`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/image-resizer`, `/tools/image-converter`, `/tools/url-encoder-decoder`, `/tools/unix-timestamp-converter`, `/tools/hash-generator`, `/tools/jwt-decoder`, `/tools/json-to-csv`, `/tools/csv-to-json`, `/tools/case-converter`, `/tools/remove-duplicate-lines`, `/tools/sort-lines`, `/tools/remove-extra-spaces`, `/tools/jpg-to-pdf`, `/tools/merge-pdf`, `/tools/split-pdf`, `/tools/color-contrast-checker`, `/tools/image-to-base64`, `/tools/batch-image-compressor`, `/tools/json-yaml`, `/tools/organize-pdf`, `/tools/exif-remover`, `/tools/favicon-generator`, `/tools/pdf-to-jpg`, `/tools/pdf-to-text`, `/tools/pdf-workspace` |
 | Categories (7) | `/category/image`, `/category/text-data`, `/category/generators`, `/category/calculators`, `/category/design`, `/category/developer`, `/category/security` |
-| Guides | `/guides` + 32 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained`, `base64-explained`, `uuid-v4-vs-v7`, `split-merge-pdf-guide`, `yaml-vs-json`, `password-length`, `organize-pdf-guide`, `remove-exif-metadata`, `favicon-guide`, `pdf-to-jpg-guide`, `pdf-to-text-guide`, `share-percentage-calculator`, `compress-image-to-100kb`, `remove-exif-iphone-android`, `pdf-to-jpg-300-dpi`, plus Namerly guides: `namerly-getting-started`, `how-to-rename-multiple-files-in-windows`, `how-to-rename-files-with-sequential-numbers`, `how-to-rename-photo-files-in-bulk`, `how-to-avoid-file-renaming-conflicts`, `namerly-free-vs-pro` |
+| Guides | `/guides` + 33 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained`, `base64-explained`, `uuid-v4-vs-v7`, `split-merge-pdf-guide`, `yaml-vs-json`, `password-length`, `organize-pdf-guide`, `remove-exif-metadata`, `favicon-guide`, `pdf-to-jpg-guide`, `pdf-to-text-guide`, `share-percentage-calculator`, `compress-image-to-100kb`, `remove-exif-iphone-android`, `pdf-to-jpg-300-dpi`, Namerly guides: `namerly-getting-started`, `how-to-rename-multiple-files-in-windows`, `how-to-rename-files-with-sequential-numbers`, `how-to-rename-photo-files-in-bulk`, `how-to-avoid-file-renaming-conflicts`, `namerly-free-vs-pro`, plus the Batchlume launch article: `introducing-batchlume-batch-image-studio` |
 | Compare | `/compare/namerly-vs-other-batch-file-renamers` (Namerly vs Bulk Rename Utility, Advanced Renamer and PowerRename with official sources) |
 | Private hub | `/private-tools` (local-processing explainer and tool directory) |
 | PDF hub | `/pdf-tools` (seven local PDF tools, comparison table and FAQ) |
@@ -59,7 +60,7 @@ Verified: 2026-12-21
 | Machine | `/robots.txt`, `/sitemap.xml` (registry/content-generated), `/rss.xml` (guide feed), `/og/*.png` (build-generated) |
 | Private | `/search`, `/offline`, `/404.html` |
 
-`find dist -name '*.html' | wc -l` = 110, matching the table above. The sitemap contains 107 indexable URLs (110 minus 3 noindex pages).
+`find dist -name '*.html' | wc -l` = 111, matching the table above. The sitemap contains 108 indexable URLs (111 minus 3 noindex pages).
 
 ## Batch 2026-12-17 decisions
 
@@ -81,6 +82,14 @@ Verified: 2026-12-21
 - **Content:** six Namerly guides (`/guides/namerly-getting-started`, `how-to-rename-multiple-files-in-windows`, `how-to-rename-files-with-sequential-numbers`, `how-to-rename-photo-files-in-bulk`, `how-to-avoid-file-renaming-conflicts`, `namerly-free-vs-pro`) and `/compare/namerly-vs-other-batch-file-renamers`.
 - **Assets:** `public/namerly/` contains the app icon and four real Namerly release screenshots in responsive WebP sizes.
 - **Domain note:** the task text referenced `https://tinkerfern.space`, but that host does not resolve (NXDOMAIN) and no such project/domain setting exists in this repository. The existing site is canonical `https://www.tinkerfern.work`; all new routes use that established host and deployment workflow.
+
+## Batchlume launch article — 2026-12-25
+
+- **New route:** `/guides/introducing-batchlume-batch-image-studio` — "Introducing Batchlume: A Practical Batch Image Studio for Windows" (111 HTML pages / 108 indexable URLs).
+- **Content:** launch article with official-source competitor section "How Does Batchlume Compare With Other Image Tools?", verified Free/Pro matrix, local-first privacy summary, ecommerce demo workflow, seven genuine Batchlume 1.1.0 captures, exact Store CTA in a new tab and official sources checked 2026-12-25.
+- **Architecture:** reused Astro guides collection (no Next.js/Sanity; no CMS); added optional guide `keywords`/`subject` schema fields for JSON-LD and search, article figure/CTA/responsive-table CSS, and inbound links from two image-compression guides.
+- **Pricing/status:** live US Store add-on record on 2026-12-25 shows Batchlume Pro Lifetime at US$14.49 one-time (not the older proposed US$14.99); Store app listing is free with release date 2026-12-24. Originals preserved in `F:\Application\pixora`; web derivatives are in `public/batchlume/` (28 files, 841,905 bytes).
+- **Deliverables:** `docs/marketing/BATCHLUME_LAUNCH_ARTICLE_REPORT.md`, `docs/marketing/BATCHLUME_SCREENSHOT_MANIFEST.md`, `docs/marketing/BATCHLUME_PRODUCT_FACT_CHECK.md`.
 
 ## Live baseline observed 2026-12-02
 

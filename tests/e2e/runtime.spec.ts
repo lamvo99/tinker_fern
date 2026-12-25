@@ -16,6 +16,7 @@ const routes = [
   '/guides/image-formats-explained',
   '/guides/color-contrast-basics',
   '/guides/namerly-getting-started',
+  '/guides/introducing-batchlume-batch-image-studio',
   '/compare/namerly-vs-other-batch-file-renamers',
   '/privacy/batchlume',
   '/apps',
