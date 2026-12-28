@@ -30,7 +30,7 @@ This is launch coverage based on the application source, release evidence, genui
   <p class="batchlume-cta__eyebrow">Batchlume for Windows</p>
   <p class="batchlume-cta__title">Try the free edition from Microsoft Store</p>
   <p class="batchlume-cta__copy">Free covers everyday batches up to 50 images. Pro Lifetime is an optional one-time upgrade.</p>
-  <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9n7dw44s6h13?hl=vi-VN&amp;gl=VN" target="_blank" rel="noopener noreferrer">Get Batchlume on Microsoft Store <span class="visually-hidden">(opens in a new tab)</span></a>
+  <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9n7dw44s6h13?hl=vi-VN&amp;gl=VN&amp;utm_source=tinkerfern&amp;utm_medium=website&amp;utm_campaign=batchlume_article_top" target="_blank" rel="noopener noreferrer">Get Batchlume on Microsoft Store <span class="visually-hidden">(opens in a new tab)</span></a>
 </div>
 
 ## Why Batchlume exists
@@ -186,13 +186,13 @@ It is not a full photo editor. RAW development, AI background removal, AI upscal
 
 ## Availability and download
 
-Batchlume is available from Microsoft Store as a free download for Windows 10 and Windows 11 x64. The listing checked on 25 December 2026 showed a release date of 24 December 2026. It is published by XingZhuang and its Store listing links to tinkerfern.work. The optional Pro Lifetime add-on is handled by Microsoft Store; the current Store package is 1.1.1, while the screenshots here were captured from 1.1.0.
+Batchlume is available from Microsoft Store as a free download for Windows 10 and Windows 11 x64. The listing checked on 25 December 2026 showed a release date of 24 December 2026. It is published by XingZhuang and its Store listing links to tinkerfern.work. The optional Pro Lifetime add-on is handled by Microsoft Store; the current Store package is 1.1.1, while the screenshots here were captured from 1.1.0. See the [Batchlume product page](/apps/batchlume) for features, screenshots and the Free vs Pro comparison. If your sources are iPhone HEIC files, convert them first with the local [HEIC to JPG tool](/tools/heic-to-jpg).
 
 <div class="batchlume-cta batchlume-cta--end">
   <p class="batchlume-cta__eyebrow">Official Microsoft Store listing</p>
   <p class="batchlume-cta__title">Download Batchlume or compare editions</p>
   <p class="batchlume-cta__copy">The Store listing opens in a new tab. The Free edition is free; the in-app upgrade screen shows your localized Pro Lifetime price.</p>
-  <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9n7dw44s6h13?hl=vi-VN&amp;gl=VN" target="_blank" rel="noopener noreferrer">Get Batchlume on Microsoft Store <span class="visually-hidden">(opens in a new tab)</span></a>
+  <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9n7dw44s6h13?hl=vi-VN&amp;gl=VN&amp;utm_source=tinkerfern&amp;utm_medium=website&amp;utm_campaign=batchlume_article_bottom" target="_blank" rel="noopener noreferrer">Get Batchlume on Microsoft Store <span class="visually-hidden">(opens in a new tab)</span></a>
 </div>
 
 ## Final thoughts
@@ -203,7 +203,7 @@ For data-handling details, read the [Batchlume Privacy Policy](/privacy/batchlum
 
 ### Official sources checked
 
-- [Microsoft Store - Batchlume listing](https://apps.microsoft.com/detail/9n7dw44s6h13?hl=en-US&gl=US) and the Store add-on list checked on 25 December 2026.
+- [Microsoft Store - Batchlume listing](https://apps.microsoft.com/detail/9n7dw44s6h13?hl=en-US&gl=US&utm_source=tinkerfern&utm_medium=website&utm_campaign=batchlume_article_source) and the Store add-on list checked on 25 December 2026.
 - Batchlume 1.1.0 and 1.1.1 source, release notes, privacy audit and screenshot manifest in the product repository; [Batchlume Privacy Policy](/privacy/batchlume).
 - [XnConvert official page](https://www.xnview.com/en/xnconvert/) and [NConvert official page](https://www.xnview.com/en/nconvert/).
 - [FastStone Photo Resizer official page](https://www.faststone.org/FSResizerDetail.htm), [download page](https://www.faststone.org/FSResizerDownload.htm) and [licensing/order page](https://www.faststone.org/order.htm).

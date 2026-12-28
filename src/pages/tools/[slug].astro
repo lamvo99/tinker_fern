@@ -38,6 +38,8 @@ import FaviconGeneratorTool from '../../tools/favicon/FaviconGeneratorTool.astro
 import PdfToJpgTool from '../../tools/pdf-jpg/PdfToJpgTool.astro';
 import PdfToTextTool from '../../tools/pdf-text/PdfToTextTool.astro';
 import PdfWorkspaceTool from '../../tools/pdf/PdfWorkspaceTool.astro';
+import HeicToJpgTool from '../../tools/heic-to-jpg/HeicToJpgTool.astro';
+import CsvCleanerTool from '../../tools/csv-cleaner/CsvCleanerTool.astro';
 
 export function getStaticPaths() {
   return PUBLISHED_TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -82,6 +84,8 @@ const WORKBENCHES: Record<ToolId, typeof JsonFormatterTool> = {
   'pdf-to-jpg': PdfToJpgTool,
   'pdf-to-text': PdfToTextTool,
   'pdf-workspace': PdfWorkspaceTool,
+  'heic-to-jpg': HeicToJpgTool,
+  'csv-cleaner': CsvCleanerTool,
 };
 
 const Workbench = WORKBENCHES[tool.id];

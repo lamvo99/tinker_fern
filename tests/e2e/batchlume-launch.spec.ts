@@ -147,17 +147,19 @@ test.describe('Batchlume launch article', () => {
     );
     await gotoRoute(page, ROUTE);
 
-    const ctas = page.locator(`article.prose a[href="${STORE_URL}"]`);
+    const ctas = page.locator(`article.prose a[href^="${STORE_URL}"]`);
     await expect(ctas).toHaveCount(2);
     for (let index = 0; index < 2; index += 1) {
       await expect(ctas.nth(index)).toBeVisible();
       await expect(ctas.nth(index)).toHaveAttribute('target', '_blank');
       await expect(ctas.nth(index)).toHaveAttribute('rel', 'noopener noreferrer');
+      const href = (await ctas.nth(index).getAttribute('href')) ?? '';
+      expect(new URL(href).searchParams.get('utm_campaign')).toMatch(/^batchlume_article_/);
     }
 
     const [popup] = await Promise.all([page.waitForEvent('popup'), ctas.first().click()]);
     await popup.waitForLoadState('domcontentloaded');
-    expect(popup.url()).toBe(STORE_URL);
+    expect(popup.url().startsWith(`${STORE_URL}&utm_source=tinkerfern&utm_medium=website&utm_campaign=`)).toBe(true);
     await popup.close();
   });
 
@@ -179,6 +181,7 @@ test.describe('Batchlume launch article', () => {
       '/guides/compress-image-to-100kb',
       '/guides/remove-exif-metadata',
       '/tools/image-compressor',
+      '/apps/batchlume',
     ]) {
       await expect(page.locator(`article.prose a[href="${href}"]`).first()).toBeVisible();
     }

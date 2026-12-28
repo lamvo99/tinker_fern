@@ -25,8 +25,8 @@ const guides = (await getCollection('guides'))
           <span>{SITE.name}</span>
         </a>
         <p class="mt-4">
-          Simple, useful online tools for text, data, images and everyday calculations. Files and inputs stay on your
-          device.
+          Local browser tools for images, PDFs and data, plus everyday text, developer and calculation helpers. Files
+          and inputs stay on your device.
         </p>
         <span class="tag tag--local">Local processing</span>
       </div>
@@ -84,6 +84,9 @@ const guides = (await getCollection('guides'))
                   <a href="/apps">Apps</a>
                 </li>
                 <li>
+                  <a href="/apps/batchlume">Batchlume for Windows</a>
+                </li>
+                <li>
                   <a href="/apps/namerly">Namerly for Windows</a>
                 </li>
                 <li>
@@ -103,7 +106,7 @@ const guides = (await getCollection('guides'))
     </div>
 
     <div class="footer-bottom">
-      <p class="mb-0">© {year} {SITE.name}. Tools run locally in your browser. No account required.</p>
+      <p class="mb-0">© {year} XingZhuang · {SITE.name}. Tools run locally in your browser. No account required.</p>
       <span class="inline">
         <button type="button" data-privacy-settings>Privacy and cookie settings</button>
         <button type="button" data-clear-preferences>Clear local preferences</button>
@@ -132,13 +135,19 @@ const guides = (await getCollection('guides'))
     </button>
   </div>
   <p class="text-sm text-muted">
-    Analytics and advertising are controlled by build configuration. When analytics is enabled, only allowlisted event
-    names and tool IDs are sent — never your text, files or generated output. Ad slots, when enabled, are limited to
-    guides and non-sensitive tools and never appear on security, token or private-file tools.
+    On the production site, cookieless Vercel Web Analytics records aggregate page views and allowlisted events such as
+    tool success or Store clicks — never your text, files, filenames or generated output. It sets no cookies. You can
+    block it with Do Not Track or Global Privacy Control. Optional build-configured event forwarding and advertising
+    remain disabled by default; ad slots, when enabled, never appear on security, token or private-file tools.
   </p>
   <dl class="settings-list">
     <div>
-      <dt>Analytics</dt><dd>{ANALYTICS_ENABLED ? 'Enabled — allowlisted events only' : 'Disabled in this build'}</dd>
+      <dt>Analytics</dt>
+      <dd>
+        {ANALYTICS_ENABLED
+          ? 'Cookieless page analytics + allowlisted events only'
+          : 'Cookieless page analytics on production; optional event forwarding off'}
+      </dd>
     </div>
     <div>
       <dt>Advertising</dt><dd>

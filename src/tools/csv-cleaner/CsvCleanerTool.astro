@@ -1,0 +1,128 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div data-tool="csv-cleaner">
+  <ToolShell label="CSV Cleaner" icon="sparkles">
+    <p class="hint mt-0">
+      Clean messy CSV exports in your browser: trim stray whitespace, remove blank rows and duplicate records, drop empty
+      columns and normalize unambiguous dates. Paste CSV or load a file up to 5 MiB; nothing is uploaded.
+    </p>
+
+    <div class="tool-grid-2">
+      <div>
+        <div class="panel-title">
+          <label class="label" for="cc-input">CSV input</label>
+          <label class="btn btn-secondary btn-sm" for="cc-file">
+            <Icon name="upload" size={14} /> Load .csv
+            <input
+              id="cc-file"
+              class="visually-hidden"
+              type="file"
+              accept=".csv,text/csv,text/plain"
+              aria-label="Load a CSV file"
+            />
+          </label>
+        </div>
+        <textarea
+          class="textarea"
+          id="cc-input"
+          rows="12"
+          spellcheck="false"
+          placeholder="name, email, joined
+ An, an@example.com , 2026/12/01 
+Binh,binh@example.com,12/31/2026
+An, an@example.com , 2026/12/01 "></textarea>
+
+        <div class="panel panel--muted mt-4">
+          <div class="panel-title">
+            <span class="label">Cleaning options</span>
+          </div>
+          <div class="field">
+            <label class="label" for="cc-delimiter">Delimiter</label>
+            <select class="select" id="cc-delimiter">
+              <option value="auto" selected>Auto-detect</option>
+              <option value=",">Comma</option>
+              <option value=";">Semicolon</option>
+              <option value={'\t'}>Tab</option>
+              <option value="|">Pipe</option>
+            </select>
+          </div>
+          <div class="stack" style="gap:var(--space-2)">
+            <label class="checkbox-row" for="cc-trim">
+              <input type="checkbox" id="cc-trim" checked /> Trim whitespace around cells
+            </label>
+            <label class="checkbox-row" for="cc-spaces">
+              <input type="checkbox" id="cc-spaces" checked /> Collapse repeated spaces inside cells
+            </label>
+            <label class="checkbox-row" for="cc-empty-rows">
+              <input type="checkbox" id="cc-empty-rows" checked /> Remove empty rows
+            </label>
+            <label class="checkbox-row" for="cc-duplicates">
+              <input type="checkbox" id="cc-duplicates" checked /> Remove duplicate rows (keep the first)
+            </label>
+            <label class="checkbox-row" for="cc-empty-cols">
+              <input type="checkbox" id="cc-empty-cols" checked /> Remove empty columns
+            </label>
+            <label class="checkbox-row" for="cc-dates">
+              <input type="checkbox" id="cc-dates" checked /> Normalize unambiguous dates to YYYY-MM-DD
+            </label>
+            <label class="checkbox-row" for="cc-bom">
+              <input type="checkbox" id="cc-bom" /> Add UTF-8 BOM for Excel
+            </label>
+          </div>
+          <p class="hint">
+            Dates such as 2026/12/01, 31/12/2026 or 12/31/2026 are normalized; ambiguous values like 01/02/2026 are left
+            unchanged.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="cc-run">
+            <Icon name="sparkles" size={16} /> Clean CSV
+          </button>
+          <button class="btn btn-secondary btn-sm" type="button" id="cc-sample">Load sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="cc-clear">
+            <Icon name="trash" size={14} /> Reset
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-title">
+          <span class="label">Cleaned CSV</span>
+          <span class="inline">
+            <button class="btn btn-secondary btn-sm" type="button" id="cc-copy" disabled>
+              <Icon name="copy" size={14} /> Copy
+            </button>
+            <button class="btn btn-secondary btn-sm" type="button" id="cc-download" disabled>
+              <Icon name="download" size={14} /> Download .csv
+            </button>
+          </span>
+        </div>
+        <pre class="code-output" id="cc-output" tabindex="0" role="region" aria-label="Cleaned CSV output">—</pre>
+        <p class="hint" id="cc-stats"></p>
+      </div>
+    </div>
+
+    <div class="status" id="cc-status" role="status" aria-live="polite"></div>
+
+    <aside class="panel panel--muted mt-4" aria-label="SheetNeat for Windows">
+      <div class="inline">
+        <Icon name="info" size={16} />
+        <strong>Cleaning Excel workbooks with formulas and multiple sheets?</strong>
+      </div>
+      <p class="text-sm text-muted mt-2 mb-0">
+        SheetNeat is a local-first Windows spreadsheet cleaner we are building for multi-sheet workbooks and formula-aware
+        cleanup. It is not released yet. <a href="/apps">See the available apps</a> or
+        <a href="/contact">contact us</a> if you want to hear when it ships.
+      </p>
+    </aside>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountCsvCleaner } from './main';
+  mountCsvCleaner();
+</script>

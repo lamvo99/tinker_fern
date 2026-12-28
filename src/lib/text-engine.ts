@@ -1,4 +1,5 @@
 /** Pure text transformations and counts. */
+import { countWords } from './word-segment';
 
 export interface TextCounts {
   characters: number;
@@ -88,7 +89,7 @@ export function reverseLines(text: string): string {
 export function countText(text: string): TextCounts {
   const normalized = normalizeNewlines(text);
   const trimmed = normalized.trim();
-  const words = trimmed ? trimmed.split(/\s+/u).filter(Boolean).length : 0;
+  const words = trimmed ? countWords(trimmed) : 0;
   const lines = trimmed ? normalized.split('\n').length : 0;
   const sentences = trimmed ? (trimmed.match(/[.!?…]+(?=\s|$)/gu)?.length ?? 0) : 0;
   return {

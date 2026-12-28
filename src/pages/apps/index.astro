@@ -5,8 +5,9 @@ import Icon from '../../components/ui/Icon.astro';
 import { APPS, VERIFIED_APPS } from '../../data/apps';
 import { SITE } from '../../config/site';
 
-const title = `Apps — Desktop and Mobile Tools from ${SITE.name}`;
-const description = `Verified desktop and mobile apps from TinkerFern, including Namerly: a local-first Windows batch file renamer with preview, conflict detection and undo.`;
+const title = `Apps — Windows Tools from ${SITE.name}`;
+const description =
+  'Verified Windows apps from TinkerFern: Batchlume for local batch image workflows and Namerly for safe batch file renaming. Free downloads; Pro one-time.';
 const pending = APPS.filter((app) => app.status === 'pending-verification');
 const hasVerifiedApps = VERIFIED_APPS.length > 0;
 const appsTitle = 'Apps for deeper workflows';
@@ -19,8 +20,9 @@ const appsTitle = 'Apps for deeper workflows';
       <div class="eyebrow"><Icon name="grid" size={14} /> Software directory</div>
       <h1>{appsTitle}</h1>
       <p class="lede">
-        Browser tools are the right fit for quick, one-off tasks. For recurring batch work, a desktop or mobile app can
-        be better. Listings are published only after every claim, screenshot and download link is verified.
+        Browser tools are the right fit for quick, one-off tasks. For recurring local batch work on Windows, our
+        desktop apps go deeper: Batchlume for batch image workflows and Namerly for safe batch file renaming. Listings
+        are published only after every claim, screenshot and download link is verified.
       </p>
     </header>
 
@@ -49,7 +51,7 @@ const appsTitle = 'Apps for deeper workflows';
           <p class="text-sm text-muted mt-4">
             {pending.length > 0
               ? `${pending.length} more app ${pending.length === 1 ? 'listing is' : 'listings are'} still in verification and will appear once claims and download links are confirmed.`
-              : 'More listings will appear once their claims and download links are verified.'}
+              : 'Two verified Windows apps are published. More listings will appear only after their claims and download links are verified.'}
           </p>
         </>
       ) : (
@@ -92,12 +94,15 @@ const appsTitle = 'Apps for deeper workflows';
         </ul>
         <p>
           Web tools stay free and usable without an app. A listing is a recommendation for a different workflow, not a
-          requirement. For Namerly, see the <a href="/apps/namerly">product page</a>, the
+          requirement. For Batchlume, see the <a href="/apps/batchlume">product page</a>, the
+          <a href="/guides/introducing-batchlume-batch-image-studio">launch guide</a> and the
+          <a href="/privacy/batchlume">Batchlume privacy policy</a>. For Namerly, see the
+          <a href="/apps/namerly">product page</a>, the
           <a href="/guides/namerly-getting-started">getting started guide</a> and the
           <a href="/namerly-privacy-policy">Namerly privacy policy</a>.
         </p>
         <p class="text-sm text-muted">
-          Last directory review: December 21, 2026. Verified listings: {VERIFIED_APPS.length}.
+          Last directory review: December 28, 2026. Verified listings: {VERIFIED_APPS.length}.
         </p>
       </div>
     </section>

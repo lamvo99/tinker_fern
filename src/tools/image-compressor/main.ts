@@ -26,6 +26,8 @@ import { downloadBlob } from '../../lib/download';
 import { setupDropzone, setDropzoneFile, resetDropzone } from '../../lib/dropzone';
 import { flattenCanvasOntoColor, normalizeTolerance, removeBackgroundFromCanvas } from '../../lib/background-removal';
 import { getPreference, setPreference } from '../../lib/prefs';
+import { decodeHeicToFile, isHeicFile } from '../../lib/heic';
+import { track } from '../../lib/analytics';
 
 type OutputFormat = 'jpeg' | 'png' | 'webp' | 'avif';
 type StudioMode = 'all' | 'resize' | 'convert' | 'batch';
@@ -46,6 +48,7 @@ export function mountImageCompressor(): void {
   const zone = required<HTMLElement>('#ic-zone', root);
   const fileInput = required<HTMLInputElement>('#ic-file', root);
   const status = required<HTMLElement>('#ic-status', root);
+  const limitCta = required<HTMLElement>('#ic-limit-cta', root);
   const previewGrid = required<HTMLElement>('#ic-preview-grid', root);
   const originalPreview = required<HTMLImageElement>('#ic-original-preview', root);
   const originalEmpty = required<HTMLElement>('#ic-original-empty', root);
@@ -291,7 +294,8 @@ export function mountImageCompressor(): void {
         setStatus(status, `Processing ${item.file.name} (${index + 1} of ${batchItems.length})…`, 'info');
         let decoded: ImageFileInfo | null = null;
         try {
-          decoded = await decodeImageFile(item.file);
+          const prepared = isHeicFile(item.file) ? await decodeHeicToFile(item.file) : item.file;
+          decoded = await decodeImageFile(prepared);
           const plan = planPipelineCanvas(decoded.width, decoded.height, resize.value);
           if (!plan.ok) throw new Error(plan.error);
           let canvas = drawToCanvas(decoded.source, {
@@ -452,18 +456,28 @@ export function mountImageCompressor(): void {
   };
 
   const loadBatch = async (files: File[]): Promise<void> => {
+    limitCta.hidden = true;
+    let hitLimit = false;
     if (files.length > MAX_BATCH_FILES) {
       setStatus(
         status,
         `Maximum ${MAX_BATCH_FILES} images per batch. The first ${MAX_BATCH_FILES} were kept.`,
         'error',
       );
+      hitLimit = true;
     }
     const selected = files.slice(0, MAX_BATCH_FILES);
     const total = selected.reduce((sum, file) => sum + file.size, 0);
     if (total > MAX_BATCH_TOTAL) {
       setStatus(status, 'The batch exceeds the 150 MiB total limit.', 'error');
+      limitCta.hidden = false;
+      track('app_cta_view', { app: 'batchlume', platform: 'windows', placement: 'image_studio_batch_limit' });
       return;
+    }
+    if (files.length >= MAX_BATCH_FILES) hitLimit = true;
+    if (hitLimit) {
+      limitCta.hidden = false;
+      track('app_cta_view', { app: 'batchlume', platform: 'windows', placement: 'image_studio_batch_limit' });
     }
     releaseImage(info);
     info = null;
@@ -487,17 +501,20 @@ export function mountImageCompressor(): void {
     resetBatch();
     previewGrid.hidden = false;
     resetOutput();
+    limitCta.hidden = true;
     formatUserChanged = false;
-    setStatus(status, 'Reading file…', 'info');
+    setStatus(status, isHeicFile(file) ? 'Converting HEIC locally…' : 'Reading file…', 'info');
     try {
-      const decoded = await decodeImageFile(file);
+      const prepared = isHeicFile(file) ? await decodeHeicToFile(file) : file;
+      const decoded = await decodeImageFile(prepared);
       releaseImage(info);
       info = decoded;
       originalUrl = revoke(originalUrl);
-      originalUrl = URL.createObjectURL(file);
+      originalUrl = URL.createObjectURL(prepared);
       setPreviewImage(originalPreview, originalUrl);
       originalEmpty.hidden = true;
-      originalMeta.textContent = `${file.name} · ${decoded.width}×${decoded.height} · ${formatBytes(file.size)} · ${decoded.type}`;
+      const sourceLabel = isHeicFile(file) ? 'HEIC → JPG' : decoded.type;
+      originalMeta.textContent = `${file.name} · ${decoded.width}×${decoded.height} · ${formatBytes(file.size)} · ${sourceLabel}`;
       setDropzoneFile(zone, file.name, 'Drop a different image to replace it, or add several for batch processing.');
       populateResize(decoded.width, decoded.height);
 
@@ -524,7 +541,7 @@ export function mountImageCompressor(): void {
       originalEmpty.hidden = false;
       originalMeta.textContent = '';
       setStatus(status, error instanceof Error ? error.message : 'That file could not be loaded.', 'error');
-      resetDropzone(zone, 'Drop an image here', 'JPG, PNG or WebP · up to 20 MiB each · add multiple for batch');
+      resetDropzone(zone, 'Drop an image here', 'JPG, PNG, WebP, HEIC or HEIF · up to 20 MiB each · add multiple for batch');
       fileInput.value = '';
     }
   };
@@ -662,13 +679,14 @@ export function mountImageCompressor(): void {
     originalMeta.textContent = '';
     resizeCheck.checked = false;
     resizePreset.value = 'custom';
+    limitCta.hidden = true;
     removeBgCheck.checked = false;
     bgToleranceInput.value = '24';
     bgToleranceValue.textContent = '24%';
     bgToleranceInput.setAttribute('aria-valuetext', '24 percent');
     formatUserChanged = false;
     updateFormatUi();
-    resetDropzone(zone, 'Drop an image here', 'JPG, PNG or WebP · up to 20 MiB each · add multiple for batch');
+    resetDropzone(zone, 'Drop an image here', 'JPG, PNG, WebP, HEIC or HEIF · up to 20 MiB each · add multiple for batch');
     qualityInput.value = '80';
     qualityValue.textContent = '80%';
     setStatus(status, 'Cleared. Image data was released from this tab.', 'info');

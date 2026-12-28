@@ -118,4 +118,4 @@ That is the honest boundary: no renamer can guarantee a reverse for every extern
 - Remember that Free batches can apply up to 200 ready files; Pro removes the cap.
 - Verify a sample of renamed files in File Explorer after applying.
 
-Namerly is available from [Microsoft Store](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US). The Free edition includes preview, conflict detection, transactional rename and basic undo; Pro is a one-time US$4.99 lifetime purchase. Read [Namerly getting started](/guides/namerly-getting-started) or explore the [Namerly product page](/apps/namerly).
+Namerly is available from [Microsoft Store](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US&utm_source=tinkerfern&utm_medium=website&utm_campaign=namerly_guide_conflicts). The Free edition includes preview, conflict detection, transactional rename and basic undo; Pro is a one-time US$4.99 lifetime purchase. Read [Namerly getting started](/guides/namerly-getting-started) or explore the [Namerly product page](/apps/namerly).

@@ -13,7 +13,7 @@ Namerly is a Windows desktop application for renaming multiple files in batches.
 
 ## 1. Install Namerly on Windows
 
-Namerly is distributed through Microsoft Store. Open the official [Namerly listing](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US) or search for **Namerly** in the Microsoft Store app.
+Namerly is distributed through Microsoft Store. Open the official [Namerly listing](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US&utm_source=tinkerfern&utm_medium=website&utm_campaign=namerly_guide_started_intro) or search for **Namerly** in the Microsoft Store app.
 
 1. Check that your PC meets the requirements: Windows 10 version 1809 or later, or Windows 11, 64-bit.
 2. Select **Get** or **Install** on the Store listing. Microsoft Store handles installation and future updates.
@@ -143,4 +143,4 @@ For a full breakdown, see [Namerly Free vs Pro](/guides/namerly-free-vs-pro).
 - Explore the [Namerly product page](/apps/namerly) for features, screenshots and download.
 - Compare Namerly with [Bulk Rename Utility, Advanced Renamer and PowerRename](/compare/namerly-vs-other-batch-file-renamers).
 - Read the [Namerly privacy policy](/namerly-privacy-policy) to understand local data handling.
-- Get the app from the [official Microsoft Store listing](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US).
+- Get the app from the [official Microsoft Store listing](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US&utm_source=tinkerfern&utm_medium=website&utm_campaign=namerly_guide_started_cta).

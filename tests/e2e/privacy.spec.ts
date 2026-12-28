@@ -30,7 +30,9 @@ test.describe('Privacy and network isolation', () => {
             ? '#ic-file'
             : tool.slug === 'exif-remover'
               ? '#ex-file'
-              : '#ic-file';
+              : tool.slug === 'heic-to-jpg'
+                ? '#hj-file'
+                : '#ic-file';
         const file = await makeImageBuffer(page, { width: 60, height: 40 });
         await page.setInputFiles(inputSelector, { ...file, name: `${MARKER}.png` });
       }

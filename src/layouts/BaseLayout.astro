@@ -90,6 +90,7 @@ const websiteSchema = {
     <meta name="twitter:image" content={ogImage} />
 
     <meta name="theme-color" content={SITE.themeColor} />
+    {SITE.googleSiteVerification && <meta name="google-site-verification" content={SITE.googleSiteVerification} />}
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -146,7 +147,39 @@ const websiteSchema = {
 
     <script>
       import { registerServiceWorker } from '../lib/sw-register';
+      import { initWebAnalytics } from '../lib/web-analytics';
+      import { track } from '../lib/analytics';
+
       registerServiceWorker();
+      initWebAnalytics();
+
+      const STORE_APP_IDS: Record<string, string> = {
+        '9n7dw44s6h13': 'batchlume',
+        '9p6cdd45psmd': 'namerly',
+      };
+
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const link = target.closest<HTMLAnchorElement>('a[data-store-app], a[href*="apps.microsoft.com/detail/"]');
+        if (!link) return;
+        let app = link.dataset.storeApp;
+        let campaign = link.dataset.storeCampaign;
+        if (!campaign && link.href) {
+          try {
+            const url = new URL(link.href);
+            campaign = url.searchParams.get('utm_campaign') ?? undefined;
+            if (!app) {
+              const id = /\/detail\/([a-z0-9]+)/i.exec(url.pathname)?.[1]?.toLowerCase() ?? '';
+              app = STORE_APP_IDS[id];
+            }
+          } catch {
+            return;
+          }
+        }
+        if (!app || !campaign) return;
+        track('app_cta_click', { app, platform: 'windows', placement: campaign });
+      });
     </script>
   </body>
 </html>

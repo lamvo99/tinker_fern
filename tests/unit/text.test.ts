@@ -30,6 +30,13 @@ describe('text toolkit', () => {
     expect(counts.bytes).toBeGreaterThan(counts.characters);
   });
 
+  it('segments Japanese, Chinese and Thai words without spaces', () => {
+    expect(countText('日本語のテストです').words).toBe(4);
+    expect(countText('你好世界').words).toBeGreaterThan(1);
+    expect(countText('ภาษาไทยไม่มีช่องว่าง').words).toBe(5);
+    expect(countText('Read https://example.com now').words).toBe(3);
+  });
+
   it('changes case with Unicode awareness', () => {
     expect(upperCase('straße')).toBe('STRASSE');
     expect(lowerCase('İSTANBUL')).toBe('i̇stanbul');

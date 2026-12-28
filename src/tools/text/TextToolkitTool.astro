@@ -5,6 +5,13 @@ import Icon from '../../components/ui/Icon.astro';
 
 <div data-tool="text-toolkit">
   <ToolShell label="Text workbench" icon="type">
+    <p class="hint mt-0">
+      Use this workbench when a task needs several steps — trim, deduplicate, sort, change case and count in one place.
+      For a single action, open the focused
+      <a href="/tools/case-converter">Case Converter</a>, <a href="/tools/remove-duplicate-lines">Remove Duplicate Lines</a>,
+      <a href="/tools/sort-lines">Sort Lines</a> or <a href="/tools/remove-extra-spaces">Remove Extra Spaces</a> page. For
+      word, character and reading-time counts only, use <a href="/tools/word-counter">Word Counter</a>.
+    </p>
     <div class="tool-grid-2">
       <div class="field mb-0">
         <div class="panel-title">
@@ -19,7 +26,8 @@ import Icon from '../../components/ui/Icon.astro';
           placeholder="Paste or type text here. Counts update as you type."
           aria-describedby="text-hint"></textarea>
         <p class="hint" id="text-hint">
-          Word count splits on Unicode whitespace, so scripts without spaces count as one word per run.
+          Word counts use Intl.Segmenter, so English, Vietnamese, Japanese, Chinese and Thai text is segmented into words
+          rather than split only on spaces.
         </p>
 
         <div class="stat-grid mt-4" aria-label="Text counts">

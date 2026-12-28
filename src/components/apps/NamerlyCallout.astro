@@ -1,6 +1,8 @@
 ---
 import Icon from '../ui/Icon.astro';
 import { NAMERLY_GETTING_STARTED_PATH, NAMERLY_PRODUCT_PATH, NAMERLY_STORE_URL } from '../../data/namerly';
+import { storeCampaignUrl } from '../../lib/store-links';
+const storeUrl = storeCampaignUrl(NAMERLY_STORE_URL, 'namerly_callout');
 ---
 
 <aside class="namerly-callout panel panel--muted" aria-label="Namerly for Windows">
@@ -20,13 +22,21 @@ import { NAMERLY_GETTING_STARTED_PATH, NAMERLY_PRODUCT_PATH, NAMERLY_STORE_URL }
     <span class="tag tag--primary"><Icon name="grid" size={12} /> Windows desktop app</span>
     <h2>Namerly: safe batch file renaming for Windows</h2>
     <p>
-      Preview every filename before applying, detect conflicts before execution, and undo completed batches when the
-      files still match the recorded state. Free download from Microsoft Store; Pro is US$4.99 one-time.
+      Keep a local history of completed batches, undo verified rows when the files still match, and recover interrupted
+      batches from a durable local journal. Preview every filename and catch conflicts before applying. Free download
+      from Microsoft Store; Pro is US$4.99 one-time.
     </p>
     <div class="namerly-callout-actions">
       <a class="btn btn-primary" href={NAMERLY_PRODUCT_PATH}>Explore Namerly <Icon name="arrow-right" size={16} /></a>
       <a class="btn btn-secondary" href={NAMERLY_GETTING_STARTED_PATH}>Getting started</a>
-      <a class="btn btn-ghost" href={NAMERLY_STORE_URL} target="_blank" rel="noopener noreferrer">
+      <a
+        class="btn btn-ghost"
+        href={storeUrl}
+        data-store-app="namerly"
+        data-store-campaign="namerly_callout"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Microsoft Store <Icon name="external-link" size={14} />
       </a>
     </div>

@@ -115,7 +115,7 @@ Namerly Pro is purchased through Microsoft Store from inside the app. The Store 
 
 ## Try it and compare for yourself
 
-1. Open the [official Namerly listing](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US) or search for Namerly in Microsoft Store.
+1. Open the [official Namerly listing](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US&utm_source=tinkerfern&utm_medium=website&utm_campaign=namerly_guide_free_pro) or search for Namerly in Microsoft Store.
 2. Install Free and try a small batch on copies of your files.
 3. Check the [getting started guide](/guides/namerly-getting-started) if you want a walkthrough of the workspace.
 4. Read the [Namerly product page](/apps/namerly) for screenshots, core features and FAQs, or compare Namerly with [Bulk Rename Utility, Advanced Renamer and PowerRename](/compare/namerly-vs-other-batch-file-renamers).

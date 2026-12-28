@@ -46,16 +46,6 @@ export const NAMERLY_SCREENSHOTS: NamerlyScreenshot[] = [
       'Two files that would receive the same destination name are marked Conflict. The Apply rename button is disabled while selected rows contain a conflict or invalid name.',
   },
   {
-    id: '03-powerful-renaming-rules',
-    basePath: '/namerly/03-powerful-renaming-rules',
-    width: 1600,
-    height: 900,
-    alt: 'Namerly Rename workspace with a Regex replace rule using capture groups to turn IMG photo names into Trip date names, with Pro upgrade message.',
-    title: 'Regex replace with capture groups',
-    caption:
-      'A Pro Regex replace rule previews capture-group replacements such as IMG_20260412_001.jpg → Trip_04-12_001.jpg. Preview stays free; applying a batch that uses Pro rules requires Namerly Pro.',
-  },
-  {
     id: '04-undo-and-recovery',
     basePath: '/namerly/04-undo-and-recovery',
     width: 1600,
@@ -64,6 +54,16 @@ export const NAMERLY_SCREENSHOTS: NamerlyScreenshot[] = [
     title: 'History and verified undo',
     caption:
       'History records completed batches locally, shows per-file verification, and offers Undo batch when the files still match the recorded state. File contents are never stored.',
+  },
+  {
+    id: '03-powerful-renaming-rules',
+    basePath: '/namerly/03-powerful-renaming-rules',
+    width: 1600,
+    height: 900,
+    alt: 'Namerly Rename workspace with a Regex replace rule using capture groups to turn IMG photo names into Trip date names, with Pro upgrade message.',
+    title: 'Regex replace with capture groups',
+    caption:
+      'A Pro Regex replace rule previews capture-group replacements such as IMG_20260412_001.jpg → Trip_04-12_001.jpg. Preview stays free; applying a batch that uses Pro rules requires Namerly Pro.',
   },
 ];
 
@@ -76,6 +76,30 @@ export const NAMERLY_AUDIENCES = [
 ];
 
 export const NAMERLY_FEATURE_GROUPS = [
+  {
+    title: 'Local history and verified undo',
+    badge: 'Free & Pro',
+    description:
+      'Every completed batch is recorded in local SQLite history with per-file verification, so you can see what changed and restore names when the files still match.',
+    points: [
+      'Undo a whole batch or selected verified rows',
+      'Each row records and verifies the expected target before a restore runs',
+      'Export a rename report as CSV',
+      'Free keeps the last 10 resolved batches; Pro removes that retention cap',
+    ],
+  },
+  {
+    title: 'Transactional rename and interrupted-batch recovery',
+    badge: 'Free & Pro',
+    description:
+      'A validated plan is applied with a two-phase temporary-name workflow and a durable local journal. If a batch is interrupted, startup recovery inspects the recorded state before recommending finalise or rollback.',
+    points: [
+      'Plan fingerprint and source checks before execution',
+      'Rollback handling when a rename fails partway through',
+      'Ambiguous recovery states stay for manual review instead of risking files',
+      'Namerly never auto-overwrites an existing file',
+    ],
+  },
   {
     title: 'Preview-first rule stacks',
     badge: 'Free & Pro',
@@ -99,32 +123,10 @@ export const NAMERLY_FEATURE_GROUPS = [
     ],
   },
   {
-    title: 'Transactional rename with no overwrite',
-    badge: 'Free & Pro',
-    description:
-      'A validated plan is applied with a two-phase temporary-name workflow and a durable local journal. Namerly never auto-overwrites an existing file.',
-    points: [
-      'Plan fingerprint and source checks before execution',
-      'Rollback handling when a rename fails partway through',
-      'Startup recovery for interrupted batches, with manual-review guidance when state is ambiguous',
-    ],
-  },
-  {
-    title: 'Undo and local history',
-    badge: 'Free & Pro',
-    description:
-      'Completed batches are recorded in a local SQLite history with per-file verification and an undo path when the files still match.',
-    points: [
-      'Undo a whole batch or selected verified rows',
-      'Export a rename report as CSV',
-      'Free keeps the last 10 resolved batches; Pro removes that retention cap',
-    ],
-  },
-  {
-    title: 'Regex and metadata naming',
+    title: 'Advanced rules: regex and metadata naming',
     badge: 'Pro',
     description:
-      'Use regular expressions with capture groups or structured metadata templates for recurring professional workflows. Preview remains available in Free.',
+      'When simple rules are not enough, use regular expressions with capture groups or structured metadata templates. Preview remains available in Free.',
     points: [
       'Regex replace with capture-group replacements',
       'Tokens for original name, extension, created and modified dates, EXIF date taken, camera make/model and image dimensions',
@@ -281,7 +283,7 @@ export const NAMERLY_FAQS = [
   {
     question: 'What is Namerly?',
     answer:
-      'Namerly is a Windows desktop application for safely renaming multiple files in batches. You build ordered rename rules, preview every proposed filename, review conflicts and warnings, then apply the validated plan. Completed batches are recorded in local history so you can undo them when the files still match the recorded state.',
+      'Namerly is a Windows desktop application for safely renaming multiple files in batches. You build ordered rename rules, preview every proposed filename, review conflicts and warnings, then apply the validated plan. Completed batches are recorded in local history with verified undo, and interrupted batches can be recovered from a durable local journal when the file state is unambiguous.',
   },
   {
     question: 'Is Namerly free?',
@@ -291,7 +293,7 @@ export const NAMERLY_FAQS = [
   {
     question: 'What does Namerly Pro include?',
     answer:
-      'Namerly Pro removes the 200-file batch cap and the 10-batch history cap. It adds Regex replace with capture groups, metadata and EXIF templates, advanced numbering, recursive folder inclusion, advanced filters, a duplicate target analyzer, Auto-skip conflicts, and unlimited presets with folders, tags, favorites, rule notes and versioned JSON import/export.',
+      'Namerly Pro removes the 200-file batch cap and the 10-batch history retention cap. It adds Regex replace with capture groups and metadata/EXIF templates, advanced numbering, recursive folder inclusion, advanced filters, a duplicate target analyzer, Auto-skip conflicts, and unlimited presets with folders, tags, favorites, rule notes and versioned JSON import/export.',
   },
   {
     question: 'Is Namerly Pro a subscription?',

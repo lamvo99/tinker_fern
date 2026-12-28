@@ -5,12 +5,22 @@ import Icon from '../../components/ui/Icon.astro';
 
 <div data-tool="exif-remover">
   <ToolShell label="EXIF viewer & remover" icon="eye-off">
+    <p class="hint mt-0">
+      Inspect and remove EXIF, GPS and XMP metadata locally. JPG, PNG and WebP are cleaned losslessly without
+      recompression; JPEG orientation is preserved. HEIC/HEIF is converted to a clean JPG. Add several photos for batch
+      cleanup.
+    </p>
     <label class="dropzone" id="ex-zone" for="ex-file">
       <Icon name="upload" size={28} />
-      <span class="dropzone-title" data-dropzone-title>Drop a photo here</span>
-      <span class="dropzone-hint" data-dropzone-hint>JPG, PNG or WebP · up to 20 MiB · paste works</span>
-      <span class="btn btn-secondary btn-sm mt-2">Choose photo</span>
-      <input id="ex-file" type="file" accept="image/jpeg,image/png,image/webp" />
+      <span class="dropzone-title" data-dropzone-title>Drop photos here</span>
+      <span class="dropzone-hint" data-dropzone-hint>JPG, PNG, WebP, HEIC or HEIF · up to 20 MiB each · paste works</span>
+      <span class="btn btn-secondary btn-sm mt-2">Choose photos</span>
+      <input
+        id="ex-file"
+        type="file"
+        accept="image/jpeg,image/png,image/webp,.heic,.heif,image/heic,image/heif"
+        multiple
+      />
     </label>
 
     <div class="status" id="ex-status" role="status" aria-live="polite"></div>
@@ -27,13 +37,24 @@ import Icon from '../../components/ui/Icon.astro';
         <div class="output-empty" id="ex-empty-meta">No readable EXIF fields were found.</div>
         <dl class="exif-list" id="ex-list"></dl>
         <p class="hint">
-          The cleaned copy is re-encoded, so EXIF, GPS, XMP and embedded thumbnails are removed. JPEG/WebP quality is
-          95%.
+          The clean copy is stripped without canvas recompression for JPG/PNG/WebP. JPEG orientation is kept with a
+          minimal EXIF block; other EXIF, GPS, XMP and comments are removed. HEIC is converted to a clean JPG.
         </p>
         <button class="btn btn-primary btn-block" type="button" id="ex-strip" disabled>
           <Icon name="download" size={16} /> Remove metadata & download
         </button>
       </div>
+    </div>
+
+    <div class="panel mt-4" id="ex-batch-panel" hidden>
+      <div class="panel-title">
+        <span class="label">Batch cleanup</span>
+        <span class="badge" id="ex-batch-meta"></span>
+      </div>
+      <ul class="exif-batch-list" id="ex-batch-list"></ul>
+      <button class="btn btn-secondary btn-block mt-3" type="button" id="ex-batch-download" disabled>
+        <Icon name="download" size={16} /> Download clean copies (ZIP)
+      </button>
     </div>
 
     <div class="toolbar mt-4">
@@ -72,5 +93,32 @@ import Icon from '../../components/ui/Icon.astro';
     margin: 0;
     overflow-wrap: anywhere;
     font-family: var(--font-mono);
+  }
+  .exif-batch-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    max-height: 340px;
+    overflow-y: auto;
+  }
+  :global(.exif-batch-row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    font-size: var(--text-xs);
+  }
+  :global(.exif-batch-name) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  :global(.exif-batch-note) {
+    color: var(--color-text-muted);
+    white-space: nowrap;
   }
 </style>

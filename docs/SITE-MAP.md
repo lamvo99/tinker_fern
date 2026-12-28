@@ -1,6 +1,6 @@
 # Site map — TinkerFern.work
 
-Verified: 2026-12-21
+Verified: 2026-12-28
 
 ## Stack and commands
 
@@ -27,9 +27,10 @@ Verified: 2026-12-21
 | Categories | `src/data/categories.ts` |
 | Guides (markdown) | `src/content/guides/` + `src/content.config.ts` |
 | Compare (markdown) | `src/content/compare/` + `src/pages/compare/[slug].astro` |
-| Apps + Namerly content | `src/data/apps.ts`, `src/data/namerly.ts`, `src/pages/apps/` |
+| Apps + product content | `src/data/apps.ts`, `src/data/namerly.ts`, `src/data/batchlume.ts`, `src/pages/apps/` |
 | Namerly assets | `public/namerly/` (real screenshots + icon, WebP responsive sizes) |
-| Batchlume launch article | `src/content/guides/introducing-batchlume-batch-image-studio.md` + `public/batchlume/` (AVIF/WebP responsive copies); originals stay in Batchlume source repo |
+| Batchlume assets | `public/batchlume/` (7 real screenshots in AVIF/WebP responsive sizes + 256px icon); originals stay in Batchlume source repo |
+| Batchlume launch article | `src/content/guides/introducing-batchlume-batch-image-studio.md` |
 | Site name/URL/storage keys | `src/config/site.ts` |
 | Shared head/metadata | `src/layouts/BaseLayout.astro` |
 | Tool page layout | `src/layouts/ToolLayout.astro` |
@@ -40,27 +41,27 @@ Verified: 2026-12-21
 | Manifest/icons | `public/manifest.webmanifest`, `public/icons/` |
 | Security headers | `public/_headers` |
 
-## Routes in the build (111 HTML files including 3 legacy redirects)
+## Routes in the build (115 HTML files including 3 legacy redirects)
 
 | Type | Routes |
 | --- | --- |
 | Home | `/` |
 | Tools | `/tools` |
-| Tools (36) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/word-counter`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/url-encoder-decoder`, `/tools/unix-timestamp-converter`, `/tools/hash-generator`, `/tools/jwt-decoder`, `/tools/json-to-csv`, `/tools/csv-to-json`, `/tools/case-converter`, `/tools/remove-duplicate-lines`, `/tools/sort-lines`, `/tools/remove-extra-spaces`, `/tools/jpg-to-pdf`, `/tools/merge-pdf`, `/tools/split-pdf`, `/tools/color-contrast-checker`, `/tools/image-to-base64`, `/tools/json-yaml`, `/tools/organize-pdf`, `/tools/exif-remover`, `/tools/favicon-generator`, `/tools/pdf-to-jpg`, `/tools/pdf-to-text`, `/tools/pdf-workspace` |
-| Categories (7) | `/category/image`, `/category/text-data`, `/category/generators`, `/category/calculators`, `/category/design`, `/category/developer`, `/category/security` |
+| Tools (38) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/word-counter`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/url-encoder-decoder`, `/tools/unix-timestamp-converter`, `/tools/hash-generator`, `/tools/jwt-decoder`, `/tools/json-to-csv`, `/tools/csv-to-json`, `/tools/case-converter`, `/tools/remove-duplicate-lines`, `/tools/sort-lines`, `/tools/remove-extra-spaces`, `/tools/jpg-to-pdf`, `/tools/merge-pdf`, `/tools/split-pdf`, `/tools/color-contrast-checker`, `/tools/image-to-base64`, `/tools/json-yaml`, `/tools/organize-pdf`, `/tools/exif-remover`, `/tools/favicon-generator`, `/tools/pdf-to-jpg`, `/tools/pdf-to-text`, `/tools/pdf-workspace`, `/tools/heic-to-jpg`, `/tools/csv-cleaner` |
+| Categories (8) | `/category/image`, `/category/pdf`, `/category/text-data`, `/category/developer`, `/category/design`, `/category/generators`, `/category/calculators`, `/category/security` |
 | Guides | `/guides` + 33 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained`, `base64-explained`, `uuid-v4-vs-v7`, `split-merge-pdf-guide`, `yaml-vs-json`, `password-length`, `organize-pdf-guide`, `remove-exif-metadata`, `favicon-guide`, `pdf-to-jpg-guide`, `pdf-to-text-guide`, `share-percentage-calculator`, `compress-image-to-100kb`, `remove-exif-iphone-android`, `pdf-to-jpg-300-dpi`, Namerly guides: `namerly-getting-started`, `how-to-rename-multiple-files-in-windows`, `how-to-rename-files-with-sequential-numbers`, `how-to-rename-photo-files-in-bulk`, `how-to-avoid-file-renaming-conflicts`, `namerly-free-vs-pro`, plus the Batchlume launch article: `introducing-batchlume-batch-image-studio` |
 | Compare | `/compare/namerly-vs-other-batch-file-renamers` (Namerly vs Bulk Rename Utility, Advanced Renamer and PowerRename with official sources) |
 | Private hub | `/private-tools` (local-processing explainer and tool directory) |
 | PDF hub | `/pdf-tools` (seven local PDF tools, comparison table and FAQ) |
 | Localized homes | `/es`, `/pt`, `/fr`, `/de`, `/it`, `/ru`, `/id`, `/ja`, `/ko`, `/zh`, `/ar`, `/vi` |
 | Target presets | `/tools/image-compressor/100kb`, `/200kb`, `/500kb` |
-| Apps | `/apps` (indexable directory, 1 verified) + `/apps/namerly` (Namerly Windows batch file renamer product page) |
+| Apps | `/apps` (indexable directory, 2 verified) + `/apps/batchlume` (Batchlume batch image studio) + `/apps/namerly` (Namerly Windows batch file renamer product page) |
 | Site | `/about`, `/contact`, `/privacy`, `/privacy/batchlume` (Batchlume Privacy Policy), `/namerly-privacy-policy`, `/terms` |
 | Utility | `/search` (noindex), `/offline` (noindex), `/404.html` (noindex, real 404 status) |
 | Machine | `/robots.txt`, `/sitemap.xml` (registry/content-generated), `/rss.xml` (guide feed), `/og/*.png` (build-generated) |
 | Private | `/search`, `/offline`, `/404.html` |
 
-`find dist -name '*.html' | wc -l` = 111, matching the table above. The sitemap contains 105 indexable URLs (111 HTML files minus `/search`, `/offline`, `/404.html` and the 3 noindex legacy redirect pages for Image Studio).
+`find dist -name '*.html' | wc -l` = 115, matching the table above. The sitemap contains 109 indexable URLs (115 HTML files minus `/search`, `/offline`, `/404.html` and the 3 noindex legacy redirect pages for Image Studio).
 
 ## Batch 2026-12-17 decisions
 
@@ -68,7 +69,20 @@ Verified: 2026-12-21
 - **Localization:** the 13 home locales (English plus 12 localized homes) remain live. The requested 2–3 language consolidation is deferred until after the Core Update window because it would require mass removals/redirects; the existing hreflang cluster is reciprocal, self-referencing and includes `x-default`.
 - **Phase 4 tools:** not implemented in this batch; spec and licence research is recorded in `docs/PHASE4-RESEARCH-2026-12-17.md`.
 
-## Image Studio consolidation — 2026-12-28
+## File-tools growth and feedback batch – 2026-12-28
+
+- **Batchlume product page:** `/apps/batchlume` added with 7 real screenshots, icon, Free/Pro comparison, FAQ and Microsoft Store CTA; `/apps` now lists two verified Windows apps; sitemap, OG image and SoftwareApplication/FAQ JSON-LD generated. Store links carry unique `utm_campaign` codes and click events.
+- **Image Studio limit CTA:** reaching 20 files or 150 MiB shows the Batchlume message and Store/product links; HEIC/HEIF input is supported through the shared local decoder.
+- **Measurement:** production-only cookieless Vercel Web Analytics loader (`/_vercel/insights/script.js`) plus allowlisted `window.va` event forwarding; optional Google Search Console meta tag via `PUBLIC_GSC_VERIFICATION`; `/privacy` and footer settings updated truthfully.
+- **Publisher identity:** `/about`, `/contact`, `/privacy`, `/terms` and footer state that TinkerFern is a brand of XingZhuang and expose `hello@tinkerfern.work` (overridable with `PUBLIC_CONTACT_EMAIL`).
+- **EXIF Remover upgrade:** multi-file batch + ZIP, lossless JPEG/PNG/WebP metadata stripping without recompression, minimal EXIF orientation preserved, HEIC/HEIF converted to clean JPG.
+- **PDF category:** 7 PDF tools moved from Text & Data to `/category/pdf`; `/pdf-tools` and tool FAQs explain when to use PDF Workspace versus Merge, Split or Organize PDF.
+- **New tools (final expansion for now):** `/tools/heic-to-jpg` and `/tools/csv-cleaner` (trim, dedupe, empty rows/columns, unambiguous date normalization, SheetNeat status callout).
+- **Word segmentation:** shared `Intl.Segmenter` word/grapheme counting in Text Toolkit and Word Counter, including CJK/Thai text and large-input paths.
+- **Homepage and categories:** homepage copy, popular ordering and category/card order now lead with images, PDFs and data files; calculators, QR and passwords are positioned lower. Text Toolkit and focused text tools explain when to use each; Namerly copy leads with local history, verified undo and interrupted-batch recovery.
+- **Small fixes:** CSV to JSON now reports its 5 MiB limit; JSON formatter metadata states 10 MiB; category counts and search tests updated.
+
+## Image Studio consolidation – 2026-12-28
 
 - **Merged tools:** `/tools/image-resizer`, `/tools/image-converter` and `/tools/batch-image-compressor` are consolidated into **Image Studio** at `/tools/image-compressor` (compress, resize with presets, convert JPG/PNG/WebP and browser-supported AVIF, remove plain backgrounds, batch ZIP export). The public registry now has **36 tools**.
 - **Legacy URLs:** the three old paths return 301/308 redirects to `/tools/image-compressor?mode=resize|convert|batch`; Astro emits noindex meta-refresh bridge pages for static hosts and `vercel.json` adds permanent redirects for Vercel.

@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
-import { STORAGE_KEYS } from '../config/site';
+import { SITE, STORAGE_KEYS } from '../config/site';
 import { ADS_ENABLED, ANALYTICS_ENABLED } from '../config/monetization';
 
 const title = 'Privacy Policy — Local Processing, No Uploads';
 const description =
   'How this site handles data: tools process input locally in your browser, localStorage stores only preferences, and no analytics vendor receives your content.';
-const updated = 'December 17, 2026';
+const updated = 'December 28, 2026';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -31,11 +31,8 @@ const updated = 'December 17, 2026';
           <li>There is no account system, no database, and no server-side file processing.</li>
           <li>Preferences are stored locally and can be cleared at any time.</li>
           <li>
-            {
-              ANALYTICS_ENABLED
-                ? 'Privacy-friendly analytics are enabled with allowlisted events and tool IDs only.'
-                : 'No analytics vendor is configured in this build.'
-            }
+            Production uses cookieless Vercel Web Analytics for aggregate page views and allowlisted events only.
+            {ANALYTICS_ENABLED ? ' The optional allowlisted event forwarder is also configured for this build.' : ''}
           </li>
           <li>
             {
@@ -89,11 +86,19 @@ const updated = 'December 17, 2026';
 
         <h2 id="cookies">Cookies, analytics and ads</h2>
         <p>
-          This build sets no tracking cookies and loads no third-party analytics script. The built-in privacy wrapper is
-          {ANALYTICS_ENABLED ? 'enabled for this build' : 'disabled by default and not configured in this build'}. When
-          enabled, it sends only allowlisted event names and tool identifiers (for example
-          <code>tool_completed</code> with a tool id) to the configured privacy-friendly endpoint and never sends text, files,
-          filenames, URLs, generated secrets or outputs. It respects Do Not Track and Global Privacy Control.
+          This site sets no tracking or advertising cookies. On the production domain <code>www.tinkerfern.work</code>,
+          the page loads Vercel Web Analytics from the same-origin script <code>/_vercel/insights/script.js</code>. It
+          is cookieless and records aggregate page views plus allowlisted event names and non-content properties (for
+          example a tool id, app id, format or placement). Tool text, files, filenames, generated outputs, passwords and
+          tokens are never sent to analytics. Local, preview and test hosts do not load the script. Visitors with Do Not
+          Track or Global Privacy Control enabled are excluded.
+        </p>
+        <p>
+          An optional build-time privacy wrapper can forward the same allowlisted events to a configured endpoint when
+          both <code>PUBLIC_ANALYTICS_ENABLED</code> and <code>PUBLIC_ANALYTICS_ENDPOINT</code> are set; it is disabled
+          by default. The site may also include an optional Google Search Console verification meta tag when the owner
+          configures a token; Search Console is used only for aggregate search-performance reporting, not for serving
+          personalised content.
         </p>
         <p>
           {
@@ -107,13 +112,16 @@ const updated = 'December 17, 2026';
 
         <h2 id="files">Files and metadata</h2>
         <p>
-          Image tools re-encode files through canvas, which removes EXIF and other embedded metadata, including location
-          data. This is a side effect of processing, not a guarantee about files you keep outside the browser. Object
-          URLs created for previews and downloads are revoked when they are no longer needed.
+          Most image editing tools re-encode files through canvas, which removes EXIF and other embedded metadata,
+          including location data. EXIF Remover instead removes metadata containers losslessly from JPG, PNG and WebP
+          without recompressing pixels (keeping only a minimal JPEG/WebP Orientation tag when needed). HEIC/HEIF files
+          are decoded locally in the tab by a decoder script downloaded on first use, then converted to JPG. Object URLs
+          created for previews and downloads are revoked when they are no longer needed.
         </p>
         <p>
           Accepted formats are validated by content signature, not just the filename extension. SVG and animated formats
-          are rejected by the image tools in this version.
+          are rejected by the image tools in this version, except that HEIC/HEIF still images are accepted by the HEIC
+          converter, Image Studio and EXIF Remover.
         </p>
 
         <h2 id="service-worker">Offline cache</h2>
@@ -125,8 +133,10 @@ const updated = 'December 17, 2026';
 
         <h2 id="third-parties">Third-party links</h2>
         <p>
-          Some pages may link to external stores or product sites. Those destinations have their own privacy policies.
-          This site does not embed third-party frames, track outbound clicks, or hide redirects.
+          Some pages link to Microsoft Store listings for Namerly and Batchlume. Those links include UTM campaign
+          parameters so aggregate Store-click events can be attributed to the page or tool that sent them, without a
+          cookie or user identifier. When you open Microsoft Store, Microsoft’s own privacy statement applies. This
+          site does not embed third-party frames, tracking pixels or hidden redirects.
         </p>
 
         <h2 id="rights">Your choices</h2>
@@ -146,8 +156,8 @@ const updated = 'December 17, 2026';
 
         <h2 id="contact">Contact</h2>
         <p>
-          Privacy questions and corrections go through the <a href="/contact">contact page</a>. The operator’s legal
-          identity and contact address must be configured before public release.
+          {SITE.name} is a brand of {SITE.legalName}. Privacy questions and corrections go through the
+          <a href="/contact">contact page</a> or <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
         </p>
 
         <p class="text-sm text-muted">

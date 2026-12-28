@@ -48,7 +48,7 @@ Keep the extension in place and use zero-padded counters. Decide whether the dat
 
 ## 3. Build the rename stack in Namerly
 
-Namerly is a Windows desktop application available from [Microsoft Store](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US). Free includes the safe preview/apply workflow and basic rules. Pro adds metadata templates, regex, advanced numbering, recursive folders and larger batches.
+Namerly is a Windows desktop application available from [Microsoft Store](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US&utm_source=tinkerfern&utm_medium=website&utm_campaign=namerly_guide_photo_intro). Free includes the safe preview/apply workflow and basic rules. Pro adds metadata templates, regex, advanced numbering, recursive folders and larger batches.
 
 To use metadata tokens:
 
@@ -137,4 +137,4 @@ Photo renaming is one of the clearest reasons to consider Pro:
 
 Namerly Pro is a **one-time US$4.99 lifetime purchase** through Microsoft Store, not a subscription. Prices and taxes are localized by Microsoft Store. For a complete table, see [Namerly Free vs Pro](/guides/namerly-free-vs-pro).
 
-Ready to try it? Get the app from the [official Microsoft Store listing](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US), read the [Namerly getting started guide](/guides/namerly-getting-started), or explore the [Namerly product page](/apps/namerly) for screenshots and features.
+Ready to try it? Get the app from the [official Microsoft Store listing](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US&utm_source=tinkerfern&utm_medium=website&utm_campaign=namerly_guide_photo_cta), read the [Namerly getting started guide](/guides/namerly-getting-started), or explore the [Namerly product page](/apps/namerly) for screenshots and features.

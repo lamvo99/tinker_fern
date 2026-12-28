@@ -13,7 +13,7 @@ test.describe('Search', () => {
   test('supports a direct query parameter', async ({ page }) => {
     await gotoRoute(page, '/search?q=compress');
     await expect(page.locator('[data-search-count]')).toContainText('result');
-    await expect(page.locator('[data-search-results]')).toContainText('Image Compressor');
+    await expect(page.locator('[data-search-results]')).toContainText('Image Studio');
   });
 
   test('recovers from no results', async ({ page }) => {

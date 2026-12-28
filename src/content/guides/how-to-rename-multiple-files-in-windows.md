@@ -57,7 +57,7 @@ Namerly is designed for Windows 10 and Windows 11 users who want a readable work
 
 ### 1. Install from Microsoft Store
 
-Open the [official Namerly listing](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US) and select **Get** or **Install**. Free includes the complete safe rename workflow: preview, conflict detection, transactional execution, basic rules, undo and local history.
+Open the [official Namerly listing](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US&utm_source=tinkerfern&utm_medium=website&utm_campaign=namerly_guide_rename_windows) and select **Get** or **Install**. Free includes the complete safe rename workflow: preview, conflict detection, transactional execution, basic rules, undo and local history.
 
 ### 2. Add files or a folder
 

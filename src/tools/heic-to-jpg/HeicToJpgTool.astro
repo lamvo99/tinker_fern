@@ -1,0 +1,120 @@
+---
+import ToolShell from '../../components/tool/ToolShell.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { HEIC_DEFAULT_QUALITY, HEIC_MAX_FILES, HEIC_MIN_QUALITY } from './logic';
+---
+
+<div data-tool="heic-to-jpg">
+  <ToolShell label="HEIC to JPG Converter" icon="image">
+    <p class="hint mt-0">
+      Convert HEIC and HEIF photos from iPhone, iPad or cameras into standard JPG files locally in your browser. Add up
+      to {HEIC_MAX_FILES} photos, choose JPG quality, and download the results. Nothing is uploaded; the HEIC decoder
+      runs on your device.
+    </p>
+
+    <label class="dropzone" id="hj-zone" for="hj-file">
+      <Icon name="upload" size={28} />
+      <span class="dropzone-title" data-dropzone-title>Drop HEIC or HEIF photos here</span>
+      <span class="dropzone-hint" data-dropzone-hint
+        >.heic or .heif · up to 20 MiB each · up to {HEIC_MAX_FILES} files at once</span
+      >
+      <span class="btn btn-secondary btn-sm mt-2">Choose HEIC files</span>
+      <input
+        id="hj-file"
+        type="file"
+        accept=".heic,.heif,image/heic,image/heif"
+        multiple
+        aria-describedby="hj-status"
+      />
+    </label>
+
+    <div class="status" id="hj-status" role="status" aria-live="polite"></div>
+
+    <div class="field mt-4">
+      <label class="label" for="hj-quality"
+        >JPG quality <span class="optional" id="hj-quality-value">{HEIC_DEFAULT_QUALITY}%</span></label
+      >
+      <input
+        id="hj-quality"
+        type="range"
+        min={HEIC_MIN_QUALITY}
+        max="100"
+        step="1"
+        value={HEIC_DEFAULT_QUALITY}
+        aria-describedby="hj-quality-hint"
+      />
+      <p class="hint" id="hj-quality-hint">
+        Higher quality keeps more detail and creates larger JPG files. 90–95% is a good default for photos and sharing.
+      </p>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" type="button" id="hj-convert" disabled>
+        <Icon name="refresh" size={16} /> Convert to JPG
+      </button>
+      <button class="btn btn-ghost" type="button" id="hj-clear">
+        <Icon name="trash" size={16} /> Reset
+      </button>
+    </div>
+
+    <div class="preview-grid mt-4" id="hj-preview-grid" hidden>
+      <figure class="preview">
+        <div class="preview-header"><span>JPG preview</span><span class="mono" id="hj-preview-meta"></span></div>
+        <div class="preview-canvas">
+          <img id="hj-preview" alt="Converted JPG preview" />
+        </div>
+      </figure>
+    </div>
+
+    <div class="panel mt-4" id="hj-results" hidden>
+      <div class="panel-title">
+        <span class="label">Converted JPG files</span>
+        <span class="badge" id="hj-results-meta"></span>
+      </div>
+      <ul class="heic-list" id="hj-list"></ul>
+      <div class="toolbar mt-3">
+        <button class="btn btn-secondary" type="button" id="hj-download" disabled>
+          <Icon name="download" size={16} /> Download JPG
+        </button>
+        <button class="btn btn-secondary" type="button" id="hj-download-all" disabled>
+          <Icon name="download" size={16} /> Download all (ZIP)
+        </button>
+      </div>
+    </div>
+  </ToolShell>
+</div>
+
+<script>
+  import { mountHeicToJpg } from './main';
+  mountHeicToJpg();
+</script>
+
+<style>
+  .heic-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  :global(.heic-row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    font-size: var(--text-xs);
+  }
+  :global(.heic-row-name) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  :global(.heic-row-note) {
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+</style>

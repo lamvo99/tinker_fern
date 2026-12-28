@@ -126,7 +126,7 @@ No comparison can decide for you without your files, tolerance for complexity an
 
 ## Sources
 
-- [Namerly on Microsoft Store](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US)
+- [Namerly on Microsoft Store](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US&utm_source=tinkerfern&utm_medium=website&utm_campaign=namerly_compare_store)
 - [Bulk Rename Utility — official site](https://www.bulkrenameutility.co.uk/) and [features](https://www.bulkrenameutility.co.uk/Features.php)
 - [Bulk Rename Utility — buy and licensing](https://www.bulkrenameutility.co.uk/Buy.php)
 - [Advanced Renamer — official site](https://www.advancedrenamer.com/)

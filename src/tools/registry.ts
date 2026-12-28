@@ -36,7 +36,9 @@ export type ToolId =
   | 'favicon-generator'
   | 'pdf-to-jpg'
   | 'pdf-to-text'
-  | 'pdf-workspace';
+  | 'pdf-workspace'
+  | 'heic-to-jpg'
+  | 'csv-cleaner';
 
 export type OfflineSupport = 'verified' | 'partial' | 'not-guaranteed';
 
@@ -95,7 +97,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['json formatter', 'json validator', 'json beautifier', 'minify json', 'json pretty print'],
     icon: 'braces',
     featured: true,
-    popularity: 1,
+    popularity: 14,
     relatedToolIds: ['base64', 'text-toolkit', 'text-diff'],
     relatedGuides: ['json-formatting-validation', 'csv-vs-json'],
     relatedApps: [],
@@ -149,8 +151,8 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['text tools', 'case converter', 'word counter', 'remove duplicate lines', 'sort lines'],
     icon: 'type',
     featured: true,
-    popularity: 2,
-    relatedToolIds: ['case-converter', 'remove-duplicate-lines', 'sort-lines', 'remove-extra-spaces'],
+    popularity: 17,
+    relatedToolIds: ['word-counter', 'case-converter', 'remove-duplicate-lines', 'sort-lines', 'remove-extra-spaces'],
     relatedGuides: ['json-formatting-validation', 'yaml-vs-json'],
     relatedApps: [],
     localProcessing: true,
@@ -158,13 +160,13 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     inputTypes: ['Plain text'],
     outputTypes: ['Transformed text', 'Counts'],
     maxInputBytes: 1024 * 1024,
-    reviewedAt: '2026-12-02',
+    reviewedAt: '2026-12-28',
     seo: {
       title: 'Text Toolkit — Case & Line Tools',
       description:
-        'Convert case, trim lines, remove blank or duplicate lines, sort and reverse lines, and count words, characters and bytes. Unicode-aware and fully local.',
+        'Convert case, trim lines, remove blank or duplicate lines, sort and reverse lines, and count words in any script locally.',
       intro:
-        'A focused set of text transformations for drafts, data files and code comments. Every operation previews its result before you copy or download it, and your text stays in the browser.',
+        'A focused set of text transformations for drafts, data files and code comments. Every operation previews its result before you copy or download it, and your text stays in the browser. Word counts use Intl.Segmenter so Japanese, Chinese and Thai text without spaces is segmented instead of counted as one block.',
       howItWorks: [
         'Paste or type text into the input area.',
         'Pick a case or cleanup action, or use a line operation such as sort or deduplicate.',
@@ -174,7 +176,12 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         {
           question: 'Is word counting accurate for every language?',
           answer:
-            'Word count splits on Unicode whitespace. That is accurate for space-separated languages such as English and Vietnamese, but Chinese, Japanese and Thai text without spaces will count as one word per whitespace-free run.',
+            'Word counts use Intl.Segmenter word boundaries. Space-separated languages such as English and Vietnamese count naturally, and Chinese, Japanese and Thai text without spaces is segmented by the browser’s Unicode dictionary instead of counting as one run. Accuracy for those languages still depends on the browser’s ICU data.',
+        },
+        {
+          question: 'When should I use Text Toolkit instead of the dedicated case or line tools?',
+          answer:
+            'Use Text Toolkit when a task mixes steps — for example trim lines, deduplicate, sort and change case in one page with live counts. Use the dedicated Case Converter, Remove Duplicate Lines, Sort Lines or Remove Extra Spaces pages when you want a single focused action and fewer controls. Both run locally with the same underlying engine.',
         },
         {
           question: 'How does title case work?',
@@ -191,6 +198,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         'Line endings are normalized to LF in output.',
         'Sorting is deterministic by Unicode code point by default.',
         'Maximum input is 1 MiB of UTF-8 text.',
+        'Word segmentation depends on browser Intl.Segmenter support and its language data.',
       ],
     },
   },
@@ -203,7 +211,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['text diff', 'compare text', 'diff checker', 'line diff', 'document comparison'],
     icon: 'diff',
     featured: true,
-    popularity: 3,
+    popularity: 18,
     relatedToolIds: ['text-toolkit', 'json-formatter', 'base64'],
     relatedGuides: ['json-formatting-validation', 'yaml-vs-json'],
     relatedApps: [],
@@ -257,7 +265,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['base64 encode', 'base64 decode', 'base64 converter', 'utf-8 base64'],
     icon: 'binary',
     featured: true,
-    popularity: 4,
+    popularity: 24,
     relatedToolIds: ['json-formatter', 'text-toolkit', 'uuid-generator', 'image-to-base64'],
     relatedGuides: [
       'json-formatting-validation',
@@ -316,7 +324,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['qr code generator', 'qr code png', 'qr code svg', 'wifi qr code'],
     icon: 'qr',
     featured: true,
-    popularity: 5,
+    popularity: 34,
     relatedToolIds: ['color-palette', 'uuid-generator', 'image-compressor', 'color-contrast-checker'],
     relatedGuides: ['qr-code-use-cases'],
     relatedApps: [],
@@ -369,7 +377,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['password generator', 'strong password', 'random password', 'secure password'],
     icon: 'key',
     featured: true,
-    popularity: 6,
+    popularity: 38,
     relatedToolIds: ['uuid-generator', 'base64', 'qr-generator'],
     relatedGuides: ['naming-workflow', 'hash-functions-explained', 'password-length'],
     relatedApps: [],
@@ -422,7 +430,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['uuid generator', 'guid generator', 'uuid v4', 'uuid v7', 'time ordered uuid'],
     icon: 'fingerprint',
     featured: false,
-    popularity: 9,
+    popularity: 29,
     relatedToolIds: ['password-generator', 'base64', 'json-formatter', 'hash-generator'],
     relatedGuides: ['naming-workflow', 'uuid-v4-vs-v7'],
     relatedApps: [],
@@ -480,7 +488,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['color palette generator', 'complementary colors', 'color scheme', 'contrast checker'],
     icon: 'palette',
     featured: true,
-    popularity: 7,
+    popularity: 30,
     relatedToolIds: ['color-converter', 'qr-generator', 'image-compressor', 'color-contrast-checker'],
     relatedGuides: ['color-contrast-basics'],
     relatedApps: [],
@@ -533,7 +541,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['color converter', 'hex to rgb', 'rgb to hsl', 'hsl to hex'],
     icon: 'droplet',
     featured: true,
-    popularity: 8,
+    popularity: 31,
     relatedToolIds: ['color-palette', 'image-compressor', 'qr-generator', 'color-contrast-checker'],
     relatedGuides: ['color-contrast-basics'],
     relatedApps: [],
@@ -592,7 +600,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     ],
     icon: 'percent',
     featured: true,
-    popularity: 10,
+    popularity: 35,
     relatedToolIds: ['date-calculator', 'unit-converter', 'color-converter'],
     relatedGuides: ['share-percentage-calculator'],
     relatedApps: [],
@@ -645,7 +653,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['date calculator', 'days between dates', 'add days to date', 'date difference'],
     icon: 'calendar',
     featured: true,
-    popularity: 11,
+    popularity: 36,
     relatedToolIds: ['percentage-calculator', 'unit-converter', 'text-toolkit'],
     relatedGuides: ['unix-timestamps-explained'],
     relatedApps: [],
@@ -698,7 +706,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['unit converter', 'length converter', 'temperature converter', 'kg to lb', 'mb to gb'],
     icon: 'ruler',
     featured: true,
-    popularity: 12,
+    popularity: 37,
     relatedToolIds: ['percentage-calculator', 'date-calculator', 'image-compressor'],
     relatedGuides: [],
     relatedApps: [],
@@ -768,8 +776,8 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     ],
     icon: 'compress',
     featured: true,
-    popularity: 13,
-    relatedToolIds: ['image-to-base64', 'exif-remover', 'qr-generator'],
+    popularity: 1,
+    relatedToolIds: ['heic-to-jpg', 'exif-remover', 'image-to-base64', 'pdf-to-jpg'],
     relatedGuides: [
       'image-compression-basics',
       'image-formats-explained',
@@ -778,21 +786,21 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
       'compress-image-to-100kb',
       'remove-exif-iphone-android',
     ],
-    relatedApps: [],
+    relatedApps: ['batchlume'],
     localProcessing: true,
     offlineSupport: 'partial',
-    inputTypes: ['JPG', 'PNG', 'WebP', 'Up to 20 files for batch'],
+    inputTypes: ['JPG', 'PNG', 'WebP', 'HEIC', 'HEIF', 'Up to 20 files for batch'],
     outputTypes: ['Compressed image', 'Resized image', 'Converted JPG/PNG/WebP/AVIF', 'Transparent PNG/WebP', 'ZIP archive'],
     maxInputBytes: 20971520,
     reviewedAt: '2026-12-28',
     seo: {
       title: 'Image Studio: Compress, Resize & Convert',
       description:
-        'Compress, resize, convert and remove plain backgrounds from JPG, PNG or WebP images, or batch 20 files to ZIP. No upload.',
+        'Compress, resize, convert, batch or remove plain backgrounds from JPG, PNG, WebP, HEIC or HEIF images. 20 files to ZIP. No upload.',
       intro:
-        'Compress, resize, convert and prepare images before uploading or sharing them. Use the quality slider or a target file size, resize with social presets or exact dimensions, save AVIF output when your browser supports it, strip EXIF by re-encoding, remove a plain connected background to transparent PNG or WebP/AVIF, or run the same pipeline over a batch and download a ZIP. Decoding and encoding happen in this browser tab.',
+        'Compress, resize, convert and prepare images before uploading or sharing them. Use the quality slider or a target file size, resize with social presets or exact dimensions, save AVIF output when your browser supports it, strip EXIF by re-encoding, convert HEIC/HEIF photos to JPG locally, remove a plain connected background to transparent PNG or WebP/AVIF, or run the same pipeline over a batch and download a ZIP. Decoding and encoding happen in this browser tab.',
       howItWorks: [
-        'Drop a JPG, PNG or WebP file into the dropzone, or add several files (up to 20 and 150 MiB total) for batch processing.',
+        'Drop a JPG, PNG, WebP, HEIC or HEIF file into the dropzone, or add several files (up to 20 and 150 MiB total) for batch processing.',
         'Resize with presets or custom dimensions, choose the output format, adjust quality or target size, or turn on Remove solid background.',
         'Compare the original and processed result, then download the image or ZIP of results with safe filenames.',
       ],
@@ -835,12 +843,18 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         {
           question: 'Which formats are supported?',
           answer:
-            'Input accepts static JPG, PNG and WebP up to 20 MiB per file. Output supports JPEG, PNG and WebP, plus AVIF only when this browser confirms it can encode AVIF. SVG and animated images are rejected.',
+            'Input accepts static JPG, PNG and WebP up to 20 MiB per file, plus HEIC/HEIF photos decoded locally to JPG before processing. Output supports JPEG, PNG and WebP, plus AVIF only when this browser confirms it can encode AVIF. SVG and animated images are rejected.',
+        },
+        {
+          question: 'What happens when I reach the batch limit?',
+          answer:
+            'Image Studio keeps up to 20 files and 150 MiB per batch. When that limit is reached, the page offers Batchlume, the local Windows batch image studio, for recurring or larger jobs. You can still process fewer files here for free.',
         },
       ],
       limitations: [
-        'Accepts JPG, PNG and WebP up to 20 MiB per file; batch mode supports up to 20 files and 150 MiB total.',
+        'Accepts JPG, PNG, WebP, HEIC or HEIF up to 20 MiB per file; batch mode supports up to 20 files and 150 MiB total.',
         'SVG and animated GIF are rejected in this version.',
+        'HEIC/HEIF decoding adds a one-time local decoder download and converts the photo to JPG pixels first.',
         'AVIF output appears only where the browser supports encoding.',
         'Target size applies to JPEG, WebP and supported AVIF; PNG stays lossless.',
         'Canvas encoding strips metadata; transparent images converted to JPEG need a background color.',
@@ -857,7 +871,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['word counter', 'character counter', 'word count', 'reading time', 'sentence counter'],
     icon: 'type',
     featured: true,
-    popularity: 7,
+    popularity: 16,
     relatedToolIds: ['text-toolkit', 'text-diff', 'json-formatter', 'base64'],
     relatedGuides: [],
     relatedApps: [],
@@ -866,13 +880,13 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     inputTypes: ['Plain text', '.txt files'],
     outputTypes: ['Word and character counts', 'Reading time', 'Post-limit status', 'Top keywords'],
     maxInputBytes: 1024 * 1024,
-    reviewedAt: '2026-12-02',
+    reviewedAt: '2026-12-28',
     seo: {
       title: 'Word Counter & Character Counter',
       description:
-        'Count words, characters, sentences, paragraphs and reading time in your browser. Check post and meta limits, top keywords. No upload.',
+        'Count words, characters, sentences and reading time in English, Vietnamese, Japanese, Chinese and Thai locally. Post limits and keywords. No upload.',
       intro:
-        'Paste text or load a .txt file to see words, characters, sentences, paragraphs, reading time and post-limit status instantly. Counting happens in your browser, so drafts and client copy are never uploaded.',
+        'Paste text or load a .txt file to see words, characters, sentences, paragraphs, reading time and post-limit status instantly. Word counts use Intl.Segmenter, so Japanese, Chinese and Thai text without spaces is segmented into words rather than counted as one block. Counting happens in your browser, so drafts and client copy are never uploaded.',
       howItWorks: [
         'Paste or type text, or load a .txt file up to 1 MiB.',
         'Read the live counts and the post-limit bars for X, SMS, meta title and meta description, plus any custom limit you set.',
@@ -887,7 +901,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         {
           question: 'How are words counted for Vietnamese or CJK text?',
           answer:
-            'Words use Intl.Segmenter word boundaries. Space-separated languages such as English and Vietnamese count naturally; Chinese, Japanese and Thai text without spaces may count as one segment per run. The tool does not claim linguistic accuracy for every language.',
+            'Words use Intl.Segmenter word boundaries at every input size. Space-separated languages such as English and Vietnamese count naturally, and Chinese, Japanese and Thai text without spaces is segmented by the browser’s Unicode dictionary instead of counting as one block. Linguistic accuracy still depends on the browser’s ICU data.',
         },
         {
           question: 'Does a URL count as one word?',
@@ -907,9 +921,8 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
       ],
       limitations: [
         'Maximum input is 1 MiB of text.',
-        'Word segmentation depends on browser Intl.Segmenter support.',
-        'Top keywords and longest word are skipped above 50,000 characters to keep counting responsive.',
-        'Above 50,000 characters, characters are counted as UTF-16 code units for speed.',
+        'Word segmentation depends on browser Intl.Segmenter support and its language data.',
+        'Top keywords and longest word are skipped above 50,000 characters to keep counting responsive; word and character counts still cover the full text.',
         'Reading and speaking times are estimates.',
         'Top keywords exclude a short English stop-word list.',
       ],
@@ -924,7 +937,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['url encoder', 'url decoder', 'encodeuri', 'query string parser', 'percent encoding'],
     icon: 'link',
     featured: false,
-    popularity: 17,
+    popularity: 25,
     relatedToolIds: ['base64', 'json-formatter', 'text-toolkit', 'qr-generator'],
     relatedGuides: ['url-encoding-explained'],
     relatedApps: [],
@@ -987,7 +1000,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['unix timestamp', 'epoch converter', 'timestamp to date', 'epoch milliseconds', 'time zone converter'],
     icon: 'clock',
     featured: false,
-    popularity: 18,
+    popularity: 26,
     relatedToolIds: ['date-calculator', 'url-encoder-decoder', 'json-formatter', 'unit-converter'],
     relatedGuides: ['json-formatting-validation', 'unix-timestamps-explained'],
     relatedApps: [],
@@ -1050,7 +1063,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['hash generator', 'sha256', 'sha1', 'md5', 'hmac', 'checksum'],
     icon: 'shield',
     featured: false,
-    popularity: 19,
+    popularity: 27,
     relatedToolIds: ['password-generator', 'base64', 'uuid-generator', 'url-encoder-decoder'],
     relatedGuides: ['hash-functions-explained', 'password-length'],
     relatedApps: [],
@@ -1114,7 +1127,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['jwt decoder', 'json web token', 'verify jwt', 'jwt claims', 'hs256 rs256'],
     icon: 'key',
     featured: false,
-    popularity: 20,
+    popularity: 28,
     relatedToolIds: ['hash-generator', 'base64', 'json-formatter', 'url-encoder-decoder'],
     relatedGuides: ['jwt-structure-common-mistakes'],
     relatedApps: [],
@@ -1178,7 +1191,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['json to csv', 'convert json to csv', 'flatten json', 'csv export', 'spreadsheet'],
     icon: 'grid',
     featured: false,
-    popularity: 21,
+    popularity: 9,
     relatedToolIds: ['csv-to-json', 'json-formatter', 'text-toolkit', 'word-counter'],
     relatedGuides: ['json-formatting-validation', 'csv-vs-json'],
     relatedApps: [],
@@ -1241,15 +1254,16 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['csv to json', 'convert csv to json', 'csv parser', 'spreadsheet to json'],
     icon: 'braces',
     featured: false,
-    popularity: 22,
-    relatedToolIds: ['json-to-csv', 'json-formatter', 'text-toolkit', 'base64'],
+    popularity: 8,
+    relatedToolIds: ['csv-cleaner', 'json-to-csv', 'json-formatter', 'text-toolkit'],
     relatedGuides: ['json-formatting-validation', 'csv-vs-json'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
     inputTypes: ['CSV text', '.csv data'],
     outputTypes: ['JSON array of objects', 'JSON array of arrays'],
-    reviewedAt: '2026-12-03',
+    maxInputBytes: 5242880,
+    reviewedAt: '2026-12-28',
     seo: {
       title: 'CSV to JSON Converter',
       description:
@@ -1304,7 +1318,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['case converter', 'uppercase converter', 'lowercase converter', 'title case', 'sentence case'],
     icon: 'type',
     featured: false,
-    popularity: 23,
+    popularity: 20,
     relatedToolIds: ['text-toolkit', 'word-counter', 'remove-extra-spaces', 'text-diff'],
     relatedGuides: [],
     relatedApps: [],
@@ -1366,7 +1380,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['remove duplicate lines', 'dedupe lines', 'unique lines', 'delete repeats'],
     icon: 'diff',
     featured: false,
-    popularity: 24,
+    popularity: 21,
     relatedToolIds: ['text-toolkit', 'sort-lines', 'word-counter', 'text-diff'],
     relatedGuides: [],
     relatedApps: [],
@@ -1428,7 +1442,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['sort lines', 'alphabetize list', 'line sorter', 'sort text alphabetically'],
     icon: 'diff',
     featured: false,
-    popularity: 25,
+    popularity: 22,
     relatedToolIds: ['text-toolkit', 'remove-duplicate-lines', 'word-counter', 'text-diff'],
     relatedGuides: [],
     relatedApps: [],
@@ -1489,7 +1503,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['remove extra spaces', 'collapse spaces', 'trim whitespace', 'clean text spacing'],
     icon: 'type',
     featured: false,
-    popularity: 26,
+    popularity: 23,
     relatedToolIds: ['text-toolkit', 'case-converter', 'word-counter', 'text-diff'],
     relatedGuides: [],
     relatedApps: [],
@@ -1547,12 +1561,12 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     slug: 'jpg-to-pdf',
     name: 'JPG to PDF Converter',
     shortDescription: 'Combine JPG, PNG and WebP images into a single PDF.',
-    category: 'text-data',
+    category: 'pdf',
     keywords: ['jpg to pdf', 'png to pdf', 'images to pdf', 'photo to pdf', 'create pdf'],
     icon: 'file-text',
     featured: false,
-    popularity: 27,
-    relatedToolIds: ['merge-pdf', 'image-compressor'],
+    popularity: 11,
+    relatedToolIds: ['pdf-workspace', 'merge-pdf', 'pdf-to-jpg', 'image-compressor'],
     relatedGuides: ['image-formats-explained', 'images-to-pdf-guide', 'split-merge-pdf-guide', 'organize-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
@@ -1612,12 +1626,12 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     slug: 'merge-pdf',
     name: 'Merge PDF Files',
     shortDescription: 'Combine multiple PDFs in a chosen order, locally.',
-    category: 'text-data',
+    category: 'pdf',
     keywords: ['merge pdf', 'combine pdf', 'join pdf files', 'pdf merger'],
     icon: 'layers',
     featured: false,
-    popularity: 28,
-    relatedToolIds: ['jpg-to-pdf', 'text-diff', 'word-counter', 'image-compressor'],
+    popularity: 5,
+    relatedToolIds: ['pdf-workspace', 'split-pdf', 'organize-pdf', 'jpg-to-pdf'],
     relatedGuides: ['images-to-pdf-guide', 'split-merge-pdf-guide', 'organize-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
@@ -1629,9 +1643,9 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     seo: {
       title: 'Merge PDF Files – Free & Local',
       description:
-        'Merge up to 20 PDFs into one file in the order you choose. Password-protected and corrupt files are rejected clearly. Processing stays local.',
+        'Merge up to 20 PDFs into one file in the order you choose. For reordering pages or combining with edits, use PDF Workspace. Local processing.',
       intro:
-        'Combine contracts, scans or exported pages into a single PDF without uploading them. Reorder the file list, merge, and download the result; encrypted or corrupt PDFs are reported instead of silently skipped.',
+        'Combine contracts, scans or exported pages into a single PDF without uploading them. Reorder the file list, merge, and download the result; encrypted or corrupt PDFs are reported instead of silently skipped. If the same job also needs pages rotated, moved or removed, use PDF Workspace instead.',
       howItWorks: [
         'Add two or more PDFs (maximum 20 files, 100 MiB total).',
         'Use Up/Down to set the merge order.',
@@ -1662,6 +1676,11 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
           question: 'What is the file limit?',
           answer: 'Up to 20 PDFs and 100 MiB combined. Very large documents may be slow on low-memory devices.',
         },
+        {
+          question: 'When should I use Merge PDF instead of PDF Workspace?',
+          answer:
+            'Use Merge PDF when you only need to join PDFs in a chosen file order and keep every page. Use PDF Workspace when you also need to reorder, rotate, delete or untick individual pages from the combined result in one session. Split PDF is focused on extracting one page range, and Organize PDF on rearranging one file.',
+        },
       ],
       limitations: [
         'Password-protected and corrupt PDFs are rejected.',
@@ -1675,12 +1694,12 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     slug: 'split-pdf',
     name: 'Split PDF & Extract Pages',
     shortDescription: 'Extract selected pages or ranges from a PDF locally.',
-    category: 'text-data',
+    category: 'pdf',
     keywords: ['split pdf', 'extract pdf pages', 'pdf page range', 'separate pdf pages', 'pdf splitter'],
     icon: 'layers',
     featured: false,
-    popularity: 29,
-    relatedToolIds: ['merge-pdf', 'jpg-to-pdf', 'text-diff', 'image-compressor'],
+    popularity: 6,
+    relatedToolIds: ['pdf-workspace', 'merge-pdf', 'organize-pdf', 'pdf-to-jpg'],
     relatedGuides: ['split-merge-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
@@ -1705,6 +1724,11 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
           question: 'What range syntax is supported?',
           answer:
             'Comma-separated page numbers and inclusive ranges: 1,3,5 or 1-3,5,8-10. Pages are written in the order you enter, so 5,1 puts page 5 first.',
+        },
+        {
+          question: 'When should I use Split PDF instead of PDF Workspace or Organize PDF?',
+          answer:
+            'Use Split PDF when you know the page numbers or ranges to extract from one PDF. Use Organize PDF when you want to visually rotate, move or delete pages, and PDF Workspace when you need to combine multiple PDFs and then select or rearrange pages in the same session.',
         },
         {
           question: 'Can I split every page into a separate file?',
@@ -1742,7 +1766,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['color contrast checker', 'wcag contrast', 'contrast ratio', 'accessible colors', 'a11y checker'],
     icon: 'palette',
     featured: false,
-    popularity: 30,
+    popularity: 32,
     relatedToolIds: ['color-palette', 'color-converter', 'image-compressor', 'text-diff'],
     relatedGuides: ['color-contrast-basics'],
     relatedApps: [],
@@ -1804,7 +1828,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['image to base64', 'base64 image', 'data url', 'png to base64', 'svg to base64'],
     icon: 'binary',
     featured: false,
-    popularity: 31,
+    popularity: 19,
     relatedToolIds: ['base64', 'image-compressor', 'json-formatter'],
     relatedGuides: ['base64-explained'],
     relatedApps: [],
@@ -1867,7 +1891,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     keywords: ['json to yaml', 'yaml to json', 'yaml converter', 'convert yaml', 'json yaml online'],
     icon: 'braces',
     featured: false,
-    popularity: 33,
+    popularity: 15,
     relatedToolIds: ['json-formatter', 'json-to-csv', 'csv-to-json', 'base64'],
     relatedGuides: ['json-formatting-validation', 'yaml-vs-json'],
     relatedApps: [],
@@ -1922,12 +1946,12 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     slug: 'organize-pdf',
     name: 'Organize PDF Pages',
     shortDescription: 'Rotate, reorder or delete pages and save a new PDF.',
-    category: 'text-data',
+    category: 'pdf',
     keywords: ['organize pdf', 'rotate pdf', 'reorder pdf pages', 'delete pdf pages', 'pdf page organizer'],
     icon: 'layers',
     featured: false,
-    popularity: 34,
-    relatedToolIds: ['split-pdf', 'merge-pdf', 'jpg-to-pdf', 'text-diff'],
+    popularity: 10,
+    relatedToolIds: ['pdf-workspace', 'merge-pdf', 'split-pdf', 'jpg-to-pdf'],
     relatedGuides: ['organize-pdf-guide', 'split-merge-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
@@ -1952,6 +1976,11 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
           question: 'Can I rotate only one page?',
           answer:
             'Yes. Use Rotate on a single row to add 90° clockwise each time. Rotate all applies the same 90° step to every page in the output.',
+        },
+        {
+          question: 'When should I use Organize PDF instead of PDF Workspace?',
+          answer:
+            'Use Organize PDF for one PDF when you only need to rotate, reorder or delete pages. Use PDF Workspace when you also need to combine several PDFs, or to untick pages and build a selected-pages PDF in one session. Use Split PDF when you already know the exact ranges to extract.',
         },
         {
           question: 'Does reordering change the original?',
@@ -1980,58 +2009,72 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     id: 'exif-remover',
     slug: 'exif-remover',
     name: 'EXIF Metadata Viewer & Remover',
-    shortDescription: 'Inspect camera/GPS metadata and download a clean photo.',
+    shortDescription: 'Inspect metadata, remove EXIF/GPS losslessly and batch-clean photos.',
     category: 'image',
-    keywords: ['exif remover', 'remove metadata from photo', 'exif viewer', 'remove gps from image', 'photo metadata'],
+    keywords: [
+      'exif remover',
+      'remove metadata from photo',
+      'exif viewer',
+      'remove gps from image',
+      'photo metadata',
+      'remove exif from jpeg',
+      'remove heic metadata',
+    ],
     icon: 'eye-off',
     featured: false,
-    popularity: 35,
-    relatedToolIds: ['image-compressor', 'image-to-base64'],
+    popularity: 3,
+    relatedToolIds: ['image-compressor', 'heic-to-jpg', 'image-to-base64'],
     relatedGuides: ['remove-exif-metadata', 'remove-exif-iphone-android'],
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
-    inputTypes: ['JPG', 'PNG', 'WebP'],
-    outputTypes: ['Metadata list', 'Clean image'],
+    inputTypes: ['JPG', 'PNG', 'WebP', 'HEIC', 'HEIF', 'Up to 20 photos per batch'],
+    outputTypes: ['Metadata list', 'Lossless clean image', 'Clean JPG from HEIC', 'ZIP archive'],
     maxInputBytes: 20971520,
-    reviewedAt: '2026-12-08',
+    reviewedAt: '2026-12-28',
     seo: {
       title: 'Remove EXIF Metadata from Photos',
       description:
-        'View camera, GPS and timestamp metadata and download a clean copy with EXIF removed. Runs in your browser; the photo is never uploaded.',
+        'View EXIF, GPS and XMP metadata and remove it losslessly from JPG, PNG or WebP. Convert HEIC to clean JPG and batch-clean up to 20 photos locally.',
       intro:
-        'See what a photo reveals before you post it, then download a copy with EXIF, GPS and embedded thumbnails removed. The inspection and re-encode stay on your device.',
+        'See what a photo reveals before you post it, then download a clean copy with EXIF, GPS, XMP and embedded thumbnails removed. JPG, PNG and WebP files are stripped losslessly without recompression, JPEG orientation is preserved, and HEIC/HEIF photos convert to clean JPG. Add several photos to clean a batch and download a ZIP.',
       howItWorks: [
-        'Choose a JPG, PNG or WebP photo.',
-        'Review the metadata fields that were found.',
-        'Download a clean copy with metadata stripped.',
+        'Choose one or more JPG, PNG, WebP, HEIC or HEIF photos (up to 20 MiB each, 20 files per batch).',
+        'Review the metadata fields found in the single-photo preview, or the per-file batch list.',
+        'Download the clean image or the ZIP of all cleaned photos. The originals stay untouched.',
       ],
       faq: [
         {
-          question: 'What metadata is removed?',
+          question: 'Does removing EXIF reduce image quality?',
           answer:
-            'The clean copy is re-encoded with canvas, which removes EXIF, GPS, XMP, IPTC, embedded thumbnails and most container metadata. It does not attempt to preserve colour profiles.',
+            'No for JPG, PNG and WebP. This tool copies the compressed image data and removes metadata containers instead of decoding and recompressing through a canvas. JPEG orientation is preserved with a minimal orientation-only EXIF block; GPS, camera, XMP, IPTC, comments and embedded thumbnails are removed. HEIC/HEIF cannot be losslessly stripped in the browser, so it is decoded and converted to a clean JPG.',
         },
         {
-          question: 'Does removing metadata reduce quality?',
+          question: 'What metadata is removed?',
           answer:
-            'JPEG and WebP are re-encoded at 95% quality, so there can be a small generation loss. PNG is re-encoded losslessly. Keep the original if you need archival quality.',
+            'For JPEG: EXIF (except the Orientation tag when needed), GPS, XMP, IPTC, comments and embedded thumbnail segments. For PNG: tEXt, zTXt, iTXt, tIME and eXIf chunks while pixels remain untouched. For WebP: EXIF and XMP chunks except a minimal Orientation tag. ICC colour profiles are kept for JPEG/WebP/PNG where present.',
+        },
+        {
+          question: 'Can I clean several photos at once?',
+          answer:
+            'Yes. Add up to 20 photos (up to 20 MiB each). Each valid photo is prepared locally with its own Save button, and Download clean copies (ZIP) packages all successful results into one archive. Failed files are listed with the reason instead of being silently skipped.',
         },
         {
           question: 'Why does my photo show no fields?',
           answer:
-            'The image may have no EXIF, or the metadata may be in a format the reader does not expose. You can still generate a clean re-encoded copy.',
+            'The image may have no EXIF, or its metadata may be in a format the reader does not expose. You can still download a metadata-free copy from the same panel.',
         },
         {
           question: 'Is the photo uploaded?',
           answer:
-            'No. The file is read and re-encoded in this tab. No photo, filename or GPS value is sent to a server.',
+            'No. Metadata parsing, stripping and HEIC conversion run in this tab. No photo, filename or GPS value is sent to a server.',
         },
       ],
       limitations: [
-        'JPEG/WebP are re-encoded at 95% quality; PNG is lossless.',
-        'Colour profiles and some vendor-specific metadata may not be preserved.',
-        'Maximum input is 20 MiB.',
+        'JPG, PNG and WebP are stripped losslessly without recompression; colour profiles are preserved, JPEG orientation is kept as minimal EXIF.',
+        'HEIC/HEIF is converted to a clean JPG and loses the original HEIC container and metadata.',
+        'Colour profile handling on PNG/WebP depends on the original chunks; vendor-specific maker notes are removed.',
+        'Maximum 20 photos per batch and 20 MiB per file.',
       ],
     },
   },
@@ -2053,7 +2096,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     ],
     icon: 'image',
     featured: false,
-    popularity: 36,
+    popularity: 33,
     relatedToolIds: ['image-compressor', 'color-palette', 'qr-generator'],
     relatedGuides: ['favicon-guide'],
     relatedApps: [],
@@ -2119,12 +2162,12 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     slug: 'pdf-to-jpg',
     name: 'PDF to JPG Converter',
     shortDescription: 'Render PDF pages as JPG or PNG and download a ZIP.',
-    category: 'text-data',
+    category: 'pdf',
     keywords: ['pdf to jpg', 'pdf to png', 'convert pdf to image', 'pdf to jpeg', 'pdf page image'],
     icon: 'image',
     featured: false,
-    popularity: 37,
-    relatedToolIds: ['pdf-to-text', 'organize-pdf', 'split-pdf', 'jpg-to-pdf'],
+    popularity: 12,
+    relatedToolIds: ['pdf-to-text', 'pdf-workspace', 'jpg-to-pdf', 'image-compressor'],
     relatedGuides: ['pdf-to-jpg-guide', 'organize-pdf-guide', 'pdf-to-jpg-300-dpi'],
     relatedApps: [],
     localProcessing: true,
@@ -2178,12 +2221,12 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     slug: 'pdf-to-text',
     name: 'PDF to Text Extractor',
     shortDescription: 'Extract selectable text from PDF pages locally.',
-    category: 'text-data',
+    category: 'pdf',
     keywords: ['pdf to text', 'extract text from pdf', 'pdf text converter', 'copy text from pdf', 'pdf to txt'],
     icon: 'file-text',
     featured: false,
-    popularity: 38,
-    relatedToolIds: ['pdf-to-jpg', 'organize-pdf', 'word-counter', 'text-toolkit'],
+    popularity: 13,
+    relatedToolIds: ['pdf-to-jpg', 'pdf-workspace', 'word-counter', 'text-toolkit'],
     relatedGuides: ['pdf-to-text-guide', 'organize-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
@@ -2235,11 +2278,11 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     slug: 'pdf-workspace',
     name: 'PDF Workspace',
     shortDescription: 'Merge, split, reorder, rotate and delete pages in one local session.',
-    category: 'text-data',
+    category: 'pdf',
     keywords: ['pdf workspace', 'merge and split pdf', 'reorder pdf pages', 'rotate pdf pages', 'local pdf editor'],
     icon: 'layers',
     featured: false,
-    popularity: 34,
+    popularity: 4,
     relatedToolIds: ['merge-pdf', 'split-pdf', 'organize-pdf', 'pdf-to-jpg'],
     relatedGuides: ['split-merge-pdf-guide', 'organize-pdf-guide'],
     relatedApps: [],
@@ -2254,13 +2297,18 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
       description:
         'Merge PDFs and reorder, rotate, delete or extract selected pages in one local session. Nothing is uploaded; encrypted files are rejected.',
       intro:
-        'Combine several PDFs, then arrange, rotate, remove or extract pages without bouncing between separate tools. Every operation runs in this browser tab.',
+        'Combine several PDFs, then arrange, rotate, remove or extract pages without bouncing between separate tools. Every operation runs in this browser tab. Choose PDF Workspace for multi-step jobs; use Merge PDF for a plain ordered combine, Split PDF for a named page range, or Organize PDF for rotating and rearranging one file.',
       howItWorks: [
         'Add up to 20 PDFs; their pages appear in one ordered workspace list.',
         'Move, rotate, delete or untick pages to keep them out of the selected export.',
         'Build a merged PDF or a PDF from selected pages, then download the result.',
       ],
       faq: [
+        {
+          question: 'When should I use PDF Workspace instead of Merge, Split or Organize PDF?',
+          answer:
+            'Use PDF Workspace when a job combines several steps in one session: add multiple PDFs, reorder or rotate pages, delete or untick pages, then export one merged PDF or a selected-pages PDF. Use Merge PDF for a quick ordered combine that keeps every page, Split PDF for extracting a known range from one file, and Organize PDF for rotating, moving or deleting pages in one PDF without combining files.',
+        },
         {
           question: 'Are my PDFs uploaded to a server?',
           answer:
@@ -2286,6 +2334,133 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         'Up to 20 PDFs, 100 MiB per file and 150 MiB total.',
         'Encrypted or password-protected PDFs are rejected.',
         'Copying pages can drop interactive forms, bookmarks and digital signatures.',
+      ],
+    },
+  },
+  {
+    id: 'heic-to-jpg',
+    slug: 'heic-to-jpg',
+    name: 'HEIC to JPG Converter',
+    shortDescription: 'Convert HEIC and HEIF photos to JPG locally, up to 20 at a time.',
+    category: 'image',
+    keywords: ['heic to jpg', 'heif to jpg', 'convert heic', 'iphone photo to jpg', 'heic converter'],
+    icon: 'image',
+    featured: true,
+    popularity: 2,
+    relatedToolIds: ['image-compressor', 'exif-remover', 'jpg-to-pdf'],
+    relatedGuides: ['image-formats-explained', 'remove-exif-iphone-android'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'partial',
+    inputTypes: ['HEIC', 'HEIF', 'Up to 20 files per batch'],
+    outputTypes: ['JPG', 'ZIP'],
+    maxInputBytes: 20971520,
+    reviewedAt: '2026-12-28',
+    seo: {
+      title: 'HEIC to JPG Converter – Free & Local',
+      description:
+        'Convert HEIC and HEIF photos to standard JPG in your browser. Choose quality, batch up to 20 files, and download a ZIP. Nothing is uploaded.',
+      intro:
+        'Turn iPhone, iPad and camera HEIC/HEIF photos into standard JPG files that open on any device. The decoder runs locally in your browser; choose JPG quality, convert a batch of up to 20 photos and download one file or a ZIP.',
+      howItWorks: [
+        'Drop one or more .heic or .heif files into the dropzone, or choose them from your device (20 MiB each, up to 20 files).',
+        'Pick a JPG quality, then select Convert to JPG. Each photo is decoded locally in the tab.',
+        'Preview the result, then download the JPG or the ZIP of all converted files.',
+      ],
+      faq: [
+        {
+          question: 'Are my HEIC photos uploaded to convert them?',
+          answer:
+            'No. A HEIC/HEIF decoder is downloaded once as a page script and runs in your browser to decode each file locally. The photo, its filename and the converted JPG never leave your device.',
+        },
+        {
+          question: 'Does converting HEIC to JPG lose quality?',
+          answer:
+            'The HEIC photo is decoded to pixels and stored again as JPEG at the quality you choose (default 92%). JPEG is lossy, so very low quality settings blur detail; 90–95% is a sensible balance for sharing and printing. Keep the original HEIC if you need the highest possible fidelity.',
+        },
+        {
+          question: 'Why not keep HEIC?',
+          answer:
+            'HEIC saves space but many websites, forms, uploads and older Windows apps still reject it. Converting to JPG gives you a file those tools accept. If you only need to remove GPS metadata, EXIF Remover can also convert HEIC to a clean JPG.',
+        },
+        {
+          question: 'Does the tool read Live Photos or HEIC sequences?',
+          answer:
+            'No. It converts the still image in each HEIC/HEIF file. Animated sequences, depth maps and auxiliary images are ignored.',
+        },
+      ],
+      limitations: [
+        'Input accepts HEIC/HEIF files up to 20 MiB each, 20 files per batch.',
+        'Output is JPEG only; transparency and 10-bit HDR are converted to standard 8-bit JPEG.',
+        'The HEIC decoder downloads on first use; offline conversion works after that script is cached.',
+        'Corrupt or unsupported HEIC variants are reported per file and skipped.',
+      ],
+    },
+  },
+  {
+    id: 'csv-cleaner',
+    slug: 'csv-cleaner',
+    name: 'CSV Cleaner',
+    shortDescription: 'Trim, deduplicate, drop empty rows/columns and normalize dates in CSV.',
+    category: 'text-data',
+    keywords: [
+      'csv cleaner',
+      'clean csv',
+      'remove duplicate rows csv',
+      'trim csv whitespace',
+      'normalize csv dates',
+      'fix csv',
+    ],
+    icon: 'sparkles',
+    featured: true,
+    popularity: 7,
+    relatedToolIds: ['csv-to-json', 'json-to-csv', 'json-formatter', 'text-toolkit'],
+    relatedGuides: ['csv-vs-json', 'json-formatting-validation'],
+    relatedApps: [],
+    localProcessing: true,
+    offlineSupport: 'verified',
+    inputTypes: ['CSV text', '.csv files up to 5 MiB'],
+    outputTypes: ['Cleaned CSV'],
+    maxInputBytes: 5242880,
+    reviewedAt: '2026-12-28',
+    seo: {
+      title: 'CSV Cleaner – Dedupe, Trim & Fix Dates',
+      description:
+        'Clean CSV files locally: trim whitespace, remove duplicate and empty rows, drop empty columns and normalize dates. Paste or load up to 5 MiB.',
+      intro:
+        'Clean a messy CSV export before importing it into a spreadsheet, database or script. Trim stray spaces, collapse repeated whitespace, remove blank and duplicate rows, drop empty columns and normalize unambiguous dates — all locally in your browser.',
+      howItWorks: [
+        'Paste CSV text or load a .csv file up to 5 MiB.',
+        'Choose a delimiter or let auto-detect decide, and tick the cleaning steps you want.',
+        'Select Clean CSV, review the row and column counts, then copy or download the cleaned CSV.',
+      ],
+      faq: [
+        {
+          question: 'How are duplicate rows decided?',
+          answer:
+            'Rows are compared after the selected cleaning steps (trimming, collapsing spaces, dropping empty columns and normalizing dates). The first occurrence is kept and later exact matches are removed. The header row is never treated specially, so repeated header rows in the middle of an export are removed too.',
+        },
+        {
+          question: 'Which date formats are normalized?',
+          answer:
+            'Only unambiguous dates are changed to YYYY-MM-DD: ISO-like 2026-12-01, 2026/12/01 and 2026.12.01, plus day-first values with a day above 12 (31/12/2026) and month-first values with a day above 12 (12/31/2026). Ambiguous values such as 01/02/2026 and date-time strings are left untouched rather than guessed.',
+        },
+        {
+          question: 'Does it preserve quoted cells and embedded commas?',
+          answer:
+            'Yes. The parser reads RFC 4180 quotes, doubled quotes, embedded commas and multiline cells. Output re-quotes any cell that needs it, and the detected or chosen delimiter is kept in the output.',
+        },
+        {
+          question: 'Is my CSV uploaded to a server?',
+          answer:
+            'No. Parsing, cleaning and download generation happen in this tab. Your cells, filenames and output never leave your device or reach analytics.',
+        },
+      ],
+      limitations: [
+        'Maximum input is 5 MiB of CSV text or one .csv file.',
+        'Dates with times, time zones and ambiguous day/month orders are not guessed.',
+        'Excel formulas, merged cells and workbook styling are not read because the input is CSV, not .xlsx.',
+        'Rows are padded to the widest row so columns stay aligned after cleaning.',
       ],
     },
   },

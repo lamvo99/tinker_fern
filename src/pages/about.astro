@@ -16,8 +16,9 @@ const description =
       <div class="eyebrow">About</div>
       <h1>Simple, useful tools</h1>
       <p class="lede">
-        {SITE.name} is a collection of focused, privacy-friendly online tools for creators, makers and everyday digital work.
-        The goal is simple: finish the task in front of you, quickly, without an account or an upload.
+        {SITE.name} is a collection of local browser tools for images, PDFs and data, plus everyday developer, design
+        and calculation helpers. The goal is simple: finish the task in front of you, quickly, without an account or an
+        upload.
       </p>
     </header>
 
@@ -69,20 +70,21 @@ const description =
 
         <h2 id="contact">Corrections and feedback</h2>
         <p>
-          Found a bug or an inaccurate explanation? Use the <a href="/contact">contact page</a> to send a report with the
-          feedback template. Reports about incorrect results are treated as quality defects, not as feature requests.
+          Found a bug or an inaccurate explanation? Use the <a href="/contact">contact page</a> or email
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> with the feedback template. Reports about
+          incorrect results are treated as quality defects, not as feature requests.
         </p>
 
         <h2 id="operator">Operator</h2>
         <p>
-          {SITE.name} is an independent browser-tools project. Operator and contact details are kept current here and on the
+          {SITE.name} is a brand of {SITE.legalName}. Operator and contact details are kept current here and on the
           <a href="/contact">contact page</a>.
         </p>
         <div class="table-wrap">
           <table>
             <tbody>
               <tr><th scope="row">Public brand</th><td>{SITE.studioName}</td></tr>
-              <tr><th scope="row">Legal entity</th><td>{SITE.legalName || 'Not published'}</td></tr>
+              <tr><th scope="row">Legal entity</th><td>{SITE.legalName}</td></tr>
               <tr>
                 <th scope="row">Privacy and support contact</th>
                 <td>
