@@ -45,6 +45,13 @@ for (const file of files) {
   const html = readFileSync(file, 'utf8');
   const add = (message) => errors.push(`${route}: ${message}`);
 
+  // Astro static redirects are noindex meta-refresh bridge pages for legacy
+  // URLs; they are not indexable content and must stay out of the sitemap.
+  if (/<meta[^>]+http-equiv=["']refresh["'][^>]*>/i.test(html)) {
+    if (!isNoindex(html)) add('redirect page is missing noindex');
+    continue;
+  }
+
   const h1Count = (html.match(/<h1\b/gi) ?? []).length;
   if (h1Count !== 1) add(`expected exactly 1 H1, found ${h1Count}`);
 

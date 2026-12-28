@@ -14,8 +14,6 @@ export type ToolId =
   | 'date-calculator'
   | 'unit-converter'
   | 'image-compressor'
-  | 'image-resizer'
-  | 'image-converter'
   | 'word-counter'
   | 'url-encoder-decoder'
   | 'unix-timestamp-converter'
@@ -32,7 +30,6 @@ export type ToolId =
   | 'split-pdf'
   | 'color-contrast-checker'
   | 'image-to-base64'
-  | 'batch-image-compressor'
   | 'json-yaml'
   | 'organize-pdf'
   | 'exif-remover'
@@ -320,7 +317,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'qr',
     featured: true,
     popularity: 5,
-    relatedToolIds: ['color-palette', 'uuid-generator', 'image-resizer', 'color-contrast-checker'],
+    relatedToolIds: ['color-palette', 'uuid-generator', 'image-compressor', 'color-contrast-checker'],
     relatedGuides: ['qr-code-use-cases'],
     relatedApps: [],
     localProcessing: true,
@@ -537,7 +534,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'droplet',
     featured: true,
     popularity: 8,
-    relatedToolIds: ['color-palette', 'image-converter', 'qr-generator', 'color-contrast-checker'],
+    relatedToolIds: ['color-palette', 'image-compressor', 'qr-generator', 'color-contrast-checker'],
     relatedGuides: ['color-contrast-basics'],
     relatedApps: [],
     localProcessing: true,
@@ -702,7 +699,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'ruler',
     featured: true,
     popularity: 12,
-    relatedToolIds: ['percentage-calculator', 'date-calculator', 'image-resizer'],
+    relatedToolIds: ['percentage-calculator', 'date-calculator', 'image-compressor'],
     relatedGuides: [],
     relatedApps: [],
     localProcessing: true,
@@ -748,15 +745,23 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
   {
     id: 'image-compressor',
     slug: 'image-compressor',
-    name: 'Image Studio: Compress, Resize & Remove Background',
-    shortDescription: 'Compress, resize, convert and remove plain backgrounds from JPG, PNG or WebP images locally.',
+    name: 'Image Studio: Compress, Resize, Convert & Remove Background',
+    shortDescription: 'Compress, resize, convert, remove plain backgrounds and batch-process images locally.',
     category: 'image',
     keywords: [
+      'image studio',
       'image compressor',
       'compress jpg',
       'compress png',
       'reduce image size',
       'compress image to size',
+      'image resizer',
+      'resize image',
+      'image converter',
+      'png to jpg',
+      'jpg to webp',
+      'batch image compressor',
+      'image batch zip',
       'remove background',
       'background remover',
       'transparent background',
@@ -764,7 +769,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'compress',
     featured: true,
     popularity: 13,
-    relatedToolIds: ['image-resizer', 'image-converter', 'qr-generator'],
+    relatedToolIds: ['image-to-base64', 'exif-remover', 'qr-generator'],
     relatedGuides: [
       'image-compression-basics',
       'image-formats-explained',
@@ -776,26 +781,31 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'partial',
-    inputTypes: ['JPG', 'PNG', 'WebP'],
-    outputTypes: ['Compressed image', 'Resized image', 'Transparent PNG/WebP'],
+    inputTypes: ['JPG', 'PNG', 'WebP', 'Up to 20 files for batch'],
+    outputTypes: ['Compressed image', 'Resized image', 'Converted JPG/PNG/WebP/AVIF', 'Transparent PNG/WebP', 'ZIP archive'],
     maxInputBytes: 20971520,
     reviewedAt: '2026-12-28',
     seo: {
-      title: 'Image Compressor, Resizer & Background Remover',
+      title: 'Image Studio: Compress, Resize & Convert',
       description:
-        'Compress JPG, PNG and WebP images with a quality slider or target size, plus resize, format conversion and simple solid-background removal. No upload.',
+        'Compress, resize, convert and remove plain backgrounds from JPG, PNG or WebP images, or batch 20 files to ZIP. No upload.',
       intro:
-        'Compress, resize, convert and prepare images before uploading or sharing them. Use the quality slider or a target file size, strip EXIF by re-encoding, and optionally remove a plain connected background to transparent PNG or WebP. Decoding and encoding happen in this browser tab.',
+        'Compress, resize, convert and prepare images before uploading or sharing them. Use the quality slider or a target file size, resize with social presets or exact dimensions, save AVIF output when your browser supports it, strip EXIF by re-encoding, remove a plain connected background to transparent PNG or WebP/AVIF, or run the same pipeline over a batch and download a ZIP. Decoding and encoding happen in this browser tab.',
       howItWorks: [
-        'Drop a JPG, PNG or WebP file into the dropzone, or add several for batch processing.',
-        'Adjust the quality for lossy output, opt into target file size, resize before conversion, or turn on Remove solid background.',
-        'Compare the original and processed result, then download the image or ZIP of results with a safe filename.',
+        'Drop a JPG, PNG or WebP file into the dropzone, or add several files (up to 20 and 150 MiB total) for batch processing.',
+        'Resize with presets or custom dimensions, choose the output format, adjust quality or target size, or turn on Remove solid background.',
+        'Compare the original and processed result, then download the image or ZIP of results with safe filenames.',
       ],
       faq: [
         {
           question: 'Is my image uploaded?',
           answer:
             'No. The file is read with the browser File API, decoded to an image bitmap and re-encoded with canvas. No image bytes or filenames are transmitted anywhere.',
+        },
+        {
+          question: 'Can I resize, convert and batch-process images here too?',
+          answer:
+            'Yes. This is the merged Image Studio: enable Resize for presets or exact dimensions, choose JPG, PNG, WebP or AVIF when supported as the output format, and drop several files to run the same pipeline in batch and download a ZIP. The legacy resizer, converter and batch-compressor URLs redirect here in the matching mode.',
         },
         {
           question: 'Why did my PNG get larger?',
@@ -805,143 +815,36 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         {
           question: 'Is metadata preserved?',
           answer:
-            'No. Canvas re-encoding strips EXIF and other metadata, including location data. Pixel orientation follows the browser’s decoded image.',
+            'No. Canvas re-encoding strips EXIF and other metadata, including location data. Pixel orientation follows the browser\'s decoded image.',
         },
         {
           question: 'How does target file size work?',
           answer:
-            'It encodes the image up to eight times, narrowing the quality range each time, and keeps the highest quality that fits the target. If even 10% quality is too large, it says the target was not reached instead of claiming success. PNG uses lossless encoding, so target size is available for JPEG and WebP only.',
+            'It encodes the image up to eight times, narrowing the quality range each time, and keeps the highest quality that fits the target. If even 10% quality is too large, it says the target was not reached instead of claiming success. PNG uses lossless encoding, so target size is available for JPEG, WebP and AVIF (when supported) only.',
         },
         {
           question: 'How does background removal work?',
           answer:
-            'It samples the corner pixels as a key colour and makes connected pixels within the chosen tolerance transparent. It is designed for logos, icons, mascots and plain product backdrops, not complex photo segmentation; enclosed pockets or hair may need manual cleanup. Choose PNG or WebP to keep transparency.',
+            'It samples the corner pixels as a key colour and makes connected pixels within the chosen tolerance transparent. It is designed for logos, icons, mascots and plain product backdrops, not complex photo segmentation; enclosed pockets or hair may need manual cleanup. Choose PNG, WebP or AVIF to keep transparency.',
         },
         {
           question: 'Does background removal use AI?',
           answer:
             'No. It is a deterministic local colour-and-connectivity operation, which keeps the tool fast and fully offline. It cannot separate a subject from a busy or similar-coloured background with AI-level accuracy.',
         },
+        {
+          question: 'Which formats are supported?',
+          answer:
+            'Input accepts static JPG, PNG and WebP up to 20 MiB per file. Output supports JPEG, PNG and WebP, plus AVIF only when this browser confirms it can encode AVIF. SVG and animated images are rejected.',
+        },
       ],
       limitations: [
         'Accepts JPG, PNG and WebP up to 20 MiB per file; batch mode supports up to 20 files and 150 MiB total.',
         'SVG and animated GIF are rejected in this version.',
-        'Target size applies to JPEG and WebP; PNG stays lossless.',
+        'AVIF output appears only where the browser supports encoding.',
+        'Target size applies to JPEG, WebP and supported AVIF; PNG stays lossless.',
         'Canvas encoding strips metadata; transparent images converted to JPEG need a background color.',
         'Background removal is edge-connected colour keying for plain backdrops, not AI subject segmentation.',
-      ],
-    },
-  },
-  {
-    id: 'image-resizer',
-    slug: 'image-resizer',
-    name: 'Image Resizer',
-    shortDescription: 'Resize images with aspect lock, presets and contain/cover modes.',
-    category: 'image',
-    keywords: ['image resizer', 'resize image', 'change image dimensions', 'resize photo'],
-    icon: 'frame',
-    featured: true,
-    popularity: 14,
-    relatedToolIds: ['image-compressor', 'image-converter', 'qr-generator'],
-    relatedGuides: [
-      'image-compression-basics',
-      'image-formats-explained',
-      'images-to-pdf-guide',
-      'remove-exif-metadata',
-    ],
-    relatedApps: [],
-    localProcessing: true,
-    offlineSupport: 'partial',
-    inputTypes: ['JPG', 'PNG', 'WebP'],
-    outputTypes: ['Resized image'],
-    maxInputBytes: 20971520,
-    reviewedAt: '2026-12-02',
-    seo: {
-      title: 'Image Resizer — Resize Photos Online',
-      description:
-        'Resize images to exact dimensions with an aspect-ratio lock, presets and contain or cover fit. Transparent formats stay transparent. Nothing is uploaded.',
-      intro:
-        'Set new pixel dimensions for an image and export a clean file. The aspect lock keeps proportions, presets cover common social sizes, and contain/cover modes make cropping behaviour explicit before you download.',
-      howItWorks: [
-        'Load a JPG, PNG or WebP image up to 20 MiB.',
-        'Enter a width and height, or choose a preset. Keep the aspect lock on to avoid distortion.',
-        'Select contain or cover, review the output dimensions, then choose the format and download.',
-      ],
-      faq: [
-        {
-          question: 'What is the difference between contain and cover?',
-          answer:
-            'Contain fits the whole image inside the target box and may leave empty space. Cover fills the box and crops the overflow. The preview and output dimensions show which behaviour is active.',
-        },
-        {
-          question: 'Does resizing preserve transparency?',
-          answer:
-            'Transparency is preserved for PNG and WebP. JPEG cannot store transparency, so a background color is applied when exporting to JPEG.',
-        },
-        {
-          question: 'What size limits apply?',
-          answer:
-            'The source file can be up to 20 MiB. Output dimensions must be positive integers with a maximum edge of 8192 px and a maximum area of 40 megapixels to protect low-memory devices.',
-        },
-      ],
-      limitations: [
-        'Maximum output edge 8192 px and 40 megapixels.',
-        'SVG and animated GIF are not supported.',
-        'JPEG output flattens transparency onto a chosen background color.',
-      ],
-    },
-  },
-  {
-    id: 'image-converter',
-    slug: 'image-converter',
-    name: 'Image Format Converter',
-    shortDescription: 'Convert images between JPG, PNG and WebP with true MIME checks.',
-    category: 'image',
-    keywords: ['image converter', 'png to jpg', 'jpg to webp', 'webp to png'],
-    icon: 'repeat',
-    featured: true,
-    popularity: 15,
-    relatedToolIds: ['image-compressor', 'image-resizer', 'color-converter'],
-    relatedGuides: ['image-formats-explained', 'remove-exif-metadata'],
-    relatedApps: [],
-    localProcessing: true,
-    offlineSupport: 'partial',
-    inputTypes: ['JPG', 'PNG', 'WebP'],
-    outputTypes: ['JPG', 'PNG', 'WebP'],
-    maxInputBytes: 20971520,
-    reviewedAt: '2026-12-02',
-    seo: {
-      title: 'Image Format Converter',
-      description:
-        'Convert images between JPG, PNG and WebP in your browser. Actual output MIME is verified, transparency is handled explicitly, and no image is uploaded.',
-      intro:
-        'Change an image’s container format for compatibility or file size. The converter checks the encoder’s real output type instead of trusting the requested extension, so you never download a mislabelled file.',
-      howItWorks: [
-        'Load a JPG, PNG or WebP image, up to 20 MiB.',
-        'Choose the output format and quality, and a background color if transparency must be flattened.',
-        'Review the actual MIME type and file size, then download with the correct extension.',
-      ],
-      faq: [
-        {
-          question: 'Is AVIF supported?',
-          answer:
-            'AVIF is offered only when the browser confirms it can encode it. Because encoder support varies, the option is hidden when unavailable rather than producing a broken file.',
-        },
-        {
-          question: 'What happens to transparency when converting to JPEG?',
-          answer:
-            'JPEG cannot store an alpha channel. The tool requires an explicit background color so transparency is flattened predictably instead of turning black or white by accident.',
-        },
-        {
-          question: 'Are animated images supported?',
-          answer:
-            'No. Animated GIF and animated WebP are rejected. Converting them would silently keep only one frame, which would be misleading.',
-        },
-      ],
-      limitations: [
-        'Inputs: JPG, PNG and static WebP up to 20 MiB.',
-        'SVG and animated formats are rejected.',
-        'AVIF output appears only where the browser supports encoding.',
       ],
     },
   },
@@ -1649,7 +1552,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'file-text',
     featured: false,
     popularity: 27,
-    relatedToolIds: ['merge-pdf', 'image-resizer', 'image-compressor', 'image-converter'],
+    relatedToolIds: ['merge-pdf', 'image-compressor'],
     relatedGuides: ['image-formats-explained', 'images-to-pdf-guide', 'split-merge-pdf-guide', 'organize-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
@@ -1714,7 +1617,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'layers',
     featured: false,
     popularity: 28,
-    relatedToolIds: ['jpg-to-pdf', 'text-diff', 'word-counter', 'image-converter'],
+    relatedToolIds: ['jpg-to-pdf', 'text-diff', 'word-counter', 'image-compressor'],
     relatedGuides: ['images-to-pdf-guide', 'split-merge-pdf-guide', 'organize-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
@@ -1777,7 +1680,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'layers',
     featured: false,
     popularity: 29,
-    relatedToolIds: ['merge-pdf', 'jpg-to-pdf', 'text-diff', 'image-converter'],
+    relatedToolIds: ['merge-pdf', 'jpg-to-pdf', 'text-diff', 'image-compressor'],
     relatedGuides: ['split-merge-pdf-guide'],
     relatedApps: [],
     localProcessing: true,
@@ -1902,7 +1805,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'binary',
     featured: false,
     popularity: 31,
-    relatedToolIds: ['base64', 'image-converter', 'image-compressor', 'json-formatter'],
+    relatedToolIds: ['base64', 'image-compressor', 'json-formatter'],
     relatedGuides: ['base64-explained'],
     relatedApps: [],
     localProcessing: true,
@@ -1952,71 +1855,6 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
         'Maximum input is 8 MiB.',
         'Animated GIFs are embedded as-is; animation support depends on the browser.',
         'No automatic image optimisation or resizing.',
-      ],
-    },
-  },
-  {
-    id: 'batch-image-compressor',
-    slug: 'batch-image-compressor',
-    name: 'Batch Image Compressor',
-    shortDescription: 'Compress up to 20 JPG, PNG or WebP images and download a ZIP.',
-    category: 'image',
-    keywords: ['batch image compressor', 'bulk compress images', 'compress multiple images', 'image zip'],
-    icon: 'compress',
-    featured: false,
-    popularity: 32,
-    relatedToolIds: ['image-compressor', 'image-resizer', 'image-converter', 'jpg-to-pdf'],
-    relatedGuides: ['image-compression-basics', 'image-formats-explained'],
-    relatedApps: [],
-    localProcessing: true,
-    offlineSupport: 'partial',
-    inputTypes: ['JPG', 'PNG', 'WebP', 'Up to 20 files'],
-    outputTypes: ['Compressed images', 'ZIP archive'],
-    maxInputBytes: 157286400,
-    reviewedAt: '2026-12-07',
-    seo: {
-      title: 'Batch Image Compressor (ZIP)',
-      description:
-        'Compress up to 20 JPG, PNG or WebP images at once and download a single ZIP. Choose quality and format; everything runs locally, no upload.',
-      intro:
-        'Shrink a folder of photos, screenshots or product images in one pass. The batch runs in your browser, shows the size saved for every file and packages the results into a ZIP.',
-      howItWorks: [
-        'Add up to 20 images (150 MiB total).',
-        'Choose JPEG, WebP or PNG and the quality level.',
-        'Compress all, review each result, then download the ZIP.',
-      ],
-      faq: [
-        {
-          question: 'Are the images uploaded?',
-          answer:
-            'No. Each file is decoded with the browser image APIs and re-encoded with canvas. The ZIP is assembled locally with fflate; no file or filename is transmitted.',
-        },
-        {
-          question: 'Does PNG compression use the quality slider?',
-          answer:
-            'No. Canvas PNG encoding is lossless, so the quality value is ignored for PNG. Choose JPEG or WebP when file size matters more than lossless pixels.',
-        },
-        {
-          question: 'What happens if one image fails?',
-          answer:
-            'The error names the file and the rest of the batch continues. Successfully compressed images can still be downloaded as a ZIP.',
-        },
-        {
-          question: 'Is there a target file size per image?',
-          answer:
-            'Not in the batch view. Use the single image compressor target mode when each image must be under a specific KB limit, then batch-compress the remaining set.',
-        },
-        {
-          question: 'Are metadata and animation preserved?',
-          answer:
-            'Canvas re-encoding strips EXIF and GPS metadata. Animated images are not part of the accepted input set; use static JPG, PNG or WebP files.',
-        },
-      ],
-      limitations: [
-        'Maximum 20 images and 150 MiB total.',
-        'PNG is lossless; quality applies to JPEG and WebP only.',
-        'No per-image target size or resize in the batch view.',
-        'Animated images and SVG are rejected.',
       ],
     },
   },
@@ -2148,7 +1986,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'eye-off',
     featured: false,
     popularity: 35,
-    relatedToolIds: ['image-compressor', 'image-converter', 'image-resizer', 'image-to-base64'],
+    relatedToolIds: ['image-compressor', 'image-to-base64'],
     relatedGuides: ['remove-exif-metadata', 'remove-exif-iphone-android'],
     relatedApps: [],
     localProcessing: true,
@@ -2216,7 +2054,7 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     icon: 'image',
     featured: false,
     popularity: 36,
-    relatedToolIds: ['image-resizer', 'image-converter', 'color-palette', 'qr-generator'],
+    relatedToolIds: ['image-compressor', 'color-palette', 'qr-generator'],
     relatedGuides: ['favicon-guide'],
     relatedApps: [],
     localProcessing: true,

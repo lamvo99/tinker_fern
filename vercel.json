@@ -6,6 +6,21 @@
       "source": "/:path+/",
       "destination": "/:path+",
       "permanent": true
+    },
+    {
+      "source": "/tools/image-resizer",
+      "destination": "/tools/image-compressor?mode=resize",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-converter",
+      "destination": "/tools/image-compressor?mode=convert",
+      "permanent": true
+    },
+    {
+      "source": "/tools/batch-image-compressor",
+      "destination": "/tools/image-compressor?mode=batch",
+      "permanent": true
     }
   ],
   "headers": [

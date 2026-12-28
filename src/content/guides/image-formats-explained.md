@@ -3,7 +3,7 @@ title: 'Image formats explained: JPG, PNG, WebP and when to use each'
 seoTitle: 'Image Formats: JPG, PNG, WebP'
 description: 'A practical comparison of JPEG, PNG and WebP for photos, screenshots, transparency and the web, including what conversion loses.'
 category: images
-relatedTools: ['image-converter', 'image-compressor', 'image-resizer']
+relatedTools: ['image-compressor']
 reviewed: '2026-12-01'
 order: 1
 ---
@@ -58,4 +58,4 @@ Converting between these formats re-encodes pixels. That has consequences:
 3. Is it animated? Keep the original animation; these tools do not process it.
 4. Is the file still too large? Resize first, then compress. Reducing dimensions almost always saves more than lowering quality.
 
-Try the [image format converter](/tools/image-converter) to see the actual output type and size, or [compress an image](/tools/image-compressor) before uploading it.
+Try the [Image Studio convert mode](/tools/image-compressor?mode=convert) to see the actual output type and size, or [compress an image](/tools/image-compressor) before uploading it.

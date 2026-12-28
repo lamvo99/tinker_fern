@@ -21,8 +21,6 @@ const EXPECTED_IDS = [
   'date-calculator',
   'unit-converter',
   'image-compressor',
-  'image-resizer',
-  'image-converter',
   'word-counter',
   'url-encoder-decoder',
   'unix-timestamp-converter',
@@ -39,7 +37,6 @@ const EXPECTED_IDS = [
   'split-pdf',
   'color-contrast-checker',
   'image-to-base64',
-  'batch-image-compressor',
   'json-yaml',
   'organize-pdf',
   'exif-remover',
@@ -52,7 +49,7 @@ const EXPECTED_IDS = [
 describe('tool registry and documentation compliance', () => {
   it('contains the documented MVP tools plus the audit additions in registry order', () => {
     expect(TOOLS.map((tool) => tool.id)).toEqual(EXPECTED_IDS);
-    expect(PUBLISHED_TOOLS).toHaveLength(39);
+    expect(PUBLISHED_TOOLS).toHaveLength(36);
   });
 
   it('has complete, unique metadata for every tool', () => {
@@ -111,8 +108,6 @@ describe('tool registry and documentation compliance', () => {
       'date-calculator': 'date.test.ts',
       'unit-converter': 'units.test.ts',
       'image-compressor': 'image.test.ts',
-      'image-resizer': 'image.test.ts',
-      'image-converter': 'image.test.ts',
       'word-counter': 'word-counter.test.ts',
       'url-encoder-decoder': 'url-encoder.test.ts',
       'unix-timestamp-converter': 'unix-timestamp.test.ts',
@@ -129,7 +124,6 @@ describe('tool registry and documentation compliance', () => {
       'split-pdf': 'pdf.test.ts',
       'color-contrast-checker': 'color-contrast.test.ts',
       'image-to-base64': 'image-base64.test.ts',
-      'batch-image-compressor': 'image-batch.test.ts',
       'json-yaml': 'json-yaml.test.ts',
       'organize-pdf': 'pdf.test.ts',
       'exif-remover': 'exif.test.ts',

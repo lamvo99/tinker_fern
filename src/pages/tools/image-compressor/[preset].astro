@@ -99,7 +99,7 @@ const schema = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
       { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE.url}/tools` },
-      { '@type': 'ListItem', position: 3, name: 'Image Compressor', item: `${SITE.url}/tools/image-compressor` },
+      { '@type': 'ListItem', position: 3, name: 'Image Studio', item: `${SITE.url}/tools/image-compressor` },
       { '@type': 'ListItem', position: 4, name: title, item: `${SITE.url}${canonicalPath}` },
     ],
   },
@@ -118,7 +118,7 @@ const schema = [
     <Breadcrumbs
       items={[
         { label: 'Tools', href: '/tools' },
-        { label: 'Image compressor', href: '/tools/image-compressor' },
+        { label: 'Image Studio', href: '/tools/image-compressor' },
         { label: `${target} KB` },
       ]}
     />
@@ -145,8 +145,8 @@ const schema = [
         </p>
         <p>
           Results depend on the image content. A flat graphic compresses far more than a detailed photo at the same
-          quality. If the target is not reached, resize the image first with the
-          <a href="/tools/image-resizer">image resizer</a> or choose a smaller dimension, then try again.
+          quality. If the target is not reached, resize the image first with
+          <a href="/tools/image-compressor?mode=resize">Image Studio resize mode</a> or choose a smaller dimension, then try again.
         </p>
 
         <h2>When {target} KB is the right target</h2>
@@ -166,7 +166,7 @@ const schema = [
           <li><a href="/tools/image-compressor/100kb">Compress to 100 KB</a></li>
           <li><a href="/tools/image-compressor/200kb">Compress to 200 KB</a></li>
           <li><a href="/tools/image-compressor/500kb">Compress to 500 KB</a></li>
-          <li><a href="/tools/image-compressor">Use the full compressor with custom quality</a></li>
+          <li><a href="/tools/image-compressor">Use the full Image Studio with custom quality</a></li>
         </ul>
 
         <h2>Frequently asked questions</h2>

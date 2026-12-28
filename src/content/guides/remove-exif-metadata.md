@@ -3,7 +3,7 @@ title: 'Remove EXIF and GPS metadata before sharing a photo'
 seoTitle: 'Remove EXIF and GPS from Photos'
 description: 'Photos can reveal where and when they were taken. Learn what EXIF contains, what re-encoding removes, and how to keep image quality.'
 category: images
-relatedTools: ['exif-remover', 'image-compressor', 'image-converter', 'image-to-base64']
+relatedTools: ['exif-remover', 'image-compressor', 'image-to-base64']
 reviewed: '2026-12-08'
 order: 19
 ---
@@ -47,7 +47,7 @@ A phone photo may store its rotation in EXIF rather than rotating the pixels. A 
 4. Share the clean copy, not the original.
 5. Re-check the shared file if the destination is a marketplace or forum.
 
-If you also need a smaller file, use the [image compressor](/tools/image-compressor) after cleaning, or convert formats with the [image converter](/tools/image-converter). The [image to Base64](/tools/image-to-base64) tool is for embedding, not for privacy; Base64 is an encoding, not encryption.
+If you also need a smaller file, use the [Image Studio](/tools/image-compressor) after cleaning, or convert formats with the [Image Studio convert mode](/tools/image-compressor?mode=convert). The [image to Base64](/tools/image-to-base64) tool is for embedding, not for privacy; Base64 is an encoding, not encryption.
 
 ## What this does not solve
 

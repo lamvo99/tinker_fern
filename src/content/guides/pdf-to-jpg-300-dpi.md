@@ -3,7 +3,7 @@ title: 'PDF to JPG at 300 DPI: when resolution matters'
 seoTitle: 'PDF to JPG at 300 DPI'
 description: 'How DPI maps to pixels for A4 and Letter pages, when 300 DPI is worth the memory, and when 150 DPI or 96 DPI is the better choice.'
 category: images
-relatedTools: ['pdf-to-jpg', 'image-resizer', 'image-compressor']
+relatedTools: ['pdf-to-jpg', 'image-compressor']
 reviewed: '2026-12-09'
 order: 26
 ---
@@ -54,4 +54,4 @@ Rendering every page of a long document at 300 DPI also multiplies memory use. A
 3. Check the page orientation; a rotated source page should not arrive sideways.
 4. Compare the first and last page numbers with the source range.
 
-The [PDF to JPG converter](/tools/pdf-to-jpg) renders locally at 96, 150 or 300 DPI, supports JPG and PNG, and accepts a page range such as `1-3,5`. It warns that 300 DPI uses more memory, and it rejects encrypted files instead of pretending to open them. If the resulting image is larger than a form allows, pass it through the [image compressor](/tools/image-compressor) afterwards.
+The [PDF to JPG converter](/tools/pdf-to-jpg) renders locally at 96, 150 or 300 DPI, supports JPG and PNG, and accepts a page range such as `1-3,5`. It warns that 300 DPI uses more memory, and it rejects encrypted files instead of pretending to open them. If the resulting image is larger than a form allows, pass it through the [Image Studio](/tools/image-compressor) afterwards.

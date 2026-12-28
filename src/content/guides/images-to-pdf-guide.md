@@ -3,7 +3,7 @@ title: 'How to turn images into a PDF without uploading them'
 seoTitle: 'Images to PDF: A Practical Guide'
 description: 'Turn photos and scans into a PDF with the right page size, orientation and resolution, then merge files without uploading anything.'
 category: workflow
-relatedTools: ['jpg-to-pdf', 'merge-pdf', 'image-compressor', 'image-resizer']
+relatedTools: ['jpg-to-pdf', 'merge-pdf', 'image-compressor']
 reviewed: '2026-12-03'
 order: 10
 ---
@@ -38,7 +38,7 @@ Margins matter for printers, which usually cannot reproduce ink to the edge. A s
 
 Image pixels and PDF points are different units. If a 3000-pixel-wide image is placed across an 8.27-inch A4 page, the effective resolution is about 363 pixels per inch. If the same image is placed across a 16-inch wide page, it drops to about 188 ppi.
 
-For photos, 150–300 ppi at the final printed size is a common target. For line art and text screenshots, sharp edges matter more than raw pixel count, and upscaling does not create detail. The practical move is to resize the source to the dimensions you actually need before creating the PDF. The [image resizer](/tools/image-resizer) can do that locally, and the [image compressor](/tools/image-compressor) can reduce quality without changing dimensions.
+For photos, 150–300 ppi at the final printed size is a common target. For line art and text screenshots, sharp edges matter more than raw pixel count, and upscaling does not create detail. The practical move is to resize the source to the dimensions you actually need before creating the PDF. The [Image Studio resize mode](/tools/image-compressor?mode=resize) can do that locally, and the [Image Studio](/tools/image-compressor) can reduce quality without changing dimensions.
 
 ## Contain versus cover
 

@@ -39,7 +39,7 @@ If you need the words, use the [PDF to Text extractor](/tools/pdf-to-text) inste
 
 ## A local rendering workflow
 
-The [PDF to JPG converter](/tools/pdf-to-jpg) renders pages in the browser at 96, 150 or 300 DPI and packages JPG or PNG files into a ZIP. The PDF is not uploaded. For a smaller share image, run the result through the [image compressor](/tools/image-compressor).
+The [PDF to JPG converter](/tools/pdf-to-jpg) renders pages in the browser at 96, 150 or 300 DPI and packages JPG or PNG files into a ZIP. The PDF is not uploaded. For a smaller share image, run the result through the [Image Studio](/tools/image-compressor).
 
 ## Verify the output
 

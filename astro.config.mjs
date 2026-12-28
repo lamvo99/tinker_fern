@@ -8,6 +8,11 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'ignore',
+  redirects: {
+    '/tools/image-resizer': '/tools/image-compressor?mode=resize',
+    '/tools/image-converter': '/tools/image-compressor?mode=convert',
+    '/tools/batch-image-compressor': '/tools/image-compressor?mode=batch',
+  },
   build: {
     format: 'directory',
     inlineStylesheets: 'auto',

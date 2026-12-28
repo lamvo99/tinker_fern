@@ -11,11 +11,15 @@ const { target } = Astro.props;
 ---
 
 <div data-tool="image-compressor" data-default-target={target}>
-  <ToolShell label="Image compressor" icon="compress">
+  <ToolShell label="Image Studio" icon="compress">
+    <p class="hint mt-0">
+      One local workspace for compressing, resizing, converting, removing plain backgrounds and batch-processing up to
+      20 images. Nothing is uploaded.
+    </p>
     <label class="dropzone" id="ic-zone" for="ic-file">
       <Icon name="upload" size={28} />
       <span class="dropzone-title" data-dropzone-title>Drop an image here</span>
-      <span class="dropzone-hint" data-dropzone-hint>JPG, PNG or WebP · up to 20 MiB</span>
+      <span class="dropzone-hint" data-dropzone-hint>JPG, PNG or WebP · up to 20 MiB each · add several for batch</span>
       <span class="btn btn-secondary btn-sm mt-2">Choose image</span>
       <input id="ic-file" type="file" accept="image/jpeg,image/png,image/webp" multiple />
     </label>
@@ -31,9 +35,9 @@ const { target } = Astro.props;
         </div>
       </figure>
       <figure class="preview" id="ic-output-panel" hidden>
-        <div class="preview-header"><span>Compressed</span><span id="ic-output-meta" class="mono"></span></div>
+        <div class="preview-header"><span>Processed</span><span id="ic-output-meta" class="mono"></span></div>
         <div class="preview-canvas">
-          <img id="ic-output-preview" alt="Compressed image preview" />
+          <img id="ic-output-preview" alt="Processed image preview" />
         </div>
       </figure>
     </div>
@@ -47,13 +51,25 @@ const { target } = Astro.props;
             <option value="png">PNG</option>
             <option value="webp">WebP</option>
           </select>
+          <p class="hint">JPG, PNG and WebP are built in; AVIF appears when this browser can encode it.</p>
         </div>
         <div class="field">
           <label class="checkbox-row" for="ic-resize">
-            <input type="checkbox" id="ic-resize" /> Resize before convert &amp; compress
+            <input type="checkbox" id="ic-resize" /> Resize image (presets or custom dimensions)
           </label>
         </div>
         <div class="field" id="ic-resize-fields" hidden>
+          <div class="field">
+            <label class="label" for="ic-resize-preset">Resize preset</label>
+            <select class="select" id="ic-resize-preset">
+              <option value="custom" selected>Custom dimensions</option>
+              <option value="1080x1080">Square 1080 A- 1080</option>
+              <option value="1080x1350">Portrait 1080 A- 1350</option>
+              <option value="1080x1920">Story 1080 A- 1920</option>
+              <option value="1920x1080">Landscape 1920 A- 1080</option>
+              <option value="1600x900">Web banner 1600 A- 900</option>
+            </select>
+          </div>
           <div class="input-row">
             <div class="field mb-0">
               <label class="label" for="ic-width">Width (px)</label>
@@ -160,14 +176,14 @@ const { target } = Astro.props;
         <p class="status status--boxed status--warning" id="ic-warning" hidden></p>
         <div class="toolbar">
           <button class="btn btn-primary" type="button" id="ic-run" disabled>
-            <Icon name="compress" size={16} /> Compress image
+            <Icon name="compress" size={16} /> Process image
           </button>
           <button class="btn btn-ghost" type="button" id="ic-clear">
             <Icon name="trash" size={16} /> Reset
           </button>
         </div>
         <button class="btn btn-secondary btn-block mt-3" type="button" id="ic-download" disabled>
-          <Icon name="download" size={16} /> Download compressed image
+          <Icon name="download" size={16} /> Download result
         </button>
         <p class="hint mt-2">
           Metadata such as EXIF and GPS is removed by canvas re-encoding. Orientation follows the decoded image.
@@ -187,8 +203,9 @@ const { target } = Astro.props;
     </div>
 
     <p class="hint mt-4 mb-0" id="ic-pipeline-order">
-      Pipeline order: Resize → optional background removal → Format convert → Compress → Strip EXIF/GPS (always applied
-      by canvas re-encoding).
+      Pipeline order: Resize (presets or custom dimensions) → optional background removal → Format convert (including
+      AVIF when supported) → Compress (quality or target size) → Strip EXIF/GPS (always applied by canvas re-encoding).
+      Add several images to use the same pipeline in batch and download a ZIP.
     </p>
 
     <p class="hint mt-4 mb-0">

@@ -3,7 +3,7 @@ title: 'Remove EXIF and GPS data from iPhone and Android photos'
 seoTitle: 'Remove EXIF on iPhone and Android'
 description: 'What iPhone and Android photos record, when location data travels with a share, and how to strip metadata before posting or sending a picture.'
 category: images
-relatedTools: ['exif-remover', 'image-compressor', 'image-converter']
+relatedTools: ['exif-remover', 'image-compressor']
 reviewed: '2026-12-09'
 order: 25
 ---

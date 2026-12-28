@@ -3,7 +3,7 @@ title: 'Introducing Batchlume: A Practical Batch Image Studio for Windows'
 seoTitle: 'Introducing Batchlume for Windows'
 description: 'Introducing Batchlume, a local-first Windows batch image studio with real encoded previews, reusable workflows, Watch Folder and CLI automation.'
 category: software
-relatedTools: ['batch-image-compressor', 'image-compressor', 'image-resizer']
+relatedTools: ['image-compressor']
 relatedApps: []
 keywords:
   [
@@ -182,7 +182,7 @@ Batchlume's edge is not filter count. It is the combination of Store installatio
 
 Batchlume fits people who repeatedly prepare product listings, blog images, social crops or client folders on Windows and want the same settings applied predictably: small ecommerce teams, content creators, photographers exporting consistent proofs or web copies, and businesses preferring local processing and a one-time purchase.
 
-It is not a full photo editor. RAW development, AI background removal, AI upscaling, HEIC/HEIF and AVIF input, macOS, Linux and mobile are outside the product. If you need those or hundreds of formats, a tool above may fit better. For a quick browser task, TinkerFern's [batch image compressor](/tools/batch-image-compressor), [image compressor](/tools/image-compressor) and [image resizer](/tools/image-resizer) run locally, and the [image formats guide](/guides/image-formats-explained) explains output formats.
+It is not a full photo editor. RAW development, AI background removal, AI upscaling, HEIC/HEIF and AVIF input, macOS, Linux and mobile are outside the product. If you need those or hundreds of formats, a tool above may fit better. For a quick browser task, [TinkerFern's Image Studio](/tools/image-compressor) handles compression, resizing, format conversion, plain-background removal and batch ZIP export locally, and the [image formats guide](/guides/image-formats-explained) explains output formats.
 
 ## Availability and download
 

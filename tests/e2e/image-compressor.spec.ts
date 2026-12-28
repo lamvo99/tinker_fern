@@ -222,4 +222,75 @@ test.describe('Image Compressor', () => {
       expect(Object.keys(unzipSync(readFileSync(path)))).toHaveLength(2);
     }
   });
+
+  test('redirects legacy image-resizer URL into resize mode', async ({ page }) => {
+    await page.goto('/tools/image-resizer', { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(/\/tools\/image-compressor\?mode=resize$/, { timeout: 10000 });
+    await expect(page.locator('#ic-resize')).toBeChecked();
+    await expect(page.locator('#ic-format')).toHaveValue('png');
+
+    await uploadImage(page, '#ic-file', { width: 400, height: 200, mime: 'image/png' });
+    await page.fill('#ic-width', '200');
+    await expect(page.locator('#ic-height')).toHaveValue('100');
+    await page.click('#ic-run');
+    await expect(page.locator('#ic-output-meta')).toContainText('200×100');
+    await expect(page.locator('#ic-output-meta')).toContainText('image/png');
+
+    const downloadPromise = page.waitForEvent('download');
+    await page.click('#ic-download');
+    expect((await downloadPromise).suggestedFilename()).toMatch(/\.png$/);
+  });
+
+  test('supports resize presets, cover fit and invalid dimension feedback', async ({ page }) => {
+    await uploadImage(page, '#ic-file', { width: 400, height: 200, mime: 'image/png' });
+    await page.check('#ic-resize');
+    await page.selectOption('#ic-resize-preset', '1080x1080');
+    await expect(page.locator('#ic-width')).toHaveValue('1080');
+    await expect(page.locator('#ic-height')).toHaveValue('1080');
+    await page.selectOption('#ic-fit', 'cover');
+    await page.click('#ic-run');
+    await expect(page.locator('#ic-output-meta')).toContainText('1080×1080');
+
+    await page.uncheck('#ic-lock');
+    await page.fill('#ic-width', '0');
+    await page.click('#ic-run');
+    await expect(page.locator('#ic-resize-error')).toContainText('at least 1');
+  });
+
+  test('redirects legacy image-converter URL into convert mode and converts formats', async ({ page }) => {
+    await page.goto('/tools/image-converter', { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(/\/tools\/image-compressor\?mode=convert$/, { timeout: 10000 });
+    await uploadImage(page, '#ic-file', { width: 240, height: 160, mime: 'image/png' });
+    await expect(page.locator('#ic-output-meta')).toContainText('image/webp');
+
+    await page.selectOption('#ic-format', 'jpeg');
+    await expect(page.locator('#ic-bg-field')).toBeVisible();
+    await expect(page.locator('#ic-output-meta')).toContainText('image/jpeg');
+    const downloadPromise = page.waitForEvent('download');
+    await page.click('#ic-download');
+    expect((await downloadPromise).suggestedFilename()).toMatch(/\.jpg$/);
+  });
+
+  test('rejects SVG input in the merged converter and redirects legacy batch URLs', async ({ page }) => {
+    await page.goto('/tools/image-converter', { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(/\/tools\/image-compressor\?mode=convert$/, { timeout: 10000 });
+    await page.setInputFiles('#ic-file', {
+      name: 'icon.svg',
+      mimeType: 'image/svg+xml',
+      buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'),
+    });
+    await expect(page.locator('#ic-status')).toContainText('Unsupported file');
+
+    await page.goto('/tools/batch-image-compressor', { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(/\/tools\/image-compressor\?mode=batch$/, { timeout: 10000 });
+    await expect(page.locator('#ic-format')).toHaveValue('jpeg');
+    const files = await Promise.all([
+      makeImageBuffer(page, { width: 160, height: 120, mime: 'image/png' }),
+      makeImageBuffer(page, { width: 120, height: 160, mime: 'image/jpeg' }),
+    ]);
+    await page.setInputFiles('#ic-file', files);
+    await expect(page.locator('.image-batch-row')).toHaveCount(2);
+    await expect(page.locator('#ic-status')).toContainText('Processed 2 images', { timeout: 20000 });
+    await expect(page.locator('#ic-batch-download')).toBeEnabled();
+  });
 });

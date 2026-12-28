@@ -3,7 +3,7 @@ title: 'QR code use cases that actually work'
 seoTitle: 'QR Code Use Cases That Work'
 description: 'Where QR codes help, what makes them fail to scan, and how to choose payload, size and contrast for print and screens.'
 category: workflow
-relatedTools: ['qr-generator', 'image-resizer', 'uuid-generator']
+relatedTools: ['qr-generator', 'image-compressor', 'uuid-generator']
 reviewed: '2026-12-01'
 order: 4
 ---
@@ -60,4 +60,4 @@ Never put a password or a personal identifier in a QR code you would not be comf
 4. Confirm the destination loads quickly and works on mobile.
 5. Check that the code is not covered by a fold, sticker or frame.
 
-Create a code with the [QR generator](/tools/qr-generator), then use the [image resizer](/tools/image-resizer) to prepare a print-ready export.
+Create a code with the [QR generator](/tools/qr-generator), then use the [Image Studio resize mode](/tools/image-compressor?mode=resize) to prepare a print-ready export.

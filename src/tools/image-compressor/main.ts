@@ -6,6 +6,7 @@ import {
   required,
   setFieldError,
   setStatus,
+  supportsEncoder,
   type ImageFileInfo,
 } from '../../lib/tool-ui';
 import { drawToCanvas, encodeCanvas, setPreviewImage } from '../../lib/image-canvas';
@@ -20,13 +21,14 @@ import {
   planPipelineCanvas,
   type PipelineResizeOptions,
 } from '../../lib/image';
-import { savingsPercent, totalBytes, uniqueOutputName } from '../image-batch/logic';
+import { savingsPercent, totalBytes, uniqueOutputName } from '../../lib/image-batch';
 import { downloadBlob } from '../../lib/download';
 import { setupDropzone, setDropzoneFile, resetDropzone } from '../../lib/dropzone';
 import { flattenCanvasOntoColor, normalizeTolerance, removeBackgroundFromCanvas } from '../../lib/background-removal';
 import { getPreference, setPreference } from '../../lib/prefs';
 
-type OutputFormat = 'jpeg' | 'png' | 'webp';
+type OutputFormat = 'jpeg' | 'png' | 'webp' | 'avif';
+type StudioMode = 'all' | 'resize' | 'convert' | 'batch';
 
 interface BatchItem {
   file: File;
@@ -60,6 +62,7 @@ export function mountImageCompressor(): void {
   const backgroundInput = required<HTMLInputElement>('#ic-bg', root);
   const resizeCheck = required<HTMLInputElement>('#ic-resize', root);
   const resizeFields = required<HTMLElement>('#ic-resize-fields', root);
+  const resizePreset = required<HTMLSelectElement>('#ic-resize-preset', root);
   const removeBgCheck = required<HTMLInputElement>('#ic-remove-bg', root);
   const removeBgFields = required<HTMLElement>('#ic-remove-bg-fields', root);
   const bgToleranceInput = required<HTMLInputElement>('#ic-bg-tolerance', root);
@@ -92,13 +95,19 @@ export function mountImageCompressor(): void {
   let pending = false;
   let batchItems: BatchItem[] = [];
   let formatUserChanged = false;
+  const queryParams = new URLSearchParams(window.location.search);
+  const rawMode = queryParams.get('mode');
+  const studioMode: StudioMode =
+    rawMode === 'resize' || rawMode === 'convert' || rawMode === 'batch' ? rawMode : 'all';
 
   qualityInput.value = getPreference('image-compressor', 'quality', qualityInput.value);
   formatSelect.value = getPreference('image-compressor', 'format', formatSelect.value);
   qualityInput.addEventListener('change', () => setPreference('image-compressor', 'quality', qualityInput.value));
   formatSelect.addEventListener('change', () => {
     formatUserChanged = true;
-    setPreference('image-compressor', 'format', formatSelect.value);
+    if (formatSelect.value !== 'avif') {
+      setPreference('image-compressor', 'format', formatSelect.value);
+    }
   });
 
   const revoke = (url: string | null): null => {
@@ -439,6 +448,7 @@ export function mountImageCompressor(): void {
     const safeWidth = Math.min(MAX_EDGE, Math.max(1, width));
     widthInput.value = String(safeWidth);
     heightInput.value = String(Math.min(MAX_EDGE, linkedHeight(width, height, safeWidth)));
+    resizePreset.value = 'custom';
   };
 
   const loadBatch = async (files: File[]): Promise<void> => {
@@ -491,8 +501,17 @@ export function mountImageCompressor(): void {
       setDropzoneFile(zone, file.name, 'Drop a different image to replace it, or add several for batch processing.');
       populateResize(decoded.width, decoded.height);
 
-      const defaultFormat: OutputFormat =
+      let defaultFormat: OutputFormat =
         decoded.type === 'image/png' ? 'png' : decoded.type === 'image/webp' ? 'webp' : 'jpeg';
+      if (studioMode === 'resize') {
+        defaultFormat = 'png';
+      } else if (studioMode === 'convert') {
+        const preferred: OutputFormat = decoded.type === 'image/jpeg' ? 'png' : 'webp';
+        const preferredOption = Array.from(formatSelect.options).find(
+          (entry) => entry.value === preferred && !entry.disabled,
+        );
+        if (preferredOption) defaultFormat = preferred;
+      }
       const option = Array.from(formatSelect.options).find((entry) => entry.value === defaultFormat);
       if (!formatUserChanged) formatSelect.value = option && !option.disabled ? defaultFormat : 'jpeg';
       updateFormatUi();
@@ -590,10 +609,26 @@ export function mountImageCompressor(): void {
     bgToleranceInput.setAttribute('aria-valuetext', `${value} percent`);
   });
   bgToleranceInput.addEventListener('change', rerunPipeline);
-  widthInput.addEventListener('input', syncFromWidth);
-  heightInput.addEventListener('input', syncFromHeight);
+  widthInput.addEventListener('input', () => {
+    resizePreset.value = 'custom';
+    syncFromWidth();
+  });
+  heightInput.addEventListener('input', () => {
+    resizePreset.value = 'custom';
+    syncFromHeight();
+  });
   lockCheckbox.addEventListener('change', () => {
     if (lockCheckbox.checked) syncFromWidth();
+  });
+  resizePreset.addEventListener('change', () => {
+    if (resizePreset.value === 'custom') return;
+    const [presetWidth, presetHeight] = resizePreset.value.split('x').map(Number);
+    if (!presetWidth || !presetHeight) return;
+    resizeCheck.checked = true;
+    widthInput.value = String(presetWidth);
+    heightInput.value = String(presetHeight);
+    updateFormatUi();
+    rerunPipeline();
   });
   fitSelect.addEventListener('change', rerunPipeline);
 
@@ -626,6 +661,7 @@ export function mountImageCompressor(): void {
     originalEmpty.hidden = false;
     originalMeta.textContent = '';
     resizeCheck.checked = false;
+    resizePreset.value = 'custom';
     removeBgCheck.checked = false;
     bgToleranceInput.value = '24';
     bgToleranceValue.textContent = '24%';
@@ -645,7 +681,7 @@ export function mountImageCompressor(): void {
     setStatus(status, `Download started: ${outputBaseName}-compressed.${outputExtension}`, 'success');
   });
 
-  // Disable WebP output where the encoder is missing.
+  // Disable WebP output where the encoder is missing, and add AVIF when the browser supports it.
   void (async () => {
     try {
       const canvas = document.createElement('canvas');
@@ -664,7 +700,21 @@ export function mountImageCompressor(): void {
     }
   })();
 
-  const queryParam = new URLSearchParams(window.location.search).get('target');
+  void (async () => {
+    try {
+      if (await supportsEncoder('image/avif')) {
+        const option = document.createElement('option');
+        option.value = 'avif';
+        option.textContent = 'AVIF (supported)';
+        formatSelect.append(option);
+        if (studioMode === 'convert') updateFormatUi();
+      }
+    } catch {
+      /* AVIF stays hidden when encoder probing is unavailable. */
+    }
+  })();
+
+  const queryParam = queryParams.get('target');
   const queryTarget = queryParam === null ? Number.NaN : Number(queryParam);
   const defaultTarget = Number(root.dataset.defaultTarget);
   const targetParam = Number.isFinite(queryTarget) ? queryTarget : defaultTarget;
@@ -673,10 +723,29 @@ export function mountImageCompressor(): void {
     modeSelect.value = 'target';
   }
 
+  if (studioMode === 'resize') {
+    resizeCheck.checked = true;
+    formatSelect.value = 'png';
+    formatUserChanged = true;
+    modeSelect.value = 'quality';
+  } else if (studioMode === 'batch') {
+    formatSelect.value = 'jpeg';
+    formatUserChanged = true;
+    modeSelect.value = 'quality';
+  }
+
   updateFormatUi();
   qualityValue.textContent = `${qualityInput.value}%`;
   qualityInput.setAttribute('aria-valuetext', `${qualityInput.value} percent`);
   bgToleranceValue.textContent = `${bgToleranceInput.value}%`;
   bgToleranceInput.setAttribute('aria-valuetext', `${bgToleranceInput.value} percent`);
-  setStatus(status, 'Your image is processed in this tab. Nothing is uploaded.');
+  if (studioMode === 'resize') {
+    setStatus(status, 'Resize mode ready: choose a preset or custom dimensions, then process the image.');
+  } else if (studioMode === 'convert') {
+    setStatus(status, 'Convert mode ready: drop an image and choose the output format.');
+  } else if (studioMode === 'batch') {
+    setStatus(status, 'Batch mode ready: add up to 20 images and process them into a ZIP.');
+  } else {
+    setStatus(status, 'Your image is processed in this tab. Nothing is uploaded.');
+  }
 }

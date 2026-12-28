@@ -3,7 +3,7 @@ title: 'What a favicon needs in 2026'
 seoTitle: 'Favicon Sizes and Files Explained'
 description: 'A modern favicon is more than a 16px icon. Learn the ICO, PNG, Apple touch icon, manifest and HTML tags that actually matter.'
 category: design
-relatedTools: ['favicon-generator', 'image-resizer', 'image-converter', 'color-palette']
+relatedTools: ['favicon-generator', 'image-compressor', 'color-palette']
 reviewed: '2026-12-28'
 order: 20
 ---
@@ -48,7 +48,7 @@ Browsers cache favicons aggressively. After replacing one, a hard refresh may no
 
 The [Favicon & App Icon Generator](/tools/favicon-generator) starts from a PNG, JPG, WebP or SVG up to 10 MiB and produces three package types locally. **Web favicon** downloads favicon.ico (16/32/48), PNGs at 16, 32, 180, 192 and 512, a manifest and a head snippet. **iOS + Android** downloads a full folder with `android/` mipmaps from ldpi to xxxhdpi, adaptive-icon XML, background colour, Play Store and web icons, plus `ios/AppIcon.appiconset` with `Contents.json` and iTunesArtwork files. **Windows desktop / mascot** downloads `icon.ico`, multi-size icon PNGs, a transparent `mascot.ico` and mascot PNGs, an `icon.rc` resource script and a README. The size slider adds padding or zooms the foreground, and live previews show Android shapes, phone mockups, browser/OS placements and Windows desktop or taskbar previews before you download.
 
-Use the [image resizer](/tools/image-resizer) first if the source needs different dimensions, and the [image converter](/tools/image-converter) if it is not PNG/JPEG/WebP. The [color palette](/tools/color-palette) helps check contrast before you commit to a mark.
+Use the [Image Studio resize mode](/tools/image-compressor?mode=resize) first if the source needs different dimensions, and the [Image Studio convert mode](/tools/image-compressor?mode=convert) if it is not PNG/JPEG/WebP. The [color palette](/tools/color-palette) helps check contrast before you commit to a mark.
 
 ## A short checklist
 

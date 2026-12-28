@@ -39,8 +39,8 @@ export function mountJsonYaml(): void {
     outputLabel.textContent = next === 'json-to-yaml' ? 'YAML output' : 'JSON output';
     input.placeholder =
       next === 'json-to-yaml'
-        ? '{"name":"TinkerFern","tools":39,"local":true}'
-        : 'name: TinkerFern\ntools: 39\nlocal: true';
+        ? '{"name":"TinkerFern","tools":36,"local":true}'
+        : 'name: TinkerFern\ntools: 36\nlocal: true';
     output.value = '';
     empty.hidden = false;
     currentOutput = '';

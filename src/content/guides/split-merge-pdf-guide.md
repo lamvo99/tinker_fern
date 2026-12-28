@@ -68,6 +68,6 @@ A PDF made from scanned images contains pictures of text, not text. Splitting or
 5. Check the first page, the last page and the total page count.
 6. Verify any forms, links or signatures before sending.
 
-The [split PDF tool](/tools/split-pdf) extracts page ranges, the [merge PDF tool](/tools/merge-pdf) combines files in the order you choose, and the [JPG to PDF converter](/tools/jpg-to-pdf) builds pages from images. All three process files in the browser. If a scanned PDF is too large to share, compress the source images first with the [image compressor](/tools/image-compressor).
+The [split PDF tool](/tools/split-pdf) extracts page ranges, the [merge PDF tool](/tools/merge-pdf) combines files in the order you choose, and the [JPG to PDF converter](/tools/jpg-to-pdf) builds pages from images. All three process files in the browser. If a scanned PDF is too large to share, compress the source images first with the [Image Studio](/tools/image-compressor).
 
 Further reading: ISO 32000 for the PDF format and the Web Content Accessibility Guidelines for PDF documents.

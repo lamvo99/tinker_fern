@@ -15,8 +15,6 @@ import PercentageCalculatorTool from '../../tools/percentage/PercentageCalculato
 import DateCalculatorTool from '../../tools/date/DateCalculatorTool.astro';
 import UnitConverterTool from '../../tools/units/UnitConverterTool.astro';
 import ImageCompressorTool from '../../tools/image-compressor/ImageCompressorTool.astro';
-import ImageResizerTool from '../../tools/image-resizer/ImageResizerTool.astro';
-import ImageConverterTool from '../../tools/image-converter/ImageConverterTool.astro';
 import WordCounterTool from '../../tools/word-counter/WordCounterTool.astro';
 import UrlEncoderTool from '../../tools/url-encoder/UrlEncoderTool.astro';
 import UnixTimestampTool from '../../tools/unix-timestamp/UnixTimestampTool.astro';
@@ -33,7 +31,6 @@ import MergePdfTool from '../../tools/pdf/MergePdfTool.astro';
 import SplitPdfTool from '../../tools/pdf/SplitPdfTool.astro';
 import ColorContrastCheckerTool from '../../tools/color-contrast/ColorContrastCheckerTool.astro';
 import ImageToBase64Tool from '../../tools/image-base64/ImageToBase64Tool.astro';
-import BatchImageCompressorTool from '../../tools/image-batch/BatchImageCompressorTool.astro';
 import JsonYamlTool from '../../tools/json-yaml/JsonYamlTool.astro';
 import OrganizePdfTool from '../../tools/pdf/OrganizePdfTool.astro';
 import ExifRemoverTool from '../../tools/exif/ExifRemoverTool.astro';
@@ -62,8 +59,6 @@ const WORKBENCHES: Record<ToolId, typeof JsonFormatterTool> = {
   'date-calculator': DateCalculatorTool,
   'unit-converter': UnitConverterTool,
   'image-compressor': ImageCompressorTool,
-  'image-resizer': ImageResizerTool,
-  'image-converter': ImageConverterTool,
   'word-counter': WordCounterTool,
   'url-encoder-decoder': UrlEncoderTool,
   'unix-timestamp-converter': UnixTimestampTool,
@@ -80,7 +75,6 @@ const WORKBENCHES: Record<ToolId, typeof JsonFormatterTool> = {
   'split-pdf': SplitPdfTool,
   'color-contrast-checker': ColorContrastCheckerTool,
   'image-to-base64': ImageToBase64Tool,
-  'batch-image-compressor': BatchImageCompressorTool,
   'json-yaml': JsonYamlTool,
   'organize-pdf': OrganizePdfTool,
   'exif-remover': ExifRemoverTool,

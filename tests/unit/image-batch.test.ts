@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { safeBaseName, savingsPercent, totalBytes, uniqueOutputName } from '../../src/tools/image-batch/logic';
+import { safeBaseName, savingsPercent, totalBytes, uniqueOutputName } from '../../src/lib/image-batch';
 
 describe('batch image logic', () => {
   it('creates safe output names and avoids collisions', () => {

@@ -40,13 +40,13 @@ Verified: 2026-12-21
 | Manifest/icons | `public/manifest.webmanifest`, `public/icons/` |
 | Security headers | `public/_headers` |
 
-## Routes in the build (111 HTML files)
+## Routes in the build (111 HTML files including 3 legacy redirects)
 
 | Type | Routes |
 | --- | --- |
 | Home | `/` |
 | Tools | `/tools` |
-| Tools (39) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/word-counter`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/image-resizer`, `/tools/image-converter`, `/tools/url-encoder-decoder`, `/tools/unix-timestamp-converter`, `/tools/hash-generator`, `/tools/jwt-decoder`, `/tools/json-to-csv`, `/tools/csv-to-json`, `/tools/case-converter`, `/tools/remove-duplicate-lines`, `/tools/sort-lines`, `/tools/remove-extra-spaces`, `/tools/jpg-to-pdf`, `/tools/merge-pdf`, `/tools/split-pdf`, `/tools/color-contrast-checker`, `/tools/image-to-base64`, `/tools/batch-image-compressor`, `/tools/json-yaml`, `/tools/organize-pdf`, `/tools/exif-remover`, `/tools/favicon-generator`, `/tools/pdf-to-jpg`, `/tools/pdf-to-text`, `/tools/pdf-workspace` |
+| Tools (36) | `/tools/json-formatter`, `/tools/text-toolkit`, `/tools/word-counter`, `/tools/text-diff`, `/tools/base64`, `/tools/qr-generator`, `/tools/password-generator`, `/tools/uuid-generator`, `/tools/color-palette`, `/tools/color-converter`, `/tools/percentage-calculator`, `/tools/date-calculator`, `/tools/unit-converter`, `/tools/image-compressor`, `/tools/url-encoder-decoder`, `/tools/unix-timestamp-converter`, `/tools/hash-generator`, `/tools/jwt-decoder`, `/tools/json-to-csv`, `/tools/csv-to-json`, `/tools/case-converter`, `/tools/remove-duplicate-lines`, `/tools/sort-lines`, `/tools/remove-extra-spaces`, `/tools/jpg-to-pdf`, `/tools/merge-pdf`, `/tools/split-pdf`, `/tools/color-contrast-checker`, `/tools/image-to-base64`, `/tools/json-yaml`, `/tools/organize-pdf`, `/tools/exif-remover`, `/tools/favicon-generator`, `/tools/pdf-to-jpg`, `/tools/pdf-to-text`, `/tools/pdf-workspace` |
 | Categories (7) | `/category/image`, `/category/text-data`, `/category/generators`, `/category/calculators`, `/category/design`, `/category/developer`, `/category/security` |
 | Guides | `/guides` + 33 guide pages: `image-formats-explained`, `image-compression-basics`, `json-formatting-validation`, `qr-code-use-cases`, `naming-workflow`, `color-contrast-basics`, `unix-timestamps-explained`, `jwt-structure-common-mistakes`, `csv-vs-json`, `images-to-pdf-guide`, `url-encoding-explained`, `hash-functions-explained`, `base64-explained`, `uuid-v4-vs-v7`, `split-merge-pdf-guide`, `yaml-vs-json`, `password-length`, `organize-pdf-guide`, `remove-exif-metadata`, `favicon-guide`, `pdf-to-jpg-guide`, `pdf-to-text-guide`, `share-percentage-calculator`, `compress-image-to-100kb`, `remove-exif-iphone-android`, `pdf-to-jpg-300-dpi`, Namerly guides: `namerly-getting-started`, `how-to-rename-multiple-files-in-windows`, `how-to-rename-files-with-sequential-numbers`, `how-to-rename-photo-files-in-bulk`, `how-to-avoid-file-renaming-conflicts`, `namerly-free-vs-pro`, plus the Batchlume launch article: `introducing-batchlume-batch-image-studio` |
 | Compare | `/compare/namerly-vs-other-batch-file-renamers` (Namerly vs Bulk Rename Utility, Advanced Renamer and PowerRename with official sources) |
@@ -60,13 +60,20 @@ Verified: 2026-12-21
 | Machine | `/robots.txt`, `/sitemap.xml` (registry/content-generated), `/rss.xml` (guide feed), `/og/*.png` (build-generated) |
 | Private | `/search`, `/offline`, `/404.html` |
 
-`find dist -name '*.html' | wc -l` = 111, matching the table above. The sitemap contains 108 indexable URLs (111 minus 3 noindex pages).
+`find dist -name '*.html' | wc -l` = 111, matching the table above. The sitemap contains 105 indexable URLs (111 HTML files minus `/search`, `/offline`, `/404.html` and the 3 noindex legacy redirect pages for Image Studio).
 
 ## Batch 2026-12-17 decisions
 
 - **URL stability:** all existing tool URLs are preserved during the Core Update window; no redirects or mass deletions were made. `/tools/batch-image-compressor` remains live and points to the merged Image Compressor pipeline; `/tools/pdf-workspace` was added as a 39th tool instead of redirecting merge/split/organize URLs.
 - **Localization:** the 13 home locales (English plus 12 localized homes) remain live. The requested 2–3 language consolidation is deferred until after the Core Update window because it would require mass removals/redirects; the existing hreflang cluster is reciprocal, self-referencing and includes `x-default`.
 - **Phase 4 tools:** not implemented in this batch; spec and licence research is recorded in `docs/PHASE4-RESEARCH-2026-12-17.md`.
+
+## Image Studio consolidation — 2026-12-28
+
+- **Merged tools:** `/tools/image-resizer`, `/tools/image-converter` and `/tools/batch-image-compressor` are consolidated into **Image Studio** at `/tools/image-compressor` (compress, resize with presets, convert JPG/PNG/WebP and browser-supported AVIF, remove plain backgrounds, batch ZIP export). The public registry now has **36 tools**.
+- **Legacy URLs:** the three old paths return 301/308 redirects to `/tools/image-compressor?mode=resize|convert|batch`; Astro emits noindex meta-refresh bridge pages for static hosts and `vercel.json` adds permanent redirects for Vercel.
+- **Build footprint:** 108 generated pages plus 3 static redirect bridge pages = 111 HTML files; sitemap has 105 indexable URLs; old tool URLs are excluded from the sitemap and all old internal links were updated.
+- **Kept separate:** EXIF Metadata Viewer & Remover (metadata inspection), Image to Base64 (embedding), JPG to PDF / PDF to JPG (PDF pipelines) and Favicon & App Icon Generator remain distinct tools.
 
 ## Batchlume privacy policy — 2026-12-21
 

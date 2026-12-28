@@ -3,7 +3,7 @@ title: 'How to compress an image to 100 KB without ruining it'
 seoTitle: 'Compress an Image to 100 KB'
 description: 'Why pixel dimensions matter more than the quality slider when you need a 100 KB upload, and how to check the result before you submit it.'
 category: images
-relatedTools: ['image-compressor', 'image-resizer', 'image-converter', 'batch-image-compressor']
+relatedTools: ['image-compressor']
 reviewed: '2026-12-09'
 order: 24
 ---
@@ -63,6 +63,6 @@ JPEG quality is not a percentage of visual fidelity; it is an encoder setting. A
 3. Confirm the pixel dimensions meet the form's minimum, if it states one.
 4. Keep the original; do not repeatedly re-save the compressed copy.
 
-The [image compressor](/tools/image-compressor/100kb) has a 100 KB target mode that narrows the quality range automatically and reports when the target cannot be reached. Use the [image resizer](/tools/image-resizer) first when dimensions are the real problem, and the [batch compressor](/tools/batch-image-compressor) when several files need the same limit.
+The [Image Studio](/tools/image-compressor/100kb) has a 100 KB target mode that narrows the quality range automatically and reports when the target cannot be reached. Use the [Image Studio resize mode](/tools/image-compressor?mode=resize) first when dimensions are the real problem, and the [Image Studio batch mode](/tools/image-compressor?mode=batch) when several files need the same limit.
 
 If you need the same resize, format and quality decisions applied to a whole folder of product photos on Windows, the [Batchlume launch walkthrough](/guides/introducing-batchlume-batch-image-studio) shows a real batch workflow with reusable presets, previews and multi-output exports.

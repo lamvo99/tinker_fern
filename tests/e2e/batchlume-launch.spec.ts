@@ -178,9 +178,7 @@ test.describe('Batchlume launch article', () => {
       '/guides/image-compression-basics',
       '/guides/compress-image-to-100kb',
       '/guides/remove-exif-metadata',
-      '/tools/batch-image-compressor',
       '/tools/image-compressor',
-      '/tools/image-resizer',
     ]) {
       await expect(page.locator(`article.prose a[href="${href}"]`).first()).toBeVisible();
     }
