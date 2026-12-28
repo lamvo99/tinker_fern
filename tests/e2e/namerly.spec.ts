@@ -24,8 +24,12 @@ test.describe('Namerly content cluster', () => {
       'https://www.tinkerfern.work/apps/namerly',
     );
 
-    const storeLinks = page.locator(`main a[href="${STORE_URL}"]`);
+    const storeLinks = page.locator(`main a[href^="${STORE_URL}"]`);
     expect(await storeLinks.count()).toBeGreaterThanOrEqual(2);
+    for (const link of await storeLinks.all()) {
+      const href = (await link.getAttribute('href')) ?? '';
+      expect(new URL(href).searchParams.get('utm_campaign')).toMatch(/^namerly_/);
+    }
     for (const link of await storeLinks.all()) {
       await expect(link).toHaveAttribute('target', '_blank');
       await expect(link).toHaveAttribute('rel', /noopener/);
@@ -126,7 +130,7 @@ test.describe('Namerly content cluster', () => {
       await expect(page.locator('h1')).toBeVisible();
       await expect(page.locator('article.prose')).toBeVisible();
       await expect(page.locator('main a[href="/apps/namerly"]').first()).toBeVisible();
-      await expect(page.locator(`main a[href="${STORE_URL}"]`).first()).toBeVisible();
+      await expect(page.locator(`main a[href^="${STORE_URL}"]`).first()).toBeVisible();
       if (route !== '/guides/namerly-getting-started') {
         await expect(page.locator('aside[aria-label="Namerly for Windows"]')).toBeVisible();
       }

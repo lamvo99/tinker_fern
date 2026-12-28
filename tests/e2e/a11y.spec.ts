@@ -18,6 +18,7 @@ const routes = [
   '/',
   '/tools',
   '/category/image',
+  '/category/pdf',
   '/guides',
   '/private-tools',
   '/pdf-tools',

@@ -1,4 +1,5 @@
 import exifr from 'exifr';
+import { stripImageBytes } from './image-strip';
 
 export interface MetadataField {
   label: string;
@@ -72,25 +73,18 @@ export async function readImageMetadata(file: File): Promise<MetadataField[]> {
   }
 }
 
-export async function stripImageMetadata(file: File): Promise<Blob> {
-  const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const canvas = document.createElement('canvas');
-  canvas.width = bitmap.width;
-  canvas.height = bitmap.height;
-  const context = canvas.getContext('2d');
-  if (!context) throw new Error('Canvas 2D is unavailable.');
-  if (file.type === 'image/jpeg' || file.type === 'image/webp') {
-    context.fillStyle = '#FFFFFF';
-    context.fillRect(0, 0, canvas.width, canvas.height);
-  }
-  context.drawImage(bitmap, 0, 0);
-  bitmap.close();
-  const mime = ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ? file.type : 'image/png';
-  const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, mime, mime === 'image/png' ? undefined : 0.95),
-  );
-  if (!blob) throw new Error('The image could not be re-encoded.');
-  return blob;
+/**
+ * Remove metadata without recompressing image pixels for JPG, PNG and WebP.
+ * JPEG orientation is preserved with a minimal Orientation-only EXIF block so
+ * stripping GPS/camera data does not rotate the photo. HEIC input is converted
+ * by the caller before this function runs.
+ */
+export async function stripImageMetadata(file: Blob & { name?: string }): Promise<Blob> {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const stripped = stripImageBytes(bytes);
+  const mime =
+    stripped.format === 'jpeg' ? 'image/jpeg' : stripped.format === 'png' ? 'image/png' : 'image/webp';
+  return new Blob([new Uint8Array(stripped.bytes)], { type: mime });
 }
 
 export function extensionForMime(mime: string): string {

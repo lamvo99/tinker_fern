@@ -92,7 +92,7 @@ Date-based numbering reads the file's modified date locally. If a file's timesta
 
 Namerly Free includes the Numbering rule with start, step, digits, separator, placement and selected-only options, plus live preview, conflict detection, transactional rename, history and undo. Free supports up to 200 ready files per batch. Pro removes that cap and adds per-folder reset, daily reset, date-based numbering and custom counter tokens as part of its US$4.99 one-time lifetime purchase.
 
-1. Install Namerly from [Microsoft Store](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US).
+1. Install Namerly from [Microsoft Store](https://apps.microsoft.com/detail/9p6cdd45psmd?hl=en-US&gl=US&utm_source=tinkerfern&utm_medium=website&utm_campaign=namerly_guide_sequential).
 2. Add files or a folder, then configure your numbering rule.
 3. Read the New name column and statuses in the preview.
 4. Resolve any conflicts, apply the batch, and verify a few files.

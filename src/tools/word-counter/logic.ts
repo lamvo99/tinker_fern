@@ -1,5 +1,13 @@
 /** Word/character counting with Intl.Segmenter and graceful fallbacks. */
 
+import {
+  URL_TOKEN,
+  countCharacters,
+  countWords,
+  hasWordSegmenter,
+  segmentWordTokens,
+} from '../../lib/word-segment';
+
 export interface TextStatistics {
   characters: number;
   charactersNoSpaces: number;
@@ -57,36 +65,7 @@ const STOP_WORDS = new Set([
   'your',
 ]);
 
-const URL_PATTERN = /https?:\/\/[^\s]+|www\.[^\s]+/giu;
-const WORD_FALLBACK = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
-
 const LARGE_TEXT_THRESHOLD = 50_000;
-
-function graphemes(text: string): string[] {
-  if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
-    const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
-    return Array.from(segmenter.segment(text), (part) => part.segment);
-  }
-  return Array.from(text);
-}
-
-function characterCounts(text: string): { total: number; noSpaces: number } {
-  if (text.length > LARGE_TEXT_THRESHOLD) {
-    // Fast path for large documents: count Unicode code points without allocating.
-    let total = 0;
-    let noSpaces = 0;
-    for (const char of text) {
-      total += 1;
-      if (!/\s/u.test(char)) noSpaces += 1;
-    }
-    return { total, noSpaces };
-  }
-  const parts = graphemes(text);
-  return {
-    total: parts.length,
-    noSpaces: parts.filter((char) => !/\s/u.test(char)).length,
-  };
-}
 
 function codePointLength(value: string): number {
   let length = 0;
@@ -100,61 +79,68 @@ function normalize(text: string): string {
 
 function sentenceCount(text: string): number {
   if (!text.trim()) return 0;
-  if (text.length <= LARGE_TEXT_THRESHOLD && typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
-    const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
-    return Array.from(segmenter.segment(text)).filter((part) => part.segment.trim().length > 0).length;
+  if (text.length <= LARGE_TEXT_THRESHOLD && hasWordSegmenter()) {
+    const segmenter = new Intl.Segmenter(undefined, { granularity: 'sentence' });
+    let count = 0;
+    for (const part of segmenter.segment(text)) {
+      if (part.segment.trim().length > 0) count += 1;
+    }
+    return count;
   }
   return (text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? []).filter((part) => part.trim().length > 0).length;
-}
-
-function wordTokens(text: string): string[] {
-  // Keep URLs as one token, as readers perceive them.
-  const protectedText = text.replace(URL_PATTERN, ' urltoken ');
-  if (text.length <= LARGE_TEXT_THRESHOLD && typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
-    const segmenter = new Intl.Segmenter('en', { granularity: 'word' });
-    return Array.from(segmenter.segment(protectedText))
-      .filter((part) => part.isWordLike)
-      .map((part) => part.segment);
-  }
-  return protectedText.match(WORD_FALLBACK) ?? [];
 }
 
 export function countStatistics(input: string, options: { keywordStopWords?: boolean } = {}): TextStatistics {
   const text = normalize(input);
   const trimmed = text.trim();
-  if (text.length > LARGE_TEXT_THRESHOLD) {
-    let noSpaces = 0;
-    for (let index = 0; index < text.length; index += 1) {
-      const code = text.charCodeAt(index);
-      if (code !== 32 && code !== 10 && code !== 9 && code !== 13) noSpaces += 1;
-    }
-    const words = trimmed ? trimmed.split(/\s+/).length : 0;
+  if (!text) {
     return {
-      characters: text.length,
-      charactersNoSpaces: noSpaces,
-      words,
-      sentences: (trimmed.match(/[.!?](?=\s|$)/g) ?? []).length,
-      paragraphs: trimmed ? text.split(/\n\s*\n/).filter((part) => part.trim().length > 0).length : 0,
-      lines: trimmed ? text.split('\n').length : 0,
-      readingMinutes: words > 0 ? Math.max(0.1, Math.round((words / 225) * 10) / 10) : 0,
-      speakingMinutes: words > 0 ? Math.max(0.1, Math.round((words / 130) * 10) / 10) : 0,
+      characters: 0,
+      charactersNoSpaces: 0,
+      words: 0,
+      sentences: 0,
+      paragraphs: 0,
+      lines: 0,
+      readingMinutes: 0,
+      speakingMinutes: 0,
       longestWord: '',
-      averageWordLength: words > 0 ? Math.round((noSpaces / words) * 10) / 10 : 0,
+      averageWordLength: 0,
       topWords: [],
     };
   }
 
-  const { total: characters, noSpaces: charactersNoSpaces } = characterCounts(text);
-  const tokens = wordTokens(text);
+  const { characters, noSpaces: charactersNoSpaces } = countCharacters(text);
   const lines = trimmed ? text.split('\n').length : 0;
   const paragraphs = trimmed ? text.split(/\n\s*\n/).filter((part) => part.trim().length > 0).length : 0;
+
+  if (text.length > LARGE_TEXT_THRESHOLD) {
+    // Large inputs still use Intl.Segmenter for accurate word counts (including
+    // CJK and Thai), but skip keyword frequencies and longest-word tracking so
+    // the tab stays responsive near the 1 MiB limit.
+    const words = countWords(text);
+    return {
+      characters,
+      charactersNoSpaces,
+      words,
+      sentences: sentenceCount(trimmed),
+      paragraphs,
+      lines,
+      readingMinutes: words > 0 ? Math.max(0.1, Math.round((words / 225) * 10) / 10) : 0,
+      speakingMinutes: words > 0 ? Math.max(0.1, Math.round((words / 130) * 10) / 10) : 0,
+      longestWord: '',
+      averageWordLength: words > 0 ? Math.round((charactersNoSpaces / words) * 10) / 10 : 0,
+      topWords: [],
+    };
+  }
+
+  const tokens = segmentWordTokens(text);
   const words = tokens.length;
 
   const keywordStopWords = options.keywordStopWords ?? true;
   const frequencies = new Map<string, number>();
   for (const token of tokens) {
     const word = token.toLocaleLowerCase('en');
-    if (word === 'urltoken') continue;
+    if (word === URL_TOKEN) continue;
     if (keywordStopWords && STOP_WORDS.has(word)) continue;
     if (word.length < 2 && !/\p{N}/u.test(word)) continue;
     frequencies.set(word, (frequencies.get(word) ?? 0) + 1);

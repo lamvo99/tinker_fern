@@ -20,6 +20,7 @@ const routes = [
   '/compare/namerly-vs-other-batch-file-renamers',
   '/privacy/batchlume',
   '/apps',
+  '/apps/batchlume',
   '/apps/namerly',
   '/about',
   '/privacy',

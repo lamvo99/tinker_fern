@@ -11,7 +11,7 @@ const problems = [];
 const DIST = 'dist';
 
 const siteUrl = 'https://www.tinkerfern.work';
-const contactEmail = process.env.PUBLIC_CONTACT_EMAIL ?? '';
+const contactEmail = process.env.PUBLIC_CONTACT_EMAIL ?? 'hello@tinkerfern.work';
 const studioName = process.env.PUBLIC_STUDIO_NAME ?? 'TinkerFern';
 
 if (!/^https:\/\/[^/]+\.[^/]+/.test(siteUrl)) {

@@ -44,12 +44,16 @@ const EXPECTED_IDS = [
   'pdf-to-jpg',
   'pdf-to-text',
   'pdf-workspace',
+  'heic-to-jpg',
+  'csv-cleaner',
 ];
 
 describe('tool registry and documentation compliance', () => {
   it('contains the documented MVP tools plus the audit additions in registry order', () => {
     expect(TOOLS.map((tool) => tool.id)).toEqual(EXPECTED_IDS);
-    expect(PUBLISHED_TOOLS).toHaveLength(36);
+    expect(PUBLISHED_TOOLS).toHaveLength(38);
+    expect(PUBLISHED_TOOLS.filter((tool) => tool.category === 'pdf')).toHaveLength(7);
+    expect(PUBLISHED_TOOLS.find((tool) => tool.id === 'csv-to-json')?.maxInputBytes).toBe(5 * 1024 * 1024);
   });
 
   it('has complete, unique metadata for every tool', () => {
@@ -131,6 +135,8 @@ describe('tool registry and documentation compliance', () => {
       'pdf-to-jpg': 'pdf.test.ts',
       'pdf-to-text': 'pdf-text.test.ts',
       'pdf-workspace': 'pdf.test.ts',
+      'heic-to-jpg': 'heic-to-jpg.test.ts',
+      'csv-cleaner': 'csv-cleaner.test.ts',
     };
     const e2eKeys: Record<string, string> = {
       'case-converter': 'text-presets.spec.ts',
@@ -183,8 +189,9 @@ describe('tool registry and documentation compliance', () => {
   });
 
   it('publishes only verified app claims and keeps pending apps unpublished', () => {
-    expect(VERIFIED_APPS).toHaveLength(1);
-    expect(VERIFIED_APPS[0]?.slug).toBe('namerly');
+    expect(VERIFIED_APPS).toHaveLength(2);
+    expect(VERIFIED_APPS.map((app) => app.slug)).toEqual(['batchlume', 'namerly']);
+    expect(APPS.some((app) => app.status === 'pending-verification')).toBe(false);
     for (const app of APPS) {
       if (app.status === 'verified') {
         expect(validateAppEntry(app)).toEqual([]);

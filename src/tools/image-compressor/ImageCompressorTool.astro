@@ -1,6 +1,9 @@
 ---
 import ToolShell from '../../components/tool/ToolShell.astro';
 import Icon from '../../components/ui/Icon.astro';
+import { batchlumeStoreUrl } from '../../data/batchlume';
+
+const batchlumeLimitUrl = batchlumeStoreUrl('image_studio_batch_limit');
 
 interface Props {
   /** Default target size in KB for a preset landing page. */
@@ -19,12 +22,25 @@ const { target } = Astro.props;
     <label class="dropzone" id="ic-zone" for="ic-file">
       <Icon name="upload" size={28} />
       <span class="dropzone-title" data-dropzone-title>Drop an image here</span>
-      <span class="dropzone-hint" data-dropzone-hint>JPG, PNG or WebP · up to 20 MiB each · add several for batch</span>
+      <span class="dropzone-hint" data-dropzone-hint>JPG, PNG, WebP, HEIC or HEIF · up to 20 MiB each · add several for batch</span>
       <span class="btn btn-secondary btn-sm mt-2">Choose image</span>
-      <input id="ic-file" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+      <input id="ic-file" type="file" accept="image/jpeg,image/png,image/webp,.heic,.heif,image/heic,image/heif" multiple />
     </label>
 
     <div class="status" id="ic-status" role="status" aria-live="polite"></div>
+
+    <div class="status status--boxed status--warning mt-3" id="ic-limit-cta" hidden>
+      <p class="mb-2"><strong>Need to process more?</strong> Use Batchlume — it still runs on your machine.</p>
+      <a
+        class="btn btn-primary btn-sm"
+        href={batchlumeLimitUrl}
+        data-store-app="batchlume"
+        data-store-campaign="image_studio_batch_limit"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Get Batchlume on Microsoft Store</a>
+      <a class="btn btn-ghost btn-sm" href="/apps/batchlume">Learn about Batchlume</a>
+    </div>
 
     <div class="preview-grid mt-4" id="ic-preview-grid">
       <figure class="preview">

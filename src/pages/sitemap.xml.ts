@@ -34,7 +34,7 @@ export const GET: APIRoute = async () => {
       alternates: homeAlternates,
     })),
     { path: '/tools', lastmod: SITE.contentReviewedAt },
-    { path: '/pdf-tools', lastmod: '2026-12-08' },
+    { path: '/pdf-tools', lastmod: '2026-12-28' },
     { path: '/private-tools', lastmod: '2026-12-07' },
     { path: '/namerly-privacy-policy', lastmod: '2026-12-15' },
     { path: '/privacy/batchlume', lastmod: '2026-12-21' },

@@ -5,6 +5,7 @@
  */
 import type { AppPlatform } from '../lib/app-cta';
 import { NAMERLY_LAST_VERIFIED, NAMERLY_SCREENSHOTS, NAMERLY_STORE_URL } from './namerly';
+import { BATCHLUME_LAST_VERIFIED, BATCHLUME_SCREENSHOTS, BATCHLUME_STORE_URL } from './batchlume';
 
 export interface AppScreenshot {
   src: string;
@@ -35,12 +36,39 @@ export interface AppEntry {
 
 export const APPS: AppEntry[] = [
   {
-    id: 'pixora',
-    slug: 'pixora',
-    name: 'Pixora',
-    tagline: 'Pending verification',
-    platforms: [],
-    status: 'pending-verification',
+    id: 'batchlume',
+    slug: 'batchlume',
+    name: 'Batchlume',
+    tagline: 'Local-first batch image processing for Windows',
+    description:
+      'Local-first Windows batch image studio for resize, crop, conversion, compression, watermarks and rename workflows. Free download; Pro is one-time.',
+    platforms: ['windows'],
+    requirements: 'Windows 10 (64-bit) or Windows 11, x64 desktop.',
+    privacySummary:
+      'Images are processed locally on your Windows device. Batchlume has no account system, no publisher backend, no cloud image upload, and no analytics, telemetry or advertising SDK. Only Microsoft Store APIs handle optional Pro licensing.',
+    version: '1.1.1',
+    price: 'Free edition; Batchlume Pro Lifetime is US$14.49 one-time via Microsoft Store (localized by market)',
+    dataHandling:
+      'Local Windows image processing with local SQLite settings, presets, history and Watch Folder rules. Microsoft Store APIs handle the optional Pro product, purchase and licence checks.',
+    downloads: {
+      windows: BATCHLUME_STORE_URL,
+    },
+    screenshots: BATCHLUME_SCREENSHOTS.map((shot) => ({
+      src: `${shot.basePath}-1584.webp`,
+      alt: shot.alt,
+    })),
+    icon: '/batchlume/batchlume-icon.png',
+    features: [
+      'Saved workflows for resize, crop, padding, format conversion, quality, watermark and rename rules',
+      'Real encoded preview before writing outputs; side-by-side preview in Pro',
+      'Safe local export with read-only sources, collision checks and per-file results',
+      'Free batches up to 50 images; Pro removes the cap and adds output profiles',
+      'Pro Watch Folder automation while Batchlume is open and batchlume-cli.exe scripts',
+      'No account, no upload, no analytics, telemetry or advertising SDK',
+    ],
+    relatedTools: ['image-compressor', 'exif-remover', 'heic-to-jpg', 'csv-cleaner'],
+    status: 'verified',
+    verifiedAt: BATCHLUME_LAST_VERIFIED,
   },
   {
     id: 'namerly',
@@ -66,10 +94,10 @@ export const APPS: AppEntry[] = [
     })),
     icon: '/namerly/namerly-icon.png',
     features: [
+      'Local history with per-file verification and verified undo when files still match',
+      'Transactional two-phase renaming with startup recovery for interrupted batches',
       'Live preview of original and proposed filenames before anything is written',
       'Duplicate-target, existing-file, invalid-name and reserved-name detection',
-      'Transactional two-phase renaming with a durable local journal',
-      'Local history, verified undo and startup recovery for interrupted batches',
       'Free rules: prefix, suffix, literal replace, remove, insert, numbering and case conversion',
       'Pro rules and workflows: regex, metadata/EXIF tokens, recursive folders and advanced filters',
     ],

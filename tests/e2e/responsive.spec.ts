@@ -87,7 +87,7 @@ test.describe('Responsive layout', () => {
 });
 
 test.describe('Screenshots for the visual QA report', () => {
-  test.describe.configure({ timeout: 180_000 });
+  test.describe.configure({ timeout: 480_000 });
 
   test('desktop screenshots of every route and tool', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });

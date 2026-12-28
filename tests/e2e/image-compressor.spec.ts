@@ -36,6 +36,31 @@ test.describe('Image Compressor', () => {
     await expect(page.locator('#ic-download')).toBeDisabled();
   });
 
+  test('accepts HEIC input through the shared local decoder', async ({ page }) => {
+    const sample = readFileSync('tests/fixtures/sample.heic');
+    await page.setInputFiles('#ic-file', { name: 'iphone.heic', mimeType: 'image/heic', buffer: sample });
+    await expect(page.locator('#ic-original-meta')).toContainText('iphone.heic', { timeout: 60000 });
+    await expect(page.locator('#ic-original-meta')).toContainText('HEIC → JPG');
+    await expect(page.locator('#ic-output-meta')).toContainText('image/jpeg');
+  });
+
+  test('shows the Batchlume CTA when the 20-file batch limit is reached', async ({ page }) => {
+    const files = Array.from({ length: 20 }, (_, index) => ({
+      name: `photo-${index + 1}.png`,
+      mimeType: 'image/png',
+      buffer: readFileSync('public/namerly/namerly-icon.png'),
+    }));
+    await page.setInputFiles('#ic-file', files);
+    await expect(page.locator('#ic-limit-cta')).toBeVisible();
+    await expect(page.locator('#ic-limit-cta')).toContainText('Use Batchlume');
+    const link = page.locator('#ic-limit-cta a[data-store-app="batchlume"]');
+    await expect(link).toHaveAttribute('href', /apps\.microsoft\.com\/detail\/9n7dw44s6h13/);
+    await expect(link).toHaveAttribute('href', /utm_campaign=image_studio_batch_limit/);
+    await expect(page.locator('#ic-limit-cta a[href="/apps/batchlume"]')).toBeVisible();
+    await page.click('#ic-clear');
+    await expect(page.locator('#ic-limit-cta')).toBeHidden();
+  });
+
   test('meets a target file size and reports when it cannot', async ({ page }) => {
     const base64 = await page.evaluate(async () => {
       const canvas = document.createElement('canvas');

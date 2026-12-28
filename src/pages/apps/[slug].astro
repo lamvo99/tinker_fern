@@ -4,6 +4,22 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { VERIFIED_APPS } from '../../data/apps';
 import { SITE } from '../../config/site';
+import { storeCampaignUrl } from '../../lib/store-links';
+import {
+  BATCHLUME_ARTICLES,
+  BATCHLUME_AUDIENCES,
+  BATCHLUME_FAQS,
+  BATCHLUME_FEATURE_GROUPS,
+  BATCHLUME_FREE_PRO_ROWS,
+  BATCHLUME_LIMITATIONS,
+  BATCHLUME_PRIVACY_PATH,
+  BATCHLUME_PRODUCT_PATH,
+  BATCHLUME_SAFETY_POINTS,
+  BATCHLUME_SCREENSHOTS,
+  BATCHLUME_STORE_URL,
+  BATCHLUME_WORKFLOW_STEPS,
+  batchlumeStoreUrl,
+} from '../../data/batchlume';
 import {
   NAMERLY_AUDIENCES,
   NAMERLY_ARTICLES,
@@ -26,10 +42,17 @@ export function getStaticPaths() {
 
 const { app } = Astro.props;
 const isNamerly = app.slug === 'namerly';
-const title = isNamerly ? 'Namerly — Safe Batch File Renamer for Windows' : `${app.name} — ${app.tagline}`;
+const isBatchlume = app.slug === 'batchlume';
+const title = isNamerly
+  ? 'Namerly — Safe Batch File Renamer for Windows'
+  : isBatchlume
+    ? 'Batchlume — Batch Image Studio for Windows'
+    : `${app.name} — ${app.tagline}`;
 const description = app.description ?? app.tagline;
 
-const productUrl = `${SITE.url}${NAMERLY_PRODUCT_PATH}`;
+const productUrl = `${SITE.url}${isBatchlume ? BATCHLUME_PRODUCT_PATH : NAMERLY_PRODUCT_PATH}`;
+const batchlumeStore = (campaign: string) => batchlumeStoreUrl(campaign);
+const namerlyStore = (campaign: string) => storeCampaignUrl(NAMERLY_STORE_URL, campaign);
 const schema = isNamerly
   ? [
       {
@@ -89,7 +112,63 @@ const schema = isNamerly
         ],
       },
     ]
-  : [
+  : isBatchlume
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: app.name,
+          description,
+          applicationCategory: 'MultimediaApplication',
+          applicationSubCategory: 'Batch Image Processing',
+          operatingSystem: 'Windows 10, Windows 11, x64',
+          softwareVersion: app.version,
+          url: productUrl,
+          downloadUrl: BATCHLUME_STORE_URL,
+          installUrl: BATCHLUME_STORE_URL,
+          screenshot: BATCHLUME_SCREENSHOTS.map((shot) => `${SITE.url}${shot.basePath}-1584.webp`),
+          featureList: [
+            ...BATCHLUME_FEATURE_GROUPS.map((group) => group.title),
+            'Local-first image processing without an account or cloud upload',
+          ],
+          publisher: { '@type': 'Organization', name: 'XingZhuang' },
+          offers: [
+            {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+              description: 'Free edition from Microsoft Store',
+              url: BATCHLUME_STORE_URL,
+            },
+            {
+              '@type': 'Offer',
+              price: '14.49',
+              priceCurrency: 'USD',
+              description: 'Batchlume Pro Lifetime one-time durable add-on via Microsoft Store (US listing; localized by market)',
+              url: BATCHLUME_STORE_URL,
+            },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: BATCHLUME_FAQS.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+            { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE.url}/apps` },
+            { '@type': 'ListItem', position: 3, name: 'Batchlume', item: productUrl },
+          ],
+        },
+      ]
+    : [
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -126,15 +205,23 @@ const schema = isNamerly
                 <h1>Namerly — safe batch file renaming for Windows</h1>
               </div>
               <p class="lede">
-                Rename multiple files with a live preview, conflict detection, transactional execution and verified undo
-                — without uploading your files or creating an account.
+                Rename multiple files with local history, verified undo and recovery for interrupted batches — plus live
+                preview and conflict checks before anything is written. No uploads or account.
               </p>
               <p class="product-support">
                 Namerly is a local-first Windows desktop app available from Microsoft Store. The Free edition covers the
-                complete safe rename workflow; Namerly Pro is a one-time US$4.99 lifetime purchase.
+                complete safe rename workflow, including undo and local history; Namerly Pro is a one-time US$4.99
+                lifetime purchase.
               </p>
               <div class="product-cta">
-                <a class="btn btn-primary btn-lg" href={NAMERLY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                <a
+                  class="btn btn-primary btn-lg"
+                  href={namerlyStore('namerly_app_hero')}
+                  data-store-app="namerly"
+                  data-store-campaign="namerly_app_hero"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Icon name="download" size={18} /> Download Namerly
                   <Icon name="external-link" size={14} />
                 </a>
@@ -160,18 +247,18 @@ const schema = isNamerly
             <div class="product-hero-media">
               <figure>
                 <img
-                  src="/namerly/02-preview-before-rename-1600.webp"
-                  srcset="/namerly/02-preview-before-rename-800.webp 800w, /namerly/02-preview-before-rename-1600.webp 1600w"
+                  src="/namerly/04-undo-and-recovery-1600.webp"
+                  srcset="/namerly/04-undo-and-recovery-800.webp 800w, /namerly/04-undo-and-recovery-1600.webp 1600w"
                   sizes="(max-width: 899px) 100vw, 560px"
                   width="1600"
                   height="900"
                   loading="eager"
                   decoding="async"
-                  alt="Namerly preview showing two PDF files marked Conflict because both would be renamed to the same target name, with Apply rename disabled."
+                  alt="Namerly History screen showing a completed six-file rename batch with Undo available, per-file verified rows and an Export CSV action."
                 />
                 <figcaption>
-                  Conflict preview: Namerly flags duplicate target names before execution and disables Apply while
-                  selected rows contain a conflict.
+                  Local history and verified undo: completed batches show per-file results, and Undo batch is available
+                  while the files still match the recorded state.
                 </figcaption>
               </figure>
             </div>
@@ -187,10 +274,16 @@ const schema = isNamerly
                   or project assets and want a repeatable way to clean them up without losing track of what changed.
                 </p>
                 <p>
-                  Unlike a quick search-and-replace box, Namerly treats a rename as a planned operation. You stack rules
-                  in an explicit order, inspect every proposed filename, review conflicts and warnings, and only then
-                  apply the validated plan. Completed batches are recorded in local history so you can verify results
-                  and undo the operation when the files still match the recorded state.
+                  Unlike a quick search-and-replace box, Namerly treats a rename as a planned operation. Every completed
+                  batch lands in local history with per-file verification, so you can audit what changed and undo a
+                  whole batch or selected rows when the files still match the recorded state. The transactional engine
+                  keeps a durable local journal, which also powers startup recovery for interrupted batches when the
+                  file state is unambiguous.
+                </p>
+                <p>
+                  Before anything is written, you stack rules in an explicit order, inspect every proposed filename and
+                  review conflicts or invalid names. The validated plan runs only after you apply it; the original
+                  files are never silently overwritten.
                 </p>
                 <h3 id="who-it-is-for">Who Namerly is for</h3>
                 <ul>
@@ -208,8 +301,10 @@ const schema = isNamerly
               <section aria-labelledby="features">
                 <h2 id="features">Core features</h2>
                 <p>
-                  Everything below is implemented in the released Windows app. Features marked Pro can be previewed in
-                  the Free edition; applying a batch that depends on Pro rules or limits requires Namerly Pro.
+                  Everything below is implemented in the released Windows app, starting with the safety trail: local
+                  history and verified undo, transactional execution and interrupted-batch recovery. Features marked Pro
+                  can be previewed in the Free edition; applying a batch that depends on Pro rules or limits requires
+                  Namerly Pro.
                 </p>
                 <div class="product-feature-grid">
                   {NAMERLY_FEATURE_GROUPS.map((group) => (
@@ -255,7 +350,7 @@ const schema = isNamerly
                 <h2 id="screenshots">Inside the app</h2>
                 <p>
                   These are real screenshots of the Namerly Windows release build. They show the workspace, preview,
-                  conflict handling, rule editor and local history without marketing mockups.
+                  local history and undo, conflict handling and rule editor without marketing mockups.
                 </p>
                 <div class="product-gallery">
                   {NAMERLY_SCREENSHOTS.map((shot, index) => (
@@ -299,7 +394,13 @@ const schema = isNamerly
                   Read the <a href={NAMERLY_PRIVACY_PATH}>Namerly privacy policy</a> for the full data-handling
                   description, including local history, metadata reads and Microsoft Store purchase handling. TinkerFern
                   does not host installers; the official download is the{' '}
-                  <a href={NAMERLY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={namerlyStore('namerly_app_safety')}
+                    data-store-app="namerly"
+                    data-store-campaign="namerly_app_safety"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     Microsoft Store listing
                   </a>
                   .
@@ -363,7 +464,14 @@ const schema = isNamerly
                       handles installation, updates, payment and license entitlement.
                     </p>
                     <div class="product-cta">
-                      <a class="btn btn-primary" href={NAMERLY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                      <a
+                        class="btn btn-primary"
+                        href={namerlyStore('namerly_app_download')}
+                        data-store-app="namerly"
+                        data-store-campaign="namerly_app_download"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         Get it from Microsoft Store <Icon name="external-link" size={14} />
                       </a>
                       <a class="btn btn-secondary" href={NAMERLY_GETTING_STARTED_PATH}>
@@ -444,7 +552,9 @@ const schema = isNamerly
                 <p>Pro is US$4.99 one-time lifetime. No subscription.</p>
                 <a
                   class="btn btn-primary btn-sm btn-block"
-                  href={NAMERLY_STORE_URL}
+                  href={namerlyStore('namerly_app_aside')}
+                  data-store-app="namerly"
+                  data-store-campaign="namerly_app_aside"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -452,6 +562,374 @@ const schema = isNamerly
                 </a>
                 <p class="text-xs text-muted mt-3 mb-0">
                   <a href="/apps">All apps</a> · <a href={NAMERLY_PRIVACY_PATH}>Privacy policy</a>
+                </p>
+              </div>
+            </aside>
+          </div>
+        </>
+      ) : isBatchlume ? (
+        <>
+          <header class="product-hero">
+            <div class="product-hero-copy">
+              <div class="eyebrow">
+                <Icon name="grid" size={14} /> Windows desktop application
+              </div>
+              <div class="product-title-row">
+                <img class="product-icon" src={app.icon} width="64" height="64" alt="Batchlume app icon" />
+                <h1>Batchlume — batch image processing for Windows</h1>
+              </div>
+              <p class="lede">
+                Apply resize, crop, format conversion, compression, watermark and rename settings to a folder of images
+                in one local workflow — without uploading them or creating an account.
+              </p>
+              <p class="product-support">
+                Batchlume is a local-first Windows desktop app available from Microsoft Store. The Free edition covers
+                batches up to 50 images and every basic workflow step; Batchlume Pro Lifetime is a one-time US$14.49
+                add-on in the US Store, localized by market.
+              </p>
+              <div class="product-cta">
+                <a
+                  class="btn btn-primary btn-lg"
+                  href={batchlumeStore('batchlume_app_hero')}
+                  data-store-app="batchlume"
+                  data-store-campaign="batchlume_app_hero"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="download" size={18} /> Download Batchlume
+                  <Icon name="external-link" size={14} />
+                </a>
+                <a class="btn btn-secondary" href="/guides/introducing-batchlume-batch-image-studio">
+                  <Icon name="book" size={16} /> Launch guide
+                </a>
+              </div>
+              <ul class="product-facts" aria-label="Batchlume at a glance">
+                <li>
+                  <Icon name="check" size={14} /> Windows 10 &amp; Windows 11, 64-bit desktop
+                </li>
+                <li>
+                  <Icon name="check" size={14} /> Free edition · Pro US$14.49 one-time (US Store)
+                </li>
+                <li>
+                  <Icon name="check" size={14} /> No account · local processing · no ads
+                </li>
+                <li>
+                  <Icon name="check" size={14} /> Version {app.version} · Microsoft Store
+                </li>
+              </ul>
+            </div>
+            <div class="product-hero-media">
+              <figure>
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="/batchlume/01-dashboard-792.avif 792w, /batchlume/01-dashboard-1584.avif 1584w"
+                    sizes="(max-width: 899px) 100vw, 560px"
+                  />
+                  <img
+                    src="/batchlume/01-dashboard-1584.webp"
+                    srcset="/batchlume/01-dashboard-792.webp 792w, /batchlume/01-dashboard-1584.webp 1584w"
+                    sizes="(max-width: 899px) 100vw, 560px"
+                    width="1584"
+                    height="900"
+                    loading="eager"
+                    decoding="async"
+                    alt="Batchlume Queue screen with eight ecommerce product images marked Ready, a batch counter showing 8 of 50 images, an output summary and Preview and Process buttons."
+                  />
+                </picture>
+                <figcaption>
+                  The Queue shows mixed PNG and JPEG source images in the Free edition with an active preset: Fit
+                  1080×1080, 1:1 crop, JPEG quality 82, text watermark and rename.
+                </figcaption>
+              </figure>
+            </div>
+          </header>
+
+          <div class="article-layout product-layout">
+            <article class="prose product-main">
+              <section aria-labelledby="overview">
+                <h2 id="overview">What Batchlume is</h2>
+                <p>
+                  Batchlume is a Windows desktop application for repeatable batch image work. Instead of applying the
+                  same five edits to forty photos by hand, define a workflow once and reuse it for product listings,
+                  blog images, social crops or client folders. Batchlume reads formats, dimensions and sizes, shows
+                  thumbnails, previews the actual encoded result and writes outputs locally.
+                </p>
+                <p>
+                  It is narrower than a photo editor by design. It focuses on the batch pipeline: resize, crop, padding,
+                  format, quality, watermark, filename rules and output profiles. Sources are opened read-only and
+                  collision handling never silently overwrites unless that policy is explicitly selected.
+                </p>
+                <h3 id="who-it-is-for">Who Batchlume is for</h3>
+                <ul>
+                  {BATCHLUME_AUDIENCES.map((audience) => (
+                    <li>{audience}</li>
+                  ))}
+                </ul>
+                <p>
+                  If you only need one quick resize or format conversion in a browser, use{' '}
+                  <a href="/tools/image-compressor">Image Studio</a>. Batchlume is for recurring Windows batches where a
+                  saved workflow, real encoded preview, history and optional Watch Folder or CLI automation save time.
+                </p>
+              </section>
+
+              <section aria-labelledby="features">
+                <h2 id="features">Core features</h2>
+                <p>
+                  Everything below is implemented in the released Windows app. Features marked Pro can be previewed in
+                  the Free edition; applying a batch that depends on Pro rules or limits requires Batchlume Pro.
+                </p>
+                <div class="product-feature-grid">
+                  {BATCHLUME_FEATURE_GROUPS.map((group) => (
+                    <section class="product-feature">
+                      <div class="product-feature-head">
+                        <h3>{group.title}</h3>
+                        <span class:list={['tag', group.badge === 'Pro' ? 'tag--primary' : 'tag--local']}>
+                          {group.badge}
+                        </span>
+                      </div>
+                      <p>{group.description}</p>
+                      <ul>
+                        {group.points.map((point) => (
+                          <li>{point}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              </section>
+
+              <section aria-labelledby="how-it-works">
+                <h2 id="how-it-works">How Batchlume works</h2>
+                <ol class="product-steps">
+                  {BATCHLUME_WORKFLOW_STEPS.map((step) => (
+                    <li>
+                      <h3>{step.title}</h3>
+                      <p>{step.description}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              <section aria-labelledby="screenshots">
+                <h2 id="screenshots">Inside the app</h2>
+                <p>
+                  These are real window captures from the Batchlume release build using generated demo images. They show
+                  the workflow, actual-output preview, results, multi-output profiles, Watch Folder and CLI.
+                </p>
+                <div class="product-gallery">
+                  {BATCHLUME_SCREENSHOTS.map((shot, index) => (
+                    <figure>
+                      <picture>
+                        <source
+                          type="image/avif"
+                          srcset={`${shot.basePath}-792.avif 792w, ${shot.basePath}-1584.avif 1584w`}
+                          sizes="(max-width: 899px) 100vw, 640px"
+                        />
+                        <img
+                          src={`${shot.basePath}-1584.webp`}
+                          srcset={`${shot.basePath}-792.webp 792w, ${shot.basePath}-1584.webp 1584w`}
+                          sizes="(max-width: 899px) 100vw, 640px"
+                          width={shot.width}
+                          height={shot.height}
+                          loading={index === 0 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          alt={shot.alt}
+                        />
+                      </picture>
+                      <figcaption>
+                        <strong>{shot.title}.</strong> {shot.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+                <p class="product-note">
+                  Screenshots were captured from Batchlume 1.1.0; the current Store package is 1.1.1, a packaging fix
+                  that keeps the same features.
+                </p>
+              </section>
+
+              <section aria-labelledby="safety">
+                <h2 id="safety">Privacy and safety</h2>
+                <div class="product-safety-grid">
+                  {BATCHLUME_SAFETY_POINTS.map((item) => (
+                    <section class="product-safety-item">
+                      <h3>
+                        <Icon name="shield" size={16} /> {item.title}
+                      </h3>
+                      <p>{item.description}</p>
+                    </section>
+                  ))}
+                </div>
+                <p>
+                  Read the <a href={BATCHLUME_PRIVACY_PATH}>Batchlume privacy policy</a> for local SQLite data, logs,
+                  Microsoft Store licensing and uninstall details. TinkerFern does not host installers; the official
+                  download is the{' '}
+                  <a
+                    href={batchlumeStore('batchlume_app_safety')}
+                    data-store-app="batchlume"
+                    data-store-campaign="batchlume_app_safety"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Microsoft Store listing
+                  </a>
+                  .
+                </p>
+              </section>
+
+              <section aria-labelledby="free-vs-pro">
+                <h2 id="free-vs-pro">Batchlume Free vs Pro</h2>
+                <p>
+                  Batchlume Free is a complete basic workflow, not a timed demo. Batchlume Pro Lifetime removes the
+                  batch cap and adds advanced controls for regular production work. The US Store price checked on 25
+                  December 2026 was <strong>US$14.49 one-time</strong>; Microsoft Store shows the localized price and
+                  currency for your market, and Pro is not a subscription.
+                </p>
+                <div
+                  class="table-wrap"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Batchlume Free and Pro feature comparison"
+                >
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Capability</th>
+                        <th scope="col">Free</th>
+                        <th scope="col">Pro Lifetime</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {BATCHLUME_FREE_PRO_ROWS.map((row) => (
+                        <tr>
+                          <th scope="row">{row.feature}</th>
+                          <td>{row.free}</td>
+                          <td>{row.pro}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section aria-labelledby="limitations">
+                <h2 id="limitations">What Batchlume does not do</h2>
+                <ul>
+                  {BATCHLUME_LIMITATIONS.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section aria-labelledby="download">
+                <h2 id="download">Download Batchlume</h2>
+                <div class="product-download panel panel--muted">
+                  <img src={app.icon} width="56" height="56" alt="Batchlume app icon" loading="lazy" />
+                  <div>
+                    <h3>Get Batchlume from Microsoft Store</h3>
+                    <p>
+                      Download the Free edition and buy Batchlume Pro Lifetime as a one-time add-on. Microsoft Store
+                      handles installation, updates, payment and licence entitlement.
+                    </p>
+                    <div class="product-cta">
+                      <a
+                        class="btn btn-primary"
+                        href={batchlumeStore('batchlume_app_download')}
+                        data-store-app="batchlume"
+                        data-store-campaign="batchlume_app_download"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Get it from Microsoft Store <Icon name="external-link" size={14} />
+                      </a>
+                      <a class="btn btn-secondary" href={BATCHLUME_PRIVACY_PATH}>
+                        Read the privacy policy
+                      </a>
+                    </div>
+                    <p class="product-note">
+                      Windows 10 and Windows 11, 64-bit. Batchlume has no account system; Store purchases are processed
+                      by Microsoft Store under Microsoft’s terms.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section aria-labelledby="guides">
+                <h2 id="guides">Batchlume guides and resources</h2>
+                <div class="product-resource-grid">
+                  {BATCHLUME_ARTICLES.map((article) => (
+                    <a class="product-resource" href={article.href}>
+                      <span class="tag">{article.label}</span>
+                      <strong>{article.title}</strong>
+                      <span>{article.description}</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+
+              <section aria-labelledby="faq">
+                <h2 id="faq">Frequently asked questions</h2>
+                <div class="faq-list">
+                  {BATCHLUME_FAQS.map((item, index) => (
+                    <details class="faq" open={index === 0}>
+                      <summary>{item.question}</summary>
+                      <p class="faq-answer">{item.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            </article>
+
+            <aside class="article-aside" aria-label="On this page">
+              <h2>On this page</h2>
+              <ul class="toc">
+                <li>
+                  <a href="#overview">What Batchlume is</a>
+                </li>
+                <li>
+                  <a href="#features">Core features</a>
+                </li>
+                <li>
+                  <a href="#how-it-works">How it works</a>
+                </li>
+                <li>
+                  <a href="#screenshots">Inside the app</a>
+                </li>
+                <li>
+                  <a href="#safety">Privacy and safety</a>
+                </li>
+                <li>
+                  <a href="#free-vs-pro">Free vs Pro</a>
+                </li>
+                <li>
+                  <a href="#limitations">Limitations</a>
+                </li>
+                <li>
+                  <a href="#download">Download</a>
+                </li>
+                <li>
+                  <a href="#guides">Guides and resources</a>
+                </li>
+                <li>
+                  <a href="#faq">FAQ</a>
+                </li>
+              </ul>
+              <div class="product-aside-cta">
+                <strong>Free on Microsoft Store</strong>
+                <p>Pro Lifetime is US$14.49 one-time in the US Store. No subscription.</p>
+                <a
+                  class="btn btn-primary btn-sm btn-block"
+                  href={batchlumeStore('batchlume_app_aside')}
+                  data-store-app="batchlume"
+                  data-store-campaign="batchlume_app_aside"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get Batchlume <Icon name="external-link" size={13} />
+                </a>
+                <p class="text-xs text-muted mt-3 mb-0">
+                  <a href="/apps">All apps</a> · <a href={BATCHLUME_PRIVACY_PATH}>Privacy policy</a>
                 </p>
               </div>
             </aside>

@@ -9,59 +9,76 @@ import { buildSearchIndex } from '../lib/search-index';
 import { SITE } from '../config/site';
 import { LOCALES, localizedPath } from '../i18n/config';
 import { NAMERLY_COMPARE_PATH, NAMERLY_GETTING_STARTED_PATH, NAMERLY_PRODUCT_PATH } from '../data/namerly';
+import { BATCHLUME_ARTICLE_PATH, BATCHLUME_PRODUCT_PATH, batchlumeStoreUrl } from '../data/batchlume';
 
 const popular = getPopularTools(12);
+const batchlumeStoreHome = batchlumeStoreUrl('batchlume_home');
 const heroTools = [
   { label: 'Open Image Studio', slug: 'image-compressor' },
-  { label: 'Format JSON', slug: 'json-formatter' },
-  { label: 'Generate a QR code', slug: 'qr-generator' },
-  { label: 'Count words', slug: 'word-counter' },
+  { label: 'Convert HEIC to JPG', slug: 'heic-to-jpg' },
+  { label: 'Open PDF Workspace', slug: 'pdf-workspace' },
+  { label: 'Clean a CSV', slug: 'csv-cleaner' },
 ];
 
 const useCases = [
   {
-    title: 'For developers',
+    title: 'Images & photos',
     links: [
-      { label: 'JSON formatter', slug: 'json-formatter' },
-      { label: 'Base64 encoder', slug: 'base64' },
-      { label: 'UUID generator', slug: 'uuid-generator' },
-      { label: 'Text diff', slug: 'text-diff' },
-      { label: 'URL encoder', slug: 'url-encoder-decoder' },
-      { label: 'JWT decoder', slug: 'jwt-decoder' },
-      { label: 'Hash generator', slug: 'hash-generator' },
-      { label: 'JSON to CSV', slug: 'json-to-csv' },
-      { label: 'CSV to JSON', slug: 'csv-to-json' },
-      { label: 'JSON to YAML', slug: 'json-yaml' },
+      { label: 'Image Studio (compress, resize, convert)', slug: 'image-compressor' },
+      { label: 'HEIC to JPG', slug: 'heic-to-jpg' },
+      { label: 'Remove photo metadata', slug: 'exif-remover' },
+      { label: 'JPG to PDF', slug: 'jpg-to-pdf' },
+      { label: 'PDF to JPG', slug: 'pdf-to-jpg' },
+      { label: 'Favicon & app icons', slug: 'favicon-generator' },
       { label: 'Image to Base64', slug: 'image-to-base64' },
     ],
   },
   {
-    title: 'For designers',
+    title: 'PDF documents',
     links: [
-      { label: 'Color palette', slug: 'color-palette' },
-      { label: 'Color converter', slug: 'color-converter' },
-      { label: 'Contrast checker', slug: 'color-contrast-checker' },
-      { label: 'Favicon & app icons', slug: 'favicon-generator' },
-      { label: 'Image Studio', slug: 'image-compressor' },
-      { label: 'QR generator', slug: 'qr-generator' },
-    ],
-  },
-  {
-    title: 'Everyday tasks',
-    links: [
-      { label: 'Word counter', slug: 'word-counter' },
-      { label: 'Percentage calculator', slug: 'percentage-calculator' },
-      { label: 'Date calculator', slug: 'date-calculator' },
-      { label: 'Unit converter', slug: 'unit-converter' },
-      { label: 'Unix timestamp', slug: 'unix-timestamp-converter' },
-      { label: 'JPG to PDF', slug: 'jpg-to-pdf' },
+      { label: 'PDF Workspace (merge + organize)', slug: 'pdf-workspace' },
       { label: 'Merge PDF', slug: 'merge-pdf' },
       { label: 'Split PDF', slug: 'split-pdf' },
       { label: 'Organize PDF', slug: 'organize-pdf' },
       { label: 'PDF to JPG', slug: 'pdf-to-jpg' },
       { label: 'PDF to text', slug: 'pdf-to-text' },
-      { label: 'Remove photo metadata', slug: 'exif-remover' },
+      { label: 'JPG to PDF', slug: 'jpg-to-pdf' },
+    ],
+  },
+  {
+    title: 'CSV, JSON & text data',
+    links: [
+      { label: 'CSV Cleaner', slug: 'csv-cleaner' },
+      { label: 'CSV to JSON', slug: 'csv-to-json' },
+      { label: 'JSON to CSV', slug: 'json-to-csv' },
+      { label: 'JSON formatter & validator', slug: 'json-formatter' },
+      { label: 'JSON to YAML', slug: 'json-yaml' },
+      { label: 'Text Toolkit', slug: 'text-toolkit' },
+      { label: 'Word counter', slug: 'word-counter' },
+      { label: 'Text diff', slug: 'text-diff' },
       { label: 'Case converter', slug: 'case-converter' },
+      { label: 'Remove duplicate lines', slug: 'remove-duplicate-lines' },
+      { label: 'Sort lines', slug: 'sort-lines' },
+      { label: 'Remove extra spaces', slug: 'remove-extra-spaces' },
+    ],
+  },
+  {
+    title: 'Developer, design & everyday tools',
+    links: [
+      { label: 'QR generator', slug: 'qr-generator' },
+      { label: 'Password generator', slug: 'password-generator' },
+      { label: 'Color palette', slug: 'color-palette' },
+      { label: 'Color converter', slug: 'color-converter' },
+      { label: 'Contrast checker', slug: 'color-contrast-checker' },
+      { label: 'Percentage calculator', slug: 'percentage-calculator' },
+      { label: 'Date calculator', slug: 'date-calculator' },
+      { label: 'Unit converter', slug: 'unit-converter' },
+      { label: 'Base64 encoder', slug: 'base64' },
+      { label: 'URL encoder', slug: 'url-encoder-decoder' },
+      { label: 'JWT decoder', slug: 'jwt-decoder' },
+      { label: 'Hash generator', slug: 'hash-generator' },
+      { label: 'Unix timestamp', slug: 'unix-timestamp-converter' },
+      { label: 'UUID generator', slug: 'uuid-generator' },
     ],
   },
 ];
@@ -107,19 +124,19 @@ const alternates = [
 ---
 
 <BaseLayout
-  title="Free Online Tools – No Upload, No Signup"
-  description="Free online tools for PDF, images, JSON, text and calculations. No upload, no signup; everything runs locally in your browser."
+  title="Free Image, PDF & Data Tools – No Upload"
+  description="Compress or convert images, edit PDFs, clean CSV and JSON, and use everyday text, developer and calculation tools locally in your browser. No upload."
   schema={[websiteSchema, organizationSchema]}
   locale="en"
   alternates={alternates}
 >
   <section class="hero">
     <div class="container hero-inner">
-      <span class="tag tag--primary"><Icon name="lock" size={12} /> {toolCount} tools · everything runs locally</span>
-      <h1 class="hero-title mt-4">Free online tools that <span class="accent">run in your browser.</span></h1>
+      <span class="tag tag--primary"><Icon name="lock" size={12} /> {toolCount} tools · files stay on your device</span>
+      <h1 class="hero-title mt-4">Process images, PDFs and data <span class="accent">on your device.</span></h1>
       <p class="hero-sub">
-        Privacy-friendly tools for text, data, images, colors and everyday math. No account, no upload — your files and
-        input stay on your device.
+        Compress and convert photos, edit PDF pages, clean CSV and JSON, and finish everyday text, developer and design
+        tasks — all locally in your browser. No account, no upload.
       </p>
 
       <form class="hero-search" action="/search" method="get" role="search">
@@ -129,7 +146,7 @@ const alternates = [
           id="hero-search-input"
           type="search"
           name="q"
-          placeholder="Search for a tool, e.g. compress image or format JSON"
+          placeholder="Search for a tool, e.g. convert HEIC, merge PDF or clean CSV"
           autocomplete="off"
           enterkeyhint="search"
         />
@@ -152,8 +169,8 @@ const alternates = [
   <section class="container section--tight" aria-labelledby="popular-heading">
     <div class="section-head">
       <div>
-        <h2 id="popular-heading">Popular tools</h2>
-        <p>Start a task in one click. Every tool works without an account.</p>
+        <h2 id="popular-heading">Popular file tools</h2>
+        <p>Images, PDFs and data first — every tool works without an account.</p>
       </div>
       <a class="section-link" href="/tools">All {toolCount} tools →</a>
     </div>
@@ -185,7 +202,7 @@ const alternates = [
     <div class="section-head">
       <div>
         <h2 id="categories-heading">Browse categories</h2>
-        <p>Find the right tool by the task you are doing.</p>
+        <p>Start with images, PDFs and data files, then explore the rest of the toolbox.</p>
       </div>
     </div>
     <div class="category-grid">
@@ -212,7 +229,7 @@ const alternates = [
         <p>Jump straight to the tools that fit your work.</p>
       </div>
     </div>
-    <div class="tool-grid tool-grid--3">
+    <div class="usecase-grid">
       {
         useCases.map((group) => (
           <div class="panel">
@@ -229,9 +246,62 @@ const alternates = [
       }
     </div>
     <p class="text-sm text-muted mt-4">
-      Working with a PDF? Open the <a href="/pdf-tools">local PDF tools</a> overview to compare merge, split, organise, image
-      conversion and text extraction.
+      Working with a PDF? Open the <a href="/pdf-tools">local PDF tools</a> overview or the
+      <a href="/category/pdf">PDF category</a> to compare PDF Workspace with merge, split, organize, image conversion and
+      text extraction.
     </p>
+  </section>
+
+  <section class="container section--tight section--defer" aria-labelledby="batchlume-heading">
+    <div class="panel home-product">
+      <div class="home-product-copy">
+        <span class="tag tag--primary"><Icon name="grid" size={12} /> Windows app · Batchlume</span>
+        <h2 id="batchlume-heading">Need repeatable batch image processing on Windows?</h2>
+        <p>
+          Batchlume is a local-first Windows batch image studio: resize, crop, convert, compress, watermark and rename a
+          folder of images through one saved workflow. Preview the actual encoded output before writing files, and keep
+          every source image untouched.
+        </p>
+        <ul class="home-product-points">
+          <li><Icon name="check" size={14} /> Free edition; Batchlume Pro Lifetime is US$14.49 one-time (US Store, localized by market)</li>
+          <li><Icon name="check" size={14} /> Free handles up to 50 images per batch; Pro removes the cap and adds output profiles, Watch Folder and CLI</li>
+          <li><Icon name="check" size={14} /> Local processing with no account, cloud upload, analytics or telemetry</li>
+        </ul>
+        <div class="toolbar">
+          <a class="btn btn-primary" href={BATCHLUME_PRODUCT_PATH}
+            >Explore Batchlume <Icon name="arrow-right" size={16} /></a
+          >
+          <a class="btn btn-secondary" href={BATCHLUME_ARTICLE_PATH}>Launch guide</a>
+          <a
+            class="btn btn-ghost"
+            href={batchlumeStoreHome}
+            data-store-app="batchlume"
+            data-store-campaign="batchlume_home"
+            target="_blank"
+            rel="noopener noreferrer">Microsoft Store <Icon name="external-link" size={14} /></a
+          >
+        </div>
+      </div>
+      <div class="home-app-media">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="/batchlume/01-dashboard-792.avif 792w, /batchlume/01-dashboard-1584.avif 1584w"
+            sizes="(max-width: 767px) 100vw, 440px"
+          />
+          <img
+            src="/batchlume/01-dashboard-1584.webp"
+            srcset="/batchlume/01-dashboard-792.webp 792w, /batchlume/01-dashboard-1584.webp 1584w"
+            sizes="(max-width: 767px) 100vw, 440px"
+            width="1584"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            alt="Batchlume Queue screen with eight ecommerce product images marked Ready, a batch counter showing 8 of 50 images, an output summary and Preview and Process buttons."
+          />
+        </picture>
+      </div>
+    </div>
   </section>
 
   <section class="container section--tight section--defer" aria-labelledby="namerly-heading">
@@ -240,14 +310,14 @@ const alternates = [
         <span class="tag tag--primary"><Icon name="grid" size={12} /> Windows app · Namerly</span>
         <h2 id="namerly-heading">Need to rename files in bulk on Windows?</h2>
         <p>
-          Namerly is a local-first Windows batch file renamer with a live preview, conflict detection, transactional
-          execution and verified undo. Review every filename before applying; files stay on your PC, with no account or
-          cloud upload.
+          Namerly is a local-first Windows batch file renamer built around a safety trail: local history, verified undo
+          and recovery for interrupted batches. Preview every filename and catch conflicts before anything is written;
+          files stay on your PC, with no account or cloud upload.
         </p>
         <ul class="home-product-points">
+          <li><Icon name="check" size={14} /> Local history with per-file verification and verified undo</li>
+          <li><Icon name="check" size={14} /> Recovery for interrupted batches from a durable local journal</li>
           <li><Icon name="check" size={14} /> Free edition; Pro is US$4.99 one-time lifetime</li>
-          <li><Icon name="check" size={14} /> Up to 200 files per batch in Free; no 200-file cap in Pro</li>
-          <li><Icon name="check" size={14} /> Prefix, suffix, replace, numbering, regex and metadata rules</li>
         </ul>
         <div class="toolbar">
           <a class="btn btn-primary" href={NAMERLY_PRODUCT_PATH}
@@ -403,6 +473,12 @@ const alternates = [
   </script>
 
   <style>
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
     .home-product {
       display: grid;
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -440,7 +516,8 @@ const alternates = [
       color: var(--color-success);
     }
 
-    .home-product-media img {
+    .home-product-media img,
+    .home-app-media img {
       display: block;
       width: 100%;
       height: auto;
@@ -451,6 +528,10 @@ const alternates = [
     }
 
     @media (max-width: 767px) {
+      .usecase-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       .home-product {
         grid-template-columns: minmax(0, 1fr);
         padding: var(--space-4);

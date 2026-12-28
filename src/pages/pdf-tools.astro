@@ -35,6 +35,11 @@ const faqs = [
       'Merge, reorder, rotate, delete, split or extract pages in the PDF Workspace, build a PDF from images, render pages to JPG/PNG, and extract selectable text. OCR is not included because it needs a separate recognition engine.',
   },
   {
+    question: 'Should I use PDF Workspace or Merge, Split and Organize PDF?',
+    answer:
+      'Use PDF Workspace when one job needs several steps in a single session: add multiple PDFs, reorder, rotate, delete or untick pages, then export one merged PDF or a selected-pages PDF. Use Merge PDF when you only need to join files in order and keep every page, Split PDF when you know the page ranges to extract from one file, and Organize PDF when you only need to rotate, move or delete pages in one PDF. The focused tools are quicker for a single action; Workspace avoids re-exporting between steps.',
+  },
+  {
     question: 'Can I use these tools offline?',
     answer:
       'After the page and its scripts are cached, the tools can work offline. The first visit needs a connection to load the page and the PDF engine.',
@@ -92,7 +97,8 @@ const schema = [
         without sending the PDF to a server.
       </p>
       <p class="hint">
-        <a href="/tools">All tools</a> · <a href="/private-tools">How local processing works</a>
+        <a href="/category/pdf">PDF category</a> · <a href="/tools">All tools</a> ·
+        <a href="/private-tools">How local processing works</a>
       </p>
     </header>
 
@@ -115,11 +121,24 @@ const schema = [
         </p>
 
         <h2>Choose the right PDF tool</h2>
+        <p>
+          Pick <a href="/tools/pdf-workspace">PDF Workspace</a> when one document needs several steps: combine multiple
+          PDFs, then reorder, rotate, delete or untick pages before exporting one merged PDF or a selected-pages PDF. Use
+          the focused tools for a single job — <a href="/tools/merge-pdf">Merge PDF</a> to join files in order,
+          <a href="/tools/split-pdf">Split PDF</a> to extract known page ranges, or
+          <a href="/tools/organize-pdf">Organize PDF</a> to rotate, move or delete pages in one PDF. All four share the
+          same local page-copy engine and limits.
+        </p>
         <table>
           <thead>
             <tr><th scope="col">Task</th><th scope="col">Tool</th><th scope="col">Output</th></tr>
           </thead>
           <tbody>
+            <tr
+              ><td>Combine, reorder, rotate, delete or extract in one session</td><td
+                ><a href="/tools/pdf-workspace">PDF Workspace</a></td
+              ><td>Merged or selected-pages PDF</td></tr
+            >
             <tr
               ><td>Combine files in a chosen order</td><td><a href="/tools/merge-pdf">Merge PDF</a></td><td
                 >One merged PDF</td
@@ -131,7 +150,7 @@ const schema = [
               ></tr
             >
             <tr
-              ><td>Rotate, move or delete pages</td><td><a href="/tools/organize-pdf">Organize PDF</a></td><td
+              ><td>Rotate, move or delete pages in one PDF</td><td><a href="/tools/organize-pdf">Organize PDF</a></td><td
                 >Reorganised PDF</td
               ></tr
             >

@@ -1,4 +1,4 @@
-export type CategoryId = 'text-data' | 'developer' | 'generators' | 'security' | 'design' | 'calculators' | 'image';
+export type CategoryId = 'image' | 'pdf' | 'text-data' | 'developer' | 'design' | 'generators' | 'calculators' | 'security';
 
 export interface Category {
   id: CategoryId;
@@ -18,12 +18,25 @@ export const CATEGORIES: Category[] = [
     slug: 'image',
     name: 'Image & Media',
     shortName: 'Image',
-    description: 'Compress, resize and convert images without uploading them.',
+    description: 'Compress, resize, convert, clean metadata and batch-process images locally.',
     seoDescription:
-      'Compress, resize and convert images in your browser. JPG, PNG and WebP tools with file-size comparison, no upload and no account.',
+      'Compress, resize, convert and batch-process images in your browser. JPG, PNG, WebP and HEIC tools with metadata removal, no upload and no account.',
     intro:
-      'Prepare images for the web, apps and sharing. These tools decode and re-encode your file inside the browser tab, so the original never leaves your device.',
+      'Prepare images for the web, apps and sharing. Compress or resize in Image Studio, convert iPhone HEIC photos to JPG, remove EXIF/GPS metadata losslessly, and batch local jobs. Files are decoded in the browser tab, so originals never leave your device.',
     icon: 'image',
+    featured: true,
+  },
+  {
+    id: 'pdf',
+    slug: 'pdf',
+    name: 'PDF',
+    shortName: 'PDF',
+    description: 'Merge, split, organize and convert PDF pages without uploading files.',
+    seoDescription:
+      'Merge, split, organize, rotate and convert PDF pages locally in your browser. PDF Workspace plus focused merge, split, organize and conversion tools.',
+    intro:
+      'Work with PDFs without uploading contracts, invoices or scans. Use PDF Workspace for combined multi-step jobs, or pick a focused tool for merging, extracting a page range, rotating/reordering pages, building a PDF from images, rendering pages to JPG or extracting selectable text.',
+    icon: 'file-text',
     featured: true,
   },
   {
@@ -31,13 +44,39 @@ export const CATEGORIES: Category[] = [
     slug: 'text-data',
     name: 'Text & Data',
     shortName: 'Text & Data',
-    description: 'Format, clean, compare and inspect text and JSON.',
+    description: 'Clean CSV, convert JSON, format data and transform text locally.',
     seoDescription:
-      'Format and validate JSON, transform text, count words and compare documents. Free browser tools with local processing and no upload.',
+      'Clean CSV, convert CSV and JSON, format JSON, transform text and count words in your browser. Free tools with local processing and no upload.',
     intro:
-      'Everyday text hygiene and data inspection: validate JSON, transform case, count characters and compare two versions of a document line by line. Processing is local and instant.',
+      'Everyday data hygiene and text work: clean CSV exports, convert between CSV, JSON and YAML, validate JSON, deduplicate or sort lines, and count words in any script. Processing is local and instant.',
     icon: 'text',
     featured: true,
+  },
+  {
+    id: 'developer',
+    slug: 'developer',
+    name: 'Developer',
+    shortName: 'Developer',
+    description: 'Encoding and identifier utilities for development work.',
+    seoDescription:
+      'Base64 encoding, URL encoding, UUID, timestamp and developer utilities. Fast, local browser tools with no account and no data upload.',
+    intro:
+      'Small, dependable developer utilities that answer a single question quickly. They run locally and keep payloads, tokens and identifiers out of network logs.',
+    icon: 'code',
+    featured: false,
+  },
+  {
+    id: 'design',
+    slug: 'design',
+    name: 'Color & Design',
+    shortName: 'Design',
+    description: 'Build palettes, convert color and generate favicon and app icon sets.',
+    seoDescription:
+      'Generate color palettes, convert HEX, RGB and HSL, check WCAG contrast and create favicon or app icon packages locally without upload.',
+    intro:
+      'Practical color and asset tooling for interfaces and brands: convert between HEX, RGB and HSL, generate harmonious palettes, check WCAG contrast ratios and build favicon or app icon folders.',
+    icon: 'palette',
+    featured: false,
   },
   {
     id: 'generators',
@@ -50,7 +89,7 @@ export const CATEGORIES: Category[] = [
     intro:
       'Create assets you can download and use immediately. Generation happens in your browser, so the content of a QR code, password or identifier is never sent to a server.',
     icon: 'sparkles',
-    featured: true,
+    featured: false,
   },
   {
     id: 'calculators',
@@ -63,32 +102,6 @@ export const CATEGORIES: Category[] = [
     intro:
       'Quick, transparent arithmetic and date math. Each calculator shows the formula or conversion reference it uses so you can check the result yourself.',
     icon: 'calculator',
-    featured: true,
-  },
-  {
-    id: 'design',
-    slug: 'design',
-    name: 'Color & Design',
-    shortName: 'Design',
-    description: 'Build palettes and convert color formats.',
-    seoDescription:
-      'Generate color palettes, convert HEX, RGB and HSL, and check WCAG contrast. Free design tools that run locally without upload.',
-    intro:
-      'Practical color tooling for interfaces and brand assets: convert between HEX, RGB and HSL, generate harmonious palettes and check WCAG contrast ratios.',
-    icon: 'palette',
-    featured: true,
-  },
-  {
-    id: 'developer',
-    slug: 'developer',
-    name: 'Developer',
-    shortName: 'Developer',
-    description: 'Encoding and identifier utilities for development work.',
-    seoDescription:
-      'Base64 encoding, UUID generation and other developer utilities. Fast, local browser tools with no account and no data upload.',
-    intro:
-      'Small, dependable developer utilities that answer a single question quickly. They run locally and keep payloads, tokens and identifiers out of network logs.',
-    icon: 'code',
     featured: false,
   },
   {

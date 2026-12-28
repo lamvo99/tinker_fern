@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import { SITE } from '../config/site';
 
 const title = 'Terms of Use — Free Browser Tools';
 const description =
   'Plain-language terms for using these free browser utilities: acceptable use, no warranty, your responsibility for files and results, and intellectual property.';
-const updated = 'December 17, 2026';
+const updated = 'December 28, 2026';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -87,8 +88,8 @@ const updated = 'December 17, 2026';
 
         <h2 id="contact">Contact</h2>
         <p>
-          Questions about these terms go through the <a href="/contact">contact page</a>. The operator’s legal identity
-          and governing-law details must be completed by the site owner before public release.
+          {SITE.name} is a brand of {SITE.legalName}. Questions about these terms go through the
+          <a href="/contact">contact page</a>.
         </p>
 
         <p class="text-sm text-muted">

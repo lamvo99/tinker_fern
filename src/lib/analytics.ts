@@ -6,6 +6,8 @@
  * User text, filenames, values and outputs are never accepted as properties.
  */
 
+import { trackWebEvent } from './web-analytics';
+
 const ALLOWED_EVENTS = new Set([
   'tool_view',
   'tool_start',
@@ -122,7 +124,15 @@ const tracker = createTracker(analyticsConfig(), {
 });
 
 export function track(event: string, props: AnalyticsProps = {}): boolean {
-  return tracker.track(event, props);
+  const sent = tracker.track(event, props);
+  if (ALLOWED_EVENTS.has(event)) {
+    try {
+      trackWebEvent(event, sanitizeProperties(props));
+    } catch {
+      /* Measurement must never break a tool interaction. */
+    }
+  }
+  return sent;
 }
 
 export function activeToolId(): string | undefined {

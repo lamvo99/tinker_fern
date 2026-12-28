@@ -50,21 +50,25 @@ npm run icons               # regenerate icons, favicon and og-default
 
 ## Configuration
 
-| Variable               | Purpose                                                                         | Default      |
-| ---------------------- | ------------------------------------------------------------------------------- | ------------ |
-| `SITE_URL`             | Deprecated override; canonical origin is fixed to `https://www.tinkerfern.work` | —            |
-| `PUBLIC_CONTACT_EMAIL` | Monitored contact address shown on `/contact`                                   | unset        |
-| `PUBLIC_STUDIO_NAME`   | Operator name shown on `/contact`                                               | `TinkerFern` |
+| Variable                   | Purpose                                                                         | Default               |
+| -------------------------- | ------------------------------------------------------------------------------- | --------------------- |
+| `SITE_URL`                 | Deprecated override; canonical origin is fixed to `https://www.tinkerfern.work` | —                     |
+| `PUBLIC_CONTACT_EMAIL`     | Monitored contact/support address shown on `/contact`, `/about`, `/privacy`     | `hello@tinkerfern.work` |
+| `PUBLIC_STUDIO_NAME`       | Public brand name                                                               | `TinkerFern`          |
+| `PUBLIC_LEGAL_ENTITY`      | Legal entity shown in the About operator table                                  | `XingZhuang`          |
+| `PUBLIC_GSC_VERIFICATION`  | Optional Google Search Console HTML-tag verification token                      | unset                 |
+| `PUBLIC_ANALYTICS_ENABLED` | Optional extra privacy-wrapper event forwarding (Vercel Web Analytics is built in on production) | `false` |
+| `PUBLIC_ANALYTICS_ENDPOINT`| HTTPS endpoint used only when the optional forwarder is enabled                 | unset                 |
 
 Build with production values:
 
 ```bash
 PUBLIC_CONTACT_EMAIL=hello@tinkerfern.work \
-PUBLIC_STUDIO_NAME="TinkerFern" \
+PUBLIC_LEGAL_ENTITY="XingZhuang" \
 npm run build
 ```
 
-The contact address above is only an example. Use a real monitored inbox. `npm run release:check` intentionally fails while `PUBLIC_CONTACT_EMAIL` is unset or placeholder content remains.
+`hello@tinkerfern.work` is the default public support address; override it with a monitored inbox when needed. Production `www.tinkerfern.work` loads cookieless Vercel Web Analytics from `/_vercel/insights/script.js` (owner must enable Web Analytics in Vercel), and loads no analytics on local/preview/test hosts. `npm run release:check` fails on placeholder content.
 
 ## Structure
 
@@ -97,7 +101,7 @@ No external services, credentials or runtime secrets are required.
 
 ## Privacy
 
-All tool input is processed in browser memory. Preferences are limited to a theme value, favorite tool IDs and recent tool IDs under `tinkerfern.*.localStorage` keys. The service worker caches only site assets, never user files or generated outputs. See `/privacy` for the full policy.
+All tool input is processed in browser memory; HEIC decoding uses a local decoder script downloaded on first use. Preferences are limited to a theme value, favorite tool IDs and recent tool IDs under `tinkerfern.*.localStorage` keys. Production uses cookieless Vercel Web Analytics for aggregate page views and allowlisted non-content events, and Store links carry UTM campaign codes; no tool input, filenames or outputs are sent. The service worker caches only site assets, never user files or generated outputs. See `/privacy` for the full policy.
 
 ## Known release blockers
 

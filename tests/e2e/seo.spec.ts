@@ -31,9 +31,12 @@ const coreRoutes = [
   '/tools',
   '/pdf-tools',
   '/category/image',
+  '/category/pdf',
+  '/category/text-data',
   '/guides',
   '/private-tools',
   '/apps',
+  '/apps/batchlume',
   '/apps/namerly',
   '/guides/namerly-getting-started',
   '/compare/namerly-vs-other-batch-file-renamers',
@@ -51,7 +54,7 @@ test.describe('Static SEO', () => {
     const home = htmlFor('/');
     expect(SITE.name).toBe('TinkerFern');
     expect(new URL(SITE.url).hostname).toBe('www.tinkerfern.work');
-    expect(home).toContain('<title>Free Online Tools');
+    expect(home).toContain('<title>Free Image, PDF');
     expect(home).toContain('property="og:site_name" content="TinkerFern"');
     expect(home).toContain('src="/logo.svg"');
     expect(home).not.toContain('utility.example');
@@ -126,6 +129,7 @@ test.describe('Static SEO', () => {
     expect(sitemap).toContain('/guides</loc>');
     expect(sitemap).toContain('/privacy</loc>');
     expect(sitemap).toContain('/apps</loc>');
+    expect(sitemap).toContain('/apps/batchlume</loc>');
     expect(sitemap).toContain('/apps/namerly</loc>');
     expect(sitemap).toContain('/guides/namerly-getting-started</loc>');
     expect(sitemap).toContain('/compare/namerly-vs-other-batch-file-renamers</loc>');
@@ -164,8 +168,10 @@ test.describe('Static SEO', () => {
     }
     for (const route of [
       '/category/image',
+      '/category/pdf',
       '/guides/json-formatting-validation',
       '/guides/introducing-batchlume-batch-image-studio',
+      '/apps/batchlume',
       '/apps/namerly',
     ]) {
       const image = attr(htmlFor(route), /<meta property="og:image" content="([^"]+)"/);

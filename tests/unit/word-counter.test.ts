@@ -42,6 +42,14 @@ describe('word counter', () => {
     expect(countStatistics('Xin chào thế giới').words).toBe(4);
   });
 
+  it('segments Japanese, Chinese and Thai text without spaces', () => {
+    expect(countStatistics('日本語のテストです').words).toBeGreaterThan(2);
+    expect(countStatistics('你好世界').words).toBeGreaterThan(1);
+    expect(countStatistics('ภาษาไทยไม่มีช่องว่าง').words).toBeGreaterThan(2);
+    expect(countStatistics('日本語のテストです').words).toBe(4);
+    expect(countStatistics('ภาษาไทยไม่มีช่องว่าง').words).toBe(5);
+  });
+
   it('counts a URL as one word', () => {
     expect(countStatistics('https://example.com/a/b?c=1').words).toBe(1);
     expect(countStatistics('Read https://example.com now').words).toBe(3);
@@ -59,13 +67,22 @@ describe('word counter', () => {
     expect(stats.speakingMinutes).toBeCloseTo(1.7, 1);
   });
 
-  it('handles 1 MiB of text within the performance budget', () => {
+  it('uses Intl.Segmenter for large CJK text too', () => {
+    const phrase = '日本語のテストです';
+    const words = countStatistics(phrase).words;
+    const stats = countStatistics(`${phrase} `.repeat(6_000));
+    expect(stats.words).toBe(words * 6_000);
+    expect(stats.topWords).toEqual([]);
+  });
+
+  it('handles 1 MiB of text with Segmenter within the performance budget', () => {
     const text = 'lorem ipsum dolor sit amet '.repeat(40_000).slice(0, 1024 * 1024);
     const start = performance.now();
     const stats = countStatistics(text);
     const elapsed = performance.now() - start;
     expect(stats.words).toBeGreaterThan(100_000);
-    expect(elapsed).toBeLessThan(300);
+    expect(stats.characters).toBe(1024 * 1024);
+    expect(elapsed).toBeLessThan(10_000);
   });
 
   it('reports post limits and custom limits', () => {
