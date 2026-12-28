@@ -49,4 +49,85 @@ test.describe('Search', () => {
     await page.click('[data-clear-filters]');
     await expect(page.locator('[data-empty]')).toBeHidden();
   });
+
+  test('homepage search shows autocomplete suggestions with keyboard selection', async ({ page }) => {
+    await gotoRoute(page, '/');
+    const input = page.locator('#hero-search-input');
+    await input.fill('sear');
+    const list = page.locator('.search-autocomplete');
+    await expect(list).toBeVisible();
+    await expect(input).toHaveAttribute('role', 'combobox');
+    await expect(input).toHaveAttribute('aria-expanded', 'true');
+    await expect(list.locator('[data-search-suggestion]').first()).toBeVisible();
+
+    await input.fill('image');
+    await expect(list).toBeVisible();
+    const badges = await list.locator('.search-kind').evaluateAll((elements) =>
+      elements.map((element) => ({
+        text: element.textContent?.trim().toLowerCase() ?? '',
+        hasIcon: Boolean(element.querySelector('svg')),
+      })),
+    );
+    expect(badges.length).toBeGreaterThanOrEqual(3);
+    expect(badges.every((badge) => badge.hasIcon)).toBe(true);
+    expect(new Set(badges.map((badge) => badge.text)).size).toBeGreaterThanOrEqual(3);
+
+    await page.keyboard.press('ArrowDown');
+    const active = list.locator('[data-search-suggestion][aria-selected="true"]');
+    await expect(active).toHaveCount(1);
+    const href = await active.getAttribute('href');
+    expect(href).toBeTruthy();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(new RegExp(`${href!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+    await expect(page.locator('h1')).toBeVisible();
+  });
+
+  test('search page shows suggestions while typing and closes them with Escape', async ({ page }) => {
+    await gotoRoute(page, '/search');
+    const input = page.locator('[data-search-input]');
+    await input.fill('image');
+    const list = page.locator('.search-autocomplete');
+    await expect(list).toBeVisible();
+    await expect(list).toHaveAttribute('role', 'listbox');
+    await expect(input).toHaveAttribute('aria-controls', 'search-autocomplete-1');
+    await expect(list.locator('[data-search-suggestion]').first()).toBeVisible();
+    await page.keyboard.press('ArrowDown');
+    await expect(input).toHaveAttribute('aria-activedescendant', /search-autocomplete-1-option-0/);
+    await page.keyboard.press('Escape');
+    await expect(list).toBeHidden();
+    await expect(input).toHaveAttribute('aria-expanded', 'false');
+    await input.fill('a');
+    await expect(list).toBeHidden();
+  });
+
+  test('classifies search results with icons and distinct light color tags', async ({ page }) => {
+    await gotoRoute(page, '/search?q=image');
+    const cards = page.locator('[data-search-result]');
+    await expect(cards.first()).toBeVisible();
+    const kinds = await cards.evaluateAll((elements) =>
+      elements.map((element) => ({
+        kind: (element as HTMLElement).dataset.searchKind ?? '',
+        badge: element.querySelector('.search-kind')?.textContent?.trim().toLowerCase() ?? '',
+        hasIcon: Boolean(element.querySelector('.search-kind svg')),
+      })),
+    );
+    const tones = new Set(kinds.map((item) => item.kind));
+    expect(tones.has('tool')).toBe(true);
+    expect(tones.has('guide')).toBe(true);
+    expect(tones.has('category')).toBe(true);
+    expect(kinds.every((item) => item.hasIcon)).toBe(true);
+    expect(kinds.every((item) => item.badge.includes(item.kind === 'compare' ? 'comparison' : item.kind))).toBe(true);
+
+    const colors = await page.locator('[data-search-result]').evaluateAll((elements) =>
+      Array.from(
+        new Set(
+          elements
+            .filter((element) => ['tool', 'guide', 'category'].includes((element as HTMLElement).dataset.searchKind ?? ''))
+            .map((element) => getComputedStyle(element.querySelector('.search-kind') ?? element).backgroundColor),
+        ),
+      ),
+    );
+    expect(colors.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(colors).size).toBeGreaterThanOrEqual(3);
+  });
 });

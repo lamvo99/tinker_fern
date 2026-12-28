@@ -631,6 +631,193 @@ body.nav-open {
   color: var(--color-primary);
 }
 
+/* ---------- Search kinds, suggestions and result cards ---------- */
+.search-kind {
+  --kind-bg: #eef2ff;
+  --kind-fg: #2d4fb5;
+  --kind-border: #d9e2ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border: 1px solid var(--kind-border);
+  border-radius: var(--radius-pill);
+  background: var(--kind-bg);
+  color: var(--kind-fg);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.search-kind svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+
+.search-kind--tool {
+  --kind-bg: #eef2ff;
+  --kind-fg: #2d4fb5;
+  --kind-border: #d9e2ff;
+}
+
+.search-kind--guide {
+  --kind-bg: #ecfdf3;
+  --kind-fg: #18794e;
+  --kind-border: #ccead9;
+}
+
+.search-kind--category {
+  --kind-bg: #fff7e6;
+  --kind-fg: #946200;
+  --kind-border: #f5e3bd;
+}
+
+.search-kind--compare {
+  --kind-bg: #f3f0ff;
+  --kind-fg: #5b46c4;
+  --kind-border: #ded6fa;
+}
+
+.search-kind--app {
+  --kind-bg: #ecf8ff;
+  --kind-fg: #0b6a94;
+  --kind-border: #cfe8f5;
+}
+
+.search-kind--page {
+  --kind-bg: #f1f5f9;
+  --kind-fg: #475569;
+  --kind-border: #dbe3ec;
+}
+
+:root[data-theme='dark'] .search-kind--tool {
+  --kind-bg: rgba(138, 164, 255, 0.14);
+  --kind-fg: #c3d0ff;
+  --kind-border: rgba(138, 164, 255, 0.28);
+}
+
+:root[data-theme='dark'] .search-kind--guide {
+  --kind-bg: rgba(74, 222, 128, 0.12);
+  --kind-fg: #9beeaf;
+  --kind-border: rgba(74, 222, 128, 0.24);
+}
+
+:root[data-theme='dark'] .search-kind--category {
+  --kind-bg: rgba(251, 191, 36, 0.12);
+  --kind-fg: #f6d36d;
+  --kind-border: rgba(251, 191, 36, 0.24);
+}
+
+:root[data-theme='dark'] .search-kind--compare {
+  --kind-bg: rgba(167, 139, 250, 0.14);
+  --kind-fg: #c8b8ff;
+  --kind-border: rgba(167, 139, 250, 0.28);
+}
+
+:root[data-theme='dark'] .search-kind--app {
+  --kind-bg: rgba(56, 189, 248, 0.12);
+  --kind-fg: #9bdcf8;
+  --kind-border: rgba(56, 189, 248, 0.24);
+}
+
+:root[data-theme='dark'] .search-kind--page {
+  --kind-bg: rgba(148, 163, 184, 0.14);
+  --kind-fg: #cbd5e1;
+  --kind-border: rgba(148, 163, 184, 0.24);
+}
+
+.search-result-card {
+  border-top: 2px solid var(--kind-border);
+}
+
+.search-result-card:hover {
+  border-top-color: var(--kind-border);
+}
+
+.search-autocomplete {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: 4px;
+  max-height: min(420px, 68vh);
+  padding: 8px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+  text-align: left;
+}
+
+.search-autocomplete-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.search-autocomplete-item:hover,
+.search-autocomplete-item.is-active,
+.search-autocomplete-item:focus-visible {
+  border-color: var(--kind-border);
+  background: var(--kind-bg);
+  color: var(--color-text);
+}
+
+.search-autocomplete-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.search-autocomplete-title {
+  font-size: var(--text-sm);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.search-autocomplete-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.hero-search .search-autocomplete svg {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  color: currentColor;
+}
+
+@media (max-width: 479px) {
+  .search-autocomplete-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 9px 10px;
+  }
+
+  .search-autocomplete-desc {
+    -webkit-line-clamp: 2;
+  }
+}
+
 /* ---------- Hero ---------- */
 .hero {
   padding-block: clamp(32px, 7vw, 76px) var(--space-10);

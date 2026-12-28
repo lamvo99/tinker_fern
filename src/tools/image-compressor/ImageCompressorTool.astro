@@ -98,6 +98,22 @@ const { target } = Astro.props;
           <p class="field-error" id="ic-resize-error" role="alert"></p>
         </div>
         <div class="field">
+          <label class="checkbox-row" for="ic-remove-bg">
+            <input type="checkbox" id="ic-remove-bg" /> Remove solid background (transparent output)
+          </label>
+        </div>
+        <div class="field" id="ic-remove-bg-fields" hidden>
+          <label class="label" for="ic-bg-tolerance"
+            >Background tolerance <span class="optional" id="ic-bg-tolerance-value">24%</span></label
+          >
+          <input type="range" id="ic-bg-tolerance" min="0" max="100" step="1" value="24" />
+          <p class="hint">
+            Samples the image corners, then clears connected pixels within this colour tolerance. Best for logos, icons,
+            mascots and plain backdrops. Keep PNG or WebP selected to preserve transparency; JPEG will flatten it onto
+            the background colour below.
+          </p>
+        </div>
+        <div class="field">
           <label class="label" for="ic-mode">Compression mode</label>
           <select class="select" id="ic-mode">
             <option value="quality" selected>Quality slider</option>
@@ -171,7 +187,8 @@ const { target } = Astro.props;
     </div>
 
     <p class="hint mt-4 mb-0" id="ic-pipeline-order">
-      Pipeline order: Resize → Format convert → Compress → Strip EXIF/GPS (always applied by canvas re-encoding).
+      Pipeline order: Resize → optional background removal → Format convert → Compress → Strip EXIF/GPS (always applied
+      by canvas re-encoding).
     </p>
 
     <p class="hint mt-4 mb-0">

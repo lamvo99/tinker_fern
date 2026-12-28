@@ -748,10 +748,19 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
   {
     id: 'image-compressor',
     slug: 'image-compressor',
-    name: 'Image Compressor',
-    shortDescription: 'Reduce JPG, PNG and WebP file size in your browser.',
+    name: 'Image Studio: Compress, Resize & Remove Background',
+    shortDescription: 'Compress, resize, convert and remove plain backgrounds from JPG, PNG or WebP images locally.',
     category: 'image',
-    keywords: ['image compressor', 'compress jpg', 'compress png', 'reduce image size', 'compress image to size'],
+    keywords: [
+      'image compressor',
+      'compress jpg',
+      'compress png',
+      'reduce image size',
+      'compress image to size',
+      'remove background',
+      'background remover',
+      'transparent background',
+    ],
     icon: 'compress',
     featured: true,
     popularity: 13,
@@ -768,20 +777,19 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     localProcessing: true,
     offlineSupport: 'partial',
     inputTypes: ['JPG', 'PNG', 'WebP'],
-    outputTypes: ['Compressed image'],
+    outputTypes: ['Compressed image', 'Resized image', 'Transparent PNG/WebP'],
     maxInputBytes: 20971520,
-    reviewedAt: '2026-12-03',
+    reviewedAt: '2026-12-28',
     seo: {
-      title: 'Image Compressor – JPG, PNG, WebP',
+      title: 'Image Compressor, Resizer & Background Remover',
       description:
-        'Compress JPG, PNG and WebP images in your browser with a quality slider or a target file size. Compare before and after; files never leave your device.',
+        'Compress JPG, PNG and WebP images with a quality slider or target size, plus resize, format conversion and simple solid-background removal. No upload.',
       intro:
-        'Shrink an image before uploading it to a site, sending it in a message or adding it to a project. Decoding and encoding happen in the browser tab, and the tool tells you honestly when compression made the file larger.',
+        'Compress, resize, convert and prepare images before uploading or sharing them. Use the quality slider or a target file size, strip EXIF by re-encoding, and optionally remove a plain connected background to transparent PNG or WebP. Decoding and encoding happen in this browser tab.',
       howItWorks: [
-        'Drop a JPG, PNG or WebP file into the dropzone, or use the file picker.',
-        'Adjust the quality for lossy output and choose an output format where supported.',
-        'Or switch to target file size and enter a limit in KB; the tool searches for the highest quality that fits.',
-        'Compare the original and compressed size, then download the result with a safe filename.',
+        'Drop a JPG, PNG or WebP file into the dropzone, or add several for batch processing.',
+        'Adjust the quality for lossy output, opt into target file size, resize before conversion, or turn on Remove solid background.',
+        'Compare the original and processed result, then download the image or ZIP of results with a safe filename.',
       ],
       faq: [
         {
@@ -804,12 +812,23 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
           answer:
             'It encodes the image up to eight times, narrowing the quality range each time, and keeps the highest quality that fits the target. If even 10% quality is too large, it says the target was not reached instead of claiming success. PNG uses lossless encoding, so target size is available for JPEG and WebP only.',
         },
+        {
+          question: 'How does background removal work?',
+          answer:
+            'It samples the corner pixels as a key colour and makes connected pixels within the chosen tolerance transparent. It is designed for logos, icons, mascots and plain product backdrops, not complex photo segmentation; enclosed pockets or hair may need manual cleanup. Choose PNG or WebP to keep transparency.',
+        },
+        {
+          question: 'Does background removal use AI?',
+          answer:
+            'No. It is a deterministic local colour-and-connectivity operation, which keeps the tool fast and fully offline. It cannot separate a subject from a busy or similar-coloured background with AI-level accuracy.',
+        },
       ],
       limitations: [
-        'Accepts JPG, PNG and WebP up to 20 MiB.',
+        'Accepts JPG, PNG and WebP up to 20 MiB per file; batch mode supports up to 20 files and 150 MiB total.',
         'SVG and animated GIF are rejected in this version.',
         'Target size applies to JPEG and WebP; PNG stays lossless.',
         'Canvas encoding strips metadata; transparent images converted to JPEG need a background color.',
+        'Background removal is edge-connected colour keying for plain backdrops, not AI subject segmentation.',
       ],
     },
   },
@@ -2181,10 +2200,19 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
   {
     id: 'favicon-generator',
     slug: 'favicon-generator',
-    name: 'Favicon Generator (ICO & PNG)',
-    shortDescription: 'Create favicon.ico, PNG icons, manifest and HTML snippet.',
+    name: 'Favicon & App Icon Generator',
+    shortDescription: 'Create favicons, full iOS + Android app icons and Windows desktop/mascot icon sets locally.',
     category: 'design',
-    keywords: ['favicon generator', 'ico generator', 'favicon from png', 'apple touch icon', 'site icon'],
+    keywords: [
+      'favicon generator',
+      'app icon generator',
+      'ios app icon',
+      'android adaptive icon',
+      'windows ico',
+      'mascot icon',
+      'ico generator',
+      'favicon from png',
+    ],
     icon: 'image',
     featured: false,
     popularity: 36,
@@ -2193,46 +2221,58 @@ const TOOLS_RAW: Array<Omit<ToolDefinition, 'status'> & { status?: ToolDefinitio
     relatedApps: [],
     localProcessing: true,
     offlineSupport: 'verified',
-    inputTypes: ['PNG', 'JPG', 'WebP'],
-    outputTypes: ['ICO', 'PNG set', 'ZIP', 'Manifest'],
+    inputTypes: ['PNG', 'JPG', 'WebP', 'SVG'],
+    outputTypes: ['ICO', 'PNG', 'ZIP', 'Web manifest', 'iOS AppIcon set', 'Android mipmaps'],
     maxInputBytes: 10485760,
-    reviewedAt: '2026-12-08',
+    reviewedAt: '2026-12-28',
     seo: {
-      title: 'Favicon Generator – ICO & PNG',
+      title: 'Favicon & App Icon Generator',
       description:
-        'Turn a logo into favicon.ico, 16–512 px PNGs, a manifest and ready-to-paste HTML. Everything is generated locally; no upload or account.',
+        'Generate favicons, full iOS and Android app icon folders, and Windows desktop or mascot ICO sets in your browser. No upload, no account.',
       intro:
-        'Create the icon files a modern site needs from one square image. The ZIP contains an ICO, PNG sizes for browser tabs and mobile home screens, a manifest and a head snippet.',
+        'Create the complete icon set for a website, mobile app or Windows desktop app from one image. Choose Web favicon, iOS + Android, or Windows desktop / mascot; customize padding, background color and Android file name; preview live and download a ZIP with the full folder structure.',
       howItWorks: [
-        'Choose a square logo or image up to 10 MiB.',
-        'Generate the ICO, PNG set, manifest and HTML snippet.',
-        'Download the ZIP and copy the files into your site.',
+        'Choose Web favicon, iOS + Android app icon, or Windows desktop / mascot.',
+        'Upload a PNG, JPG, WebP or SVG up to 10 MiB, then adjust padding, background color or Android file name.',
+        'Check the live previews, choose PNG or WebP for previews, and download the complete ZIP package.',
       ],
       faq: [
         {
-          question: 'Which sizes are included?',
+          question: 'What is inside the iOS + Android ZIP?',
           answer:
-            'The ZIP contains favicon.ico with 16, 32 and 48 px images, PNGs at 16, 32, 180, 192 and 512 px, a web manifest and a head snippet.',
+            'It mirrors a production app-icon folder: android/ with Play Store and web icons, mipmap densities from ldpi to xxxhdpi, adaptive-icon XML and background color, plus ios/ with iTunesArtwork images and AppIcon.appiconset including Contents.json. The default package contains 41 files.',
+        },
+        {
+          question: 'What does the Windows desktop / mascot package include?',
+          answer:
+            'Also 24 files: icon.ico and PNGs from 16 to 512 px for your desktop app, mascot.ico and transparent mascot PNGs for a background-free mascot icon, an icon.rc resource script and a README.',
+        },
+        {
+          question: 'How does the Android adaptive foreground work?',
+          answer:
+            'The foreground PNGs are transparent and placed inside the adaptive-icon safe zone, while values/ic_launcher_background.xml stores your chosen background color. The legacy and round launcher PNGs combine background and foreground, and the Play Store icon is an opaque square.',
+        },
+        {
+          question: 'Can I upload an SVG?',
+          answer:
+            'Yes. Self-contained SVG files up to 10 MiB are rasterised locally in the browser. Scripts and inline event attributes are stripped before rendering; SVGs that depend on external resources may fail canvas export.',
         },
         {
           question: 'How is a non-square image handled?',
           answer:
-            'The image is scaled to fit inside a transparent square and centred; nothing is cropped. Add padding to the source if the logo needs more breathing room.',
+            'The foreground is contained inside the icon square and centred, never stretched. Use the size slider to add padding or zoom in when you want an edge-to-edge crop.',
         },
         {
-          question: 'Is the ICO valid?',
+          question: 'Is anything uploaded?',
           answer:
-            'The ICO is a PNG-based icon container with correct directory offsets. Modern browsers and Windows accept it; very old tools may prefer BMP-based ICO files.',
-        },
-        {
-          question: 'Is the image uploaded?',
-          answer: 'No. Resizing, PNG encoding, ICO assembly and ZIP creation all happen in this tab.',
+            'No. Decoding, resizing, drawing, PNG encoding, ICO assembly and ZIP creation all happen in this browser tab. The generator has no upload step or account.',
         },
       ],
       limitations: [
-        'PNG-based ICO only (no BMP fallback).',
-        'Non-square images are contained on a transparent square, not cropped.',
-        'Maximum input is 10 MiB.',
+        'PNG-based ICO only (no BMP fallback); modern Windows accepts PNG-compressed ICO entries.',
+        'Maximum input is 10 MiB; the largest generated iOS iTunesArtwork is 1536×1536 px.',
+        'SVG external resources and complex filters may not render during local canvas export.',
+        'Fonts and tiny details become hard to read below 32 px; test the preview at small sizes.',
       ],
     },
   },

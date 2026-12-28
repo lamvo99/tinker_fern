@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { PNG } from 'pngjs';
 import { gotoRoute, isPng, makeImageBuffer, uploadImage } from './helpers';
 
 test.describe('Image Compressor', () => {
@@ -125,6 +127,78 @@ test.describe('Image Compressor', () => {
     await expect(page.locator('#ic-output-meta')).toContainText('image/jpeg');
     const meta = (await page.locator('#ic-output-meta').textContent()) ?? '';
     expect(Number(/([\d.]+) KB/.exec(meta)?.[1] ?? '0')).toBeLessThanOrEqual(65);
+  });
+
+  test('removes a plain connected background to transparent PNG', async ({ page }) => {
+    const source = new PNG({ width: 48, height: 48 });
+    for (let y = 0; y < 48; y += 1) {
+      for (let x = 0; x < 48; x += 1) {
+        const index = (y * 48 + x) * 4;
+        const foreground = x >= 14 && x <= 33 && y >= 14 && y <= 33;
+        source.data[index] = foreground ? 220 : 243;
+        source.data[index + 1] = foreground ? 32 : 243;
+        source.data[index + 2] = foreground ? 32 : 243;
+        source.data[index + 3] = 255;
+      }
+    }
+    await page.setInputFiles('#ic-file', {
+      name: 'mascot-plain.png',
+      mimeType: 'image/png',
+      buffer: PNG.sync.write(source),
+    });
+    await expect(page.locator('#ic-output-panel')).toBeVisible();
+    await page.selectOption('#ic-format', 'jpeg');
+    await expect(page.locator('#ic-bg-field')).toBeVisible();
+    await page.check('#ic-remove-bg');
+    await expect(page.locator('#ic-format')).toHaveValue('png');
+    await expect(page.locator('#ic-remove-bg-fields')).toBeVisible();
+    await page.click('#ic-run');
+
+    await expect
+      .poll(
+        async () =>
+          page.locator('#ic-output-preview').evaluate(async (image) => {
+            const blob = await fetch((image as HTMLImageElement).src).then((response) => response.blob());
+            const bitmap = await createImageBitmap(blob);
+            const canvas = document.createElement('canvas');
+            canvas.width = bitmap.width;
+            canvas.height = bitmap.height;
+            const context = canvas.getContext('2d');
+            if (!context) return -1;
+            context.drawImage(bitmap, 0, 0);
+            return context.getImageData(0, 0, 1, 1).data[3] ?? -1;
+          }),
+        { timeout: 15000 },
+      )
+      .toBe(0);
+
+    const center = await page.locator('#ic-output-preview').evaluate(async (image) => {
+      const blob = await fetch((image as HTMLImageElement).src).then((response) => response.blob());
+      const bitmap = await createImageBitmap(blob);
+      const canvas = document.createElement('canvas');
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const context = canvas.getContext('2d');
+      if (!context) return null;
+      context.drawImage(bitmap, 0, 0);
+      return Array.from(context.getImageData(24, 24, 1, 1).data);
+    });
+    expect(center?.[3]).toBe(255);
+    expect(center?.[0]).toBeGreaterThan(180);
+    expect(center?.[1]).toBeLessThan(80);
+
+    const downloadPromise = page.waitForEvent('download');
+    await page.click('#ic-download');
+    const download = await downloadPromise;
+    const path = await download.path();
+    if (path) {
+      const bytes = readFileSync(path);
+      expect(isPng(bytes)).toBe(true);
+      const output = PNG.sync.read(bytes);
+      expect(output.data[3]).toBe(0);
+      const centerIndex = (24 * output.width + 24) * 4;
+      expect(output.data[centerIndex + 3]).toBe(255);
+    }
   });
 
   test('processes multiple images in the merged pipeline and downloads a ZIP', async ({ page }) => {

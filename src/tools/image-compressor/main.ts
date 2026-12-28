@@ -23,6 +23,7 @@ import {
 import { savingsPercent, totalBytes, uniqueOutputName } from '../image-batch/logic';
 import { downloadBlob } from '../../lib/download';
 import { setupDropzone, setDropzoneFile, resetDropzone } from '../../lib/dropzone';
+import { flattenCanvasOntoColor, normalizeTolerance, removeBackgroundFromCanvas } from '../../lib/background-removal';
 import { getPreference, setPreference } from '../../lib/prefs';
 
 type OutputFormat = 'jpeg' | 'png' | 'webp';
@@ -59,6 +60,10 @@ export function mountImageCompressor(): void {
   const backgroundInput = required<HTMLInputElement>('#ic-bg', root);
   const resizeCheck = required<HTMLInputElement>('#ic-resize', root);
   const resizeFields = required<HTMLElement>('#ic-resize-fields', root);
+  const removeBgCheck = required<HTMLInputElement>('#ic-remove-bg', root);
+  const removeBgFields = required<HTMLElement>('#ic-remove-bg-fields', root);
+  const bgToleranceInput = required<HTMLInputElement>('#ic-bg-tolerance', root);
+  const bgToleranceValue = required<HTMLElement>('#ic-bg-tolerance-value', root);
   const widthInput = required<HTMLInputElement>('#ic-width', root);
   const heightInput = required<HTMLInputElement>('#ic-height', root);
   const lockCheckbox = required<HTMLInputElement>('#ic-lock', root);
@@ -135,6 +140,7 @@ export function mountImageCompressor(): void {
       : 'PNG is lossless in the browser canvas encoder; the quality slider does not apply.';
     backgroundField.hidden = format !== 'jpeg';
     resizeFields.hidden = !resizeCheck.checked;
+    removeBgFields.hidden = !removeBgCheck.checked;
     if (modeSelect.value !== 'target') qualityValue.textContent = `${qualityInput.value}%`;
     else if (!targetMode) qualityValue.textContent = 'n/a';
   };
@@ -264,6 +270,8 @@ export function mountImageCompressor(): void {
       const targetKb = Math.min(20000, Math.max(5, Number(targetInput.value) || 200));
       const quality = Number(qualityInput.value) / 100;
       const background = format === 'jpeg' ? backgroundInput.value : null;
+      const removeBg = removeBgCheck.checked;
+      const tolerance = normalizeTolerance(Number(bgToleranceInput.value));
       const used = new Set<string>();
       for (const item of batchItems) {
         item.result = undefined;
@@ -277,7 +285,14 @@ export function mountImageCompressor(): void {
           decoded = await decodeImageFile(item.file);
           const plan = planPipelineCanvas(decoded.width, decoded.height, resize.value);
           if (!plan.ok) throw new Error(plan.error);
-          const canvas = drawToCanvas(decoded.source, { ...plan.value, background });
+          let canvas = drawToCanvas(decoded.source, {
+            ...plan.value,
+            background: removeBg ? null : background,
+          });
+          if (removeBg) {
+            removeBackgroundFromCanvas(canvas, tolerance);
+            if (format === 'jpeg') canvas = flattenCanvasOntoColor(canvas, backgroundInput.value);
+          }
           let blob: Blob;
           if (targetMode) {
             const result = await compressToTarget(canvas, mime, targetKb * 1024);
@@ -343,6 +358,8 @@ export function mountImageCompressor(): void {
     const targetMode = modeSelect.value === 'target' && format !== 'png';
     const targetKb = Math.min(20000, Math.max(5, Number(targetInput.value) || 200));
     const background = format === 'jpeg' ? backgroundInput.value : null;
+    const removeBg = removeBgCheck.checked;
+    const tolerance = normalizeTolerance(Number(bgToleranceInput.value));
 
     runButton.disabled = true;
     runButton.setAttribute('aria-busy', 'true');
@@ -354,7 +371,11 @@ export function mountImageCompressor(): void {
         setStatus(status, plan.error, 'error');
         return;
       }
-      const canvas = drawToCanvas(info.source, { ...plan.value, background });
+      let canvas = drawToCanvas(info.source, { ...plan.value, background: removeBg ? null : background });
+      if (removeBg) {
+        removeBackgroundFromCanvas(canvas, tolerance);
+        if (format === 'jpeg') canvas = flattenCanvasOntoColor(canvas, backgroundInput.value);
+      }
       let blob: Blob;
       let usedQuality = Number(qualityInput.value);
       let missedTarget = false;
@@ -555,6 +576,20 @@ export function mountImageCompressor(): void {
     updateFormatUi();
     rerunPipeline();
   });
+  removeBgCheck.addEventListener('change', () => {
+    if (removeBgCheck.checked && formatSelect.value === 'jpeg') {
+      formatSelect.value = 'png';
+      formatUserChanged = true;
+    }
+    updateFormatUi();
+    rerunPipeline();
+  });
+  bgToleranceInput.addEventListener('input', () => {
+    const value = normalizeTolerance(Number(bgToleranceInput.value));
+    bgToleranceValue.textContent = `${value}%`;
+    bgToleranceInput.setAttribute('aria-valuetext', `${value} percent`);
+  });
+  bgToleranceInput.addEventListener('change', rerunPipeline);
   widthInput.addEventListener('input', syncFromWidth);
   heightInput.addEventListener('input', syncFromHeight);
   lockCheckbox.addEventListener('change', () => {
@@ -591,6 +626,10 @@ export function mountImageCompressor(): void {
     originalEmpty.hidden = false;
     originalMeta.textContent = '';
     resizeCheck.checked = false;
+    removeBgCheck.checked = false;
+    bgToleranceInput.value = '24';
+    bgToleranceValue.textContent = '24%';
+    bgToleranceInput.setAttribute('aria-valuetext', '24 percent');
     formatUserChanged = false;
     updateFormatUi();
     resetDropzone(zone, 'Drop an image here', 'JPG, PNG or WebP · up to 20 MiB each · add multiple for batch');
@@ -637,5 +676,7 @@ export function mountImageCompressor(): void {
   updateFormatUi();
   qualityValue.textContent = `${qualityInput.value}%`;
   qualityInput.setAttribute('aria-valuetext', `${qualityInput.value} percent`);
+  bgToleranceValue.textContent = `${bgToleranceInput.value}%`;
+  bgToleranceInput.setAttribute('aria-valuetext', `${bgToleranceInput.value} percent`);
   setStatus(status, 'Your image is processed in this tab. Nothing is uploaded.');
 }
