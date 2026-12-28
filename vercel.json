@@ -3,12 +3,12 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path+/",
-      "destination": "/:path+",
+      "source": "/tools/image-resizer",
+      "destination": "/tools/image-compressor?mode=resize",
       "permanent": true
     },
     {
-      "source": "/tools/image-resizer",
+      "source": "/tools/image-resizer/",
       "destination": "/tools/image-compressor?mode=resize",
       "permanent": true
     },
@@ -18,8 +18,23 @@
       "permanent": true
     },
     {
+      "source": "/tools/image-converter/",
+      "destination": "/tools/image-compressor?mode=convert",
+      "permanent": true
+    },
+    {
       "source": "/tools/batch-image-compressor",
       "destination": "/tools/image-compressor?mode=batch",
+      "permanent": true
+    },
+    {
+      "source": "/tools/batch-image-compressor/",
+      "destination": "/tools/image-compressor?mode=batch",
+      "permanent": true
+    },
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
       "permanent": true
     }
   ],
