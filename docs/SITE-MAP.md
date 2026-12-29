@@ -74,7 +74,7 @@ Verified: 2026-12-28
 - **Batchlume product page:** `/apps/batchlume` added with 7 real screenshots, icon, Free/Pro comparison, FAQ and Microsoft Store CTA; `/apps` now lists two verified Windows apps; sitemap, OG image and SoftwareApplication/FAQ JSON-LD generated. Store links carry unique `utm_campaign` codes and click events.
 - **Image Studio limit CTA:** reaching 20 files or 150 MiB shows the Batchlume message and Store/product links; HEIC/HEIF input is supported through the shared local decoder.
 - **Measurement:** production-only cookieless Vercel Web Analytics loader (`/_vercel/insights/script.js`) plus allowlisted `window.va` event forwarding; optional Google Search Console meta tag via `PUBLIC_GSC_VERIFICATION`; `/privacy` and footer settings updated truthfully.
-- **Publisher identity:** `/about`, `/contact`, `/privacy`, `/terms` and footer state that TinkerFern is a brand of XingZhuang and expose `hello@tinkerfern.work` (overridable with `PUBLIC_CONTACT_EMAIL`).
+- **Publisher identity:** `/about`, `/contact`, `/privacy`, `/terms` and footer state that TinkerFern is a brand of XingZhuang and expose `qingxun5201314@gmail.com` (overridable with `PUBLIC_CONTACT_EMAIL`).
 - **EXIF Remover upgrade:** multi-file batch + ZIP, lossless JPEG/PNG/WebP metadata stripping without recompression, minimal EXIF orientation preserved, HEIC/HEIF converted to clean JPG.
 - **PDF category:** 7 PDF tools moved from Text & Data to `/category/pdf`; `/pdf-tools` and tool FAQs explain when to use PDF Workspace versus Merge, Split or Organize PDF.
 - **New tools (final expansion for now):** `/tools/heic-to-jpg` and `/tools/csv-cleaner` (trim, dedupe, empty rows/columns, unambiguous date normalization, SheetNeat status callout).
@@ -95,7 +95,7 @@ Verified: 2026-12-28
 - **Policy scope:** Batchlume 1.1.0 Windows x64 app, `batchlume-cli.exe` and Watch Folder; local image processing, local SQLite/logs, no image uploads/backend, Microsoft Store licensing, dependencies, diagnostics, retention/deletion, children, security, changes and contact.
 - **Privacy facts verified:** `F:\Application\pixora` source/docs; local Dart `package:image` isolates, WIC metadata/thumbnails, source read-only, atomic export temp files, local SQLite `%APPDATA%\Batchlume\Batchlume\pixora.db`, bounded local logs (can contain file names/paths/errors, no pixels), Store bridge only (`Batchlume.Pro.Lifetime`, `XingZhuang.Batchlume`), 30-day offline licence cache.
 - **Integration:** linked from `/privacy` and footer; sitemap entry added; canonical remains site-wide `https://www.tinkerfern.work/privacy/batchlume` (apex 308 redirects to www).
-- **Unresolved:** `PUBLIC_CONTACT_EMAIL` not set, so no privacy email is invented; page links to `/contact`. Partner Center submission still needs owner Store association/add-on publication/trusted signing/WACK/listing support contact URL per Batchlume `docs/RELEASE_BLOCKERS.md`.
+- **Resolved contact (2026-12-29):** public support email now defaults to `qingxun5201314@gmail.com` (overridable via `PUBLIC_CONTACT_EMAIL`). Partner Center submission still needs owner Store association/add-on publication/trusted signing/WACK/listing support contact URL per Batchlume `docs/RELEASE_BLOCKERS.md`.
 
 ## Namerly content batch 2026-12-21
 

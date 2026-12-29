@@ -17,7 +17,7 @@ const rawUrl = 'https://www.tinkerfern.work';
 const contactEmailRaw = (env.PUBLIC_CONTACT_EMAIL ?? '').trim();
 const contactEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contactEmailRaw)
   ? contactEmailRaw
-  : 'hello@tinkerfern.work';
+  : 'qingxun5201314@gmail.com';
 const legalNameRaw = (env.PUBLIC_LEGAL_ENTITY ?? '').trim();
 const legalName = legalNameRaw || 'XingZhuang';
 const gscVerificationRaw = (env.PUBLIC_GSC_VERIFICATION ?? '').trim();
@@ -39,7 +39,7 @@ export const SITE = {
   brandOf: 'XingZhuang',
   /** Legal/operator identity shown on the About and Contact pages. */
   legalName,
-  /** Public support/privacy email. Defaults to the monitored brand inbox; override with PUBLIC_CONTACT_EMAIL. */
+  /** Public support/privacy email. Defaults to the monitored support inbox; override with PUBLIC_CONTACT_EMAIL. */
   contactEmail,
   /** Optional Google Search Console verification token (meta tag). */
   googleSiteVerification,

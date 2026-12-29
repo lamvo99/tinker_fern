@@ -53,7 +53,7 @@ npm run icons               # regenerate icons, favicon and og-default
 | Variable                   | Purpose                                                                         | Default               |
 | -------------------------- | ------------------------------------------------------------------------------- | --------------------- |
 | `SITE_URL`                 | Deprecated override; canonical origin is fixed to `https://www.tinkerfern.work` | —                     |
-| `PUBLIC_CONTACT_EMAIL`     | Monitored contact/support address shown on `/contact`, `/about`, `/privacy`     | `hello@tinkerfern.work` |
+| `PUBLIC_CONTACT_EMAIL`     | Monitored contact/support address shown on `/contact`, `/about`, `/privacy`     | `qingxun5201314@gmail.com` |
 | `PUBLIC_STUDIO_NAME`       | Public brand name                                                               | `TinkerFern`          |
 | `PUBLIC_LEGAL_ENTITY`      | Legal entity shown in the About operator table                                  | `XingZhuang`          |
 | `PUBLIC_GSC_VERIFICATION`  | Optional Google Search Console HTML-tag verification token                      | unset                 |
@@ -63,12 +63,12 @@ npm run icons               # regenerate icons, favicon and og-default
 Build with production values:
 
 ```bash
-PUBLIC_CONTACT_EMAIL=hello@tinkerfern.work \
+PUBLIC_CONTACT_EMAIL=qingxun5201314@gmail.com \
 PUBLIC_LEGAL_ENTITY="XingZhuang" \
 npm run build
 ```
 
-`hello@tinkerfern.work` is the default public support address; override it with a monitored inbox when needed. Production `www.tinkerfern.work` loads cookieless Vercel Web Analytics from `/_vercel/insights/script.js` (owner must enable Web Analytics in Vercel), and loads no analytics on local/preview/test hosts. `npm run release:check` fails on placeholder content.
+`qingxun5201314@gmail.com` is the default public support address; override it with another monitored inbox when needed. Production `www.tinkerfern.work` loads cookieless Vercel Web Analytics from `/_vercel/insights/script.js` (owner must enable Web Analytics in Vercel), and loads no analytics on local/preview/test hosts. `npm run release:check` fails on placeholder content.
 
 ## Structure
 

@@ -10,7 +10,7 @@ These items cannot be completed truthfully by the engineering agent. They are re
 
 ## Identity and content
 
-4. Real monitored contact email (`PUBLIC_CONTACT_EMAIL`). Still unset after Batchlume privacy policy publication; `/privacy/batchlume` and `/contact` intentionally link to available contact options instead of showing an invented address. Supply and configure before Partner Center submission.
+4. Public support email now defaults to `qingxun5201314@gmail.com` and is shown on `/about`, `/contact`, `/privacy` and app policies. Confirm the inbox is monitored; override with `PUBLIC_CONTACT_EMAIL` if needed.
 5. Legal operator name, address, jurisdiction; legal review of Privacy and Terms.
 6. Approved About/team wording (no invented credentials).
 7. Native-speaker review of the 12 localized home pages (`es`, `pt`, `fr`, `de`, `it`, `ru`, `id`, `ja`, `ko`, `zh`, `ar`, `vi`) before paid promotion. Automated completeness and layout checks pass, but tone and market vocabulary still need a human check.
