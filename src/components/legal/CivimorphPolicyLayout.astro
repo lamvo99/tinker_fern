@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/print.css';
+import { SITE } from '../../config/site';
+import {
+  CIVIMORPH_POLICY_META,
+  CIVIMORPH_POLICY_PATHS,
+  CIVIMORPH_PUBLICATION_GATE_BLOCKERS,
+  CIVIMORPH_PUBLICATION_GATE_BLOCKERS_VI,
+  getCivimorphAlternates,
+  getCivimorphSections,
+  type CivimorphLocale,
+} from '../../data/civimorph-privacy';
+
+interface Props {
+  locale: CivimorphLocale;
+}
+
+const { locale } = Astro.props;
+const isVi = locale === 'vi';
+const sections = getCivimorphSections(locale);
+const blockers = isVi ? CIVIMORPH_PUBLICATION_GATE_BLOCKERS_VI : CIVIMORPH_PUBLICATION_GATE_BLOCKERS;
+const path = CIVIMORPH_POLICY_PATHS[locale];
+const absoluteUrl = new URL(path, SITE.url).href;
+
+const copy = isVi
+  ? {
+      title: 'Chính sách quyền riêng tư Civimorph | TinkerFern',
+      description:
+        'Bản nháp chính sách quyền riêng tư cho Civimorph: Merge & Evolve về lưu cục bộ, Google Play Games, Play Billing, AdMob, UMP và quyền của bạn.',
+      h1: 'Chính sách quyền riêng tư Civimorph',
+      eyebrow: 'Civimorph · Quyền riêng tư',
+      lede: 'Cách Civimorph: Merge & Evolve xử lý dữ liệu trong tệp lưu cục bộ, bản lưu đám mây Google Play Games tùy chọn, giao dịch Google Play, quảng cáo Google AdMob và lựa chọn đồng ý UMP.',
+      meta: `Ngày hiệu lực: ${CIVIMORPH_POLICY_META.effectiveDateVi} · Phiên bản chính sách ${CIVIMORPH_POLICY_META.policyVersion} · Áp dụng cho Civimorph: Merge & Evolve ${CIVIMORPH_POLICY_META.version} (trước phát hành)`,
+      home: 'Trang chủ',
+      privacy: 'Quyền riêng tư',
+      current: 'Chính sách quyền riêng tư Civimorph',
+      breadcrumbAria: 'Đường dẫn',
+      tocTitle: 'Trên trang này',
+      tocAria: 'Mục lục',
+      languageLabel: 'Ngôn ngữ',
+      draftBadge: 'BẢN NHÁP — CHƯA SẴN SÀNG CÔNG BỐ',
+      draftBody:
+        'Trang này là bản nháp cục bộ và không được triển khai, công bố hay dùng làm chính sách quyền riêng tư trên Google Play cho đến khi chủ dự án giải quyết các mục trong cổng công bố.',
+      draftLink: 'Xem cổng công bố tại Mục 55',
+      blockersTitle: 'Các nội dung còn phải xử lý trước khi công bố:',
+      ogImageAlt: 'Chính sách quyền riêng tư Civimorph — bản nháp, chưa sẵn sàng công bố',
+      inLanguage: 'vi',
+      homeHref: '/vi',
+    }
+  : {
+      title: 'Civimorph Privacy Policy | TinkerFern',
+      description:
+        'Draft privacy policy for Civimorph: Merge & Evolve covering local saves, Google Play Games, Play Billing, AdMob and UMP choices.',
+      h1: 'Civimorph Privacy Policy',
+      eyebrow: 'Civimorph · Privacy',
+      lede: 'How Civimorph: Merge & Evolve handles data in local save files, optional Google Play Games cloud saves, Google Play purchases, Google AdMob advertising and UMP consent choices.',
+      meta: `Effective date: ${CIVIMORPH_POLICY_META.effectiveDate} · Policy version ${CIVIMORPH_POLICY_META.policyVersion} · Applies to Civimorph: Merge & Evolve ${CIVIMORPH_POLICY_META.version} (pre-release)`,
+      home: 'Home',
+      privacy: 'Privacy',
+      current: 'Civimorph Privacy Policy',
+      breadcrumbAria: 'Breadcrumb',
+      tocTitle: 'On this page',
+      tocAria: 'Table of contents',
+      languageLabel: 'Language',
+      draftBadge: 'DRAFT — NOT READY FOR PUBLICATION',
+      draftBody:
+        'This local draft must not be deployed, published or used as the Google Play privacy policy until the owner resolves every item in the publication gate.',
+      draftLink: 'See the publication gate in Section 55',
+      blockersTitle: 'Remaining blockers before publication:',
+      ogImageAlt: 'Civimorph Privacy Policy — draft, not ready for publication',
+      inLanguage: 'en',
+      homeHref: '/',
+    };
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: copy.h1,
+    description: copy.description,
+    url: absoluteUrl,
+    inLanguage: copy.inLanguage,
+    datePublished: CIVIMORPH_POLICY_META.effectiveIso,
+    dateModified: CIVIMORPH_POLICY_META.effectiveIso,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: `${SITE.url}/`,
+    },
+    about: {
+      '@type': 'SoftwareApplication',
+      name: CIVIMORPH_POLICY_META.appName,
+      applicationCategory: 'GameApplication',
+      operatingSystem: 'Android',
+    },
+    creativeWorkStatus: 'Draft',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: copy.home, item: `${SITE.url}${copy.homeHref}` },
+      { '@type': 'ListItem', position: 2, name: copy.privacy, item: `${SITE.url}/privacy` },
+      { '@type': 'ListItem', position: 3, name: copy.current, item: absoluteUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  canonicalPath={path}
+  locale={locale}
+  alternates={getCivimorphAlternates()}
+  ogType="article"
+  ogImageAlt={copy.ogImageAlt}
+  schema={schema}
+  bodyClass="civimorph-policy-page"
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label={copy.breadcrumbAria}>
+      <ol>
+        <li><a href={copy.homeHref}>{copy.home}</a></li>
+        <li><a href="/privacy">{copy.privacy}</a></li>
+        <li><span aria-current="page">{copy.current}</span></li>
+      </ol>
+    </nav>
+
+    <header class="page-head">
+      <div class="eyebrow">{copy.eyebrow}</div>
+      <h1>{copy.h1}</h1>
+      <p class="lede">{copy.lede}</p>
+      <p class="text-xs text-muted mt-4 mb-0">{copy.meta}</p>
+    </header>
+
+    <div class="policy-toolbar">
+      <nav class="policy-lang-switch" aria-label={copy.languageLabel}>
+        <span class="policy-lang-switch__label">{copy.languageLabel}:</span>
+        <a href={CIVIMORPH_POLICY_PATHS.en} hreflang="en" lang="en" aria-current={locale === 'en' ? 'page' : undefined}
+          >English</a
+        >
+        <a href={CIVIMORPH_POLICY_PATHS.vi} hreflang="vi" lang="vi" aria-current={locale === 'vi' ? 'page' : undefined}
+          >Tiếng Việt</a
+        >
+      </nav>
+      <p class="policy-print-note text-xs text-muted">
+        {
+          isVi
+            ? 'Bản in giữ toàn bộ nội dung chính sách, kể cả thông báo bản nháp.'
+            : 'Printing keeps the full policy text, including the draft notice.'
+        }
+      </p>
+    </div>
+
+    <div class="draft-banner" role="note" aria-labelledby="draft-status-title">
+      <p class="draft-banner__badge" id="draft-status-title">{copy.draftBadge}</p>
+      <p class="mb-0">
+        {copy.draftBody}
+        <a href="#document-status">{copy.draftLink}</a>.
+      </p>
+      <details class="draft-banner__details">
+        <summary>{copy.blockersTitle}</summary>
+        <ul>
+          {blockers.map((blocker) => <li>{blocker}</li>)}
+        </ul>
+      </details>
+    </div>
+
+    <div class="article-layout">
+      <article class="prose policy-prose" aria-label={copy.h1}>
+        {
+          sections.map((section, index) => (
+            <section class="policy-section" aria-labelledby={section.id}>
+              <h2 id={section.id}>
+                <span class="policy-section__number" aria-hidden="true">
+                  {index + 1}.
+                </span>{' '}
+                {section.title}
+              </h2>
+              <Fragment set:html={section.html} />
+            </section>
+          ))
+        }
+      </article>
+
+      <aside class="article-aside policy-aside" aria-label={copy.tocTitle}>
+        <nav aria-labelledby="policy-toc-title">
+          <h2 id="policy-toc-title">{copy.tocTitle}</h2>
+          <ul class="toc">
+            {
+              sections.map((section, index) => (
+                <li>
+                  <a href={`#${section.id}`}>
+                    <span class="policy-toc-number" aria-hidden="true">
+                      {index + 1}.
+                    </span>
+                    <span>{section.title}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

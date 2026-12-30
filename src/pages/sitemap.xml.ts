@@ -26,6 +26,11 @@ export const GET: APIRoute = async () => {
     ...LOCALES.map((locale) => ({ hreflang: locale.hreflang, href: `${SITE.url}${localizedPath(locale.code)}` })),
     { hreflang: 'x-default', href: `${SITE.url}/` },
   ];
+  const civimorphPolicyAlternates = [
+    { hreflang: 'en', href: `${SITE.url}/privacy/civimorph` },
+    { hreflang: 'vi', href: `${SITE.url}/vi/privacy/civimorph` },
+    { hreflang: 'x-default', href: `${SITE.url}/privacy/civimorph` },
+  ];
   const entries: SitemapEntry[] = [
     { path: '/', lastmod: SITE.contentReviewedAt, alternates: homeAlternates },
     ...LOCALES.filter((locale) => locale.code !== 'en').map((locale) => ({
@@ -38,6 +43,16 @@ export const GET: APIRoute = async () => {
     { path: '/private-tools', lastmod: '2026-12-07' },
     { path: '/namerly-privacy-policy', lastmod: '2026-12-15' },
     { path: '/privacy/batchlume', lastmod: '2026-12-21' },
+    {
+      path: '/privacy/civimorph',
+      lastmod: '2026-12-30',
+      alternates: civimorphPolicyAlternates,
+    },
+    {
+      path: '/vi/privacy/civimorph',
+      lastmod: '2026-12-30',
+      alternates: civimorphPolicyAlternates,
+    },
     ...CATEGORIES.map((category) => ({
       path: `/category/${category.slug}`,
       lastmod:

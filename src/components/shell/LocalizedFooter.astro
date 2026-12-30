@@ -48,6 +48,7 @@ const localLabel: Record<Exclude<LocaleCode, 'en'>, string> = {
           <li><a href="/guides">{chrome.guides}</a></li>
           <li><a href="/about">{chrome.about}</a></li>
           <li><a href="/privacy">{chrome.privacy}</a></li>
+          {locale === 'vi' && <li><a href="/vi/privacy/civimorph">Chính sách quyền riêng tư Civimorph</a></li>}
           <li><a href="/terms">{chrome.terms}</a></li>
         </ul>
       </nav>

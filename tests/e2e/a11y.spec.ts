@@ -24,6 +24,8 @@ const routes = [
   '/pdf-tools',
   '/namerly-privacy-policy',
   '/privacy/batchlume',
+  '/privacy/civimorph',
+  '/vi/privacy/civimorph',
   ...TRANSLATED_LOCALES.map((locale) => `/${locale.path}`),
   ...guideRoutes,
   ...compareRoutes,
@@ -40,6 +42,10 @@ const routes = [
 test.describe('Accessibility (axe, WCAG 2.2 AA target)', () => {
   for (const route of routes) {
     test(`no serious violations on ${route}`, async ({ page }) => {
+      if (route.endsWith('/privacy/civimorph')) {
+        // Long-form 55-section policy pages need more than the default 45 s for the full-page axe scan.
+        test.setTimeout(180_000);
+      }
       await gotoRoute(page, route);
       await primePage(page);
       const results = await new AxeBuilder({

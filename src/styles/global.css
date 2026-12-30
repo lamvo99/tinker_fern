@@ -2667,3 +2667,170 @@ details.faq .faq-answer {
     text-align: left;
   }
 }
+
+/* ---------- Long-form policy pages (Civimorph) ---------- */
+.policy-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.policy-lang-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.policy-lang-switch__label {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.policy-lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+  transition-property: background-color, border-color, color;
+}
+
+.policy-lang-switch a:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.policy-lang-switch a[aria-current='page'] {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.draft-banner {
+  margin-bottom: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-card);
+  background: var(--color-warning-soft);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.draft-banner p {
+  margin-bottom: var(--space-2);
+}
+
+.draft-banner__badge {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--color-warning);
+  font-size: var(--text-xs);
+}
+
+.draft-banner__details {
+  margin-top: var(--space-3);
+}
+
+.draft-banner__details summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  color: var(--color-warning);
+}
+
+.draft-banner__details ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+}
+
+.draft-banner__details li {
+  margin-bottom: 4px;
+}
+
+.draft-banner a {
+  overflow-wrap: anywhere;
+}
+
+.civimorph-policy-page .policy-prose {
+  min-width: 0;
+}
+
+.civimorph-policy-page .policy-prose h2 {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.civimorph-policy-page .policy-section {
+  min-width: 0;
+}
+
+.civimorph-policy-page .policy-section__number {
+  font-variant-numeric: tabular-nums;
+}
+
+.policy-aside {
+  max-height: calc(100vh - var(--header-height) - var(--space-8));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.policy-aside nav {
+  min-width: 0;
+}
+
+.policy-aside .toc {
+  display: grid;
+  gap: 2px;
+}
+
+.policy-aside .toc li {
+  margin-bottom: 0;
+}
+
+.policy-aside .toc a {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 30px;
+  padding: 2px 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.policy-toc-number {
+  flex: 0 0 auto;
+  min-width: 1.6em;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 899px) {
+  .policy-aside {
+    max-height: min(48vh, 360px);
+    margin-bottom: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .draft-banner {
+    padding: var(--space-3) var(--space-4);
+  }
+  .policy-lang-switch a {
+    min-height: 44px;
+  }
+  .policy-aside .toc a {
+    min-height: 40px;
+  }
+}

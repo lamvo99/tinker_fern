@@ -1,0 +1,103 @@
+/* Print stylesheet for the Civimorph privacy policy pages. */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .mobile-nav,
+  .update-banner,
+  .toast-region,
+  .breadcrumbs,
+  .policy-toolbar,
+  .policy-aside,
+  .settings-dialog {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .civimorph-policy-page .container {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .civimorph-policy-page .page-head {
+    padding-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .civimorph-policy-page .article-layout {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+
+  .civimorph-policy-page .policy-prose {
+    max-width: none !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+    color: #000000 !important;
+  }
+
+  .civimorph-policy-page .policy-prose h2,
+  .civimorph-policy-page .policy-prose h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+
+  .civimorph-policy-page .policy-prose h2 {
+    margin-top: 18pt !important;
+  }
+
+  .civimorph-policy-page .policy-prose a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+
+  .civimorph-policy-page .policy-prose a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 8.5pt;
+    word-break: break-all;
+  }
+
+  .civimorph-policy-page .draft-banner,
+  .civimorph-policy-page .notice {
+    border: 1px solid #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .civimorph-policy-page .draft-banner__details {
+    display: none !important;
+  }
+
+  .civimorph-policy-page .table-wrap {
+    overflow: visible !important;
+    border-color: #666666 !important;
+  }
+
+  .civimorph-policy-page table {
+    font-size: 9.5pt !important;
+  }
+
+  .civimorph-policy-page thead {
+    display: table-header-group;
+  }
+
+  .civimorph-policy-page tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .civimorph-policy-page th,
+  .civimorph-policy-page td {
+    color: #000000 !important;
+    background: #ffffff !important;
+    border-color: #999999 !important;
+  }
+}
