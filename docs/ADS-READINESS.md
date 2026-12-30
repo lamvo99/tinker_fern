@@ -11,7 +11,8 @@ Automated, verifiable checks only. This is not a guarantee of ad-network approva
 | Contact word count | 540 | Working channel required (owner) |
 | Analytics vendor | none configured | Owner decision |
 | Ads script | none | ADS_ENABLED=false |
-| ads.txt | no seller lines | Placeholder until publisher ID |
+| ads.txt | no seller lines | Website ads disabled (ADS_ENABLED=false) |
+| app-ads.txt | `google.com, pub-4866302454754589, DIRECT, f08c47fec0942fa0` | Published for AdMob app verification |
 | Broken internal links | checked by `npm run check:links` | Must pass |
 
 ## Blockers before applying

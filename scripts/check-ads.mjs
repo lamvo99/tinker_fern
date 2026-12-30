@@ -30,9 +30,33 @@ if (!existsSync(file)) {
   }
 }
 
+const appAdsFile = 'dist/app-ads.txt';
+if (!existsSync(appAdsFile)) {
+  errors.push('dist/app-ads.txt is missing.');
+} else {
+  const content = readFileSync(appAdsFile, 'utf8');
+  const sellerLines = content
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'));
+  if (/REPLACE_ME|example\.com/i.test(content)) {
+    errors.push('app-ads.txt contains a placeholder value.');
+  }
+  if (sellerLines.length === 0) {
+    errors.push('app-ads.txt has no seller lines.');
+  }
+  if (
+    sellerLines.some(
+      (line) => !/^[a-z0-9.-]+,\s*pub-[0-9a-f]{16},\s*(DIRECT|RESELLER),\s*[0-9a-f]{16}$/i.test(line),
+    )
+  ) {
+    errors.push('app-ads.txt contains a malformed seller line.');
+  }
+}
+
 if (errors.length) {
   console.error(`Ads check failed:\n- ${errors.join('\n- ')}`);
   process.exit(1);
 }
 
-console.log(`Ads check passed (ADS_ENABLED=${enabled}).`);
+console.log(`Ads check passed (ADS_ENABLED=${enabled}; app-ads.txt present).`);
