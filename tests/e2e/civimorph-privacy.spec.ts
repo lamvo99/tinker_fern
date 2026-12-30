@@ -4,6 +4,7 @@ import { EN_SECTIONS } from '../../src/data/civimorph-privacy-en';
 import { VI_SECTIONS } from '../../src/data/civimorph-privacy-vi';
 
 const EMAIL = 'qingxun5201314@gmail.com';
+const SECTION_COUNT = EN_SECTIONS.length;
 
 const locales = [
   {
@@ -13,13 +14,19 @@ const locales = [
     htmlLang: 'en',
     title: 'Civimorph Privacy Policy | TinkerFern',
     h1: 'Civimorph Privacy Policy',
-    status: 'DRAFT — NOT READY FOR PUBLICATION',
     sections: EN_SECTIONS,
     tocTitle: 'On this page',
     langCurrent: 'English',
     langOther: 'Tiếng Việt',
-    metaLine: /Effective date: December 30, 2026 .* Policy version 1\.0-draft .* 2\.0\.0 \(pre-release\)/,
-    tocLabel: 'Table of contents',
+    metaLine:
+      /Effective date: December 30, 2026 · Version 1\.0 · Applies to Civimorph: Merge & Evolve 2\.0\.0 for Android/,
+    sectionText: [
+      'uses Google Play Games Services for saved games and achievements',
+      'Erase all progress',
+      '30 days',
+      'not directed to children under 13',
+      'Google UMP',
+    ],
   },
   {
     locale: 'vi' as const,
@@ -28,13 +35,19 @@ const locales = [
     htmlLang: 'vi',
     title: 'Chính sách quyền riêng tư Civimorph | TinkerFern',
     h1: 'Chính sách quyền riêng tư Civimorph',
-    status: 'BẢN NHÁP — CHƯA SẴN SÀNG CÔNG BỐ',
     sections: VI_SECTIONS,
     tocTitle: 'Trên trang này',
     langCurrent: 'Tiếng Việt',
     langOther: 'English',
-    metaLine: /Ngày hiệu lực: 30 tháng 12 năm 2026 .* Phiên bản chính sách 1\.0-draft .* 2\.0\.0/,
-    tocLabel: 'Mục lục',
+    metaLine:
+      /Ngày hiệu lực: 30 tháng 12 năm 2026 · Phiên bản 1\.0 · Áp dụng cho Civimorph: Merge & Evolve 2\.0\.0 cho Android/,
+    sectionText: [
+      'dùng Google Play Games Services cho bản lưu trò chơi và thành tựu',
+      'Xóa toàn bộ tiến trình',
+      '30 ngày',
+      'không hướng đến trẻ em dưới 13 tuổi',
+      'Google UMP',
+    ],
   },
 ];
 
@@ -42,13 +55,14 @@ const normalized = (value: string | null | undefined) => (value ?? '').replace(/
 
 for (const locale of locales) {
   test.describe(`Civimorph privacy policy (${locale.locale})`, () => {
-    test('publishes route, SEO, hreflang, draft gate and all 55 sections', async ({ page }) => {
+    test('publishes final route, SEO, hreflang and every policy section', async ({ page }) => {
       await gotoRoute(page, locale.path);
 
       await expect(page).toHaveTitle(locale.title);
       const description = (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
       expect(description.length).toBeGreaterThanOrEqual(110);
       expect(description.length).toBeLessThanOrEqual(160);
+      expect(description).not.toMatch(/draft|nháp/i);
 
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
@@ -73,13 +87,10 @@ for (const locale of locales) {
 
       await expect(page.locator('h1')).toHaveText(locale.h1);
       await expect(page.locator('main')).toContainText(locale.metaLine);
-      await expect(page.locator('.draft-banner')).toBeVisible();
-      await expect(page.locator('.draft-banner')).toContainText(locale.status);
-      await expect(page.locator('.draft-banner')).toContainText('com.example.nightside');
-      await expect(page.locator('.draft-banner')).toContainText('PRIVACY_URL');
-      await expect(page.locator('.draft-banner a[href="#document-status"]')).toBeVisible();
+      await expect(page.locator('.draft-banner')).toHaveCount(0);
 
       const text = await page.locator('main').innerText();
+      expect(text).not.toMatch(/DRAFT|NOT READY|NHÁP|Owner confirmation|Chủ dự án cần xác nhận/);
       expect(text).not.toMatch(/TODO|PLACEHOLDER|OWNER TO SUPPLY|example\.com|your-monitored-inbox/);
       expect(text).not.toContain('${flag');
       expect(text).toContain(EMAIL);
@@ -87,23 +98,17 @@ for (const locale of locales) {
       await expect(page.locator('main a[href="/privacy"]').first()).toBeVisible();
       await expect(page.locator('main a[href="/contact"]').first()).toBeVisible();
       await expect(page.locator('main a[href="https://policies.google.com/privacy"]').first()).toBeVisible();
-      await expect(
-        page.locator('main a[href="https://developers.google.com/admob/android/privacy/play-data-disclosure"]').first(),
-      ).toBeVisible();
+      for (const expected of locale.sectionText) {
+        expect(text, expected).toContain(expected);
+      }
 
       const headings = await page
         .locator('main .policy-prose h2[id]')
         .evaluateAll((nodes) => nodes.map((node) => ({ id: node.id, text: node.textContent ?? '' })));
-      expect(headings).toHaveLength(55);
+      expect(headings).toHaveLength(SECTION_COUNT);
       expect(headings.map((heading) => `${heading.id}:${normalized(heading.text)}`)).toEqual(
         locale.sections.map((section, index) => `${section.id}:${index + 1}. ${section.title}`),
       );
-
-      const sectionText = await page.locator('main .policy-prose').innerText();
-      expect(sectionText).toContain(locale.locale === 'en' ? 'Owner confirmation required' : 'Chủ dự án cần xác nhận');
-      expect(sectionText).toContain(locale.locale === 'en' ? 'NOT READY FOR PUBLICATION' : 'CHƯA SẴN SÀNG CÔNG BỐ');
-      expect(sectionText).toContain('30');
-      expect(sectionText).toContain('24');
     });
 
     test('table of contents resolves every anchor and no intrusive popup opens', async ({ page }) => {
@@ -111,7 +116,7 @@ for (const locale of locales) {
       const aside = page.locator('aside.policy-aside');
       await expect(aside).toHaveAttribute('aria-label', locale.tocTitle);
       const links = aside.locator('.toc a');
-      await expect(links).toHaveCount(55);
+      await expect(links).toHaveCount(SECTION_COUNT);
       const hrefs = await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
       expect(hrefs).toEqual(locale.sections.map((section) => `#${section.id}`));
       for (const target of ['#introduction', '#retention', '#document-status']) {
@@ -125,8 +130,8 @@ for (const locale of locales) {
     test('language switcher links to the equivalent policy and marks the current language', async ({ page }) => {
       await gotoRoute(page, locale.path);
       const switcher = page.locator('nav.policy-lang-switch');
-      await expect(switcher.locator(`a[aria-current="page"]`)).toHaveText(locale.langCurrent);
-      const other = switcher.locator(`a:not([aria-current="page"])`);
+      await expect(switcher.locator('a[aria-current="page"]')).toHaveText(locale.langCurrent);
+      const other = switcher.locator('a:not([aria-current="page"])');
       await expect(other).toHaveText(locale.langOther);
       await other.click();
       await expect(page).toHaveURL(new RegExp(`${locale.otherPath}$`));
@@ -134,7 +139,7 @@ for (const locale of locales) {
       await expect(page.locator('h1')).toHaveText(locale.locale === 'en' ? locales[1]!.h1 : locales[0]!.h1);
     });
 
-    test('structured data is WebPage and BreadcrumbList for the draft without invented ratings', async ({ page }) => {
+    test('structured data is published WebPage and BreadcrumbList without invented ratings', async ({ page }) => {
       await gotoRoute(page, locale.path);
       const items = await page
         .locator('script[type="application/ld+json"]')
@@ -145,21 +150,20 @@ for (const locale of locales) {
       const webPage = items.find((item) => item['@type'] === 'WebPage');
       expect(webPage?.['url']).toBe(`https://www.tinkerfern.work${locale.path}`);
       expect(webPage?.['inLanguage']).toBe(locale.htmlLang);
-      expect(webPage?.['creativeWorkStatus']).toBe('Draft');
+      expect(webPage?.['creativeWorkStatus']).toBeUndefined();
       const html = await page.content();
       expect(html).not.toContain('aggregateRating');
       expect(html).not.toContain('reviewCount');
       expect(html).not.toContain('"@type":"Organization"');
     });
 
-    test('print media hides navigation and keeps the policy and draft notice visible', async ({ page }) => {
+    test('print media hides navigation and keeps the policy visible', async ({ page }) => {
       await gotoRoute(page, locale.path);
       await page.emulateMedia({ media: 'print' });
       for (const selector of ['.site-header', '.site-footer', '.breadcrumbs', '.policy-toolbar', '.policy-aside']) {
         await expect(page.locator(selector).first()).toBeHidden();
       }
       await expect(page.locator('main h1')).toBeVisible();
-      await expect(page.locator('.draft-banner')).toBeVisible();
       await expect(page.locator('main .policy-prose')).toBeVisible();
       const layoutDisplay = await page.locator('.article-layout').evaluate((node) => getComputedStyle(node).display);
       expect(layoutDisplay).toBe('block');
@@ -181,19 +185,17 @@ for (const locale of locales) {
         );
         expect(overflow, `overflow at ${viewport.width}px`).toBeLessThanOrEqual(1);
         await expect(page.locator('h1')).toBeVisible();
-        await expect(page.locator('.draft-banner')).toBeVisible();
         await expect(page.locator('main .table-wrap').first()).toBeVisible();
         const toc = page.locator('aside.policy-aside');
         await expect(toc).toBeVisible();
-        const tocLinks = toc.locator('.toc a');
-        await expect(tocLinks).toHaveCount(55);
+        await expect(toc.locator('.toc a')).toHaveCount(SECTION_COUNT);
       }
     });
   });
 }
 
 test.describe('Civimorph privacy policy discovery', () => {
-  test('is linked from the footer, website privacy page and the VI footer', async ({ page }) => {
+  test('is linked from the footer, website privacy page, VI footer and sitemap', async ({ page }) => {
     await gotoRoute(page, '/');
     await expect(page.locator('footer a[href="/privacy/civimorph"]')).toBeVisible();
 

@@ -5,8 +5,6 @@ import { SITE } from '../../config/site';
 import {
   CIVIMORPH_POLICY_META,
   CIVIMORPH_POLICY_PATHS,
-  CIVIMORPH_PUBLICATION_GATE_BLOCKERS,
-  CIVIMORPH_PUBLICATION_GATE_BLOCKERS_VI,
   getCivimorphAlternates,
   getCivimorphSections,
   type CivimorphLocale,
@@ -19,7 +17,6 @@ interface Props {
 const { locale } = Astro.props;
 const isVi = locale === 'vi';
 const sections = getCivimorphSections(locale);
-const blockers = isVi ? CIVIMORPH_PUBLICATION_GATE_BLOCKERS_VI : CIVIMORPH_PUBLICATION_GATE_BLOCKERS;
 const path = CIVIMORPH_POLICY_PATHS[locale];
 const absoluteUrl = new URL(path, SITE.url).href;
 
@@ -27,50 +24,40 @@ const copy = isVi
   ? {
       title: 'Chính sách quyền riêng tư Civimorph | TinkerFern',
       description:
-        'Bản nháp chính sách quyền riêng tư cho Civimorph: Merge & Evolve về lưu cục bộ, Google Play Games, Play Billing, AdMob, UMP và quyền của bạn.',
+        'Chính sách quyền riêng tư cho Civimorph: Merge & Evolve về lưu cục bộ, Google Play Games, Play Billing, AdMob/UMP, xóa dữ liệu và quyền của bạn.',
       h1: 'Chính sách quyền riêng tư Civimorph',
       eyebrow: 'Civimorph · Quyền riêng tư',
-      lede: 'Cách Civimorph: Merge & Evolve xử lý dữ liệu trong tệp lưu cục bộ, bản lưu đám mây Google Play Games tùy chọn, giao dịch Google Play, quảng cáo Google AdMob và lựa chọn đồng ý UMP.',
-      meta: `Ngày hiệu lực: ${CIVIMORPH_POLICY_META.effectiveDateVi} · Phiên bản chính sách ${CIVIMORPH_POLICY_META.policyVersion} · Áp dụng cho Civimorph: Merge & Evolve ${CIVIMORPH_POLICY_META.version} (trước phát hành)`,
+      lede: 'Cách Civimorph: Merge & Evolve xử lý dữ liệu trò chơi cục bộ, bản lưu Google Play Games tùy chọn, giao dịch Google Play, quảng cáo Google AdMob/UMP và quyền riêng tư của bạn.',
+      meta: `Ngày hiệu lực: ${CIVIMORPH_POLICY_META.effectiveDateVi} · Phiên bản ${CIVIMORPH_POLICY_META.policyVersion} · Áp dụng cho Civimorph: Merge & Evolve ${CIVIMORPH_POLICY_META.version} cho Android`,
       home: 'Trang chủ',
       privacy: 'Quyền riêng tư',
       current: 'Chính sách quyền riêng tư Civimorph',
       breadcrumbAria: 'Đường dẫn',
       tocTitle: 'Trên trang này',
-      tocAria: 'Mục lục',
       languageLabel: 'Ngôn ngữ',
-      draftBadge: 'BẢN NHÁP — CHƯA SẴN SÀNG CÔNG BỐ',
-      draftBody:
-        'Trang này là bản nháp cục bộ và không được triển khai, công bố hay dùng làm chính sách quyền riêng tư trên Google Play cho đến khi chủ dự án giải quyết các mục trong cổng công bố.',
-      draftLink: 'Xem cổng công bố tại Mục 55',
-      blockersTitle: 'Các nội dung còn phải xử lý trước khi công bố:',
-      ogImageAlt: 'Chính sách quyền riêng tư Civimorph — bản nháp, chưa sẵn sàng công bố',
+      ogImageAlt: 'Chính sách quyền riêng tư Civimorph — dữ liệu trò chơi cục bộ, Google Play và quyền riêng tư',
       inLanguage: 'vi',
       homeHref: '/vi',
+      printNote: 'Bản in giữ toàn bộ nội dung chính sách.',
     }
   : {
       title: 'Civimorph Privacy Policy | TinkerFern',
       description:
-        'Draft privacy policy for Civimorph: Merge & Evolve covering local saves, Google Play Games, Play Billing, AdMob and UMP choices.',
+        'Privacy Policy for Civimorph: Merge & Evolve covering local saves, Google Play Games, Play Billing, AdMob/UMP, deletion and your rights.',
       h1: 'Civimorph Privacy Policy',
       eyebrow: 'Civimorph · Privacy',
-      lede: 'How Civimorph: Merge & Evolve handles data in local save files, optional Google Play Games cloud saves, Google Play purchases, Google AdMob advertising and UMP consent choices.',
-      meta: `Effective date: ${CIVIMORPH_POLICY_META.effectiveDate} · Policy version ${CIVIMORPH_POLICY_META.policyVersion} · Applies to Civimorph: Merge & Evolve ${CIVIMORPH_POLICY_META.version} (pre-release)`,
+      lede: 'How Civimorph: Merge & Evolve handles local game data, optional Google Play Games saves, Google Play purchases, Google AdMob/UMP advertising and your privacy rights.',
+      meta: `Effective date: ${CIVIMORPH_POLICY_META.effectiveDate} · Version ${CIVIMORPH_POLICY_META.policyVersion} · Applies to Civimorph: Merge & Evolve ${CIVIMORPH_POLICY_META.version} for Android`,
       home: 'Home',
       privacy: 'Privacy',
       current: 'Civimorph Privacy Policy',
       breadcrumbAria: 'Breadcrumb',
       tocTitle: 'On this page',
-      tocAria: 'Table of contents',
       languageLabel: 'Language',
-      draftBadge: 'DRAFT — NOT READY FOR PUBLICATION',
-      draftBody:
-        'This local draft must not be deployed, published or used as the Google Play privacy policy until the owner resolves every item in the publication gate.',
-      draftLink: 'See the publication gate in Section 55',
-      blockersTitle: 'Remaining blockers before publication:',
-      ogImageAlt: 'Civimorph Privacy Policy — draft, not ready for publication',
+      ogImageAlt: 'Civimorph Privacy Policy — local game data, Google Play and privacy rights',
       inLanguage: 'en',
       homeHref: '/',
+      printNote: 'Printing keeps the full policy text.',
     };
 
 const schema = [
@@ -94,7 +81,6 @@ const schema = [
       applicationCategory: 'GameApplication',
       operatingSystem: 'Android',
     },
-    creativeWorkStatus: 'Draft',
   },
   {
     '@context': 'https://schema.org',
@@ -145,27 +131,7 @@ const schema = [
           >Tiếng Việt</a
         >
       </nav>
-      <p class="policy-print-note text-xs text-muted">
-        {
-          isVi
-            ? 'Bản in giữ toàn bộ nội dung chính sách, kể cả thông báo bản nháp.'
-            : 'Printing keeps the full policy text, including the draft notice.'
-        }
-      </p>
-    </div>
-
-    <div class="draft-banner" role="note" aria-labelledby="draft-status-title">
-      <p class="draft-banner__badge" id="draft-status-title">{copy.draftBadge}</p>
-      <p class="mb-0">
-        {copy.draftBody}
-        <a href="#document-status">{copy.draftLink}</a>.
-      </p>
-      <details class="draft-banner__details">
-        <summary>{copy.blockersTitle}</summary>
-        <ul>
-          {blockers.map((blocker) => <li>{blocker}</li>)}
-        </ul>
-      </details>
+      <p class="policy-print-note text-xs text-muted">{copy.printNote}</p>
     </div>
 
     <div class="article-layout">
