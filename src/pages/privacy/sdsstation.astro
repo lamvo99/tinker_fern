@@ -1,0 +1,222 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'SDS Station';
+const title = 'SDS Station Privacy Policy';
+const description =
+  'How SDS Station keeps chemical inventory and safety data sheets local on Windows, runs a private LAN portal for employees and verifies Pro offline.';
+const policyPath = '/privacy/sdsstation';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        SDS Station is an offline chemical inventory and Safety Data Sheet (SDS) management application for Windows
+        10/11, with a read-only employee browser portal served on the workplace LAN. It links supplier-issued SDS files
+        to the products and containers present at one physical site and records inventory movements, safety checks and
+        audits.
+      </p>
+      <p>
+        This policy applies to SDS Station version 1.0.0. It is separate from the TinkerFern website; visits to this
+        website are covered by the <a href="/privacy">TinkerFern website privacy policy</a>. SDS Station is a record
+        management tool, not a chemical-safety authority or emergency service.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="SDS Station application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>SDS Station &mdash; Offline Chemical Inventory &amp; SDS Management</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.0</td></tr>
+            <tr><th scope="row">Platforms</th><td>Windows 10/11 desktop administrator app; read-only LAN portal for Android and iOS browsers</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information Stored Locally',
+    html: `
+      <p>
+        SDS Station is a local-first desktop application. The publisher does not receive your chemical inventory, SDS
+        documents, employee portal activity or backup contents. The Windows app stores the following locally in
+        <code>%APPDATA%\\SDS Station</code> (or the folder configured in Settings):
+      </p>
+      <ul>
+        <li><strong>Site and administrator profile:</strong> site name and address, local administrator display name and password hash with salt.</li>
+        <li><strong>Chemical inventory and SDS metadata:</strong> products, suppliers, manufacturers, categories, SDS metadata, revision history, containers, movement ledger, safety records and audit data in a local SQLite database.</li>
+        <li><strong>SDS documents and attachments:</strong> supplier-issued SDS PDFs and safety-record files in managed local storage.</li>
+        <li><strong>Portal and QR data:</strong> QR token hashes, scopes, expiry, rotation and revocation state. Raw QR tokens are not stored; only SHA-256 hashes and short display prefixes are retained.</li>
+        <li><strong>Licence data:</strong> offline Ed25519 licence record and local settings.</li>
+        <li><strong>Diagnostic logs:</strong> rotating operational logs that do not contain QR secrets, session cookies or PDF contents.</li>
+        <li><strong>Backups and exports:</strong> backups, PDF or CSV/XLSX reports generated at locations chosen by the administrator.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'portal',
+    heading: '4. Employee LAN Portal',
+    html: `
+      <p>
+        The administrator can start a local web portal that lets employees scan a QR code and view the SDS and basic
+        inventory guidance assigned to that QR token. The portal is designed for your private workplace network:
+      </p>
+      <ul>
+        <li>It listens only on a private LAN address or loopback selected by the administrator, rejects non-private remote clients and does not configure router port forwarding.</li>
+        <li>It serves token-scoped, read-only data. A portal session cookie contains the QR token, is <code>HttpOnly</code> and <code>SameSite=Strict</code>, and is used only for that portal session.</li>
+        <li>The portal creates no employee accounts and does not identify individual employees. Audit entries for portal document opens are labelled with a token prefix, not a person; administrators should not claim to know who scanned a code.</li>
+        <li>No external CDN, remote font, analytics SDK or cloud API is used by the core application. Offline licence activation reads a locally signed file and contacts no activation server.</li>
+      </ul>
+      <p>
+        <strong>LAN transport note:</strong> the portal is served over local HTTP, not HTTPS. Anyone who can observe your
+        workplace network could see portal traffic. Run the portal only on a trusted private network, keep the
+        administrator computer and network secure, and never expose the portal port to the internet.
+      </p>
+    `,
+  },
+  {
+    id: 'backups',
+    heading: '5. Backups and Exports',
+    html: `
+      <p>
+        Backups, archive copies and reports are created only at locations the administrator selects. Backups and exports
+        can contain administrator display names, audit events, chemical records, inventory data and attached SDS files.
+        They are not uploaded by SDS Station, and they are not encrypted by the app unless you store them in an encrypted
+        location. Protect backup and export files as confidential workplace records.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '6. Data Retention and Deletion',
+    html: `
+      <p>
+        Inventory records, SDS files, safety records and audit history remain in local storage until the administrator
+        deletes them or restores a backup. On the Free plan, audit history is pruned after 30 days; on Pro, audit history
+        is retained until deleted through data management. You can remove records, tokens, documents and backups in the
+        app and manage backup retention in Settings.
+      </p>
+      <p>
+        Uninstalling SDS Station does not delete the application data folder. To erase all local data, remove the data
+        folder shown in Settings after exporting any records you need. Backups and exports remain wherever you saved
+        them.
+      </p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '7. Security',
+    html: `
+      <p>
+        Administrator passwords are stored as PBKDF2-HMAC-SHA256 hashes with salt, never plaintext. Raw QR tokens are not
+        stored; only SHA-256 hashes and short prefixes are kept, and tokens can be revoked, rotated or given an expiry.
+        The portal is restricted to private network addresses. Local databases, SDS documents and unencrypted backups are
+        protected by your Windows account and device storage; SDS Station does not add full-disk or database encryption.
+        No system is perfectly secure.
+      </p>
+      <p>
+        If you suspect unauthorized access, revoke and rotate QR tokens, change administrator passwords, preserve logs and
+        backups, and review audit history. Because SDS Station is local, the publisher cannot remotely disable access or
+        inspect your data.
+      </p>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '8. Analytics, Advertising and Tracking',
+    html: `
+      <p>
+        SDS Station includes no analytics, telemetry, advertising or third-party crash-reporting SDK and does not sell or
+        share personal information. It does not contact a publisher server. Licence checks are performed offline.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '9. Children&rsquo;s Privacy and Sensitive Data',
+    html: `
+      <p>
+        SDS Station is a workplace business application and is not directed to children. It is not designed for patient,
+        customer financial, health or other unnecessary sensitive personal data. Avoid entering such information into
+        free-text fields, notes or attachments unless your organisation has a lawful basis and a policy for it. Supplier
+        SDS content remains the responsibility of its issuer.
+      </p>
+    `,
+  },
+  {
+    id: 'rights',
+    heading: '10. Your Choices and Rights',
+    html: `
+      <p>
+        Site records are stored on the administrator&rsquo;s computer and are not held by the publisher. The
+        administrator can review, correct, export and delete records, manage portal tokens and remove local data as
+        described above. Employees whose data appears in a free-text field or audit entry should contact their workplace
+        administrator. Questions about this policy can be sent using Section 12.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '11. Changes to This Privacy Policy',
+    html: `
+      <p>
+        We may update this policy to reflect changes to SDS Station, its portal, file formats or licence mechanism. The
+        revised policy will be published here with a new effective date before or when it takes effect.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '12. Contact Information',
+    html: `
+      <p>
+        For privacy questions about SDS Station, use the <a href="/contact">TinkerFern contact page</a> or email
+        <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        SDS Station is published under the name <strong>${SITE.legalName}</strong>, and this policy is hosted by
+        TinkerFern. This policy describes the SDS Station 1.0.0 implementation and is not legal advice; organisations
+        should confirm it meets their own regulatory and workplace obligations.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> SDS Station is a local-first Windows application. Chemical inventory, supplier SDS
+  files, audit records, backups and local administrator credentials stay on the site&rsquo;s computer. The optional
+  employee portal runs only on your private LAN, serves token-scoped read-only data and creates no employee accounts.
+  There is no cloud backend, advertising, analytics or telemetry, and licence checks are offline. The portal uses local
+  HTTP, so run it only on a trusted private network.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="SDS Station Privacy Policy - local chemical inventory, private LAN portal and offline licensing"
+  eyebrow="SDS Station · Privacy"
+  lede="This policy explains how SDS Station keeps chemical inventory, safety data sheets and audit records local on Windows, and how the optional employee LAN portal handles data."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to SDS Station 1.0.0 for Windows and LAN browsers`}
+  appName={appName}
+  softwareVersion="1.0.0"
+  applicationCategory="BusinessApplication"
+  operatingSystem="Windows 10, Windows 11, Android, iOS"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

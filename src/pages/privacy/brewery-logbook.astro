@@ -1,0 +1,241 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'Brewery Production Logbook';
+const title = 'Brewery Production Logbook Privacy Policy';
+const description =
+  'How Brewery Production Logbook keeps brewery records on-device, encrypts backups, syncs over your private LAN, and uses Play or Microsoft Store billing.';
+const policyPath = '/privacy/brewery-logbook';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        Brewery Production Logbook is a production and cellar logbook for small breweries, with a Windows host application
+        and an Android companion. It records recipes, batches, cellar and fermentation readings, vessels, packaging,
+        inventory, attachments and reports. This Privacy Policy explains what stays on your devices, how optional LAN
+        sync works and how store purchases are handled.
+      </p>
+      <p>
+        This policy applies to Brewery Production Logbook version 1.0.0 on Windows and Android. It is separate from the
+        TinkerFern website; visits to this website are covered by the <a href="/privacy">TinkerFern website privacy policy</a>.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Brewery Production Logbook application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>Brewery Production Logbook &mdash; production and cellar logbook for small breweries</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.0</td></tr>
+            <tr><th scope="row">Platforms</th><td>Windows 10/11 host application and Android companion</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information the App Processes',
+    html: `
+      <p>
+        Brewery Production Logbook has no account system and no cloud backend for your brewery records. The following
+        information is stored locally on the Windows host and, for sync, on paired Android devices:
+      </p>
+      <ul>
+        <li><strong>Workspace and brewery profile:</strong> brewery name, units, locale, production defaults and operating preferences.</li>
+        <li><strong>Production records:</strong> ingredients and suppliers, stock ledger movements, recipes and versions, batches, brew-day and fermentation logs (time, gravity, temperature, pH, volume and notes), corrections, vessels and transfers, packaging runs and finished-goods lots, costing data and audit history.</li>
+        <li><strong>Attachments:</strong> optional JPG, PNG or WebP images (up to 10 MB each) linked to log entries, stored as local hashed files.</li>
+        <li><strong>Sync and security data:</strong> device identifiers, pairing records, hashed device tokens, sync cursors and event history. Passphrases, recovery material and host tokens are kept in OS secure storage; the host stores only token hashes.</li>
+        <li><strong>Backups and exports:</strong> <code>.brewpack</code> backup archives, PDF reports, CSV exports and diagnostics that you create or enable.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'local-storage',
+    heading: '4. Local Storage and Encrypted Backups',
+    html: `
+      <p>
+        Brewery data lives in a local SQLite database (<code>brewery_logbook.sqlite</code>) in the app support directory
+        and an adjacent attachments folder. Automatic and manual backups are written to local app storage or to a folder
+        you choose.
+      </p>
+      <p>
+        Backup archives (<code>.brewpack</code>) are encrypted with AES-256-GCM using a key derived with Argon2id from a
+        passphrase you set. The passphrase and recovery material are kept in OS secure storage and are not written to
+        SQLite, logs or diagnostics. There is no server-side recovery: if the passphrase and recovery key are lost, the
+        encrypted backup cannot be recovered. Unencrypted exports and reports you create are only as private as the
+        location where you save them.
+      </p>
+    `,
+  },
+  {
+    id: 'lan-sync',
+    heading: '5. Optional Private LAN Sync',
+    html: `
+      <p>
+        Sync between your Windows host and your Android companion is optional and disabled by default. The Windows host
+        starts only when you explicitly enable pairing or run the sync server, and it binds only to loopback and private
+        LAN addresses; it does not accept public internet connections or use a cloud relay.
+      </p>
+      <ul>
+        <li><strong>Pairing:</strong> a one-time QR code contains a short-lived single-use nonce, workspace identifier, host addresses and a host fingerprint. It does not contain your inventory or a permanent secret. Android stores the issued device token in OS secure storage; the host stores only its SHA-256 hash.</li>
+        <li><strong>Transport:</strong> sync uses HTTP/1.1 JSON directly between your devices on the private LAN with random bearer tokens. Payloads are <strong>not TLS-encrypted</strong>; anyone who can observe the brewery LAN could read sync traffic. Use sync only on a trusted private network and never expose the port to the internet.</li>
+        <li><strong>Control:</strong> you can revoke a paired device or rotate tokens on the host at any time; revoked devices are rejected immediately.</li>
+        <li><strong>No cloud:</strong> the publisher receives no sync data. Android keeps a local cache and an outbox for field events until the host accepts them.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'billing',
+    heading: '6. Pro Upgrade and Store Billing',
+    html: `
+      <p>
+        Brewery Production Logbook offers a free tier and an optional one-time Pro upgrade. On Android, purchases use
+        Google Play Billing; on Windows, purchases use a Microsoft Store durable add-on. The store processes payment
+        details, account information and receipts; the app receives only the product and licence or purchase status
+        needed to unlock Pro.
+      </p>
+      <p>
+        Pro entitlement is store-local: a purchase on one store does not automatically unlock the other platform, and
+        the app does not send business data to a publisher server for verification. Pending, cancelled or failed
+        purchases do not grant Pro. Store purchases are governed by the store&rsquo;s own privacy policy.
+      </p>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '7. Permissions and Device Access',
+    html: `
+      <ul>
+        <li><strong>Camera:</strong> requested only when you scan a sync pairing QR code on Android or attach a photo.</li>
+        <li><strong>Photos and files:</strong> used only through the operating system&rsquo;s pickers when you attach an image, import data or choose a backup destination.</li>
+        <li><strong>Local network:</strong> Android requests local network/Wi-Fi state to reach your Windows host; Windows Firewall may ask for private-network permission when the host is enabled.</li>
+        <li><strong>Internet:</strong> used for store purchase and licence checks. Normal app features work offline, and the LAN host does not need internet access.</li>
+      </ul>
+      <p>The app does not request contacts, precise location, microphone or health data.</p>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '8. Analytics, Diagnostics and Tracking',
+    html: `
+      <p>
+        Brewery Production Logbook does not send analytics, telemetry or crash reports to the publisher and contains no
+        advertising SDK. Structured operational logs are kept locally. If you choose to export diagnostics, the file is
+        redacted by key pattern (tokens, secrets, passphrases, recovery keys, credentials, authorization headers and
+        similar values) and long strings are truncated before sharing; a preview is available.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '9. Data Retention and Deletion',
+    html: `
+      <p>
+        Brewery records, attachments and sync history remain on your devices until you delete them. You can delete
+        individual records and attachments in the app, and you can remove local app data by clearing the app&rsquo;s
+        storage or uninstalling it from your device, subject to operating-system behavior. Backups, reports and exports
+        are files you control; deleting the app does not delete copies you saved elsewhere.
+      </p>
+      <p>Store entitlements are managed by the store account and are not affected by deleting local brewery data.</p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '10. Security',
+    html: `
+      <p>
+        The app uses parameterized SQL, local hashed attachment files, checksum-verified backups, encrypted backup archives,
+        hashed sync tokens, OS secure storage for secrets and careful archive validation. However, LAN sync payloads are
+        not transport-encrypted and local databases are not separately encrypted beyond the device&rsquo;s storage
+        protection. Protect your device accounts, passphrases and backup files, and keep the LAN sync host disabled when
+        not in use.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '11. Children&rsquo;s Privacy',
+    html: `
+      <p>
+        Brewery Production Logbook is a workplace record-keeping application and is not directed to children. It does not
+        knowingly collect personal information from children. Brewery staff should avoid entering unnecessary personal
+        data about customers, employees or third parties in free-text fields and attachments.
+      </p>
+    `,
+  },
+  {
+    id: 'rights',
+    heading: '12. Your Choices and Rights',
+    html: `
+      <p>
+        Your brewery records stay on your devices and are not sent to the publisher. You can review, edit, export and
+        delete records directly in the app. Because there is no publisher account or server-side copy, most privacy
+        choices are exercised locally. For questions or requests about this policy or support communications, use
+        Section 14.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '13. Changes to This Privacy Policy',
+    html: `
+      <p>
+        We may update this policy to reflect changes to the app, its files, sync protocol, store billing or backup format.
+        The revised policy will be published here with a new effective date before or when it takes effect.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '14. Contact Information',
+    html: `
+      <p>
+        For privacy questions about Brewery Production Logbook, use the <a href="/contact">TinkerFern contact page</a> or
+        email <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        Brewery Production Logbook is published under the name <strong>${SITE.legalName}</strong>, and this policy is
+        hosted by TinkerFern. This policy describes the 1.0.0 implementation and is not legal advice.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> Brewery Production Logbook stores recipes, batches, cellar logs, inventory, packaging
+  records and attachments locally in SQLite on your Windows host, with a local cache on a paired Android companion.
+  There is no account, cloud backend, analytics or advertising. Backups are encrypted <code>.brewpack</code> archives.
+  Optional LAN sync runs only while you enable it and stays on your private network; its transport is not TLS-encrypted,
+  so use it only on trusted networks. Pro purchases are handled by Google Play or the Microsoft Store.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="Brewery Production Logbook Privacy Policy - local brewery records, encrypted backups, LAN sync and store billing"
+  eyebrow="Brewery Production Logbook · Privacy"
+  lede="This policy explains how Brewery Production Logbook stores brewery and cellar records locally, encrypts backups, syncs over a private LAN and handles optional Pro purchases."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to Brewery Production Logbook 1.0.0 for Windows and Android`}
+  appName={appName}
+  softwareVersion="1.0.0"
+  applicationCategory="BusinessApplication"
+  operatingSystem="Windows 10, Windows 11, Android"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

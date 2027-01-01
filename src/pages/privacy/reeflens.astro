@@ -1,0 +1,236 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'ReefLens';
+const title = 'ReefLens Privacy Policy';
+const description =
+  'How ReefLens keeps reef photos, videos, coral journals and growth records on your Android device, with optional Google Play Billing Pro.';
+const policyPath = '/privacy/reeflens';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        ReefLens is a local-first Android application for reef photography, coral journals, growth measurement, tank
+        records and lighting notes. This Privacy Policy explains what ReefLens stores on your device, the limited
+        situations in which data leaves the device when you choose it, and how the optional Pro purchase works.
+      </p>
+      <p>
+        This policy applies to the ReefLens Android application (version 1.0.0) and its local camera, gallery, backup,
+        export, reminder and Pro features. This policy page is hosted by TinkerFern; visits to the TinkerFern website are
+        governed by the <a href="/privacy">TinkerFern website privacy policy</a>.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="ReefLens application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>ReefLens &mdash; reef photography, coral journal and growth tracking</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.0</td></tr>
+            <tr><th scope="row">Platform</th><td>Android</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information ReefLens Processes',
+    html: `
+      <p>
+        ReefLens does not require an account and does not operate a cloud backend. The app processes the following
+        information locally on your device:
+      </p>
+      <ul>
+        <li><strong>Tank and coral records:</strong> tank profiles, locations, coral entries, frag lineage, health observations, notes and transfer or event history.</li>
+        <li><strong>Growth and lighting records:</strong> calibration points, measurement projects, growth measurements, growth-rate calculations, lighting profiles and saved studio projects.</li>
+        <li><strong>Media:</strong> photos and videos you capture or import, edited or derived copies, thumbnails and safe backup copies in app-private storage.</li>
+        <li><strong>Reminders and preferences:</strong> locally scheduled reminders, language, default lens or colour preset, export metadata preference, motion preference and a local Pro entitlement snapshot.</li>
+        <li><strong>Backups and exports:</strong> backup archives, reports, CSV or JSON exports and diagnostic files that you create.</li>
+      </ul>
+      <p>
+        ReefLens does not collect precise location, contacts, phone state, advertising identifiers or general app-usage
+        analytics. Scientific records are not sent to the publisher.
+      </p>
+    `,
+  },
+  {
+    id: 'local-storage',
+    heading: '4. Local Storage and Backups',
+    html: `
+      <p>
+        Records and media are stored in ReefLens&rsquo; private Android app storage. Other apps cannot read that private
+        storage. Android cloud backup and device-to-device transfer are disabled for ReefLens, so app data is not copied to
+        Google backup.
+      </p>
+      <p>
+        The app keeps local safety backups before a restore. Backups you export as <code>.reefbackup</code> archives can
+        optionally be encrypted with AES-256-GCM using a key derived from a passphrase you enter (PBKDF2). ReefLens does
+        not store or transmit that passphrase; a lost passphrase cannot be recovered.
+      </p>
+    `,
+  },
+  {
+    id: 'exports',
+    heading: '5. Photos, Exports and Data That Leaves the Device',
+    html: `
+      <p>
+        Data leaves the device only when you explicitly export, share or back it up to a destination you choose. ReefLens
+        hands the file to Android&rsquo;s system file picker or share sheet; the app or location you choose receives that
+        file.
+      </p>
+      <ul>
+        <li><strong>Photo and video exports:</strong> with the default export setting, EXIF and GPS metadata are removed from the exported copy. Stored originals are never modified.</li>
+        <li><strong>Backups:</strong> <code>.reefbackup</code> archives contain a manifest, database export and referenced media. Validation occurs before any restore.</li>
+        <li><strong>Reports:</strong> local coral reports and measurement exports are generated on-device as the format you choose.</li>
+        <li><strong>Diagnostics:</strong> if you choose &ldquo;Export diagnostics&rdquo;, ReefLens creates a JSON file with app version, platform, database record counts and a privacy-safe event log (for example, backup created with a byte size). It contains no photos, file names, notes, locations or purchase tokens. It is not uploaded automatically.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '6. Permissions',
+    html: `
+      <ul>
+        <li><strong>Camera:</strong> requested only when you open the reef camera; used for preview, photo capture and video recording. No background camera access occurs.</li>
+        <li><strong>Microphone:</strong> requested only when you enable audio for video recording. Muted video works without it.</li>
+        <li><strong>Notifications:</strong> requested only when you enable a reminder; used for local reminder notifications scheduled on the device.</li>
+      </ul>
+      <p>
+        ReefLens does not request location, contacts or broad storage permissions. Files are opened and saved through
+        Android&rsquo;s Storage Access Framework pickers. The release build declares no <code>INTERNET</code> permission
+        and has no servers.
+      </p>
+    `,
+  },
+  {
+    id: 'billing',
+    heading: '7. Google Play Billing',
+    html: `
+      <p>
+        ReefLens Pro is an optional one-time in-app purchase processed by Google Play. Google handles payment data;
+        ReefLens never sees or stores card details. When you open the Pro screen, purchase, or restore purchases, Google
+        Play Billing communicates with the Play Store app and Google&rsquo;s servers.
+      </p>
+      <p>
+        ReefLens stores the resulting entitlement state locally (product ID, validation time and a short SHA-256 hash of
+        the purchase token, never the raw token). Entitlement verification is performed on-device without a backend. If
+        you uninstall or clear app data, you can restore Pro through Google Play if the purchase is still active. Google&rsquo;s
+        handling of payment data is governed by Google&rsquo;s privacy policy.
+      </p>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '8. Analytics, Advertising and Tracking',
+    html: `
+      <p>
+        ReefLens does not include advertising, analytics, telemetry, crash-reporting or attribution SDKs. It does not
+        create a user profile, does not use an advertising identifier and does not track you across apps or websites. A
+        local privacy-safe event log supports diagnostics that you can choose to export.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '9. Data Retention and Deletion',
+    html: `
+      <p>
+        Data remains on your device until you delete it. You can delete individual records and media inside the app. To
+        remove everything, open <strong>Settings &rarr; Privacy &amp; permissions &rarr; Delete all ReefLens data</strong>.
+        This removes ReefLens records, media files, backups and settings from this device; Google Play purchases are not
+        affected. Uninstalling the app removes the same private data, subject to Android behavior, so export a backup
+        first if you want to keep it.
+      </p>
+      <p>
+        Exported backups, reports or shared media remain wherever you saved them until you delete them. ReefLens cannot
+        delete files you copied to another destination.
+      </p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '10. Security',
+    html: `
+      <p>
+        ReefLens relies on Android&rsquo;s app sandbox and device lock for local protection. Media originals are kept
+        immutable, derived edits are written to separate copies and exported copies strip GPS metadata by default.
+        Encrypted backups use authenticated encryption with a passphrase-derived key. No method of storage is completely
+        secure; protect your device lock and backup passphrase.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '11. Children&rsquo;s Privacy',
+    html: `
+      <p>
+        ReefLens is a general-audience reef-keeping hobby tool and is not directed to children. It has no account, social
+        features, messaging, profiling or advertising, and it does not knowingly collect personal information from
+        children.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '12. Changes to This Privacy Policy',
+    html: `
+      <p>
+        Material changes to ReefLens or its data handling will be reflected on this page with a new effective date before
+        a new version is released. ReefLens has no account or mailing list, so we encourage you to review this page
+        periodically.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '13. Contact Information',
+    html: `
+      <p>
+        For privacy questions about ReefLens, use the <a href="/contact">TinkerFern contact page</a> or email
+        <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        ReefLens is published under the name <strong>${SITE.legalName}</strong>, and this policy is hosted by TinkerFern.
+        This policy describes the ReefLens 1.0.0 implementation and is not legal advice.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> ReefLens is local-first. There is no account, cloud sync, advertising, analytics or
+  crash-reporting SDK. Your tanks, corals, notes, photos, videos, measurements and observations stay in private app
+  storage on your device. Data leaves the device only when you export, share or back it up to a destination you choose.
+  The optional Pro purchase is processed by Google Play.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="ReefLens Privacy Policy - local reef media, journals, backups and Google Play Billing"
+  eyebrow="ReefLens · Privacy"
+  lede="This policy explains how ReefLens handles the reef photos, videos, coral journals, growth records, backups and optional Pro purchase on your Android device."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to ReefLens 1.0.0 for Android`}
+  appName={appName}
+  softwareVersion="1.0.0"
+  applicationCategory="PhotoApplication"
+  operatingSystem="Android"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

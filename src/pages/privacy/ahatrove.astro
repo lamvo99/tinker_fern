@@ -1,0 +1,259 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'AhaTrove';
+const title = 'AhaTrove Privacy Policy';
+const description =
+  'How AhaTrove keeps child profiles, reading progress, notes and backups on-device, with no accounts, ads, tracking or release internet access.';
+const policyPath = '/privacy/ahatrove';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        AhaTrove is a local-first children&rsquo;s discovery and reading library for Android and Windows. A parent or
+        guardian creates local child profiles, controls age-adapted content and routines, and the child reads curated
+        knowledge packs, completes short activities and keeps a journal. This Privacy Policy explains what AhaTrove stores
+        on your device and the choices parents have over that data.
+      </p>
+      <p>
+        AhaTrove is published under the name <strong>${SITE.legalName}</strong>. This policy applies to the AhaTrove
+        application (version 2.2.0). It is separate from the TinkerFern website; visits to this website are covered by
+        the <a href="/privacy">TinkerFern website privacy policy</a>.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="AhaTrove application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>AhaTrove &mdash; local-first children&rsquo;s discovery and reading library</td></tr>
+            <tr><th scope="row">Version covered</th><td>2.2.0</td></tr>
+            <tr><th scope="row">Platforms</th><td>Android and Windows 10/11 desktop</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information AhaTrove Stores',
+    html: `
+      <p>
+        All information below is stored locally in app-private storage on the device. AhaTrove does not have accounts,
+        cloud sync, a publisher backend, advertising or analytics.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Information stored by AhaTrove">
+        <table>
+          <thead>
+            <tr><th scope="col">Data</th><th scope="col">How it is used</th><th scope="col">Leaves the device?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Child display name (chosen by the parent), age band (7&ndash;9 or 10&ndash;12), reading level and interests</td>
+              <td>Stored in the local <code>ahatrove.db</code> SQLite database for greetings, profile switching and age-appropriate content selection.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Per-profile preferences and parental controls</td>
+              <td>Reader text size, read-aloud setting, vocabulary hints, reduced motion, avatar colour, allowed content and routine settings stored locally.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Reading progress, saved articles, journal notes and quiz results</td>
+              <td>Resume points, saved library entries, child-written reflections and short quiz summaries stored locally for the profile.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Reading activity</td>
+              <td>Foreground reading seconds per local day, used for the parent reading summary.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Parent PIN and recovery code</td>
+              <td>Only PBKDF2-HMAC-SHA256 hashes, salts, iteration counts and failed-attempt counters are stored, never the plain PIN or recovery code.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Content packs, illustrations and learning results</td>
+              <td>Approved content and media are stored locally so the library works offline.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Safety snapshots and backups</td>
+              <td>Pre-restore safety snapshots are kept in app-private storage. Exports and backups are created only when a parent chooses them.</td>
+              <td>Only by explicit parent action</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        AhaTrove does not ask for an exact date of birth, home address, location, contacts, photos, microphone recordings,
+        advertising identifier, email address or account. Parents choose the display name and should avoid real full
+        names if they prefer.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '4. Children&rsquo;s Privacy and Parental Controls',
+    html: `
+      <p>
+        AhaTrove is designed for family use with a parent or guardian in control. Profiles are created and managed behind
+        a parent gate. The child experience contains no advertising, no social features, no messaging, no external links
+        in child mode and no in-app purchases. Children cannot enter personal information through a public profile or
+        share content with others.
+      </p>
+      <p>
+        Read-aloud uses the device&rsquo;s operating-system speech engine. AhaTrove does not record the child or send
+        voice data to the publisher. Parents can choose whether a child profile exists, what it may read and when daily
+        reminders appear. AhaTrove does not knowingly collect personal information from children for the publisher,
+        because no data is transmitted to the publisher in the release app.
+      </p>
+    `,
+  },
+  {
+    id: 'local-network',
+    heading: '5. Local Storage, Offline Use and Network Activity',
+    html: `
+      <p>
+        AhaTrove is offline by design. The release Android build declares no <code>INTERNET</code> permission, and the
+        app contains no HTTP client, analytics SDK, crash-reporting SDK or ads SDK. The library, search, journal, quiz
+        and parent features work with networking disabled. The Windows build likewise makes no network requests.
+      </p>
+      <p>
+        Content packs and backups are imported or saved through the operating system&rsquo;s file picker only. On Android,
+        the debug development build includes the standard Flutter development <code>INTERNET</code> permission for
+        debugging tools; that variant is not distributed. AhaTrove validates imported content packs and backups before
+        use and rejects unsafe archive paths.
+      </p>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '6. Permissions',
+    html: `
+      <ul>
+        <li><strong>Notifications (Android):</strong> requested only after a parent turns on the optional daily reading reminder (off by default).</li>
+        <li><strong>Receive boot completed (Android):</strong> manifest-only, used to restore a parent&rsquo;s optional reminder after a device restart.</li>
+        <li><strong>Text-to-speech service query (Android):</strong> manifest-only, used to connect to the device speech engine for read-aloud.</li>
+        <li><strong>Windows:</strong> uses operating-system speech and notification capabilities; no additional app permissions are requested.</li>
+      </ul>
+      <p>
+        AhaTrove requests no storage permission and no camera, microphone, location or contacts access. Files are chosen
+        through the system picker.
+      </p>
+    `,
+  },
+  {
+    id: 'backups',
+    heading: '7. Backups, Exports and Passphrase Encryption',
+    html: `
+      <p>
+        A parent can export or back up family data to a chosen location. Backup and export files leave the app only when
+        the parent explicitly saves or shares them; AhaTrove never uploads them. Optional passphrase encryption protects
+        backup contents with PBKDF2-HMAC-SHA256 key derivation and AES-256-GCM. If the passphrase is lost, the encrypted
+        backup cannot be recovered. AhaTrove does not operate a cloud copy of your family data.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '8. Retention and Deletion',
+    html: `
+      <p>
+        Data stays in app-private storage until a parent deletes it. In the parent area you can delete a single child
+        profile, all profiles, or all family data and settings, including the parent PIN hash and in-app safety
+        snapshots. Deleting a profile removes its progress, journal, saved items and personal assets. External backup
+        or export files are outside the app&rsquo;s control and are not deleted by in-app deletion. Uninstalling AhaTrove
+        removes app-private data according to the operating system&rsquo;s behavior.
+      </p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '9. Security',
+    html: `
+      <p>
+        AhaTrove relies on app-private storage, the device account, screen lock and OS sandbox. Parent PINs and recovery
+        codes are stored only as salted PBKDF2 hashes. Content packs and backups are validated before use. AhaTrove does
+        not put child names, notes or sensitive settings into logs or crash reports. Backups are not encrypted unless the
+        parent sets a passphrase; protect your device and stored backup files.
+      </p>
+    `,
+  },
+  {
+    id: 'rights',
+    heading: '10. Your Choices and Rights',
+    html: `
+      <p>
+        Parents and guardians can review, edit and delete profile data at any time in the parent area. Depending on where
+        you live, you may have rights to access, correct or delete personal information. Because AhaTrove stores family
+        data only on your device and has no publisher account or server copy, those choices are exercised directly in the
+        app or by uninstalling the app. For questions or requests about this policy, use Section 12.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '11. Changes to This Privacy Policy',
+    html: `
+      <p>
+        We may update this policy when AhaTrove changes its features, content packs or data handling. The revised policy
+        will be published here with a new effective date. AhaTrove has no account or mailing list, so please review this
+        page periodically.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '12. Contact Information',
+    html: `
+      <p>
+        For privacy questions about AhaTrove, use the <a href="/contact">TinkerFern contact page</a> or email
+        <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        AhaTrove is published under the name <strong>${SITE.legalName}</strong>, and this policy is hosted by TinkerFern.
+        This policy describes the AhaTrove 2.2.0 implementation and is not legal advice; parents and the publisher should
+        confirm it meets the requirements of the jurisdictions and stores where AhaTrove is distributed.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> AhaTrove is a local-first reading and discovery library for families. Child profiles,
+  reading progress, journal notes, quiz results, preferences and parent controls stay in app-private storage on your
+  device. The release app has no internet permission, no advertising, no analytics and no accounts. A parent can delete
+  profiles or all family data at any time; optional passphrase encryption protects backups.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="AhaTrove Privacy Policy - offline children's reading library with no accounts, ads or tracking"
+  eyebrow="AhaTrove · Privacy"
+  lede="This policy explains what AhaTrove stores for child profiles, reading, journal and parent controls, and how families stay in control of local data and backups."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to AhaTrove 2.2.0 for Android and Windows`}
+  appName={appName}
+  softwareVersion="2.2.0"
+  applicationCategory="EducationalApplication"
+  operatingSystem="Android, Windows 10, Windows 11"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

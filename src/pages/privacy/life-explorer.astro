@@ -1,0 +1,250 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'BioTerraLab Life Explorer';
+const title = 'BioTerraLab Life Explorer Privacy Policy';
+const description =
+  'How BioTerraLab Life Explorer keeps learning progress on-device, reads public Sanity and R2 content, and handles optional Pro and rewarded ads.';
+const policyPath = '/privacy/life-explorer';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        BioTerraLab Life Explorer is an offline-first natural-history application for Android, iOS and Windows desktop.
+        It presents a digital museum of ancient life, modern species, fossils, ecosystems and learning material. This
+        Privacy Policy explains what the app stores on your device, when it contacts public content services and how the
+        optional Pro upgrade and rewarded ads work.
+      </p>
+      <p>
+        This policy applies to BioTerraLab Life Explorer (version 1.0.1). It is separate from the
+        <a href="/privacy/bioterralab">BioTerraLab app privacy policy</a> and from the TinkerFern website policy; visits
+        to this website are covered by the <a href="/privacy">TinkerFern website privacy policy</a>.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="BioTerraLab Life Explorer application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>BioTerraLab Life Explorer &mdash; offline-first digital natural history museum</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.1</td></tr>
+            <tr><th scope="row">Platforms</th><td>Android, iOS, Windows desktop</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information the App Processes',
+    html: `
+      <p>
+        BioTerraLab Life Explorer has no account and no login. The app stores your learning activity and preferences in a
+        local Drift SQLite database on your device:
+      </p>
+      <ul>
+        <li><strong>Learning activity:</strong> bookmarks, saved library items, recently viewed history, lesson progress and resume checkpoints, quiz attempts and results, flashcard practice schedule and progress.</li>
+        <li><strong>Preferences and profile:</strong> display name or preferences you enter, theme, text-size and motion preferences, 3D quota ledger and feature settings.</li>
+        <li><strong>Downloads and caches:</strong> downloaded 3D models and images, cached public content and validation metadata stored in app-private storage.</li>
+        <li><strong>Pro entitlement snapshot:</strong> the product identifier, status and minimal timestamps needed to keep a verified store entitlement working offline. Raw purchase tokens are not stored in logs or general storage.</li>
+      </ul>
+      <p>
+        These records stay on your device and are not uploaded by BioTerraLab Life Explorer.
+      </p>
+    `,
+  },
+  {
+    id: 'network',
+    heading: '4. Public Content and Asset Requests',
+    html: `
+      <p>
+        The app can refresh public reference content and download optional media anonymously. It never attaches an
+        account, Sanity write token or private credential to these requests.
+      </p>
+      <ul>
+        <li><strong>Sanity Content API:</strong> read-only queries to the public <code>ild69yhn</code> project, dataset <code>life_explorer</code>, using published and free content filters. Queries do not include drafts or protected private packs. Requests carry standard network metadata such as IP address, user agent and time.</li>
+        <li><strong>Public asset host:</strong> images, taxonomy manifests and downloadable 3D GLB models are fetched from the public asset origin <code>assets.bioterralab.space</code> (and public Sanity image CDN URLs where used). Downloaded files are size, hash and format checked before activation.</li>
+        <li><strong>Store and ads availability:</strong> store services and the rewarded ad SDK described below may be contacted when you open the paywall, restore purchases or choose to watch a rewarded ad.</li>
+      </ul>
+      <p>
+        Sanity, the asset host and their infrastructure providers process those requests under their own privacy terms.
+        The core library, saved items and previously downloaded content remain readable offline.
+      </p>
+    `,
+  },
+  {
+    id: 'ads',
+    heading: '5. Rewarded Ads (Free Tier)',
+    html: `
+      <p>
+        On mobile platforms, the free tier offers optional rewarded ads through Google Mobile Ads. A rewarded ad is shown
+        only after you explicitly choose to watch it (for example, to earn extra daily 3D viewing allowance). Reward
+        credit is granted only after the ad SDK reports that the reward was earned; closing early or an ad failing to
+        load grants nothing. Pro users do not receive ads, and rewarded ads are hidden on Windows desktop.
+      </p>
+      <p>
+        Google and its advertising partners may collect device information, advertising identifiers, approximate
+        location, ad interactions and diagnostic data to serve, measure and protect ads, under Google&rsquo;s privacy
+        policy. Where required, ad consent and privacy choices are handled through the ad SDK and store/platform
+        settings. BioTerraLab Life Explorer does not use the advertising identifier for its own analytics and does not
+        sell your learning records.
+      </p>
+    `,
+  },
+  {
+    id: 'billing',
+    heading: '6. Pro Upgrade and Store Purchases',
+    html: `
+      <p>
+        The optional Pro upgrade is a one-time purchase processed by Google Play (Android) or the Apple App Store (iOS).
+        On Windows, store purchases are hidden because the mobile store plugins have no Windows backend. The store
+        handles payment details, taxes and account records; BioTerraLab Life Explorer never receives or stores card
+        details.
+      </p>
+      <p>
+        The app verifies the store purchase event and keeps a minimal local entitlement snapshot so Pro capabilities work
+        offline. Pending, cancelled or failed purchases grant nothing, and if an entitlement is revoked or downgraded,
+        your downloaded data and learning progress are preserved. Restoring purchases uses the platform store account.
+      </p>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '7. Permissions and Device Features',
+    html: `
+      <p>
+        The Android release manifest requests only <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>, used for
+        anonymous content refreshes, media/model downloads and store or ad availability. BioTerraLab Life Explorer does
+        not request precise location, contacts, camera, microphone, photos or phone permissions. On Windows, the app uses
+        ordinary desktop network access for the same public content requests; interactive 3D, purchases and rewarded ads
+        are hidden there.
+      </p>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '8. Analytics, Crash Reports and Tracking',
+    html: `
+      <p>
+        BioTerraLab Life Explorer includes no account system, no analytics or telemetry SDK and no third-party
+        crash-reporting SDK. It does not build an advertising profile for its own use and does not track you across apps
+        or websites. Local activity history exists only so you can see and clear your own recent items and progress.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '9. Data Retention and Deletion',
+    html: `
+      <p>
+        Your learning progress, favourites, history, settings, downloads and entitlement snapshot remain on your device
+        until you remove them. Inside the app you can clear recent history, remove individual downloads and clear cached
+        models or cache without deleting learning progress or favourites. Uninstalling the app or clearing its app data
+        through the operating system removes the local database, downloads and caches, subject to OS behavior. Store
+        purchases are managed by the store account, not by the app.
+      </p>
+      <p>
+        Exported or shared files (if you use a platform share or save action) remain at the destination you choose.
+      </p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '10. Security',
+    html: `
+      <p>
+        Local records live in app-private storage protected by the device account and OS sandbox. Downloads are staged
+        and verified before activation; corrupt files are rejected. No method of storage or transmission is completely
+        secure, and the app does not add its own database encryption layer. Protect your device lock and keep your store
+        account secure.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '11. Children&rsquo;s Privacy',
+    html: `
+      <p>
+        BioTerraLab Life Explorer is an educational natural-history reference for a general audience. It has no account,
+        messaging, social feed, public profile or user-generated public content and does not knowingly collect personal
+        information from children. Rewarded ads and purchases are not directed to children.
+      </p>
+    `,
+  },
+  {
+    id: 'rights',
+    heading: '12. Your Choices and Rights',
+    html: `
+      <p>
+        You can control your local data directly in the app: clear recent history, remove downloads or cached content,
+        and stop using optional online content so the app works offline with cached or bundled material. Depending on
+        your jurisdiction you may have rights to access, correct, delete, restrict or object to processing of personal
+        information. Because BioTerraLab Life Explorer keeps learning records on your device and has no publisher
+        account or server-side profile, exercising most choices means deleting or exporting the local data in the app or
+        through your device settings. For support or privacy questions, use Section 14.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '13. Changes to This Privacy Policy',
+    html: `
+      <p>
+        We may update this policy to reflect changes to the app, its content sources, ad configuration or store
+        integration. The revised policy will be published here with a new effective date before or when it takes effect.
+        Since the app has no account or mailing list, we encourage you to review this page periodically.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '14. Contact Information',
+    html: `
+      <p>
+        For privacy questions about BioTerraLab Life Explorer, use the <a href="/contact">TinkerFern contact page</a> or
+        email <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        BioTerraLab Life Explorer is published under the name <strong>${SITE.legalName}</strong>, and this policy is
+        hosted by TinkerFern. This policy describes the 1.0.1 implementation and is not legal advice.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> BioTerraLab Life Explorer is offline-first. There is no account, no analytics SDK and no
+  publisher backend that stores your learning activity. Bookmarks, history, lesson progress, quiz attempts, flashcard
+  progress, downloads and settings live in local SQLite storage. The app reads public Sanity content and public R2 assets
+  anonymously, offers an optional one-time Pro purchase and, on mobile, optional Google rewarded ads.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="BioTerraLab Life Explorer Privacy Policy - local learning records, public content, Pro purchases and rewarded ads"
+  eyebrow="BioTerraLab Life Explorer · Privacy"
+  lede="This policy explains what BioTerraLab Life Explorer stores on your device, which public content services it reads, and how the optional Pro upgrade and rewarded ads work."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to BioTerraLab Life Explorer 1.0.1 for Android, iOS and Windows`}
+  appName={appName}
+  softwareVersion="1.0.1"
+  applicationCategory="EducationalApplication"
+  operatingSystem="Android, iOS, Windows"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

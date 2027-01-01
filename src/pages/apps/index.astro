@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { APPS, VERIFIED_APPS } from '../../data/apps';
+import { APP_PRIVACY_POLICIES } from '../../data/app-privacy';
 import { SITE } from '../../config/site';
 
 const title = `Apps — Windows Tools from ${SITE.name}`;
@@ -106,6 +107,25 @@ const appsTitle = 'Apps for deeper workflows';
         <p class="text-sm text-muted">
           Last directory review: December 28, 2026. Verified listings: {VERIFIED_APPS.length}.
         </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="app-privacy-policies">
+      <div class="prose">
+        <h2 id="app-privacy-policies">App privacy policies</h2>
+        <p>
+          Every TinkerFern and {SITE.legalName} app has its own privacy policy written from the shipped implementation. Browse
+          the <a href="/privacy/apps">app privacy directory</a> for summaries, or open a policy directly:
+        </p>
+        <ul>
+          {
+            APP_PRIVACY_POLICIES.map((app) => (
+              <li>
+                <a href={app.path}>{app.name} privacy policy</a> &mdash; {app.platforms}: {app.tagline}.
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
   </div>

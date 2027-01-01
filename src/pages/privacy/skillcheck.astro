@@ -1,0 +1,264 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'SkillCheck First Aid';
+const title = 'SkillCheck Privacy Policy';
+const description =
+  'How SkillCheck First Aid keeps learner assessment records, checklists and backups local on Windows and Android, with offline licensing and no telemetry.';
+const policyPath = '/privacy/skillcheck';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        SkillCheck First Aid is an independent skills assessment desk for first-aid and CPR instructors and small
+        training providers. It records instructor-entered observations, checklist results and decisions for classes and
+        learners, and produces reports and backups. This Privacy Policy explains what the app stores locally and how
+        training providers should handle learner information.
+      </p>
+      <p>
+        This policy applies to SkillCheck First Aid version 1.0.0 for Windows (primary) and Android (companion). It is
+        separate from the TinkerFern website; visits to this website are covered by the
+        <a href="/privacy">TinkerFern website privacy policy</a>. SkillCheck is a record-keeping tool, not a certification
+        authority, medical guidance app or official training programme.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="SkillCheck First Aid application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>SkillCheck First Aid &mdash; independent skills assessment desk</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.0</td></tr>
+            <tr><th scope="row">Platforms</th><td>Windows 10/11 desktop and Android companion</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information Stored in the App',
+    html: `
+      <p>
+        SkillCheck First Aid has no account, cloud sync, analytics or telemetry. Training providers enter the following
+        information locally:
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Information stored in SkillCheck First Aid">
+        <table>
+          <thead>
+            <tr><th scope="col">Data</th><th scope="col">Purpose</th><th scope="col">Sent to publisher?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Learner display name (required), optional email, phone number and external ID</td>
+              <td>Identify learners within a class, record assessments and include the details the provider chooses in reports.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Classes, enrolments and attendance or session records</td>
+              <td>Organize training groups and assessments.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Checklists and published versions</td>
+              <td>Define the skills assessed; sample templates are original and generic.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Assessment observations, scores, notes, remediation, reassessment and instructor decisions</td>
+              <td>Record what the instructor observed and decided; the instructor remains responsible for every decision.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Reports, exports and backups</td>
+              <td>PDF, CSV or XLSX reports and <code>.skillcheck</code> archives created only at the provider&rsquo;s request.</td>
+              <td>No (unless the provider shares them)</td>
+            </tr>
+            <tr>
+              <td>Settings and licence record</td>
+              <td>The provider name, local licence key value and preferences such as appearance or locale.</td>
+              <td>No</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The app is designed not to collect date of birth, home address, medical history, diagnosis, disability or
+        emergency contacts. Providers should not enter these or other unnecessary sensitive details in notes, custom
+        checklists or reports.
+      </p>
+    `,
+  },
+  {
+    id: 'local-storage',
+    heading: '4. Local Storage, Logs and Backups',
+    html: `
+      <p>
+        Records live in a local SQLite database in the operating system&rsquo;s application-data directory (for example,
+        the SkillCheck app-data folder in <code>%APPDATA%</code> on Windows) and are managed by the app. Logs in the
+        app&rsquo;s <code>logs</code> folder contain event codes and troubleshooting metadata only &mdash; no learner
+        names, notes or report content.
+      </p>
+      <p>
+        Backups are explicit <code>.skillcheck</code> archives saved to a location the provider chooses. SkillCheck does
+        not upload backups and applies no encryption of its own to its local database, logs or backup archives. Protect
+        the device account and backup files with appropriate access controls and follow your organisation&rsquo;s
+        retention policy.
+      </p>
+    `,
+  },
+  {
+    id: 'network',
+    heading: '5. Network Activity and Offline Licensing',
+    html: `
+      <p>
+        SkillCheck First Aid is designed to work without network access. The release build does not declare internet
+        access and includes no analytics, remote logging, advertising, cloud AI or crash-reporting SDK. Files are opened
+        and saved through the operating system&rsquo;s file pickers, and reports are sent to a printer only when you
+        choose to print.
+      </p>
+      <p>
+        Free and Pro entitlements are activated offline using a licence key generated by the publisher or seller. The
+        validation key is embedded in the client as an honour-system scheme; activation contacts no server and the app
+        contains no payment processing. The publisher does not receive your learner records or usage.
+      </p>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '6. Permissions and Device Access',
+    html: `
+      <p>
+        SkillCheck First Aid requests only access to files you explicitly choose through the system file picker for
+        imports, reports, sharing or backups. It does not request camera, microphone, location, contacts, phone or broad
+        storage permissions. The Android companion can share exported reports and backups through the Android share sheet
+        when you choose to share them.
+      </p>
+    `,
+  },
+  {
+    id: 'provider-responsibility',
+    heading: '7. Training Provider Responsibilities and Learner Data',
+    html: `
+      <p>
+        Local-first does not automatically mean legally compliant. The training provider decides what learner data to
+        collect, why, how long to keep it and with whom to share reports. If you record information about learners, you
+        are responsible for having a lawful basis, providing any required notices or consent, honouring access and
+        correction requests and applying your own retention policy. SkillCheck First Aid is a record tool, not an LMS,
+        booking system, CRM, payment platform or certifying body, and reports are records, not certificates.
+      </p>
+      <p>
+        The app is not directed to children. Providers should take particular care when recording information about
+        minors or vulnerable learners and should not enter unnecessary health or personal details.
+      </p>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '8. Analytics, Advertising and AI',
+    html: `
+      <p>
+        SkillCheck First Aid contains no advertising, analytics, telemetry, tracking or AI scoring. Instructors make every
+        assessment decision; the app does not generate medical advice, clinical thresholds or automatic pass/fail
+        determinations beyond the provider&rsquo;s own recorded checklist input.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '9. Data Retention and Deletion',
+    html: `
+      <p>
+        Records remain on the device until the provider deletes them. Individual learners, classes, assessments,
+        attachments and reports can be removed in the app. Clearing app data or uninstalling the app removes the local
+        database, settings and logs, subject to operating-system behavior. Exported PDF, CSV or XLSX reports and
+        <code>.skillcheck</code> backups remain wherever the provider saved or shared them and are not deleted by
+        uninstalling the app.
+      </p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '10. Security',
+    html: `
+      <p>
+        Local records rely on operating-system file permissions, the device account and disk protection. SkillCheck does
+        not add database or backup encryption and does not claim HIPAA, GDPR or other compliance certification. Use
+        device locks, restricted accounts and safe backup storage, and review imported checklists and files before use.
+        No method of storage is completely secure.
+      </p>
+    `,
+  },
+  {
+    id: 'rights',
+    heading: '11. Your Choices and Rights',
+    html: `
+      <p>
+        The publisher holds no learner records or account data. Learners should contact the training provider that
+        created their records for access, correction or deletion requests. Providers can exercise those choices directly
+        in the app and through their own policies. For privacy questions about the software itself, use Section 13.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '12. Changes to This Privacy Policy',
+    html: `
+      <p>
+        We may update this policy to reflect changes to SkillCheck First Aid, its file formats or licensing. The revised
+        policy will be published here with a new effective date before or when it takes effect.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '13. Contact Information',
+    html: `
+      <p>
+        For privacy questions about SkillCheck First Aid, use the <a href="/contact">TinkerFern contact page</a> or email
+        <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        SkillCheck First Aid is published under the name <strong>${SITE.legalName}</strong>, and this policy is hosted by
+        TinkerFern. This policy describes the SkillCheck First Aid 1.0.0 implementation and is not legal advice.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> SkillCheck First Aid stores classes, learner details, checklist results, instructor
+  decisions, reports and backups locally on your Windows or Android device. There is no account, cloud sync, analytics,
+  advertising or telemetry, and licence activation is offline. The app applies no encryption of its own, so protect your
+  device and backup archives. Training providers remain responsible for lawful use of learner data.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="SkillCheck First Aid Privacy Policy - local learner assessment records, offline licensing and no telemetry"
+  eyebrow="SkillCheck First Aid · Privacy"
+  lede="This policy explains how SkillCheck First Aid stores classes, learner records, assessments, reports and backups locally, and what training providers must consider when using learner data."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to SkillCheck First Aid 1.0.0 for Windows and Android`}
+  appName={appName}
+  softwareVersion="1.0.0"
+  applicationCategory="EducationalApplication"
+  operatingSystem="Windows 10, Windows 11, Android"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

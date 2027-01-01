@@ -1,0 +1,216 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'FirstAid Now';
+const title = 'FirstAid Now Privacy Policy';
+const description =
+  'How FirstAid Now stores emergency cards, supplies and practice history on-device, and how Google Mobile Ads handles advertising data.';
+const policyPath = '/privacy/firstaidnow';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        FirstAid Now is an offline-first first-aid guidance and emergency preparedness app for Android and iOS. It
+        provides illustrated guidance and quizzes, emergency numbers, an emergency card, a supply box with expiry
+        reminders, and tools such as a compass, sound meter, torch/SOS signal, timer and text-to-speech reading.
+      </p>
+      <p>
+        This policy applies to FirstAid Now version 1.0.0. It is separate from the TinkerFern website; visits to this
+        website are covered by the <a href="/privacy">TinkerFern website privacy policy</a>. FirstAid Now is an
+        informational and preparedness tool, not a substitute for professional medical advice or emergency services.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="FirstAid Now application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>FirstAid Now &mdash; offline first-aid guidance and emergency preparedness</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.0</td></tr>
+            <tr><th scope="row">Platforms</th><td>Android and iOS</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information FirstAid Now Stores on Your Device',
+    html: `
+      <p>
+        FirstAid Now has no account and does not require you to submit personal information to the publisher. The
+        following data is kept locally on your device:
+      </p>
+      <ul>
+        <li><strong>Emergency card (optional, sensitive):</strong> the card may contain a person&rsquo;s name, date of birth, gender, photo, blood type, allergies, medications, medical conditions, organ-donor preference, emergency contacts, instructions and per-field visibility choices. It is stored locally and is not uploaded. You choose what to enter and what to export or share.</li>
+        <li><strong>Supply box:</strong> item names, categories, quantities, expiry dates, notes and check timestamps are stored in a local ObjectBox database. Expiry reminders are scheduled locally.</li>
+        <li><strong>Practice data:</strong> favourites, quiz scores, practice logs, settings, language, font size, text-to-speech and vibration preferences, custom emergency numbers and onboarding state are stored locally.</li>
+        <li><strong>Media and exports:</strong> a photo or emergency card image is created or saved only when you take, pick, export or share one. Images may go to your gallery or a destination you choose.</li>
+        <li><strong>Compass and sound meter readings:</strong> sensor readings, optional coordinates and microphone sound levels are processed in real time on the device and are not saved as recordings or uploaded.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'network',
+    heading: '4. Network Activity and Advertising',
+    html: `
+      <p>
+        The FirstAid Now guides, quizzes, supplies, emergency card and tools do not require a publisher backend and work
+        offline. The app includes Google Mobile Ads (AdMob) on Android and iOS, which may show banner or other ads on some
+        screens.
+      </p>
+      <p>
+        Google and its advertising partners may collect device information, advertising identifiers, approximate
+        location, ad interactions and diagnostic data to serve, measure and protect ads, as described in Google&rsquo;s
+        privacy policy. FirstAid Now does not pass your emergency card, supply box, practice history or other personal
+        records to the ad SDK. You can limit ad personalization and reset or delete your advertising ID in your device
+        settings.
+      </p>
+      <p>
+        Some decorative or reference images and links may load from the internet when you open them. Those hosts receive
+        standard request metadata such as IP address and user agent. External links open in your browser or external app,
+        where the destination&rsquo;s own privacy policy applies.
+      </p>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '5. Permissions and Sensitive Device Features',
+    html: `
+      <ul>
+        <li><strong>Camera and photos:</strong> requested only when you choose to take or pick a picture for the emergency card or save/share an image.</li>
+        <li><strong>Microphone:</strong> requested only when you open the sound meter; audio is analysed in real time to display a decibel estimate and is not recorded, stored or uploaded.</li>
+        <li><strong>Location:</strong> requested only when you use the compass/coordinates feature; coordinates, if shown, are processed on-device for that feature and are not stored or sent to the publisher.</li>
+        <li><strong>Phone:</strong> used only to place a call to the emergency number you choose when you tap the call action. The app does not place calls automatically.</li>
+        <li><strong>Notifications:</strong> requested only when you enable supply or reminder notifications; reminders are scheduled locally.</li>
+        <li><strong>Vibration and sensors:</strong> used for compass feedback, SOS signalling and metronome/timer cues.</li>
+        <li><strong>Storage and files:</strong> used when you choose to save, export or import a file such as an emergency card image or media.</li>
+        <li><strong>Internet and network state:</strong> used for ads, remote images and app update checks.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '6. Analytics, Crash Reports and Tracking',
+    html: `
+      <p>
+        FirstAid Now does not include a publisher analytics, telemetry or crash-reporting SDK, and it has no in-app
+        purchases or subscriptions. It does not build a profile of your health information and does not sell personal
+        information. Ad serving by Google is described in Section 4.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '7. Data Retention and Deletion',
+    html: `
+      <p>
+        Emergency card data, supplies, practice records and settings remain on your device until you delete them. In the
+        app you can delete the emergency card, delete supplies, clear practice history and reset settings. Uninstalling
+        the app or clearing its app data through the operating system removes the local databases and preferences,
+        subject to OS behavior. Saved emergency card images, gallery images and files you shared remain wherever you
+        saved or sent them until you delete them.
+      </p>
+      <p>FirstAid Now keeps no server-side copy of your records.</p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '8. Security and Sensitive Health Data',
+    html: `
+      <p>
+        Local records live in app-private storage protected by the device account, screen lock and OS sandbox. FirstAid
+        Now does not add a separate encryption layer to its local databases or exported card images. Because the emergency
+        card can contain health information and contacts, anyone who can access your unlocked device or an exported or
+        shared card image may be able to read it. Only include information you are comfortable storing on the device, and
+        share the card only with people you trust.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '9. Children&rsquo;s Privacy',
+    html: `
+      <p>
+        FirstAid Now is a general-audience preparedness tool and is not directed to children under 13. It has no social
+        features, messaging or public profiles and does not knowingly collect personal information from children. An
+        adult should help set up an emergency card for a child.
+      </p>
+    `,
+  },
+  {
+    id: 'rights',
+    heading: '10. Your Choices and Rights',
+    html: `
+      <p>
+        You decide whether to create an emergency card and what to include, whether to grant camera, microphone, location
+        or notification permissions, and whether to export or share your card. Depending on your jurisdiction you may
+        have rights to access, correct, delete, restrict or object to processing of personal information. Because
+        FirstAid Now stores records only on your device and has no publisher account or server copy, you exercise those
+        choices directly in the app or through your device settings. Questions can be sent using Section 12.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '11. Changes to This Privacy Policy',
+    html: `
+      <p>
+        We may update this policy to reflect changes to FirstAid Now, its ad configuration or its features. The revised
+        policy will be published here with a new effective date before or when it takes effect. Since the app has no
+        mailing list, please review this page periodically.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '12. Contact Information',
+    html: `
+      <p>
+        For privacy questions about FirstAid Now, use the <a href="/contact">TinkerFern contact page</a> or email
+        <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        FirstAid Now is published under the name <strong>${SITE.legalName}</strong>, and this policy is hosted by
+        TinkerFern. This policy describes the FirstAid Now 1.0.0 implementation and is not legal or medical advice.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> FirstAid Now keeps guides, quizzes, supply records, practice history and any optional
+  emergency card on your device. There is no account and no publisher backend. The app shows Google Mobile Ads, which may
+  process device and advertising data under Google&rsquo;s policies. Camera, microphone, location and phone access are used
+  only for the features you open, and the app never uploads your emergency card or microphone readings.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="FirstAid Now Privacy Policy - local emergency card and supplies, Google Mobile Ads, Android and iOS permissions"
+  eyebrow="FirstAid Now · Privacy"
+  lede="This policy explains what FirstAid Now stores locally, how its optional emergency card and device tools handle sensitive data, and how Google Mobile Ads works in the app."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to FirstAid Now 1.0.0 for Android and iOS`}
+  appName={appName}
+  softwareVersion="1.0.0"
+  applicationCategory="HealthApplication"
+  operatingSystem="Android, iOS"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

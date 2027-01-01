@@ -1,0 +1,244 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'MoveKit';
+const title = 'MoveKit Privacy Policy';
+const description =
+  'How MoveKit keeps moving inventory on-device, pairs Windows and Android over encrypted LAN sync, verifies Pro licenses and avoids analytics.';
+const policyPath = '/privacy/movekit';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        MoveKit is a local-first moving inventory and box-label manager for Windows and Android. It helps you plan a
+        move with projects, rooms, boxes, items, checklists, QR labels, documents and backups. This Privacy Policy
+        explains what stays on your devices and the limited cases where data leaves them.
+      </p>
+      <p>
+        This policy applies to MoveKit version 1.0.0 for Windows and Android. It is separate from the TinkerFern website;
+        visits to this website are covered by the <a href="/privacy">TinkerFern website privacy policy</a>.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="MoveKit application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>MoveKit &mdash; moving inventory and box-label manager</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.0</td></tr>
+            <tr><th scope="row">Platforms</th><td>Windows 10/11 desktop and Android</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information MoveKit Stores on Your Device',
+    html: `
+      <p>
+        MoveKit stores the following information in a local SQLite database and app-private files:
+      </p>
+      <ul>
+        <li><strong>Move and project details:</strong> project names, origin and destination labels or addresses, move dates, timezone and notes.</li>
+        <li><strong>Inventory:</strong> room names, colours, icons and order; box codes, names, statuses, handling flags, tags, weights, volumes and notes; item names, quantities, categories, flags and notes.</li>
+        <li><strong>Planning records:</strong> checklist tasks, due dates, completion state and box event history.</li>
+        <li><strong>Attachments:</strong> optional photos you attach to boxes or items, stored in app-private storage.</li>
+        <li><strong>Sync and device pairing metadata:</strong> sync cursors, conflicts, paired device records and keys or tokens (stored in platform secure storage).</li>
+        <li><strong>Preferences:</strong> app settings, label templates, print calibration and local diagnostics metadata.</li>
+      </ul>
+      <p>This information is not uploaded to MoveKit servers. There is no MoveKit account and no MoveKit cloud storage.</p>
+    `,
+  },
+  {
+    id: 'lan-sync',
+    heading: '4. Optional LAN Sync',
+    html: `
+      <p>
+        Sync between your own Windows and Android devices is optional and user-initiated:
+      </p>
+      <ul>
+        <li>The Windows host runs only while you explicitly enable it. Android connects to your Windows host over your local network.</li>
+        <li>The connection uses TLS with a certificate pinned from the pairing QR code, and each request is signed with an Ed25519 device key. Pairing codes expire after five minutes and are single-use.</li>
+        <li>You can revoke a paired device on Windows at any time, which invalidates its credentials.</li>
+        <li>Sync exchanges inventory only between your own devices. It does not pass through MoveKit infrastructure. Your network operator or device security software may still observe connection metadata.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'license',
+    heading: '5. Pro License Verification',
+    html: `
+      <p>
+        MoveKit has a free tier and an optional one-time Pro Lifetime upgrade. The store (Google Play or the Microsoft
+        Store) processes payment details and account information; MoveKit never receives card details.
+      </p>
+      <p>
+        Where a MoveKit licensing service is configured in the build, the app verifies the purchase with the store and
+        sends the following to that licensing service: platform, product identifier, store purchase proof (Google Play
+        purchase token and package name, or a Microsoft Store collections identifier and publisher user id), and receives
+        a signed entitlement token. The licensing service never receives box names, item names, addresses, notes, photos or
+        sync data. The resulting token is stored in the platform secure store and cached for offline use with a 30-day
+        grace period. If no licensing service is configured, the purchase flow reports that it is unavailable and no
+        purchase is started.
+      </p>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '6. Permissions and Device Access',
+    html: `
+      <ul>
+        <li><strong>Camera (Android):</strong> requested only when you open the QR scanner; used only to decode QR codes. You can always enter a code manually.</li>
+        <li><strong>Local network (Android and Windows):</strong> used for LAN sync. Windows Firewall may ask for permission on private networks.</li>
+        <li><strong>Notifications (Android):</strong> requested only when you enable a checklist reminder; reminders are scheduled locally.</li>
+        <li><strong>Files and photos:</strong> used only through system pickers for files you explicitly choose to import, attach or back up. Exports and backups go where you choose.</li>
+        <li><strong>Internet:</strong> used for store purchase verification and optional license status checks. Core features work offline.</li>
+      </ul>
+      <p>MoveKit does not request contacts, precise location, microphone or health data.</p>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '7. Analytics, Advertising, AI and Diagnostics',
+    html: `
+      <p>
+        MoveKit contains no advertising SDK, no inventory analytics, no AI processing and no third-party tracking. Crash
+        reporting is off by default and, if enabled in a future build, would be opt-in and scrubbed of inventory content.
+      </p>
+      <p>
+        Diagnostics are generated locally on request. They include app version, platform, schema version, a device
+        identifier and structured event metadata. Inventory names, notes, addresses and QR payloads are never logged, and
+        you see a preview before sharing a diagnostics file. Diagnostics are not uploaded automatically.
+      </p>
+    `,
+  },
+  {
+    id: 'backups',
+    heading: '8. Imports, Exports and Backups',
+    html: `
+      <p>
+        CSV or XLSX imports and CSV exports are processed locally. Complete ZIP backups contain a manifest, your project
+        and inventory data, checklist and event data, referenced attachments and SHA-256 hashes. MoveKit validates archive
+        paths and verifies hashes before restoring, previews the contents and keeps a safety backup before a restore.
+      </p>
+      <p>
+        Backup ZIP archives are not encrypted by MoveKit, and they contain inventory details, addresses and attachments.
+        Store and share them only in locations you trust. Restoring or importing replaces or merges local data only after
+        your confirmation. Exported labels, reports, CSVs and backups remain wherever you save or share them.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '9. Data Retention and Deletion',
+    html: `
+      <p>
+        Deleted projects, boxes and items remain in the in-app Trash for 30 days and may then be purged; you can empty
+        the Trash immediately. <strong>Settings &rarr; Privacy &rarr; Delete all data</strong> removes projects,
+        inventory, attachments, paired devices, conflicts and settings from the device after a typed confirmation. You
+        can export a backup before doing so.
+      </p>
+      <p>
+        Uninstalling the app removes app-private data according to the operating system. Backups, exported labels and
+        other files you created remain in the destinations you chose and are not deleted by uninstalling the app.
+      </p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '10. Security',
+    html: `
+      <p>
+        MoveKit uses parameterized SQL, confined attachment paths, checksum-verified backups, signed sync requests, pinned
+        TLS certificates and platform secure storage for tokens and device keys. Local databases and unencrypted ZIP
+        backups rely on the device&rsquo;s storage protection. No system is perfectly secure; protect your device passcode
+        and backup archives, and use LAN sync only on networks you trust.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '11. Children&rsquo;s Privacy',
+    html: `
+      <p>
+        MoveKit is a household utility and is not directed to children under 13. It has no account, social features,
+        advertising or public profile and does not knowingly collect personal information from children.
+      </p>
+    `,
+  },
+  {
+    id: 'rights',
+    heading: '12. Your Choices and Rights',
+    html: `
+      <p>
+        Inventory records stay on your devices and, during LAN sync, travel only between devices you paired. You can
+        review, edit, export and delete records in the app. Depending on your jurisdiction you may have additional data
+        protection rights; because the publisher holds no account or server-side inventory, most requests can be handled
+        directly on your device. Questions about this policy can be sent using Section 14.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '13. Changes to This Privacy Policy',
+    html: `
+      <p>
+        Material changes will be published on this page with a new effective date before or when they take effect, and
+        where required an in-app notice will be shown. App store listings link to the current policy.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '14. Contact Information',
+    html: `
+      <p>
+        For privacy questions about MoveKit, use the <a href="/contact">TinkerFern contact page</a> or email
+        <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        MoveKit is published under the name <strong>${SITE.legalName}</strong>, and this policy is hosted by TinkerFern.
+        This policy describes the MoveKit 1.0.0 implementation and is not legal advice.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> MoveKit stores projects, rooms, boxes, items, checklists, notes and attachments locally
+  on your Windows and Android devices. There is no account, cloud inventory, advertising or analytics. Optional LAN sync
+  is user-started, uses TLS with certificate pinning and signed requests, and exchanges data only between your own paired
+  devices. Pro license verification, when configured, receives only a store purchase proof &mdash; never your inventory.
+  ZIP backups are not encrypted, so store them carefully.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="MoveKit Privacy Policy - local moving inventory, optional encrypted LAN sync and store license verification"
+  eyebrow="MoveKit · Privacy"
+  lede="This policy explains what MoveKit stores locally, how your Windows and Android devices sync on a private network, and what Pro license verification does and does not receive."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to MoveKit 1.0.0 for Windows and Android`}
+  appName={appName}
+  softwareVersion="1.0.0"
+  applicationCategory="UtilitiesApplication"
+  operatingSystem="Windows 10, Windows 11, Android"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

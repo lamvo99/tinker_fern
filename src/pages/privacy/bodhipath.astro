@@ -1,0 +1,204 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'Bodhi Path (Pháp Tu 2.0)';
+const title = 'Bodhi Path Privacy Policy';
+const description =
+  'How Bodhi Path (Pháp Tu 2.0) keeps merit journals, personal calendar events and settings on-device, and streams prayer audio from Internet Archive.';
+const policyPath = '/privacy/bodhipath';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        Bodhi Path (Pháp Tu 2.0) is a Vietnamese Buddhist practice app for Android and iOS. It provides a wooden fish
+        counter, meditation timer, prayer and sutra reading, chant audio, a Buddhist lunar calendar with personal events,
+        a merit journal and a Buddhist dictionary. This Privacy Policy explains what the app keeps on your device and the
+        limited network requests needed for audio and public reference content.
+      </p>
+      <p>
+        This policy applies to Bodhi Path (Pháp Tu 2.0) version 1.0.9. It is separate from the TinkerFern website; visits
+        to this website are covered by the <a href="/privacy">TinkerFern website privacy policy</a>.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Bodhi Path application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>Bodhi Path (Pháp Tu 2.0) &mdash; Buddhist practice, reading and reflection</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.9</td></tr>
+            <tr><th scope="row">Platforms</th><td>Android and iOS</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information Bodhi Path Processes',
+    html: `
+      <p>Bodhi Path has no account, no login and no publisher-operated user profile. Personal records stay on your device:</p>
+      <ul>
+        <li><strong>Merit journal:</strong> entries you record for merit-making activities and statistics are stored in a local ObjectBox database.</li>
+        <li><strong>Personal calendar events:</strong> titles, dates, times and reminders you add are stored in a local Sembast database.</li>
+        <li><strong>Practice progress and settings:</strong> wooden fish counts, reading positions or bookmarks, language, theme, reminder preferences, selected bell or wooden-fish sounds and similar preferences are stored in local app preferences.</li>
+        <li><strong>Downloaded audio:</strong> prayer or chant audio you choose to download is stored on the device so it can be played offline.</li>
+      </ul>
+      <p>
+        Sutra texts, Buddhist event dates, dictionary entries and quotes are bundled with the app or generated locally on
+        the device. Your journal entries, calendar events, reading progress and preferences are not sent to the publisher.
+      </p>
+    `,
+  },
+  {
+    id: 'network',
+    heading: '4. Audio Streaming and Public Content',
+    html: `
+      <p>Bodhi Path works offline for its core features. Two limited online functions may contact external hosts:</p>
+      <ul>
+        <li><strong>Prayer audio:</strong> audio recordings are streamed or downloaded from Internet Archive (<code>archive.org</code> and its <code>ia*.us.archive.org</code> hosts). Those requests disclose standard network metadata such as your IP address, user agent, requested file and time to the archive host. Bodhi Path does not send your journal, calendar or personal settings with the request.</li>
+        <li><strong>Public content lookups:</strong> the app is bundled with its practice content, but it may attempt a read-only request to <code>api.bodhipath.app</code> for a content identifier or search term that is not available locally. Those requests include only the lookup term or content ID and standard network metadata; if the service is unavailable the app continues with its local content.</li>
+      </ul>
+      <p>
+        Internet Archive and any hosting or network provider process requests under their own privacy policies. The app
+        does not include third-party advertising or analytics SDKs.
+      </p>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '5. Permissions',
+    html: `
+      <ul>
+        <li><strong>Internet and network state:</strong> used to stream or download prayer audio, attempt public content lookups and check for app updates through the app store.</li>
+        <li><strong>Photos, media and storage:</strong> requested only when you choose to save or pick a media file, download audio or use a media-related feature. Core reading and journal features do not require storage permission.</li>
+        <li><strong>Notifications:</strong> requested only when you enable local calendar reminders, if required by your OS version. Reminders are scheduled on the device.</li>
+      </ul>
+      <p>
+        Bodhi Path does not request contacts, call logs, precise location, health data or microphone access for its core
+        practice features.
+      </p>
+    `,
+  },
+  {
+    id: 'stores',
+    heading: '6. App Stores, Updates and External Links',
+    html: `
+      <p>
+        The app may use the platform&rsquo;s in-app update mechanism to ask Google Play or the App Store for an available
+        update. The store processes that request under its own privacy policy; Bodhi Path does not receive your store
+        account details. If you tap an external reference or source link, the destination opens in your browser or
+        external app and that site&rsquo;s policy applies.
+      </p>
+      <p>Bodhi Path has no in-app purchases, subscriptions or advertising.</p>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '7. Analytics, Advertising and Tracking',
+    html: `
+      <p>
+        Bodhi Path does not contain advertising, analytics, telemetry or third-party crash-reporting SDKs. It does not
+        create a user profile, use an advertising identifier or track you across apps or websites. Local logs and
+        practice statistics remain on your device.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '8. Data Retention and Deletion',
+    html: `
+      <p>
+        Journal entries, personal calendar events, preferences and downloaded audio remain on your device until you
+        delete them. You can delete individual journal entries or events inside the app. Uninstalling the app or clearing
+        its app data in the operating system settings removes the local databases, preferences and downloaded audio,
+        subject to OS behavior. Files you explicitly shared or saved outside the app remain where you saved them.
+      </p>
+      <p>Bodhi Path keeps no server-side account or backup copy of your records.</p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '9. Security',
+    html: `
+      <p>
+        Local records are protected by the app&rsquo;s private storage, your device account and OS sandbox. Bodhi Path
+        does not add a separate encryption layer to its local databases, preferences or downloaded audio. Anyone who can
+        access your unlocked device or app data files may be able to read them. Keep your device lock enabled.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '10. Children&rsquo;s Privacy',
+    html: `
+      <p>
+        Bodhi Path is a general-audience Buddhist practice and reference app and is not directed to children under 13. It
+        has no accounts, social features, messaging or advertising and does not knowingly collect personal information
+        from children.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '11. Changes to This Privacy Policy',
+    html: `
+      <p>
+        We may update this policy to reflect changes to the app, its audio hosts or content sources. The revised policy
+        will be published here with a new effective date before or when it takes effect. Reviews are encouraged
+        periodically because the app has no mailing list.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '12. Contact Information',
+    html: `
+      <p>
+        For privacy questions about Bodhi Path, use the <a href="/contact">TinkerFern contact page</a> or email
+        <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        Bodhi Path is published under the name <strong>${SITE.legalName}</strong>, and this policy is hosted by
+        TinkerFern. This policy describes the Bodhi Path 1.0.9 implementation and is not legal advice.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> Bodhi Path keeps your merit journal, personal calendar events, reading progress, practice
+  settings and downloaded audio on your device. There is no account, no publisher backend, no advertising and no
+  analytics. Prayer audio is streamed or downloaded from Internet Archive, and the app may attempt a read-only public
+  content lookup when something is not available locally.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="Bodhi Path Privacy Policy - local merit journal, calendar, settings and Internet Archive audio"
+  eyebrow="Bodhi Path · Privacy"
+  lede="This policy explains how Bodhi Path (Pháp Tu 2.0) keeps practice records on your device and when it contacts Internet Archive or public content hosts."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to Bodhi Path (Pháp Tu 2.0) 1.0.9 for Android and iOS`}
+  appName={appName}
+  softwareVersion="1.0.9"
+  applicationCategory="LifestyleApplication"
+  operatingSystem="Android, iOS"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

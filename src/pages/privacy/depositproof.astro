@@ -1,0 +1,285 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'DepositProof';
+const title = 'DepositProof Privacy Policy';
+const description =
+  'How DepositProof keeps tenancy evidence, photos, signatures and deposit records local, encrypts archives and uses store billing without a backend.';
+const policyPath = '/privacy/depositproof';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        DepositProof is a rental evidence and deposit protection workspace for Android and Windows. It helps a tenant or
+        landlord record a property and tenancy, capture move-in and move-out condition evidence, compare conditions,
+        keep maintenance and communication notes, track deposit status, capture signatures and generate reports.
+      </p>
+      <p>
+        This policy applies to DepositProof version 1.0.0. It is separate from the TinkerFern website; visits to this
+        website are covered by the <a href="/privacy">TinkerFern website privacy policy</a>.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="DepositProof application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>DepositProof &mdash; Rental Evidence &amp; Deposit Protection Workspace</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.0</td></tr>
+            <tr><th scope="row">Platforms</th><td>Android and Windows 10/11 desktop</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information DepositProof Processes',
+    html: `
+      <p>
+        DepositProof handles sensitive tenancy records. It has no account and no publisher-operated backend, and the
+        information you enter stays in local app storage unless you export or share it:
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Information processed by DepositProof">
+        <table>
+          <thead>
+            <tr><th scope="col">Data</th><th scope="col">How it is processed</th><th scope="col">Sent to publisher?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Property and tenancy details</td>
+              <td>Addresses, landlord, tenant and contact details, lease dates, rent and deposit amounts, and notes are stored in the local SQLite database.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Inspection and evidence records</td>
+              <td>Rooms, item conditions, move-in and move-out findings, annotations, comparisons, maintenance requests, communications and deposit tracker entries are stored locally.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Photos and documents</td>
+              <td>Images you capture or import and files you attach are copied into app-owned evidence folders with derived thumbnails or annotations. Original files are kept alongside derived copies.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Signatures</td>
+              <td>A drawn signature is captured on this device and stored as part of the relevant record. It is a user-provided mark, not verified identity or a qualified electronic signature.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Reports, exports and archives</td>
+              <td>PDF reports, data exports and encrypted <code>.dproof</code> archives are generated on the device when you choose them.</td>
+              <td>No (unless you share them)</td>
+            </tr>
+            <tr>
+              <td>App settings and activity</td>
+              <td>Preferences, app lock setting (if enabled) and local audit or activity records needed for features are stored locally.</td>
+              <td>No</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'local-storage',
+    heading: '4. Local Storage and No Cloud Upload',
+    html: `
+      <p>
+        DepositProof stores its database, evidence originals and derived copies, reports, backups and temporary files in
+        app-private directories. There is no first-party cloud, no automatic upload and no cross-device sync in version
+        1.0.0. Moving data to another device requires an archive or backup that you export and import yourself.
+      </p>
+      <p>
+        The app has no advertising SDK and does not send tenancy content to analytics or crash-reporting services.
+        Optional platform sharing sends a file only when you tap share or export, to the destination you choose.
+      </p>
+    `,
+  },
+  {
+    id: 'archives',
+    heading: '5. Portable Archives and Encrypted Backups',
+    html: `
+      <p>
+        Portable <code>.dproof</code> archives and backups contain a database export, referenced evidence files and a
+        manifest with record counts, sizes and SHA-256 integrity hashes. Archives are encrypted with authenticated
+        encryption using a passphrase-derived key; the passphrase is not stored by DepositProof. If the passphrase is
+        lost, the archive cannot be recovered.
+      </p>
+      <p>
+        Before importing, the app checks archive structure, paths and size limits, decrypts into staging, verifies hashes
+        and shows a preview. Restore or import only replaces data after confirmation and validation. Exported PDF reports
+        and CSV files that you create are not encrypted by the app; protect them as you would any tenancy document.
+      </p>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '6. Permissions and Device Access',
+    html: `
+      <ul>
+        <li><strong>Camera and photos:</strong> requested only when you choose to capture or import evidence photos.</li>
+        <li><strong>Files and storage:</strong> used through the system document picker when you attach documents, import an archive or choose where to save an export.</li>
+        <li><strong>Notifications and local alerts:</strong> not required for core evidence features; any reminder uses the device&rsquo;s local scheduling and can be disabled.</li>
+        <li><strong>Store billing:</strong> used only when you view or purchase the optional Pro upgrade.</li>
+      </ul>
+      <p>
+        DepositProof does not request precise location, contacts or microphone access by default. Photos you capture may
+        contain EXIF metadata (such as capture time or GPS coordinates if your camera includes it); the app does not claim
+        that EXIF is complete or that a photo proves where or when an event occurred.
+      </p>
+    `,
+  },
+  {
+    id: 'billing',
+    heading: '7. Pro Upgrade and Store Billing',
+    html: `
+      <p>
+        DepositProof has a free tier and an optional one-time Pro upgrade. On Android the purchase is processed through
+        Google Play Billing; on Windows through the Microsoft Store. The store handles payment details and account
+        records; DepositProof receives only the product and entitlement status needed to unlock Pro features.
+      </p>
+      <p>
+        Entitlement is store-local in version 1.0.0: a purchase on one store does not automatically unlock Pro on the
+        other platform. Pending or cancelled purchases do not grant Pro, and the app does not upload tenancy records for
+        verification. Store purchases are governed by the store&rsquo;s privacy policy.
+      </p>
+    `,
+  },
+  {
+    id: 'integrity',
+    heading: '8. Integrity, Evidence Limits and No Legal Advice',
+    html: `
+      <p>
+        DepositProof can store SHA-256 digests and verify that a file still matches its recorded digest. A hash helps
+        detect byte changes relative to the stored digest; it does not prove the truth of a record, the identity of a
+        person, the capture time or location, or legal admissibility. Device clocks, EXIF metadata and signatures can be
+        changed or incomplete. DepositProof is an organizational tool, not a law firm and not a certified evidence or
+        identity service; it does not provide legal advice or determine liability or fair wear and tear.
+      </p>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '9. Analytics, Diagnostics and Tracking',
+    html: `
+      <p>
+        DepositProof does not include advertising, analytics, telemetry or third-party crash-reporting SDKs. It does not
+        use advertising identifiers or track you across apps. Local logging avoids evidence content and personal data;
+        diagnostics are not uploaded automatically.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '10. Data Retention and Deletion',
+    html: `
+      <p>
+        Records and evidence remain on your device until you delete them. You can delete individual properties, tenancies,
+        evidence, reports and attachments in the app. A <strong>Delete all local data</strong> action removes the local
+        database and managed evidence files after explicit confirmation and a reminder to export an archive first.
+      </p>
+      <p>
+        Uninstalling the app or clearing its storage removes app-private data subject to operating-system behavior.
+        Exported archives, PDFs, CSV files, shared copies and any copies you saved to cloud storage remain in those
+        destinations until you delete them; DepositProof cannot delete them remotely.
+      </p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '11. Security',
+    html: `
+      <p>
+        DepositProof relies on app-private storage, the device account, screen lock and OS sandbox. Portable archives use
+        authenticated encryption and integrity verification. An optional app lock, where enabled, is a convenience screen
+        and is not a claim of database encryption. The app does not claim to be tamper-proof or to guarantee deposit
+        recovery. Protect your device lock, archive passphrases and exported files.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '12. Children&rsquo;s Privacy',
+    html: `
+      <p>
+        DepositProof is a tenancy record-keeping tool for adults and is not directed to children. It does not knowingly
+        collect personal information from children. Do not enter unnecessary sensitive personal information about
+        tenants, landlords, witnesses or other people; you are responsible for having a lawful basis to record their
+        details and evidence.
+      </p>
+    `,
+  },
+  {
+    id: 'rights',
+    heading: '13. Your Choices and Rights',
+    html: `
+      <p>
+        Tenancy records stay on your device and are not sent to the publisher. You can review, correct, export and delete
+        records directly in the app. Because DepositProof has no account or server-side profile, most privacy choices are
+        exercised locally through the app or your device settings. For questions about this policy, use Section 15.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '14. Changes to This Privacy Policy',
+    html: `
+      <p>
+        We may update this policy to reflect changes to DepositProof, its archive format, store billing or security
+        controls. The revised policy will be published here with a new effective date before or when it takes effect.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '15. Contact Information',
+    html: `
+      <p>
+        For privacy questions about DepositProof, use the <a href="/contact">TinkerFern contact page</a> or email
+        <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        DepositProof is published under the name <strong>${SITE.legalName}</strong>, and this policy is hosted by
+        TinkerFern. This policy describes the DepositProof 1.0.0 implementation and is not legal advice.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> DepositProof stores tenancy details, inspection evidence, photos, documents, signatures
+  and deposit records locally on your device. There is no account, cloud upload, advertising or analytics SDK. Portable
+  <code>.dproof</code> archives are encrypted with a passphrase you choose. Optional Pro purchases are handled by Google
+  Play or the Microsoft Store. Integrity hashes help detect changes but do not prove truth or legal admissibility.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="DepositProof Privacy Policy - local tenancy evidence, encrypted archives and store billing"
+  eyebrow="DepositProof · Privacy"
+  lede="This policy explains how DepositProof keeps tenancy evidence, photos, signatures and deposit records local, how encrypted archives work and how optional Pro billing is handled."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to DepositProof 1.0.0 for Android and Windows`}
+  appName={appName}
+  softwareVersion="1.0.0"
+  applicationCategory="BusinessApplication"
+  operatingSystem="Android, Windows 10, Windows 11"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

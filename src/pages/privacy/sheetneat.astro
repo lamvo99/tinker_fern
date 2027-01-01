@@ -1,0 +1,213 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'SheetNeat';
+const title = 'SheetNeat Privacy Policy';
+const description =
+  'How SheetNeat cleans CSV, TSV and Excel files entirely on your Windows PC, stores settings and recipes locally, and handles optional Store licensing.';
+const policyPath = '/privacy/sheetneat';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        SheetNeat is a local-first Windows desktop utility for cleaning CSV, TSV and Excel (<code>.xlsx</code>) files.
+        You can open a file, trim or remove data, de-duplicate, find and replace, review changes and export a clean copy.
+        This Privacy Policy explains how SheetNeat processes files and local app data.
+      </p>
+      <p>
+        This policy applies to SheetNeat version 1.0.0 for Windows 10/11. It is separate from the TinkerFern website;
+        visits to this website are covered by the <a href="/privacy">TinkerFern website privacy policy</a>.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="SheetNeat application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>SheetNeat &mdash; CSV &amp; Excel Cleaner</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.0</td></tr>
+            <tr><th scope="row">Platform</th><td>Windows 10/11 desktop</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'local-processing',
+    heading: '3. Local File Processing',
+    html: `
+      <p>
+        SheetNeat processes files entirely on your Windows PC. It does not upload source files, cell values or customer
+        data to the publisher or any cloud service. There is no account, no cloud sync, no backend and no remote
+        processing.
+      </p>
+      <ul>
+        <li><strong>Source files:</strong> opened read-only by default and never modified unless you explicitly save a change. SheetNeat writes cleaned results to a new file that you choose.</li>
+        <li><strong>Workbook handling:</strong> <code>.xlsx</code> files are treated as untrusted ZIP/XML packages with size, entry-count and path limits. SheetNeat does not execute macros, formulas, external links, OLE objects or scripts and does not fetch external workbook links.</li>
+        <li><strong>Exports and reports:</strong> cleaned CSV, TSV or XLSX files and review reports are written to a destination you choose. Report values are masked by default where applicable, and exported data can contain the same sensitive content as the source file, so protect exports accordingly.</li>
+        <li><strong>Temporary data:</strong> working files are kept in the app&rsquo;s temporary directory and removed after the session or retention period.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '4. Information Stored Locally',
+    html: `
+      <ul>
+        <li><strong>Settings, recipes and profiles:</strong> preferences, saved cleaning recipes, import profiles and export presets are stored locally.</li>
+        <li><strong>Recent files:</strong> file paths and timestamps for recently opened files so you can reopen them. You can clear recent files at any time.</li>
+        <li><strong>Licence status:</strong> if Pro is purchased through the Microsoft Store, the app stores only the minimal licence or entitlement status and verification time needed to unlock Pro; the Microsoft Store handles your purchase and account.</li>
+        <li><strong>Logs:</strong> sanitized operational metadata only. SheetNeat does not log workbook contents, cell values, customer data or credentials.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'network',
+    heading: '5. Network Activity and Microsoft Store Licensing',
+    html: `
+      <p>
+        SheetNeat does not upload files or content and does not call a publisher backend. Core processing works offline.
+      </p>
+      <p>
+        SheetNeat Pro, where offered, is a one-time Microsoft Store add-on. Microsoft Store processes the purchase,
+        payment details and account information under Microsoft&rsquo;s privacy statement. SheetNeat requests only the
+        product and licence state needed to unlock Pro and does not receive card details. The app may open a web browser
+        for support, privacy or Store pages when you choose to click a link; the destination website&rsquo;s policy
+        applies there.
+      </p>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '6. Permissions and Device Access',
+    html: `
+      <p>
+        SheetNeat accesses only the files and folders you explicitly choose through the Windows file picker or
+        drag-and-drop, and the app&rsquo;s own settings and temporary folders. It does not request access to your
+        microphone, camera, contacts, location, messages or other unrelated files, and it does not install a background
+        service.
+      </p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '7. Security',
+    html: `
+      <p>
+        SheetNeat validates paths, prevents source and destination collisions, guards against unsafe archive paths and
+        decompression bombs, writes outputs atomically where possible, and applies formula-injection safeguards when
+        exporting spreadsheets. Local settings, saved recipes and unencrypted exports rely on your Windows account and
+        disk protection; SheetNeat does not add database encryption. Do not open untrusted files with macros or run
+        SheetNeat with administrative privileges unnecessarily.
+      </p>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '8. Analytics, Advertising and Tracking',
+    html: `
+      <p>
+        SheetNeat contains no advertising, analytics, telemetry or third-party tracking SDK. It does not create a user
+        profile, use an advertising identifier or track your files or activity across apps or websites. The Microsoft
+        Store may process store telemetry independently under Microsoft&rsquo;s own policy.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '9. Data Retention and Deletion',
+    html: `
+      <p>
+        Settings, recipes, profiles and recent-file entries stay in local app data until you clear them. SheetNeat
+        provides controls to clear recent files, clear recipes and profiles, and clear temporary session data. Uninstalling
+        the app or removing its local app-data folder removes these records, subject to Windows behavior. Source files,
+        exported files and any backups you created remain in the locations you chose until you delete them.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '10. Children&rsquo;s Privacy',
+    html: `
+      <p>
+        SheetNeat is a general-purpose productivity utility and is not directed to children. It has no account, social
+        features, advertising or public profile and does not knowingly collect personal information from children.
+        Spreadsheet files can contain personal data about other people; you are responsible for having a lawful basis to
+        process them.
+      </p>
+    `,
+  },
+  {
+    id: 'rights',
+    heading: '11. Your Choices and Rights',
+    html: `
+      <p>
+        Files and sheet contents stay on your PC and are not sent to the publisher. You can clear recent files, recipes
+        and temporary data inside the app and remove local app data through Windows. Because SheetNeat has no account or
+        publisher server-side data, there is no online profile to request or delete. For privacy questions, use
+        Section 13.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '12. Changes to This Privacy Policy',
+    html: `
+      <p>
+        We may update this policy to reflect changes to SheetNeat, its licensing or its file support. The revised policy
+        will be published here with a new effective date before or when it takes effect.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '13. Contact Information',
+    html: `
+      <p>
+        For privacy questions about SheetNeat, use the <a href="/contact">TinkerFern contact page</a> or email
+        <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        SheetNeat is published under the name <strong>${SITE.legalName}</strong>, and this policy is hosted by
+        TinkerFern. This policy describes the SheetNeat 1.0.0 implementation and is not legal advice.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> SheetNeat cleans CSV, TSV and XLSX files entirely on your Windows PC. It does not upload
+  source files, cell values or customer data. Settings, recipes and recent-file paths are stored locally, and logs contain
+  only sanitized metadata. Optional SheetNeat Pro licensing, where offered, is handled by the Microsoft Store. SheetNeat
+  contains no advertising, analytics or tracking SDK.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="SheetNeat Privacy Policy - local CSV and Excel cleaning with no uploads, analytics or tracking"
+  eyebrow="SheetNeat · Privacy"
+  lede="This policy explains how SheetNeat processes spreadsheet files entirely on your Windows device, what small data it keeps locally and how optional Pro licensing works."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to SheetNeat 1.0.0 for Windows 10/11`}
+  appName={appName}
+  softwareVersion="1.0.0"
+  applicationCategory="UtilitiesApplication"
+  operatingSystem="Windows 10, Windows 11"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>

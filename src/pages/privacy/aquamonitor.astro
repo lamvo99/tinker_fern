@@ -1,0 +1,293 @@
+﻿---
+import AppPrivacyLayout from '../../components/legal/AppPrivacyLayout.astro';
+import { SITE } from '../../config/site';
+
+const appName = 'AquaMonitor';
+const title = 'AquaMonitor Privacy Policy';
+const description =
+  'How AquaMonitor keeps aquarium records local, reads public Sanity content, uses AdMob ads and store billing, and runs on-device AI.';
+const policyPath = '/privacy/aquamonitor';
+const effectiveDate = 'January 2, 2027';
+const effectiveIso = '2027-01-02';
+
+const sections = [
+  {
+    id: 'introduction',
+    heading: '1. Introduction and Scope',
+    html: `
+      <p>
+        AquaMonitor is a local-first aquarium manager for Android and Windows desktop. It helps you keep tank profiles,
+        water parameters, livestock, equipment, maintenance logs, schedules, feeding routines, journals, collections,
+        reports and a local species reference library. This Privacy Policy explains what AquaMonitor processes, what
+        stays on your device and which limited services can receive network requests.
+      </p>
+      <p>
+        This policy applies to the AquaMonitor application (version 1.0.1). It does not apply to the TinkerFern website as
+        a whole; visits to this website are covered by the <a href="/privacy">TinkerFern website privacy policy</a>.
+      </p>
+    `,
+  },
+  {
+    id: 'identification',
+    heading: '2. Application and Publisher Identification',
+    html: `
+      <div class="table-wrap" tabindex="0" role="region" aria-label="AquaMonitor application and publisher identification">
+        <table>
+          <tbody>
+            <tr><th scope="row">Application</th><td>AquaMonitor &mdash; aquarium records, care schedules and species reference</td></tr>
+            <tr><th scope="row">Version covered</th><td>1.0.1</td></tr>
+            <tr><th scope="row">Platforms</th><td>Android and Windows 10/11 desktop</td></tr>
+            <tr><th scope="row">Publisher</th><td>${SITE.legalName}</td></tr>
+            <tr><th scope="row">Website hosting this policy</th><td>TinkerFern &mdash; <a href="/">tinkerfern.work</a></td></tr>
+            <tr><th scope="row">Effective date</th><td>${effectiveDate}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'information',
+    heading: '3. Information AquaMonitor Processes',
+    html: `
+      <p>
+        AquaMonitor does not require an account and does not operate a publisher-operated backend for your aquarium
+        records. The app processes the following information on your device:
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Information processed by AquaMonitor">
+        <table>
+          <thead>
+            <tr><th scope="col">Data</th><th scope="col">How it is processed</th><th scope="col">Sent to publisher?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tanks, water parameters and parameter logs</td>
+              <td>Tank profile details, water-test readings, notes, timestamps and tank-specific profiles are stored in the local ObjectBox database.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Livestock, equipment, maintenance, journals and collections</td>
+              <td>Species or livestock records, health observations, equipment, maintenance history, journals, quick tasks, collection items, schedules and feeding routines are stored locally.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Settings and Pro status</td>
+              <td>Theme, language, reminder preferences and local entitlement status are stored in local app preferences. A manual or store entitlement key is stored locally.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Photos and media you attach</td>
+              <td>Images you choose through the system camera or photo picker are kept in app storage or the location handled by the device OS. They are not uploaded by AquaMonitor.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Backups and exports</td>
+              <td>JSON backup exports, CSV reports and other exports are created only when you choose to export them. Backup files contain your structured records; image files are not bundled into the JSON backup.</td>
+              <td>No (unless you share the file)</td>
+            </tr>
+            <tr>
+              <td>AI assistant prompts</td>
+              <td>Messages you enter in the optional assistant are processed on-device by the selected local model. Chat history is stored locally.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Public content lookups and model downloads</td>
+              <td>Public species or care content queries and AI model file downloads are described in Section 5.</td>
+              <td>Only to the public content or model hosts</td>
+            </tr>
+            <tr>
+              <td>Ads</td>
+              <td>The Android build initializes Google Mobile Ads. See Section 6.</td>
+              <td>Yes, to Google</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+  },
+  {
+    id: 'local-storage',
+    heading: '4. Local Storage',
+    html: `
+      <p>
+        AquaMonitor uses ObjectBox for its local database, SharedPreferences for settings and entitlement state, and
+        app-private files for media you attach. On Android, the database lives in the app&rsquo;s documents directory; on
+        Windows, app data lives in the application support directory managed by the Flutter application-support APIs.
+      </p>
+      <ul>
+        <li><strong>No account or cloud sync.</strong> AquaMonitor has no login, cloud database or remote sync service. Cross-device transfer is manual through the app&rsquo;s backup and restore feature.</li>
+        <li><strong>Local home-screen widget.</strong> On Android, the optional home-screen widget shows selected app data on your own home screen; the data stays on the device.</li>
+        <li><strong>Local reminders.</strong> Care, maintenance and feeding reminders are scheduled with the device&rsquo;s local notification service. AquaMonitor does not operate a push notification server.</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'network',
+    heading: '5. Public Content, Images and On-Device AI',
+    html: `
+      <p>
+        <strong>Public species and care content.</strong> The reference library (species, diseases, tips and product
+        information) is read from the public Sanity dataset at <code>zeohjejw.api.sanity.io</code>. These are read-only
+        requests for published content and images (images are loaded from <code>cdn.sanity.io</code>). The app sends the
+        content query and its parameters, plus standard network metadata such as IP address, user agent and request time.
+        The app does not send your tank records, readings, livestock, notes, photos or backups to Sanity, and it never
+        writes to Sanity.
+      </p>
+      <p>
+        <strong>AI assistant.</strong> The optional assistant uses open language models downloaded on demand from
+        <code>huggingface.co</code> and runs inference on your device. Downloading a model contacts Hugging Face and
+        discloses standard request metadata such as your IP address and user agent; no tank or journal data is included
+        in that download request. Once downloaded, prompts and replies are processed locally by the model and are not
+        sent to a publisher server by AquaMonitor.
+      </p>
+      <p>
+        Sanity, Hugging Face and any CDN provider process those requests under their own privacy terms.
+      </p>
+    `,
+  },
+  {
+    id: 'ads',
+    heading: '6. Advertising (Android)',
+    html: `
+      <p>
+        The Android build includes Google Mobile Ads (AdMob) and may show banner, native or interstitial ads on some
+        screens. Google and its advertising partners may collect device information, advertising identifiers, approximate
+        location, ad interactions and diagnostic data to serve, measure and protect ads, as described in Google&rsquo;s
+        privacy policy. Ad units are configured at build time; when no ad unit is configured, ads are disabled.
+      </p>
+      <p>
+        The Windows desktop build does not initialize the mobile ads SDK and does not show AdMob ads. AquaMonitor itself
+        does not use the advertising identifier for its own analytics and does not sell your records. You can limit ad
+        personalization through your Android device settings (for example, reset or delete your advertising ID).
+      </p>
+    `,
+  },
+  {
+    id: 'billing',
+    heading: '7. AquaMonitor Pro and Store Billing',
+    html: `
+      <p>
+        AquaMonitor has a free tier and an optional one-time Pro upgrade. On Android, purchases are handled by Google Play
+        Billing; on Windows, purchases are handled by the Microsoft Store durable add-on. The store processes your payment
+        method and account; AquaMonitor never receives or stores card details.
+      </p>
+      <p>
+        The app stores the resulting entitlement state and (for a store or manual entitlement) a licence value in local
+        preferences. AquaMonitor does not operate a backend for receipt verification and does not share Pro status between
+        platforms. Store purchases are governed by the store&rsquo;s own terms and privacy policy.
+      </p>
+    `,
+  },
+  {
+    id: 'permissions',
+    heading: '8. Permissions',
+    html: `
+      <ul>
+        <li><strong>Camera and photos:</strong> used only when you choose to take or select tank, livestock or equipment pictures.</li>
+        <li><strong>Files and storage:</strong> used when you pick a backup to restore or choose where to save an export or image.</li>
+        <li><strong>Notifications:</strong> requested when reminders are enabled, so local care, maintenance and feeding reminders can be shown.</li>
+        <li><strong>Network access:</strong> used for public Sanity content, AI model downloads, ads and store billing.</li>
+        <li><strong>Reboot completed (Android):</strong> used to restore scheduled local reminders after a device restart.</li>
+      </ul>
+      <p>AquaMonitor does not request access to contacts, health data or precise location.</p>
+    `,
+  },
+  {
+    id: 'analytics',
+    heading: '9. Analytics, Diagnostics and Tracking',
+    html: `
+      <p>
+        AquaMonitor does not include its own analytics, telemetry, crash-reporting or attribution service. The app keeps a
+        local diagnostic log (Talker) for troubleshooting; it stays on the device and is not uploaded by AquaMonitor.
+        Third-party ad serving is described in Section 6.
+      </p>
+    `,
+  },
+  {
+    id: 'retention',
+    heading: '10. Data Retention and Deletion',
+    html: `
+      <p>
+        Your records remain on your device until you delete them. Inside AquaMonitor, open <strong>Settings &rarr; Clear
+        data</strong> to remove your tank, parameter, livestock, equipment, maintenance, schedule, journal, collection,
+        quick-task and feeding records from the local database and cancel scheduled reminders. App preferences and Pro
+        entitlement state are kept. You can also delete individual records in their screens.
+      </p>
+      <p>
+        Uninstalling the app or clearing its storage through the operating system removes the remaining local data,
+        subject to OS behavior. Exported backups, CSV files, images you saved to the gallery or files you shared remain
+        wherever you saved them until you delete them.
+      </p>
+    `,
+  },
+  {
+    id: 'security',
+    heading: '11. Security',
+    html: `
+      <p>
+        AquaMonitor stores records in app-private storage protected by the device account and OS sandbox. The local
+        database, preferences and JSON backups are not separately encrypted by AquaMonitor, so anyone with access to your
+        unlocked device or exported files may be able to read them. Protect your device lock and store backups carefully.
+      </p>
+    `,
+  },
+  {
+    id: 'childrens-privacy',
+    heading: '12. Children&rsquo;s Privacy',
+    html: `
+      <p>
+        AquaMonitor is a general-audience aquarium hobby application and is not directed to children. It has no account
+        or social features and does not knowingly collect personal information from children.
+      </p>
+    `,
+  },
+  {
+    id: 'changes',
+    heading: '13. Changes to This Privacy Policy',
+    html: `
+      <p>
+        We may update this policy when AquaMonitor changes its data handling, ads, content sources or store integration.
+        The revised policy will be published here with a new effective date. AquaMonitor has no mailing list, so please
+        review this page periodically.
+      </p>
+    `,
+  },
+  {
+    id: 'contact',
+    heading: '14. Contact Information',
+    html: `
+      <p>
+        For privacy questions about AquaMonitor, use the <a href="/contact">TinkerFern contact page</a> or email
+        <a href="mailto:${SITE.contactEmail}">${SITE.contactEmail}</a>.
+      </p>
+      <p>
+        AquaMonitor is published under the name <strong>${SITE.legalName}</strong>, and this policy is hosted by
+        TinkerFern. This policy describes the AquaMonitor 1.0.1 implementation and is not legal advice.
+      </p>
+    `,
+  },
+];
+
+const notice = `
+  <strong>At a glance.</strong> AquaMonitor stores your tank, livestock, equipment, maintenance, schedule, journal and
+  feeding records locally on your device. There is no account and no publisher backend for your records. The app reads
+  public reference content from a public Sanity dataset, can download open AI models from Hugging Face for on-device use,
+  shows Google AdMob ads on Android, and uses Google Play or the Microsoft Store for the optional Pro upgrade.
+`;
+---
+
+<AppPrivacyLayout
+  title={title}
+  description={description}
+  policyPath={policyPath}
+  ogImageAlt="AquaMonitor Privacy Policy - local aquarium records, public Sanity content, AdMob and store billing"
+  eyebrow="AquaMonitor · Privacy"
+  lede="This policy explains how AquaMonitor keeps aquarium records local, which public services the app contacts, how Android ads work, and how Pro purchases are handled."
+  meta={`Effective date: ${effectiveDate} · Last updated: ${effectiveDate} · Applies to AquaMonitor 1.0.1 for Android and Windows`}
+  appName={appName}
+  softwareVersion="1.0.1"
+  applicationCategory="LifestyleApplication"
+  operatingSystem="Android, Windows 10, Windows 11"
+  effectiveIso={effectiveIso}
+  notice={notice}
+  sections={sections}
+/>
