@@ -100,6 +100,7 @@ const guides = (await getCollection('guides'))
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/privacy/civimorph">Civimorph privacy</a></li>
           <li><a href="/privacy/batchlume">Batchlume privacy</a></li>
+          <li><a href="/privacy/bioterralab">BioTerraLab privacy</a></li>
           <li><a href="/namerly-privacy-policy">Namerly privacy</a></li>
           <li><a href="/terms">Terms</a></li>
         </ul>
@@ -145,9 +146,11 @@ const guides = (await getCollection('guides'))
     <div>
       <dt>Analytics</dt>
       <dd>
-        {ANALYTICS_ENABLED
-          ? 'Cookieless page analytics + allowlisted events only'
-          : 'Cookieless page analytics on production; optional event forwarding off'}
+        {
+          ANALYTICS_ENABLED
+            ? 'Cookieless page analytics + allowlisted events only'
+            : 'Cookieless page analytics on production; optional event forwarding off'
+        }
       </dd>
     </div>
     <div>

@@ -1,0 +1,531 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../config/site';
+
+const title = 'BioTerraLab Privacy Policy';
+const description =
+  'How BioTerraLab for Android and Windows keeps living spaces, plants, care records, readings, journals and photos local, and reads public Sanity content.';
+const effectiveDate = 'January 1, 2027';
+const effectiveIso = '2027-01-01';
+
+const contactEmailRaw = SITE.contactEmail.trim();
+const contactEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contactEmailRaw) ? contactEmailRaw : null;
+
+const policyPath = '/privacy/bioterralab';
+const policyUrl = `${SITE.url}${policyPath}`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: policyUrl,
+    inLanguage: 'en',
+    datePublished: effectiveIso,
+    dateModified: effectiveIso,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: `${SITE.url}/`,
+    },
+    about: {
+      '@type': 'SoftwareApplication',
+      name: 'BioTerraLab',
+      softwareVersion: '1.0.0',
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Android, Windows 10, Windows 11',
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.legalName,
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Privacy', item: `${SITE.url}/privacy` },
+      { '@type': 'ListItem', position: 3, name: 'BioTerraLab Privacy Policy', item: policyUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={policyPath}
+  schema={schema}
+  ogImageAlt="BioTerraLab Privacy Policy - local living ecosystem records and public Sanity content"
+>
+  <div class="container">
+    <Breadcrumbs items={[{ label: 'Privacy', href: '/privacy' }, { label: 'BioTerraLab Privacy Policy' }]} />
+
+    <header class="page-head">
+      <div class="eyebrow">BioTerraLab &middot; Privacy</div>
+      <h1>BioTerraLab Privacy Policy</h1>
+      <p class="lede">
+        This policy explains how BioTerraLab, a local-first living ecosystem manager for Android and Windows, handles
+        the spaces, ecosystems, plants, care records, measurements, journals, photos and backups you create in the app.
+        It also explains the limited network requests the app makes to read published plant and editorial content from
+        the BioTerraLab Sanity CMS.
+      </p>
+      <p class="text-xs text-muted mt-4 mb-0">
+        Effective date: {effectiveDate} &middot; Last updated: {effectiveDate} &middot; Applies to BioTerraLab 1.0.0
+      </p>
+    </header>
+
+    <div class="article-layout">
+      <div class="prose">
+        <div class="notice">
+          <strong>At a glance.</strong> BioTerraLab stores your personal records and photos on the device where you use the
+          app. There is no BioTerraLab account, no publisher-operated backend and no cloud sync. The app does not include
+          analytics, telemetry, advertising or third-party crash-reporting SDKs. When you browse the shared plant library
+          or other published content, the app sends a read-only query to the public BioTerraLab Sanity dataset; it does not
+          send your spaces, plants, notes, readings, journals, photos or backups. You control backups and can delete local
+          data from Settings.
+        </div>
+
+        <h2 id="introduction">1. Introduction and Scope</h2>
+        <p>
+          BioTerraLab is a Flutter application for Android and Windows desktop that helps you manage indoor green
+          spaces, terrariums, vivariums, paludariums, mossariums, plant collections, care routines, environmental
+          observations and journals. This Privacy Policy applies to the BioTerraLab application, including its local
+          database, media storage, backup export and restore features and its read-only Sanity content browser.
+        </p>
+        <p>
+          The app is published under the name <strong>{SITE.legalName}</strong>. This policy page is hosted on the
+          TinkerFern website. Visits to the TinkerFern website are governed by the
+          <a href="/privacy">TinkerFern website privacy policy</a>; that website policy is separate from how the
+          BioTerraLab application handles your data. The BioTerraLab application does not load this page from the
+          TinkerFern website in the background and does not send your local records to TinkerFern.
+        </p>
+        <p>
+          In this policy, &ldquo;BioTerraLab,&rdquo; &ldquo;the app,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo; and
+          &ldquo;our&rdquo; refer to the BioTerraLab application and its publisher unless the context says otherwise.
+        </p>
+
+        <h2 id="identification">2. Application and Publisher Identification</h2>
+        <div
+          class="table-wrap"
+          tabindex="0"
+          role="region"
+          aria-label="BioTerraLab application and publisher identification"
+        >
+          <table>
+            <tbody>
+              <tr><th scope="row">Application</th><td>BioTerraLab - living ecosystem manager</td></tr>
+              <tr><th scope="row">Version covered</th><td>1.0.0</td></tr>
+              <tr
+                ><th scope="row">Supported platforms</th><td>Android and Windows desktop (Windows 10 and Windows 11)</td
+                ></tr
+              >
+              <tr><th scope="row">Publisher</th><td>{SITE.legalName}</td></tr>
+              <tr
+                ><th scope="row">Website hosting this policy</th><td>TinkerFern - <a href="/">tinkerfern.work</a></td
+                ></tr
+              >
+              <tr
+                ><th scope="row">Privacy summary in app</th><td
+                  >Settings - Privacy policy, Privacy note and Clear content cache</td
+                ></tr
+              >
+              <tr><th scope="row">Effective date</th><td>{effectiveDate}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="information">3. Information the App Processes</h2>
+        <p>
+          BioTerraLab does not require an account and does not collect personal information for the publisher. The app
+          processes the following information locally on your device, except for the read-only Sanity content requests
+          described in Section 5:
+        </p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Information processed by BioTerraLab">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Data</th>
+                <th scope="col">How it is processed</th>
+                <th scope="col">Sent to publisher or Sanity?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Spaces, ecosystems and plant records</td>
+                <td>
+                  Names, descriptions, ecosystem type, dimensions, lighting notes, setup dates, plant instance details,
+                  quantity, placement, health status, personal notes and optional snapshots of public plant references
+                  are stored in a local SQLite database. Moving, archiving or removing a record updates that local
+                  database.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Care tasks, care logs and completion history</td>
+                <td>
+                  Task titles, care type, target, due date, recurrence rule, reminder preference, notes, snooze state,
+                  completion state and care-log history are stored locally. Completing a task creates a local care log.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Environmental readings</td>
+                <td>
+                  The parameter, value, unit, optional normalised value, recorded time and note are stored locally.
+                  Readings are manual entries unless a future version clearly identifies a sensor as the source.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Journal entries and tags</td>
+                <td>
+                  Entry type, title, body, date, linked target, photo references and tags are stored locally. Journal
+                  entries and care records are shown in the app timeline.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Photos and media</td>
+                <td>
+                  Images you choose through the system file picker are copied into app-owned storage on the device. The
+                  database stores the relative media path, MIME type, size and checksum. The app does not upload photos.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Wishlist, materials inventory and equipment</td>
+                <td>
+                  Names, categories, quantities, units, locations, notes, references to public content and optional
+                  snapshots are stored in the local database.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Settings and preferences</td>
+                <td>
+                  Theme, units, week start, display name, reminder preference, cache preference and onboarding state are
+                  stored locally.
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Backups</td>
+                <td>
+                  When you export a backup, the app creates a ZIP archive containing a manifest, a local database export
+                  and referenced app-owned media at a location you choose. The archive is created only on your action.
+                </td>
+                <td>No (unless you choose to share it)</td>
+              </tr>
+              <tr>
+                <td>Content search terms and document identifiers</td>
+                <td>
+                  When you browse or search published content, the app sends the search text, selected category,
+                  pagination offset and document ID needed to read the public Sanity dataset. See Section 5.
+                </td>
+                <td>Yes, to the public Sanity API</td>
+              </tr>
+              <tr>
+                <td>Email and support messages</td>
+                <td>
+                  If you email us or use the TinkerFern contact page, your email address, message and any information
+                  you include are received by the operator so we can respond. Do not send local records you do not want
+                  to share.
+                </td>
+                <td>Only what you choose to send</td>
+              </tr>
+              <tr>
+                <td>Analytics, telemetry, advertising identifiers and crash reports</td>
+                <td
+                  >Not collected by BioTerraLab. No analytics, advertising or third-party crash-reporting SDK is
+                  included.</td
+                >
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Some locally stored information - such as plant notes, journal entries, photos, backup file names or a display
+          name you enter - can be personal information in your jurisdiction. BioTerraLab keeps that information on your
+          device unless you choose to export, back up or share it.
+        </p>
+
+        <h2 id="local-first">4. Local-First Storage</h2>
+        <p>
+          BioTerraLab is designed to work offline. Your local SQLite database and app-owned media are stored inside the
+          application's private storage area on Android or the app support directory in your Windows user profile. The
+          exact path is managed by the operating system and the Flutter application-support APIs. A separate local cache
+          stores published Sanity content that you have opened so it can be read while offline.
+        </p>
+        <ul>
+          <li>
+            <strong>No publisher backend.</strong> BioTerraLab has no account service, cloud database, remote sync service
+            or server that receives your spaces, ecosystems, plants, tasks, readings, journals or photos.
+          </li>
+          <li>
+            <strong>Local processing.</strong> Database writes, media copying, backup creation, validation and restore are
+            performed on the device. Backup restore replaces local user data inside a local transaction.
+          </li>
+          <li>
+            <strong>Android system backup.</strong> BioTerraLab disables Android automatic cloud backup for its app data so
+            local records are not uploaded by the Android backup service. Use the app's own export feature if you want a backup
+            you control.
+          </li>
+          <li>
+            <strong>Published content cache.</strong> Cached Sanity content is public reference material, not your personal
+            record. You can clear it from Settings without deleting your spaces, plants, tasks or journals.
+          </li>
+          <li>
+            <strong>Shared CMS content is not your record.</strong> A plant or article from Sanity is public reference content.
+            Your plant instance is a separate local record that may keep a small snapshot so it remains readable if the public
+            reference changes or becomes unavailable.
+          </li>
+        </ul>
+
+        <h2 id="sanity">5. Sanity CMS Content Requests</h2>
+        <p>
+          BioTerraLab uses the public BioTerraLab Sanity dataset as a read-only source for published plant records,
+          articles, guides, glossary terms, troubleshooting pages, ecosystem types, materials, substrates, scapes,
+          indoor space guides and tool references. The app never creates, edits, publishes or deletes Sanity content.
+        </p>
+        <p>
+          When you open the plant library, open a published plant or article, browse a Learn category, search published
+          content, load a category list or refresh content, the app makes a read-only HTTPS request to the Sanity API at
+          <code>ild69yhn.api.sanity.io</code>. The request can include:
+        </p>
+        <ul>
+          <li>the GROQ query type and the content type being browsed;</li>
+          <li>the search text you enter and the category filter you select;</li>
+          <li>pagination offset and limit values;</li>
+          <li>a document ID or slug when you open a specific published item;</li>
+          <li>
+            standard network metadata such as your IP address, user agent, request time and TLS connection details,
+            which Sanity and its infrastructure providers receive to serve and secure the request.
+          </li>
+        </ul>
+        <p>
+          The app does not send your local spaces, ecosystems, plants, care history, environment readings, journal
+          entries, photos, backups, display name or any other local record to Sanity or the publisher. The app does not
+          send a Sanity API token. Queries use the public dataset endpoint and published-content filters only.
+        </p>
+        <p>
+          Sanity processes these requests under its own privacy terms. See
+          <a href="https://www.sanity.io/legal/privacy" rel="noopener noreferrer">Sanity's Privacy Policy</a> for information
+          about its role as the content platform provider. You can use all local features without a network connection; only
+          uncached content requests require the network.
+        </p>
+
+        <h2 id="photos-backups">6. Photos, File Picker and Backups</h2>
+        <p>
+          BioTerraLab uses the operating system's file picker when you choose a cover photo, journal photo or backup
+          archive. The app receives only the file or location you select. It does not access your camera, microphone,
+          contacts, location, health data or other files.
+        </p>
+        <ul>
+          <li>
+            <strong>Imported photos.</strong> A selected image is copied into app-owned media storage and its bytes are hashed.
+            The app does not keep the temporary picker path as the source of truth. If a stored file is removed or becomes
+            unreadable, the app shows a placeholder rather than crashing.
+          </li>
+          <li>
+            <strong>Backup export.</strong> When you export a backup, the app writes a versioned ZIP archive containing a
+            manifest, a JSON export of your local records and your referenced app-owned media to a destination you choose.
+            Backups omit the Sanity content cache and contain no Sanity token or other secret.
+          </li>
+          <li>
+            <strong>Backup security.</strong> Backup archives are not encrypted by BioTerraLab. Anyone who can read the file
+            can read the records and photos it contains, so store and share backups carefully.
+          </li>
+          <li>
+            <strong>Backup restore.</strong> The app validates the archive format, version, checksums, size limits and file
+            paths before showing a preview. Restoring replaces local user data with the backup contents in a transaction.
+            The app does not upload a backup during export or restore.
+          </li>
+          <li>
+            <strong>External links.</strong> If you choose to open a source article, the BioTerraLab website or a link inside
+            published content, the app asks for confirmation and opens your device's browser. The destination site's own privacy
+            policy applies after you leave the app.
+          </li>
+        </ul>
+
+        <h2 id="analytics">7. Analytics, Advertising and Tracking</h2>
+        <p>
+          BioTerraLab does not contain analytics, telemetry, advertising, attribution, session-replay or third-party
+          crash reporting SDKs. The app does not create a user profile, does not use an advertising identifier and does
+          not sell or rent personal information. The app does not track you across apps or websites. Local usage remains
+          in the local database so you can see your own stats and history.
+        </p>
+        <p>
+          The TinkerFern website that hosts this policy is a separate website and has its own
+          <a href="/privacy">privacy policy</a>, including its own optional analytics and hosting details. Visiting this
+          policy page in your browser is a website visit, not a BioTerraLab app feature.
+        </p>
+
+        <h2 id="third-parties">8. Third-Party Services and Open-Source Components</h2>
+        <p>
+          BioTerraLab is built with Flutter and Dart and bundles open-source libraries for local database access,
+          backups, media selection, links, authentication-free HTTP, icons and user interface rendering. <code
+            >sqflite</code
+          > and SQLite store local data; <code>http</code> performs read-only Sanity requests; <code>file_selector</code
+          > opens the system file picker; <code>url_launcher</code> opens external links after confirmation; <code
+            >archive</code
+          >,
+          <code>crypto</code> and related packages implement checksum-validated backups. These libraries run locally and do
+          not receive your local records.
+        </p>
+        <ul>
+          <li>
+            <strong>Sanity:</strong> the public content API described in Section 5. Sanity is a read-only content source,
+            not a store of your personal records.
+          </li>
+          <li>
+            <strong>Operating system providers:</strong> Android, Google Play services (where applicable), Windows Update,
+            Microsoft Store, device backup and browser handling are provided by your platform and governed by their own terms.
+          </li>
+          <li>
+            <strong>TinkerFern:</strong> hosts this policy page and the TinkerFern website. BioTerraLab does not send your
+            local records to TinkerFern.
+          </li>
+        </ul>
+        <p>
+          The app's open-source notices are available under Settings &gt; Open-source licenses. No third-party
+          analytics, advertising, cloud storage, account or AI diagnosis service is integrated into BioTerraLab.
+        </p>
+
+        <h2 id="retention">9. Data Retention and Deletion</h2>
+        <p>
+          Local data remains on your device until you delete it, uninstall the app or remove the app's storage through
+          your operating system. BioTerraLab does not keep a remote copy of your local records.
+        </p>
+        <ul>
+          <li>
+            <strong>Delete all local data:</strong> Settings &gt; Delete all local data removes local user records (spaces,
+            ecosystems, plants, tasks, care logs, readings, journal entries, wishlist, inventory, equipment and media metadata)
+            and deletes app-owned photos. The app offers to export a backup first. Local settings and the public Sanity content
+            cache are kept; you can clear the content cache separately in Settings.
+          </li>
+          <li>
+            <strong>Clear content cache:</strong> Settings &gt; BioTerraLab content &gt; Clear cache removes cached public
+            content. It does not delete your local records or photos.
+          </li>
+          <li>
+            <strong>Uninstall:</strong> uninstalling BioTerraLab removes app data according to the operating system's uninstall
+            behavior. Exported backups remain wherever you saved them until you delete them.
+          </li>
+          <li>
+            <strong>Backups:</strong> backups are files you control. Delete them from your file manager, cloud drive or other
+            storage when you no longer need them. BioTerraLab has no server-side backup copy to delete.
+          </li>
+          <li>
+            <strong>Support messages:</strong> if you email us, we keep the message for as long as needed to respond and handle
+            related support or legal obligations. Do not include sensitive local records unless necessary.
+          </li>
+        </ul>
+        <p>
+          Because BioTerraLab has no account system and no publisher-operated personal-data store, there is no online
+          account or server profile to delete. If you believe a support communication contains information you want
+          removed, contact us using Section 13.
+        </p>
+
+        <h2 id="security">10. Security</h2>
+        <p>
+          Local records and app-owned photos are stored in your device's application storage and rely on your device
+          account, screen lock, operating-system sandbox and storage encryption. BioTerraLab does not add its own
+          encryption layer to the SQLite database, media files or backup archives. Anyone who can access your unlocked
+          device or app data files may be able to read them.
+        </p>
+        <p>
+          Sanity content requests use HTTPS. The app is read-only toward Sanity and does not send a token. Keep your
+          device and backups secure, review a backup before sharing it, and remember that exported archives contain your
+          personal records and photos. No method of local storage, backup or transmission is completely secure, and no
+          application can guarantee absolute security.
+        </p>
+
+        <h2 id="childrens-privacy">11. Children's Privacy</h2>
+        <p>
+          BioTerraLab is a general-audience living ecosystem and plant record manager and is not directed to children.
+          The app has no account system, social features, messaging, public profile, advertising or in-app purchase.
+          BioTerraLab does not knowingly collect personal information from children. If you believe a child has sent
+          personal information to us through support, contact us so we can address it.
+        </p>
+
+        <h2 id="rights">12. International Users and Your Choices</h2>
+        <p>
+          Your local records stay on your device and are not transferred by BioTerraLab to the publisher. Public Sanity
+          content requests can be processed by Sanity and its infrastructure providers in countries other than your own,
+          including the United States, subject to Sanity's safeguards and privacy terms. The TinkerFern website has its
+          own hosting and privacy practices described in the <a href="/privacy">TinkerFern privacy policy</a>.
+        </p>
+        <p>
+          Depending on where you live, you may have rights to access, correct, delete, restrict or object to processing
+          of personal information, or to lodge a complaint with a local authority. Because BioTerraLab keeps personal
+          records locally and does not maintain an account or server copy, you can exercise most choices directly in the
+          app: edit or delete records, remove plants, archive ecosystems, clear the content cache, export a backup or
+          delete all local data. For questions or requests about support communications, contact us using Section 13. We
+          do not sell personal information.
+        </p>
+
+        <h2 id="changes">13. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy to reflect changes to BioTerraLab, its content sources, its backup format or
+          applicable law. The revised policy will be published on this page with a new effective and last-updated date.
+          Material changes will be reflected here before or when they take effect. BioTerraLab has no account system or
+          mailing list, so we do not send individual policy-change notifications; we encourage you to review this page
+          periodically.
+        </p>
+        <p>
+          If you do not agree with an updated policy, you can stop using BioTerraLab, delete local data as described in
+          Section 9 and uninstall the application.
+        </p>
+
+        <h2 id="contact">14. Contact Information</h2>
+        <p>
+          For privacy questions about BioTerraLab, or to request information about this policy, use the
+          <a href="/contact">TinkerFern contact page</a> for the available contact options.
+          {
+            contactEmail && (
+              <>
+                {' '}
+                You can also email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+              </>
+            )
+          }
+        </p>
+        <p>
+          BioTerraLab is published under the name <strong>{SITE.legalName}</strong> and this policy is hosted by TinkerFern.
+          BioTerraLab does not maintain user accounts, and most app data remains on your device; local data can be removed
+          using the steps in Section 9.
+        </p>
+        <p class="text-sm text-muted">
+          This policy describes the BioTerraLab 1.0.0 implementation as of the effective date. It is not legal advice;
+          the publisher should confirm that it satisfies the requirements of the jurisdictions and app stores where
+          BioTerraLab is distributed.
+        </p>
+      </div>
+
+      <aside class="article-aside" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul class="toc">
+          <li><a href="#introduction">Introduction and Scope</a></li>
+          <li><a href="#identification">Application and Publisher</a></li>
+          <li><a href="#information">Information the App Processes</a></li>
+          <li><a href="#local-first">Local-First Storage</a></li>
+          <li><a href="#sanity">Sanity CMS Content Requests</a></li>
+          <li><a href="#photos-backups">Photos, File Picker and Backups</a></li>
+          <li><a href="#analytics">Analytics, Advertising and Tracking</a></li>
+          <li><a href="#third-parties">Third-Party Services</a></li>
+          <li><a href="#retention">Data Retention and Deletion</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#childrens-privacy">Children's Privacy</a></li>
+          <li><a href="#rights">International Users and Choices</a></li>
+          <li><a href="#changes">Changes to This Policy</a></li>
+          <li><a href="#contact">Contact Information</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

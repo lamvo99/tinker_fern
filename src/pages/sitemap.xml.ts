@@ -43,6 +43,7 @@ export const GET: APIRoute = async () => {
     { path: '/private-tools', lastmod: '2026-12-07' },
     { path: '/namerly-privacy-policy', lastmod: '2026-12-15' },
     { path: '/privacy/batchlume', lastmod: '2026-12-21' },
+    { path: '/privacy/bioterralab', lastmod: '2027-01-01' },
     {
       path: '/privacy/civimorph',
       lastmod: '2026-12-30',
