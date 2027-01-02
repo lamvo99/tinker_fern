@@ -5,6 +5,7 @@ import { CATEGORIES } from '../data/categories';
 import { VERIFIED_APPS } from '../data/apps';
 import { PUBLISHED_TOOLS } from '../tools/registry';
 import { LOCALES, localizedPath } from '../i18n/config';
+import { AHATROVE_LOCALE_ORDER, AHATROVE_POLICY_PATHS, getAhatroveAlternates } from '../data/ahatrove-privacy';
 
 interface SitemapEntry {
   path: string;
@@ -31,6 +32,7 @@ export const GET: APIRoute = async () => {
     { hreflang: 'vi', href: `${SITE.url}/vi/privacy/civimorph` },
     { hreflang: 'x-default', href: `${SITE.url}/privacy/civimorph` },
   ];
+  const ahatrovePolicyAlternates = getAhatroveAlternates();
   const entries: SitemapEntry[] = [
     { path: '/', lastmod: SITE.contentReviewedAt, alternates: homeAlternates },
     ...LOCALES.filter((locale) => locale.code !== 'en').map((locale) => ({
@@ -43,7 +45,11 @@ export const GET: APIRoute = async () => {
     { path: '/private-tools', lastmod: '2026-12-07' },
     { path: '/namerly-privacy-policy', lastmod: '2026-12-15' },
     { path: '/privacy/apps', lastmod: '2027-01-02' },
-    { path: '/privacy/ahatrove', lastmod: '2027-01-02' },
+    ...AHATROVE_LOCALE_ORDER.map((locale) => ({
+      path: AHATROVE_POLICY_PATHS[locale],
+      lastmod: '2027-01-02',
+      alternates: ahatrovePolicyAlternates,
+    })),
     { path: '/privacy/aquamonitor', lastmod: '2027-01-02' },
     { path: '/privacy/batchlume', lastmod: '2026-12-21' },
     { path: '/privacy/bioterralab', lastmod: '2027-01-01' },

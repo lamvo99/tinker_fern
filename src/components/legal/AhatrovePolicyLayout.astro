@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/print.css';
+import { SITE } from '../../config/site';
+import {
+  AHATROVE_HREFLANG,
+  AHATROVE_LOCALE_LABELS,
+  AHATROVE_LOCALE_ORDER,
+  AHATROVE_POLICY_META,
+  AHATROVE_POLICY_PATHS,
+  getAhatroveAlternates,
+  getAhatroveCanonical,
+  getAhatroveSections,
+  getAhatroveUi,
+  type AhatroveLocale,
+} from '../../data/ahatrove-privacy';
+
+interface Props {
+  locale: AhatroveLocale;
+}
+
+const { locale } = Astro.props;
+const ui = getAhatroveUi(locale);
+const sections = getAhatroveSections(locale);
+const path = AHATROVE_POLICY_PATHS[locale];
+const absoluteUrl = getAhatroveCanonical(locale);
+const homeHref = locale === 'en' ? '/' : `/${locale}`;
+const htmlLang = AHATROVE_HREFLANG[locale];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: ui.h1,
+    description: ui.description,
+    url: absoluteUrl,
+    inLanguage: htmlLang,
+    datePublished: AHATROVE_POLICY_META.effectiveIso,
+    dateModified: AHATROVE_POLICY_META.effectiveIso,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: `${SITE.url}/`,
+    },
+    about: {
+      '@type': 'SoftwareApplication',
+      name: AHATROVE_POLICY_META.appName,
+      softwareVersion: AHATROVE_POLICY_META.version,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Android, Windows 10, Windows 11',
+      identifier: AHATROVE_POLICY_META.appId,
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.legalName,
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: ui.home, item: `${SITE.url}${homeHref === '/' ? '/' : homeHref}` },
+      { '@type': 'ListItem', position: 2, name: ui.privacy, item: `${SITE.url}/privacy` },
+      { '@type': 'ListItem', position: 3, name: ui.current, item: absoluteUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={ui.title}
+  description={ui.description}
+  canonicalPath={path}
+  locale={locale}
+  alternates={getAhatroveAlternates()}
+  ogType="article"
+  ogImageAlt={ui.h1}
+  schema={schema}
+  bodyClass="civimorph-policy-page ahatrove-policy-page"
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label={ui.breadcrumbAria}>
+      <ol>
+        <li><a href={homeHref}>{ui.home}</a></li>
+        <li><a href="/privacy">{ui.privacy}</a></li>
+        <li><span aria-current="page">{ui.current}</span></li>
+      </ol>
+    </nav>
+
+    <header class="page-head">
+      <div class="eyebrow">{ui.eyebrow}</div>
+      <h1 lang={htmlLang}>{ui.h1}</h1>
+      <p class="lede">{ui.lede}</p>
+      <p class="text-xs text-muted mt-4 mb-0">{ui.meta}</p>
+    </header>
+
+    <div class="policy-toolbar">
+      <nav class="policy-lang-switch" aria-label={ui.languageLabel}>
+        <span class="policy-lang-switch__label">{ui.languageLabel}:</span>
+        {
+          AHATROVE_LOCALE_ORDER.map((code) => (
+            <a
+              href={AHATROVE_POLICY_PATHS[code]}
+              hreflang={AHATROVE_HREFLANG[code]}
+              lang={AHATROVE_HREFLANG[code]}
+              aria-current={code === locale ? 'page' : undefined}
+            >
+              {AHATROVE_LOCALE_LABELS[code]}
+            </a>
+          ))
+        }
+      </nav>
+      <p class="policy-print-note text-xs text-muted">{ui.printNote}</p>
+    </div>
+
+    <div class="article-layout">
+      <article class="prose policy-prose" aria-label={ui.h1}>
+        <div class="notice" set:html={ui.notice} />
+        {
+          sections.map((section, index) => (
+            <section class="policy-section" aria-labelledby={section.id}>
+              <h2 id={section.id}>
+                <span class="policy-section__number" aria-hidden="true">
+                  {index + 1}.
+                </span>{' '}
+                {section.heading.replace(/^\d+\.\s*/, '')}
+              </h2>
+              <Fragment set:html={section.html} />
+            </section>
+          ))
+        }
+        <div class="notice" set:html={ui.morePolicies} />
+      </article>
+
+      <aside class="article-aside policy-aside" aria-label={ui.tocTitle}>
+        <nav aria-labelledby="policy-toc-title">
+          <h2 id="policy-toc-title">{ui.tocTitle}</h2>
+          <ul class="toc">
+            {
+              sections.map((section, index) => (
+                <li>
+                  <a href={`#${section.id}`}>
+                    <span class="policy-toc-number" aria-hidden="true">
+                      {index + 1}.
+                    </span>
+                    <span>{section.heading.replace(/^\d+\.\s*/, '')}</span>
+                  </a>
+                </li>
+              ))
+            }
+            <li><a href="/privacy/apps">{ui.allPolicies}</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

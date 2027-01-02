@@ -25,6 +25,8 @@ const routes = [
   '/namerly-privacy-policy',
   '/privacy/batchlume',
   '/privacy/civimorph',
+  '/privacy/ahatrove',
+  '/vi/privacy/ahatrove',
   '/vi/privacy/civimorph',
   ...TRANSLATED_LOCALES.map((locale) => `/${locale.path}`),
   ...guideRoutes,

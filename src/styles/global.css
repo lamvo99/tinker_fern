@@ -2767,6 +2767,18 @@ details.faq .faq-answer {
   min-width: 0;
 }
 
+/* AhaTrove localized policy: keep long emails and URLs wrapping inside table
+   cells on narrow phones so the page never scrolls horizontally. */
+.ahatrove-policy-page .policy-prose td,
+.ahatrove-policy-page .policy-prose th,
+.ahatrove-policy-page .policy-prose a,
+.ahatrove-policy-page .policy-prose code,
+.ahatrove-policy-page .page-head h1,
+.ahatrove-policy-page .page-head .lede {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
 .civimorph-policy-page .policy-prose h2 {
   scroll-margin-top: calc(var(--header-height) + var(--space-4));
 }
